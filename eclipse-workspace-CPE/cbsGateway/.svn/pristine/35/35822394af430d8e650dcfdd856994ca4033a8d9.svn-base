@@ -1,0 +1,42 @@
+package hn.com.tigo.ne.cbs.test;
+
+import org.apache.commons.logging.Log;
+import org.apache.commons.logging.LogFactory;
+import org.junit.Test;
+
+import com.huawei.crm.bss.basetype.RequestHeader;
+import com.huawei.oss.webservice.bss.services.CRMForBSSPortTypeImpl;
+import com.huawei.oss.webservice.bss.services.TagTriggerRequest;
+import com.huawei.oss.webservice.bss.services.TagTriggerRequest.TagTrigger;
+
+
+public class TagTriggerTest {
+
+	//private static final Log LOGGER = LogFactory.getFactory().getInstance(TagTriggerTest.class);
+
+	@Test
+	public void test() {
+		
+		final CRMForBSSPortTypeImpl CRMForBSSPortTypeImpl = new CRMForBSSPortTypeImpl();
+		final TagTriggerRequest tagTriggerRequest = new TagTriggerRequest();
+		final RequestHeader requestHeader = new RequestHeader();
+		final TagTrigger tagTrigger = new TagTrigger();
+		
+		requestHeader.setVersion("1");
+		requestHeader.setBEId("1");
+		requestHeader.setTransactionId("1");
+		requestHeader.setSessionId("1");
+		requestHeader.setChannelId("1");
+		requestHeader.setProcessTime("");
+		requestHeader.setAccessUser("102");
+		requestHeader.setAccessPwd("xyYSFeOUi5DagegPuCQmUQ==");
+		requestHeader.setTimeType("1");
+		
+		tagTrigger.setContent("eventname = recharge|RechargeSerialNumber = >2016-01-19T11:45:35.061|Recharge Type = 8|userdefinedstring2 = EPIN|userdefinedstring1 = T4|SubscriberPrimaryID = 96201568|RechargeAmount = 50000000|subaccount_1_ID=701000000000114516|subaccount_1_value=1073000000|subaccount_1_expiryDate=2036-12-31 18:00:00eventname = recharge|RechargeSerialNumber = >2016-01-19T11:45:35.061|Recharge Type = 8|userdefinedstring2 = EPIN|userdefinedstring1 = T4|SubscriberPrimaryI");
+			
+		tagTriggerRequest.setRequestHeader(requestHeader);
+		tagTriggerRequest.setTagTrigger(tagTrigger);
+		System.out.println(tagTriggerRequest.getTagTrigger().getContent());
+		CRMForBSSPortTypeImpl.tagTrigger(tagTriggerRequest);
+	}
+}

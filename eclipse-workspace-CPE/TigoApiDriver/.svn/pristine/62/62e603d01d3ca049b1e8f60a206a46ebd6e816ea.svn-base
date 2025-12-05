@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../.resources/report.css" type="text/css"/><link rel="shortcut icon" href="../.resources/report.gif" type="image/gif"/><title>ParameterType.java</title><link rel="stylesheet" href="../.resources/prettify.css" type="text/css"/><script type="text/javascript" src="../.resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../.sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">TigoApiDriver</a> &gt; <a href="index.source.html" class="el_package">_17._159._168._192</a> &gt; <span class="el_source">ParameterType.java</span></div><h1>ParameterType.java</h1><pre class="source lang-java linenums">
+package _17._159._168._192;
+
+import javax.xml.bind.annotation.XmlAccessType;
+import javax.xml.bind.annotation.XmlAccessorType;
+import javax.xml.bind.annotation.XmlElement;
+import javax.xml.bind.annotation.XmlType;
+
+
+/**
+ * &lt;p&gt;Java class for parameterType complex type.
+ * 
+ * &lt;p&gt;The following schema fragment specifies the expected content contained within this class.
+ * 
+ * &lt;pre&gt;
+ * &amp;lt;complexType name=&quot;parameterType&quot;&gt;
+ *   &amp;lt;complexContent&gt;
+ *     &amp;lt;restriction base=&quot;{http://www.w3.org/2001/XMLSchema}anyType&quot;&gt;
+ *       &amp;lt;sequence&gt;
+ *         &amp;lt;element ref=&quot;{http://xmlns.tigo.com/ParameterType/V2}parameterName&quot; minOccurs=&quot;0&quot;/&gt;
+ *         &amp;lt;element ref=&quot;{http://xmlns.tigo.com/ParameterType/V2}parameterValue&quot; minOccurs=&quot;0&quot;/&gt;
+ *       &amp;lt;/sequence&gt;
+ *     &amp;lt;/restriction&gt;
+ *   &amp;lt;/complexContent&gt;
+ * &amp;lt;/complexType&gt;
+ * &lt;/pre&gt;
+ * 
+ * 
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = &quot;parameterType&quot;, propOrder = {
+    &quot;parameterName&quot;,
+    &quot;parameterValue&quot;
+})
+<span class="nc" id="L35">public class ParameterType {</span>
+
+    @XmlElement(namespace = &quot;http://xmlns.tigo.com/ParameterType/V2&quot;)
+    protected String parameterName;
+    @XmlElement(namespace = &quot;http://xmlns.tigo.com/ParameterType/V2&quot;)
+    protected String parameterValue;
+
+    /**
+     * Gets the value of the parameterName property.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getParameterName() {
+<span class="nc" id="L51">        return parameterName;</span>
+    }
+
+    /**
+     * Sets the value of the parameterName property.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setParameterName(String value) {
+<span class="nc" id="L63">        this.parameterName = value;</span>
+<span class="nc" id="L64">    }</span>
+
+    /**
+     * Gets the value of the parameterValue property.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getParameterValue() {
+<span class="nc" id="L75">        return parameterValue;</span>
+    }
+
+    /**
+     * Sets the value of the parameterValue property.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setParameterValue(String value) {
+<span class="nc" id="L87">        this.parameterValue = value;</span>
+<span class="nc" id="L88">    }</span>
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.eclemma.org/jacoco">JaCoCo</a> 0.7.1.201405082137</span></div></body></html>

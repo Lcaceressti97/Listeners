@@ -1,0 +1,60 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "http://schemas.josm.com.hn/order_request_detail.schema.json",
+  "title": "OrderRequestDetail",
+  "description": "Determine a simple order detail",
+  "type": "object",
+  "properties": {
+    "channelId": {
+      "description": "The channel used for to execute service",
+      "type": "integer"
+    },
+    "subscriberId": {
+      "description": "The subscriber identifier or msisdn",
+      "type": "string"
+    },
+    "productId": {
+      "description": "The CPE product identifier",
+      "type": "number"
+    },
+    "quantity": {
+      "description": "The quantity products",
+      "type": "integer"
+    },
+    "externalTransacionId": {
+      "description": "External Transacction Identifier",
+      "type": "string"
+    },
+    "comment": {
+      "description": "Any comment as additional info",
+      "type": "string"
+    },
+    "additionalParameters": {
+      "type": "object",
+      "parameter": {
+        "$ref": "#/definitions/additionalParameters"
+      }
+    }
+  },
+  "definitions": {
+    "additionalParameters": {
+      "parameter": {
+        "type": "array",
+        "items": {
+          "key": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "channelId",
+    "subscriberId",
+    "productId",
+    "quantity"
+  ]
+}

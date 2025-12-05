@@ -1,0 +1,84 @@
+
+„squid:S1192+"NDefine a constant instead of duplicating this literal "					}, {\r\n" 3 times.(³ÎÄ•þÿÿÿÿH¿ÀRCRITICALZ
+CODE_SMELL
+‘squid:S1192£"SDefine a constant instead of duplicating this literal "									}, {\r\n" 18 times.(³ÎÄ•þÿÿÿÿ8º—ú³®-HÃÀRCRITICALZ
+CODE_SMELL
+ƒsquid:S1192A"MDefine a constant instead of duplicating this literal "						},\r\n" 3 times.(„½ÃßúÿÿÿÿH¼ÀRCRITICALZ
+CODE_SMELL
+€squid:S1192/"JDefine a constant instead of duplicating this literal "				]\r\n" 3 times.(¾ÊÕºþÿÿÿÿH¶ÀRCRITICALZ
+CODE_SMELL
+‚squid:S1192T"LDefine a constant instead of duplicating this literal "						}\r\n" 3 times.(–ØúÌûÿÿÿÿH½ÀRCRITICALZ
+CODE_SMELL
+Œsquid:S1192ž"UDefine a constant instead of duplicating this literal "											}, {\r\n" 10 times.(³ÎÄ•þÿÿÿÿHÄÀRCRITICALZ
+CODE_SMELL
+‡squid:S1192<"QDefine a constant instead of duplicating this literal "								}, {\r\n" 3 times.(³ÎÄ•þÿÿÿÿH·ÀRCRITICALZ
+CODE_SMELL
+ˆsquid:S1192¢"QDefine a constant instead of duplicating this literal "										]\r\n" 14 times.(¾ÊÕºþÿÿÿÿHÅÀRCRITICALZ
+CODE_SMELL
+Zsquid:S1148"#Use a logger to log this exception.(€ÉÔ…ýÿÿÿÿH„ÀRMINORZVULNERABILITY
+²squid:S1186"€Add a nested comment explaining why this method is empty, throw an UnsupportedOperationException or complete the implementation.(ã·ÓÁH…ÀRCRITICALZ
+CODE_SMELL
+ƒsquid:S1192@"MDefine a constant instead of duplicating this literal "							]\r\n" 4 times.(¾ÊÕºþÿÿÿÿH³ÀRCRITICALZ
+CODE_SMELL
+€squid:S11920"JDefine a constant instead of duplicating this literal "			},\r\n" 3 times.(„½ÃßúÿÿÿÿH´ÀRCRITICALZ
+CODE_SMELL
+wsquid:S1192""FDefine a constant instead of duplicating this literal "{\r\n" 3 times.(¢œÑHæ¿RCRITICALZ
+CODE_SMELL
+squid:S4144i"ZUpdate this method so that its implementation is not identical to "testAction" on line 22.(°ˆúó8†Ôâ³®-H¯ÀRMAJORZ
+CODE_SMELL
+Zsquid:S1148ù"#Use a logger to log this exception.(€ÉÔ…ýÿÿÿÿHƒÀRMINORZVULNERABILITY
+}squid:S1192Y"GDefine a constant instead of duplicating this literal "	}\r\n" 3 times.(–ØúÌûÿÿÿÿHµÀRCRITICALZ
+CODE_SMELL
+„squid:S1192?"NDefine a constant instead of duplicating this literal "								}\r\n" 4 times.(–ØúÌûÿÿÿÿH¹ÀRCRITICALZ
+CODE_SMELL
+squid:S1192."KDefine a constant instead of duplicating this literal "					}\r\n" 6 times.(–ØúÌûÿÿÿÿHºÀRCRITICALZ
+CODE_SMELL
+€squid:S1192V"JDefine a constant instead of duplicating this literal "				}\r\n" 3 times.(–ØúÌûÿÿÿÿH¸ÀRCRITICALZ
+CODE_SMELL
+~squid:S1192X"HDefine a constant instead of duplicating this literal "		}\r\n" 3 times.(–ØúÌûÿÿÿÿH¾ÀRCRITICALZ
+CODE_SMELL
+squid:S4144€"ZUpdate this method so that its implementation is not identical to "testAction" on line 22.(™Õ›Ù8†Ôâ³®-H°ÀRMAJORZ
+CODE_SMELL
+squid:S1192W"IDefine a constant instead of duplicating this literal "			}\r\n" 3 times.(–ØúÌûÿÿÿÿH»ÀRCRITICALZ
+CODE_SMELL
+‰squid:S1192¡"RDefine a constant instead of duplicating this literal "											}\r\n" 14 times.(–ØúÌûÿÿÿÿHÆÀRCRITICALZ
+CODE_SMELL
+Ysquid:S1148b"#Use a logger to log this exception.(€ÉÔ…ýÿÿÿÿH‚ÀRMINORZVULNERABILITY
+žsquid:S1192›"eDefine a constant instead of duplicating this literal "										\"parameterDesc\": [{\r\n" 12 times.(¨œÐà8»Þ€´®-HÇÀRCRITICALZ
+CODE_SMELL
+œsquid:S1192("_Define a constant instead of duplicating this literal "				\"applicationKey\": [{\r\n" 3 times.(ÅÜµ¦øÿÿÿÿ8»Þ€´®-HÈÀRCRITICALZ
+CODE_SMELL
+•squid:S11925"XDefine a constant instead of duplicating this literal "					\"request\": {\r\n" 3 times.(¯ÁÂÍÿÿÿÿÿ8»Þ€´®-HÉÀRCRITICALZ
+CODE_SMELL
+˜squid:S1192)"`Define a constant instead of duplicating this literal "						\"name\": \"MSISDN\",\r\n" 3 times.(³—†«8»Þ€´®-HÊÀRCRITICALZ
+CODE_SMELL
+¢squid:S11924"eDefine a constant instead of duplicating this literal "					\"numberOfRecords\": \"1\",\r\n" 3 times.(éœÇäûÿÿÿÿ8»Þ€´®-HËÀRCRITICALZ
+CODE_SMELL
+’squid:S11922"UDefine a constant instead of duplicating this literal "			\"sOData\": {\r\n" 3 times.(Áôöòúÿÿÿÿ8»Þ€´®-HÌÀRCRITICALZ
+CODE_SMELL
+ªsquid:S1192¸"lDefine a constant instead of duplicating this literal "												\"parameterValue\": \"110\"\r\n" 4 times.(©êÝ‡ùÿÿÿÿ8»Þ€´®-HÍÀRCRITICALZ
+CODE_SMELL
+›squid:S1192#"cDefine a constant instead of duplicating this literal "	\"serviceRequestResponse\": {\r\n" 3 times.(üÐÎ›8»Þ€´®-HÎÀRCRITICALZ
+CODE_SMELL
+¡squid:S1192="dDefine a constant instead of duplicating this literal "									\"keyName\": \"IMSI\",\r\n" 3 times.(Ö·ôøýÿÿÿÿ8»Þ€´®-HÏÀRCRITICALZ
+CODE_SMELL
+”squid:S11929"WDefine a constant instead of duplicating this literal "							\"key\": [{\r\n" 3 times.(Ÿ›×„ÿÿÿÿÿ8»Þ€´®-HÐÀRCRITICALZ
+CODE_SMELL
+£squid:S1192:"fDefine a constant instead of duplicating this literal "									\"keyName\": \"MSISDN\",\r\n" 3 times.(——šÿüÿÿÿÿ8»Þ€´®-HÑÀRCRITICALZ
+CODE_SMELL
+”squid:S1192$"\Define a constant instead of duplicating this literal "		\"serviceRequest\": {\r\n" 3 times.(ÅÊ’˜8»Þ€´®-HÒÀRCRITICALZ
+CODE_SMELL
+¤squid:S1192©"kDefine a constant instead of duplicating this literal "												\"parameterTag\": \"COS\",\r\n" 4 times.(øÊ¤õ8»Þ€´®-HÓÀRCRITICALZ
+CODE_SMELL
+¬squid:S1192·"nDefine a constant instead of duplicating this literal "												\"parameterTag\": \"EQOSID\",\r\n" 4 times.(Ó–çýÿÿÿÿ8»Þ€´®-HÔÀRCRITICALZ
+CODE_SMELL
+¡squid:S11923"dDefine a constant instead of duplicating this literal "				\"serviceOrderRequests\": {\r\n" 3 times.(šä§Òüÿÿÿÿ8»Þ€´®-HÕÀRCRITICALZ
+CODE_SMELL
+–squid:S1192,"^Define a constant instead of duplicating this literal "						\"name\": \"IMSI\",\r\n" 3 times.(ÇÁ€á8»Þ€´®-HÖÀRCRITICALZ
+CODE_SMELL
+”squid:S11921"\Define a constant instead of duplicating this literal "			\"priority\": \"5\",\r\n" 3 times.(çò‡‘8»Þ€´®-H×ÀRCRITICALZ
+CODE_SMELL
+›squid:S1192'"^Define a constant instead of duplicating this literal "			\"applicationKeys\": {\r\n" 3 times.(öë¦øÿÿÿÿ8»Þ€´®-HØÀRCRITICALZ
+CODE_SMELL
+šsquid:S4144Š"eUpdate this method so that its implementation is not identical to "getActivationRequest" on line 115.(ù¸§i8»Þ€´®-HÙÀRMAJORZ
+CODE_SMELL

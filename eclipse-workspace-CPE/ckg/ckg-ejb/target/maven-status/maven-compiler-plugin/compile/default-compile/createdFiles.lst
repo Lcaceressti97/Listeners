@@ -1,0 +1,9 @@
+hn\com\tigo\josm\orchestrator\adapter\ckg\mock\CkgSetMockTask.class
+hn\com\tigo\josm\orchestrator\adapter\ckg\mock\CkgGetKeyMockTask.class
+hn\com\tigo\josm\orchestrator\adapter\ckg\task\CkgGetTask.class
+hn\com\tigo\josm\orchestrator\adapter\ckg\task\CkgSetTask.class
+hn\com\tigo\josm\orchestrator\adapter\ckg\mock\ResponseMock.class
+hn\com\tigo\josm\orchestrator\adapter\ckg\CkgAdapter.class
+hn\com\tigo\josm\orchestrator\adapter\constants\CkgConstantsAdapter.class
+hn\com\tigo\josm\orchestrator\adapter\ckg\task\CkgGetKeyTask.class
+hn\com\tigo\josm\orchestrator\adapter\ckg\mock\CkgGetMockTask.class

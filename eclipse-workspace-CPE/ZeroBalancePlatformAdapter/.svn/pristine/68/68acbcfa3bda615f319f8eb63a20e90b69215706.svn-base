@@ -1,0 +1,112 @@
+package hn.com.tigo.josm.orchestrator.adapter.zbp;
+
+import hn.com.tigo.josm.common.adapter.AbstractAdapter;
+import hn.com.tigo.josm.common.adapter.AdapterValidationType;
+import hn.com.tigo.josm.common.adapter.dto.TaskRequestType;
+import hn.com.tigo.josm.common.adapter.dto.TaskResponseType;
+import hn.com.tigo.josm.common.adapter.task.AbstractTask;
+import hn.com.tigo.josm.common.adapter.task.Task;
+import hn.com.tigo.josm.common.exceptions.AdapterException;
+import hn.com.tigo.josm.orchestrator.adapter.constants.ZeroBalancePlatformAdapterConstantsAdapter;
+import hn.com.tigo.josm.orchestrator.adapter.zbp.ZeroBalancePlatformDriver;
+import hn.com.tigo.josm.orchestrator.driver.constants.RegisterLoanRequest;
+
+import javax.ejb.EJB;
+import javax.ejb.Stateless;
+import javax.jws.WebService;
+
+
+/**
+ * The Class ZeroBalancePlatformRegisterLoanTask is used to execute the method RegisterLoan (ZeroBalancePlatformDriver)
+ *The response is an error or exito: Code , Description and parameters(Name:returnValue , Value: NUMBER)  
+ * 
+ * @author Rolando Ardon
+ * @version 1.0
+ * @since 08/06/2015 
+ */
+@WebService
+@Stateless(mappedName = "ZeroBalancePlatformRegisterLoanTask")
+public class ZeroBalancePlatformRegisterLoanTask extends AbstractTask<RegisterLoanRequest, ZeroBalancePlatformDriver> implements Task {
+	@EJB
+	ZeroBalancePlatformAdapter adapter;
+	/**
+	 * Instantiates a new ZeroBalancePlatformRegisterLoanTask.
+	 */
+	public ZeroBalancePlatformRegisterLoanTask() {
+		super();
+	}
+	/**
+	 * Method used to get Singleton for ZeroBalancePlatformAdapter.
+	 * 
+	 * @return the singleton adapter
+	 */
+	@Override
+	protected AbstractAdapter<ZeroBalancePlatformDriver> getSingletonAdapter() {
+		return adapter;
+	}
+	
+	/**
+	 * Method responsible to create the request for RegisterLoan (ZeroBalancePlatformDriver)
+	 * the incoming parameter.
+	 * 
+	 * @param taskType
+	 *            the task type is an object with a set of parameters with pair
+	 *            values.
+	 * @return the RegisterLoanRequest.
+	 * @throws AdapterException
+	 *             exception controlled
+	 */
+	@Override
+	protected RegisterLoanRequest createRequest(final TaskRequestType taskType) throws AdapterException {	
+		RegisterLoanRequest commiRequest = new RegisterLoanRequest();
+		/////////
+		final String msisdn = ZeroBalancePlatformAdapter.getParameterValue(ZeroBalancePlatformAdapterConstantsAdapter.ATTRIBUTE_MSISDN, taskType);
+		validateParameter(ZeroBalancePlatformAdapterConstantsAdapter.ATTRIBUTE_MSISDN, msisdn, AdapterValidationType.NUMERIC, true);
+		printParameterValue(ZeroBalancePlatformAdapterConstantsAdapter.ATTRIBUTE_MSISDN, msisdn);
+		commiRequest.setMSISDN(msisdn);	
+		/////////	
+		final String product = ZeroBalancePlatformAdapter.getParameterValue(ZeroBalancePlatformAdapterConstantsAdapter.ATTRIBUTE_PRODUCT, taskType);
+		validateParameter(ZeroBalancePlatformAdapterConstantsAdapter.ATTRIBUTE_PRODUCT, product, AdapterValidationType.NUMERIC, true);
+		printParameterValue(ZeroBalancePlatformAdapterConstantsAdapter.ATTRIBUTE_PRODUCT, product);
+		commiRequest.setPRODUCT(product);	
+		/////////
+		final String commission = ZeroBalancePlatformAdapter.getParameterValue(ZeroBalancePlatformAdapterConstantsAdapter.ATTRIBUTE_COMMISSION, taskType);
+		validateParameter(ZeroBalancePlatformAdapterConstantsAdapter.ATTRIBUTE_COMMISSION, commission, AdapterValidationType.DECIMAL, true);
+		printParameterValue(ZeroBalancePlatformAdapterConstantsAdapter.ATTRIBUTE_COMMISSION, commission);
+		commiRequest.setCOMMISSION(commission);	
+		///////// 
+		final String amount = ZeroBalancePlatformAdapter.getParameterValue(ZeroBalancePlatformAdapterConstantsAdapter.ATTRIBUTE_AMOUNT, taskType);
+		validateParameter(ZeroBalancePlatformAdapterConstantsAdapter.ATTRIBUTE_AMOUNT, amount, AdapterValidationType.DECIMAL, true);
+		printParameterValue(ZeroBalancePlatformAdapterConstantsAdapter.ATTRIBUTE_AMOUNT, amount);
+		commiRequest.setAMOUNT(amount);	
+		/////////
+		final String family = ZeroBalancePlatformAdapter.getParameterValue(ZeroBalancePlatformAdapterConstantsAdapter.ATTRIBUTE_FAMILY, taskType);
+		validateParameter(ZeroBalancePlatformAdapterConstantsAdapter.ATTRIBUTE_FAMILY, family, AdapterValidationType.NUMERIC, true);
+		printParameterValue(ZeroBalancePlatformAdapterConstantsAdapter.ATTRIBUTE_FAMILY, family);
+		commiRequest.setFAMILY(family);	
+		/////////
+		final String idTransaction = ZeroBalancePlatformAdapter.getParameterValue(ZeroBalancePlatformAdapterConstantsAdapter.ATTRIBUTE_ID_TRANSACTION, taskType);
+		validateParameter(ZeroBalancePlatformAdapterConstantsAdapter.ATTRIBUTE_ID_TRANSACTION, idTransaction, AdapterValidationType.ALFANUMERIC_EXTENDED, false);
+		printParameterValue(ZeroBalancePlatformAdapterConstantsAdapter.ATTRIBUTE_ID_TRANSACTION, idTransaction);
+		commiRequest.setID_TRASACTION(idTransaction);
+		/////////
+		final String scoringType = ZeroBalancePlatformAdapter.getParameterValue(ZeroBalancePlatformAdapterConstantsAdapter.ATTRIBUTE_SCORING_TYPE, taskType);
+		validateParameter(ZeroBalancePlatformAdapterConstantsAdapter.ATTRIBUTE_SCORING_TYPE, scoringType, AdapterValidationType.NUMERIC, false);
+		printParameterValue(ZeroBalancePlatformAdapterConstantsAdapter.ATTRIBUTE_SCORING_TYPE, scoringType);
+		commiRequest.setSCORINGTYPE(scoringType);
+		/////////
+		return commiRequest;
+	}
+	/**
+	 * Method main responsible to execute RegisterLoan task(ZeroBalancePlatformDriver)
+	 * 
+	 * @return taskResponse is a object response with Code , Description and parameters(Name:returnValue , Value: NUMBER) 
+	 *         attributes.
+	 * @throws AdapterException
+	 *             the adapter exception
+	 */
+	@Override
+	protected TaskResponseType executeDriverTask(final ZeroBalancePlatformDriver driver) throws AdapterException {
+		return driver.RegisterLoan(_request);
+	}
+}

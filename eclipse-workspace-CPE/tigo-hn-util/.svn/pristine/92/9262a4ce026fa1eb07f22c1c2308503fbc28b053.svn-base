@@ -1,0 +1,8 @@
+
+hn.com.tigo.api.upsell.commons.exception.AppException.BAD_REQUEST       = Par\u00E1metros inv\u00E1lidos
+hn.com.tigo.api.upsell.commons.exception.AppException.BUSINESS_ERROR    = Error de validaci\u00F3n
+hn.com.tigo.api.upsell.commons.exception.AppException.CONNECTION_ERROR  = Error de conexi\u00F3n
+hn.com.tigo.api.upsell.commons.exception.AppException.NOT_FOUND         = No encontrado
+hn.com.tigo.api.upsell.commons.exception.AppException.PERSISTENCE_ERROR = Error de persistencia
+hn.com.tigo.api.upsell.commons.exception.AppException.UNAUTHORIZED      = No autorizado
+hn.com.tigo.api.upsell.commons.exception.AppException.UNKNOW_ERROR      = Error desconocido

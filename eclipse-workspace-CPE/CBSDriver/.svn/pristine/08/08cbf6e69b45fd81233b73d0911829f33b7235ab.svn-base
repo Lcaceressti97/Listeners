@@ -1,0 +1,91 @@
+<!-- 编辑使用 XMLSpy v2006 U (http://www.altova.com) 由 any (any) -->
+<!-- 编辑使用 XMLSpy v2006 U (http://www.altova.com) 由 any (any) -->
+<definitions xmlns="http://schemas.xmlsoap.org/wsdl/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:cbscommon="http://www.huawei.com/bme/cbsinterface/cbscommon" xmlns:arcust="http://www.huawei.com/bme/cbsinterface/arcustomizedservices" xmlns:ns="http://cbs.huawei.com/ar/wsservice/arcommon" targetNamespace="http://www.huawei.com/bme/cbsinterface/arcustomizedservices">
+	<types>
+		<xs:schema xmlns="http://www.w3.org/2001/XMLSchema" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" targetNamespace="http://www.huawei.com/bme/cbsinterface/arcustomizedservices">
+			<import namespace="http://www.huawei.com/bme/cbsinterface/cbscommon" schemaLocation="CBSInterface_MessageHeader.xsd"/>
+			<include schemaLocation="CBSInterface_AR_PayUpfront.xsd"/>
+			<include schemaLocation="CBSInterface_AR_PayUpfrontRollBack.xsd"/>
+			
+			<element name="PayUpfrontRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="PayUpfrontRequest" type="arcust:PayUpfrontRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="PayUpfrontResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+						<xs:element name="PayUpfrontResult" type="arcust:PayUpfrontResult"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="PayUpfrontRollBackRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="PayUpfrontRollBackRequest" type="arcust:PayUpfrontRollBackRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="PayUpfrontRollBackResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+		</xs:schema>
+	</types>
+	<message name="PayUpfrontRequestMessage">
+		<part name="PayUpfrontRequestMsg" element="arcust:PayUpfrontRequestMsg"/>
+	</message>
+	<message name="PayUpfrontResultMessage">
+		<part name="PayUpfrontResultMsg" element="arcust:PayUpfrontResultMsg"/>
+	</message>
+	<message name="PayUpfrontRollBackRequestMessage">
+		<part name="PayUpfrontRollBackRequestMsg" element="arcust:PayUpfrontRollBackRequestMsg"/>
+	</message>
+	<message name="PayUpfrontRollBackResultMessage">
+		<part name="PayUpfrontRollBackResultMsg" element="arcust:PayUpfrontRollBackResultMsg"/>
+	</message>
+	<portType name="ArCustomizedServices">
+		<operation name="PayUpfront">
+			<input message="arcust:PayUpfrontRequestMessage"/>
+			<output message="arcust:PayUpfrontResultMessage"/>
+		</operation>
+		<operation name="PayUpfrontRollBack">
+			<input message="arcust:PayUpfrontRollBackRequestMessage"/>
+			<output message="arcust:PayUpfrontRollBackResultMessage"/>
+		</operation>
+	</portType>
+	<binding name="ArCustomizedServicesBinding" type="arcust:ArCustomizedServices">
+		<soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+		<operation name="PayUpfront">
+			<soap:operation soapAction="PayUpfront" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="PayUpfrontRollBack">
+			<soap:operation soapAction="PayUpfrontRollBack" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+	</binding>
+	<service name="ArCustomizedServices">
+		<port name="ArCustomizedServicesPort" binding="arcust:ArCustomizedServicesBinding">
+			<soap:address location="http://www.huawei.com/bme/cbsinterface/arservices/wsdl/CBSInterface_AR_MICServices.wsdl"/>
+		</port>
+	</service>
+</definitions>

@@ -1,0 +1,14 @@
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+DAAdapter,hn.com.tigo.josm.orchestrator.da.adapter.utils,DAAdapterConstants,3,0,0,0,1,0,1,0,1,0
+DAAdapter,hn.com.tigo.josm.orchestrator.da.adapter.core,DAAdapter,0,27,0,0,0,6,0,3,0,3
+DAAdapter,hn.com.tigo.josm.orchestrator.da.adapter.task,DACreateIncluAndExcluTask,13,50,0,0,3,12,0,5,0,5
+DAAdapter,hn.com.tigo.josm.orchestrator.da.adapter.task,DAAccountDeleteTask,13,50,0,0,3,12,0,5,0,5
+DAAdapter,hn.com.tigo.josm.orchestrator.da.adapter.task,ResponseMock,17,37,1,1,4,11,2,2,1,2
+DAAdapter,hn.com.tigo.josm.orchestrator.da.adapter.task,DACreateIncluAndExcluMockTask,0,11,0,0,0,3,0,2,0,2
+DAAdapter,hn.com.tigo.josm.orchestrator.da.adapter.task,DAUpdateMPTask,13,74,0,0,3,17,0,6,0,6
+DAAdapter,hn.com.tigo.josm.orchestrator.da.adapter.task,DAGetMPTask,17,74,3,1,3,17,2,5,0,5
+DAAdapter,hn.com.tigo.josm.orchestrator.da.adapter.task,DAUpdateMPMockTask,0,11,0,0,0,3,0,2,0,2
+DAAdapter,hn.com.tigo.josm.orchestrator.da.adapter.task,DACreateMPTask,13,67,0,0,3,16,0,6,0,6
+DAAdapter,hn.com.tigo.josm.orchestrator.da.adapter.task,DAAccountDeleteMockTask,0,11,0,0,0,3,0,2,0,2
+DAAdapter,hn.com.tigo.josm.orchestrator.da.adapter.task,DAGetMPMockTask,0,11,0,0,0,3,0,2,0,2
+DAAdapter,hn.com.tigo.josm.orchestrator.da.adapter.task,DACreateMPMockTask,0,11,0,0,0,3,0,2,0,2

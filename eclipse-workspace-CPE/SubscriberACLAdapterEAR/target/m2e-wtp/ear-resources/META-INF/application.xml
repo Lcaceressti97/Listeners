@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<application xmlns="http://java.sun.com/xml/ns/javaee" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://java.sun.com/xml/ns/javaee http://java.sun.com/xml/ns/javaee/application_6.xsd" version="6">
+  <description>Enterprise Aplication for SubscriberACLAdapter</description>
+  <display-name>SubscriberACLAdapterEAR</display-name>
+  <module>
+    <ejb>Persistence.jar</ejb>
+  </module>
+  <module>
+    <ejb>SubscriberACLAdapter.jar</ejb>
+  </module>
+  <module>
+    <ejb>MonitoringManager.jar</ejb>
+  </module>
+  <module>
+    <ejb>SubscriberACLComponent-1.0.0.jar</ejb>
+  </module>
+  <library-directory>lib</library-directory>
+</application>

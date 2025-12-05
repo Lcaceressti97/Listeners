@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<catalog xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog" prefer="system">
+    <system systemId="http://192.168.159.192:7003/ExecuteComplexOrder/ExecuteComplexOrderService?wsdl" uri="wsdl/192.168.159.192_7003/ExecuteComplexOrder/ExecuteComplexOrderService.wsdl"/>
+    <system systemId="http://192.168.159.192:7003/ExecuteComplexOrder/ExecuteComplexOrderService?wsdl=1" uri="wsdl/192.168.159.192_7003/ExecuteComplexOrder/ExecuteComplexOrderService.wsdl_1.wsdl"/>
+    <system systemId="http://192.168.159.192:7003/ExecuteComplexOrder/ExecuteComplexOrderService?xsd=1" uri="wsdl/192.168.159.192_7003/ExecuteComplexOrder/ExecuteComplexOrderService.xsd_1.xsd"/>
+    <system systemId="http://192.168.159.192:7003/ExecuteComplexOrder/ExecuteComplexOrderService?xsd=2" uri="wsdl/192.168.159.192_7003/ExecuteComplexOrder/ExecuteComplexOrderService.xsd_2.xsd"/>
+    <system systemId="http://192.168.159.192:7003/ExecuteComplexOrder/ExecuteComplexOrderService?xsd=3" uri="wsdl/192.168.159.192_7003/ExecuteComplexOrder/ExecuteComplexOrderService.xsd_3.xsd"/>
+    <system systemId="http://192.168.159.192:7003/ExecuteComplexOrder/ExecuteComplexOrderService?xsd=4" uri="wsdl/192.168.159.192_7003/ExecuteComplexOrder/ExecuteComplexOrderService.xsd_4.xsd"/>
+    <system systemId="http://192.168.159.192:7003/ExecuteComplexOrder/ExecuteComplexOrderService?xsd=5" uri="wsdl/192.168.159.192_7003/ExecuteComplexOrder/ExecuteComplexOrderService.xsd_5.xsd"/>
+</catalog>

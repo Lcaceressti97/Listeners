@@ -1,0 +1,11 @@
+
+…squid:S00117P"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(£ô®şÿÿÿÿHîªRMINORZ
+CODE_SMELL
+…squid:S00117P"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(£ô®şÿÿÿÿHïªRMINORZ
+CODE_SMELL
+csquid:S3010"0Remove this assignment of "getListByNumberTask".(­ï´ŞûÿÿÿÿHğªRMAJORZ
+CODE_SMELL
+gsquid:S3010"4Remove this assignment of "getListByNumberMockTask".(¯–‰‡ùÿÿÿÿHñªRMAJORZ
+CODE_SMELL
+Ú%squid:RedundantThrowsDeclarationCheckP"ŒRemove the declaration of thrown exception 'hn.com.tigo.josm.common.exceptions.AdapterException', as it cannot be thrown from method's body.(£ô®şÿÿÿÿHòªRMINORZ
+CODE_SMELL

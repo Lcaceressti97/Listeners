@@ -1,0 +1,68 @@
+package hn.com.tigo.cpe.siebel.driver.operation;
+
+import java.nio.charset.StandardCharsets;
+
+import org.apache.log4j.Logger;
+import org.json.JSONObject;
+
+import hn.com.tigo.cpe.siebel.driver.common.Parameter;
+import hn.com.tigo.cpe.siebel.driver.common.SiebelDriverConstants;
+import hn.com.tigo.cpe.siebel.driver.common.SiebelResponse;
+import hn.com.tigo.cpe.siebel.driver.core.AbstractDriver;
+import hn.com.tigo.josm.common.adapter.dto.ParameterArray;
+import hn.com.tigo.josm.common.adapter.dto.TaskResponseType;
+import hn.com.tigo.josm.common.exceptions.AdapterException;
+import hn.com.tigo.josm.common.exceptions.HttpClientException;
+import hn.com.tigo.josm.common.exceptions.enumerators.AdapterErrorCode;
+
+public class GetPersonalInformation extends AbstractDriver<Object>{
+
+	private static final Logger LOGGER = Logger.getLogger(GetPersonalInformation.class);
+	
+	private String idApp;
+	
+	private String identidad;
+	
+	public GetPersonalInformation(final String idApp, final String identidad) throws AdapterException {
+		super();
+		this.idApp = idApp;
+		this.identidad = identidad;
+	}
+
+
+	@Override
+	public TaskResponseType execute() throws AdapterException {
+		final TaskResponseType responseType = new TaskResponseType();
+		String result = null;
+		final String requestStr = this.generateRequest();
+		try {
+			result = this.httpConnector.invoke(requestStr, StandardCharsets.UTF_8);
+			LOGGER.info(result);
+		} catch (HttpClientException e) {
+			LOGGER.error(e.getMessage());
+			throw new AdapterException(AdapterErrorCode.COMMUNICATION_ERROR, e.getMessage());
+		}
+		ParameterArray parameterArray = new ParameterArray();
+		final JSONObject jsonObject = super.getJsonResponse(result);
+		if (jsonObject != null && jsonObject.has(SiebelDriverConstants.GENERAL_RESPONSE_GPI)) {
+			final JSONObject generalResponse = jsonObject.getJSONObject(SiebelDriverConstants.GENERAL_RESPONSE_GPI);
+			
+			parameterArray.getParameter().add(super.getParemeter(SiebelDriverConstants.CODE,  generalResponse.get(Parameter.CODE.name().toLowerCase()).toString()));
+			parameterArray.getParameter().add(super.getParemeter(SiebelDriverConstants.MESSAGE,  generalResponse.getString(Parameter.MESSAGE.name().toLowerCase())));
+			parameterArray.getParameter().add(super.getParemeter(SiebelDriverConstants.STATUS,  generalResponse.getString(Parameter.STATUS.name().toLowerCase())));
+			parameterArray.getParameter().add(super.getParemeter(SiebelDriverConstants.UTI,  generalResponse.getString(Parameter.UTI.name().toLowerCase())));
+		}
+		responseType.setResponseCode(SiebelResponse.SUCCES.getCode());
+		responseType.setResponseDescription(SiebelResponse.SUCCES.getMessage());
+		responseType.setParameters(parameterArray);
+		return validateResponse(responseType);
+
+	}
+	
+	private String generateRequest() {
+		final StringBuilder xmlCommand = new StringBuilder(SiebelDriverConstants.GPI_HEADER);
+		xmlCommand.append(SiebelDriverConstants.GPI_BODY);
+		return String.format(xmlCommand.toString(), this.idApp, this.identidad);
+	}
+
+}

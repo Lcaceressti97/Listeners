@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tns:ResponseJOSM 
+	xmlns:tns="http://www.tigo.com.hn/ResponseJOSM"
+	xmlns:tns1="http://www.tigo.com.hn/configuration/AdapterConfigType/V1"
+	xmlns:tns2="http://tigo.com.hn/PlatformMappingConfigType/V1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.tigo.com.hn/ResponseJOSM ResponseJOSM.xsd ">
+	<tns:Configurations>
+		<tns:configExpiration>60000</tns:configExpiration>
+		<tns2:PlatformMappingConfig>
+			<tns1:DriverConfig>
+				<tns1:endPoint>tns1:endPoint</tns1:endPoint>
+				<tns1:user>tns1:user</tns1:user>
+				<tns1:password>tns1:password</tns1:password>
+				<tns1:request_timeOut>100</tns1:request_timeOut>
+				<tns1:conect_timeOut>100</tns1:conect_timeOut>
+			</tns1:DriverConfig>
+			<tns1:MaitenanceConfig>
+				<tns1:time>100</tns1:time>
+			</tns1:MaitenanceConfig>
+			<tns1:MaxThroughput>100</tns1:MaxThroughput>
+			<tns1:DriverPoolSize>100</tns1:DriverPoolSize>
+			<tns2:configTimeOutPlatformMappingCache>0</tns2:configTimeOutPlatformMappingCache>
+			<tns2:configTimeOutCommonConfiguration>0</tns2:configTimeOutCommonConfiguration>
+			<tns2:jndiCrudService>java:global.PlatformMappingAdapter-Ear-1.0.DataServicesPlatformMapping-1.0.CrudServicePlatformMapping!hn.com.tigo.josm.common.interfaces.CrudServicePlatformMappingRemote</tns2:jndiCrudService>
+		</tns2:PlatformMappingConfig>
+	</tns:Configurations>
+	<tns:status>
+		<tns:status>OK</tns:status>
+		<tns:code>0000</tns:code>
+	</tns:status>
+</tns:ResponseJOSM>

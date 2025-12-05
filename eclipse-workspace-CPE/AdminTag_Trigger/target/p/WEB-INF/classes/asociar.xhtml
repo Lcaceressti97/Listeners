@@ -1,0 +1,131 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:pt="http://xmlns.jcp.org/jsf/passthrough"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:opt="http://primefaces.prime.com.tr/optimus"
+	xmlns:p="http://primefaces.org/ui">
+
+
+<h:head>
+	<link rel="stylesheet" href="css/bootstrap.css" type="text/css"
+		media="all" />
+	<link rel="stylesheet" href="css/bootstrap-theme.css" type="text/css"
+		media="all" />
+	<link rel="stylesheet" href="css/style.css" type="text/css" media="all" />
+	<fieldset></fieldset>
+</h:head>
+
+<body>
+	<div class="tigoMoneyBody">
+		<div class="tigoMoney-Group">
+
+			<div>
+				<h:outputLabel value="Asociar Evento - Reglas" class="cabecera" />
+				<br />
+				<h:outputLabel value="" style="margin-left: 30%; font-size: 110%;" />
+			</div>
+
+			<div class="tigoMoneyBodyUP">
+				<h:form>
+					<table style="margin-top: 1%; border-left: 2%;">
+						<tr>
+							<td align="left"><h:outputLabel value="Evento" /></td>
+							<td style="width: 30%;" align="left"><h:selectOneMenu
+									value="#{mbTigoMoney.configId}" onchange="submit()"
+									valueChangeListener="#{mbTigoMoney.eventoChangedListener}">
+									<f:selectItem itemValue="0" itemLabel="--Seleccione--" />
+									<f:selectItems value="#{mbTigoMoney.listaAsociarEventos}"
+										var="event" itemValue="#{event.configurationId}"
+										itemLabel="#{event.configurationName}" />
+								</h:selectOneMenu></td>
+						</tr>
+						<tr>
+							<td><br /></td>
+						</tr>
+						<tr>
+							<td align="left"><h:outputLabel value="Regla" /></td>
+							<td style="width: 30%;" align="left"><h:selectOneMenu
+									value="#{mbTigoMoney.reglaId}" onchange="submit()"
+									valueChangeListener="#{mbTigoMoney.eventoChangedListener}">
+									<f:selectItem itemValue="0" itemLabel="--Seleccione--" />
+									<f:selectItems value="#{mbTigoMoney.listaAsociarReglas}"
+										var="rlg" itemValue="#{rlg.ruleId}"
+										itemLabel="#{rlg.description}" />
+								</h:selectOneMenu></td>
+								
+						</tr>
+						<tr>
+							<td><br /></td>
+						</tr>
+
+						<tr>
+							<td align="left">
+								 <h:commandButton
+								  actionListener="#{mbTigoMoney.buscarAsociacion}" value="Buscar ">
+								</h:commandButton>						
+							</td>
+							<td align="right">
+								<h:commandButton
+								 actionListener="#{mbTigoMoney.asociaEventoRegla}" value="Asociar" />									
+							</td>
+						</tr>
+					</table>
+				</h:form>
+			</div>
+			
+
+
+
+			
+			  <div id="container">
+				<br />
+				<p:growl id="msgs" showDetail="true" />
+				<h:form style="width: 159px; ">
+					
+				</h:form>
+
+				<h:form id="formDataTable">
+
+					<p:dataTable id="avaliableRulesConfig" var="ruleConfig"
+						value="#{mbTigoMoney.listaRulesConfig}"
+						paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}"
+						paginator="true" rows="10" paginatorPosition="bottom"
+						style="margin-bottom:20px">
+
+						<f:facet name="header">Lista de Reglas</f:facet>
+
+
+						<p:column headerText="Evento ">
+							<!--  rConfigId
+							<h:outputText value="#{ruleConfig.configurationId}" />
+							<h:outputText value="#{mbTigoMoney.rConfigId}" />
+							
+							-->
+							<h:outputText value="#{mbTigoMoney.rConfigId}" />
+						</p:column>
+
+							<!--  <h:outputText 
+							value="#{ruleConfig.ruleId}" />
+							value="#{mbTigoMoney.rRuleId}" />
+							 -->
+						<p:column headerText="Regla">
+							<h:outputText value="#{mbTigoMoney.rRuleId}" />
+						</p:column>
+
+					
+					</p:dataTable>
+				</h:form>
+			</div>
+			
+			
+			
+		</div>
+	</div>
+
+</body>
+
+</html>

@@ -1,0 +1,106 @@
+package hn.com.tigo.ne.utils;
+
+import java.io.Serializable;
+import java.util.List;
+
+import hn.com.tigo.ne.as400.configuration.StatusChangeConfiguration;
+import hn.com.tigo.ne.as400.configuration.StatusChangeDTO;
+import hn.com.tigo.ne.common.nevents.CbsOcepEvent;
+import hn.com.tigo.ne.common.utils.AdittionalParams;
+import hn.com.tigo.ne.common.utils.GenericTools;
+
+public class AgentStatusChangeTools implements Serializable {
+
+	/** Attribute that determine a Constant of serialVersionUID. */
+	private static final long serialVersionUID = 1L;
+
+	public AgentStatusChangeTools() {
+
+	}
+
+	public static AdittionalParams setAdditionalParameters(final String attribute, final String value) {
+
+		AdittionalParams params = new AdittionalParams();
+		params.setAttribute(attribute);
+		params.setValue(value);
+		return params;
+	}
+
+	public static String obtainValueAddParams(final List<AdittionalParams> adittionalParams, final String attribute) {
+		String value = "";
+
+		for (int i = 0; i < adittionalParams.size(); i++) {
+			if (adittionalParams.get(i).getAttribute().equals(attribute)) {
+				return adittionalParams.get(i).getValue();
+			}
+		}
+
+		return value;
+	}
+
+	public static String generateRequestSimple(final String channelId, final String subscriberId,
+			final String productId, final String quantity, final String externalTransacionId, final String comment,
+			final String additionalParams, final String header, final String body) {
+
+		final StringBuilder xmlCommand = new StringBuilder(header);
+		xmlCommand.append(body);
+
+		return String.format(xmlCommand.toString(), channelId, subscriberId, productId, quantity, externalTransacionId,
+				comment, additionalParams);
+	}
+
+	public static StatusChangeDTO getConfiguration(final StatusChangeConfiguration statusChangeConfiguration,
+			final String opType, final String oldStatusDetail) {
+
+		for (int i = 0; i < statusChangeConfiguration.getAgentStatusChange().size(); i++) {
+			if (statusChangeConfiguration.getAgentStatusChange().get(i).getOpType().equals(opType)) {
+				char[] strArray = oldStatusDetail.toCharArray();
+				String digitPosition = statusChangeConfiguration.getAgentStatusChange().get(i).getDigitPosition();
+				int position = (Integer.parseInt(digitPosition) - 1);
+				char digit = strArray[position];
+				String checkDigit = statusChangeConfiguration.getAgentStatusChange().get(i).getStringDigit();
+
+				if (String.valueOf(digit).equals(checkDigit)) {
+					return statusChangeConfiguration.getAgentStatusChange().get(i);
+				}
+
+			}
+		}
+
+		return null;
+	}
+
+	public static StringBuilder getAdditionalParams(final List<AdittionalParams> additionalParams,
+			final String queueParams) {
+
+		StringBuilder parameters = new StringBuilder();
+		for (int i = 0; i < additionalParams.size(); i++) {
+			parameters.append(" <parameter>\r\n<key>" + additionalParams.get(i).getAttribute() + "</key>\r\n<value>"
+					+ additionalParams.get(i).getValue() + "</value>\r\n</parameter>");
+		}
+
+		parameters.append(" <parameter>\r\n<key>DATA</key>\r\n<value>" + queueParams + "</value>\r\n</parameter>");
+		return parameters;
+
+	}
+
+	public static void saveResponse(final CbsOcepEvent cbsOcepEvent, final String response, final String codeStart,
+			final String codeEnd, final String messageStart, final String messageEnd) {
+		String responseCode = GenericTools.responseRest(response, codeStart, codeEnd);
+		String responseMessage = GenericTools.responseRest(response, messageStart, messageEnd);
+		GenericTools.updateCassandra(obtainValueAddParams(cbsOcepEvent.getAdditionalsParams(), "transactionId"),
+				responseCode, responseMessage);
+	}
+
+	public static String generateRequestComplex(final String channelId, final String subscriberId,
+			final String productId, final String quantity, final String externalTransacionId, final String comment,
+			final String additionalParams, final String header, final String body) {
+
+		final StringBuilder xmlCommand = new StringBuilder(header);
+		xmlCommand.append(body);
+
+		return String.format(xmlCommand.toString(), channelId, externalTransacionId, comment, subscriberId, productId,
+				quantity, additionalParams);
+	}
+
+}

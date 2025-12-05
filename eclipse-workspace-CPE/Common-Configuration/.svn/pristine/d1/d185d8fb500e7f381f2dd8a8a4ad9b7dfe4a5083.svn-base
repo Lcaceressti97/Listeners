@@ -1,0 +1,156 @@
+package hn.com.tigo.josm.common.configuration.dto;
+
+import java.io.Serializable;
+
+/**
+ * ConfigutationDto.
+ *
+ * @author Gary Gonzalez Zepeda <mailto:ggzepeda@stefanini.com />
+ * @version
+ * @see
+ * @since 28/05/2018 09:24:26 AM 2018
+ */
+public class ConfigutationDto implements Serializable {
+
+	/** Attribute that determine a Constant of serialVersionUID. */
+	private static final long serialVersionUID = 1L;
+
+	/** Attribute that determine user. */
+	private String user;
+
+	/** Attribute that determine password. */
+	private String password;
+
+	/** Attribute that determine url. */
+	private String url;
+
+	/** Attribute that determine grant. */
+	private String grant;
+
+	/** Attribute that determine urlToken. */
+	private String urlToken;
+
+	/** Attribute that determine configExpiration. */
+	private int configExpiration;
+
+	/**
+	 * Instantiates a new configutation dto.
+	 */
+	public ConfigutationDto() {
+	}
+
+	/**
+	 * Gets the user.
+	 *
+	 * @return the user
+	 */
+	public String getUser() {
+		return user;
+	}
+
+	/**
+	 * Sets the user.
+	 *
+	 * @param user
+	 *            the new user
+	 */
+	public void setUser(String user) {
+		this.user = user;
+	}
+
+	/**
+	 * Gets the password.
+	 *
+	 * @return the password
+	 */
+	public String getPassword() {
+		return password;
+	}
+
+	/**
+	 * Sets the password.
+	 *
+	 * @param password
+	 *            the new password
+	 */
+	public void setPassword(String password) {
+		this.password = password;
+	}
+
+	/**
+	 * Gets the url.
+	 *
+	 * @return the url
+	 */
+	public String getUrl() {
+		return url;
+	}
+
+	/**
+	 * Sets the url.
+	 *
+	 * @param url
+	 *            the new url
+	 */
+	public void setUrl(String url) {
+		this.url = url;
+	}
+
+	/**
+	 * Gets the grant.
+	 *
+	 * @return the grant
+	 */
+	public String getGrant() {
+		return grant;
+	}
+
+	/**
+	 * Sets the grant.
+	 *
+	 * @param grant
+	 *            the new grant
+	 */
+	public void setGrant(String grant) {
+		this.grant = grant;
+	}
+
+	/**
+	 * Gets the url token.
+	 *
+	 * @return the url token
+	 */
+	public String getUrlToken() {
+		return urlToken;
+	}
+
+	/**
+	 * Sets the url token.
+	 *
+	 * @param urlToken
+	 *            the new url token
+	 */
+	public void setUrlToken(String urlToken) {
+		this.urlToken = urlToken;
+	}
+
+	/**
+	 * Gets the config expiration.
+	 *
+	 * @return the config expiration
+	 */
+	public int getConfigExpiration() {
+		return configExpiration;
+	}
+
+	/**
+	 * Sets the config expiration.
+	 *
+	 * @param configExpiration
+	 *            the new config expiration
+	 */
+	public void setConfigExpiration(int configExpiration) {
+		this.configExpiration = configExpiration;
+	}
+
+}

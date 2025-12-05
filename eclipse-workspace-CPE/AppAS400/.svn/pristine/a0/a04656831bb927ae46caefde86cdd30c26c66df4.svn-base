@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<n1:config xmlns:n1="http://www.bea.com/ns/wlevs/config/application">
+	<jms-adapter>
+		<name>as400-jms-inboundDQ</name>
+		<jndi-provider-url>t3://${queue.url}</jndi-provider-url>
+		<jndi-factory>weblogic.jndi.WLInitialContextFactory</jndi-factory>
+		<connection-jndi-name>jms/CPECF</connection-jndi-name>
+		<destination-jndi-name>jms/CPEDQ</destination-jndi-name>
+		<session-transacted>false</session-transacted>
+		<concurrent-consumers>20</concurrent-consumers>
+	</jms-adapter>
+	<jms-adapter>
+		<name>as400-jms-inboundRQ</name>
+		<jndi-provider-url>t3://${queue.url}</jndi-provider-url>
+		<jndi-factory>weblogic.jndi.WLInitialContextFactory</jndi-factory>
+		<connection-jndi-name>jms/CPECF</connection-jndi-name>
+		<destination-jndi-name>jms/CPERQ</destination-jndi-name>
+		<session-transacted>false</session-transacted>
+		<concurrent-consumers>20</concurrent-consumers>
+	</jms-adapter>
+
+	<channel>
+		<name>as400InputChannel</name>
+		<max-size>10000</max-size>
+		<max-threads>20</max-threads>
+	</channel>
+
+	<processor>
+		<name>as400ProcessorConsumer</name>
+		<rules>
+			<query id="as400Rule" active="true">
+        <![CDATA[ select asf.transactionId, asf.subscriber, asf.eventType, asf.subevent, asf.subscriberType, asf.typePlan, 
+        	asf.annex, asf.additionalsParams from as400InputChannel [now] as asf ]]>
+			</query>
+		</rules>
+	</processor>
+
+	<channel>
+		<name>as400OutputChannel</name>
+		<selector>as400Rule</selector>
+		<max-size>10000</max-size>
+		<max-threads>20</max-threads>
+	</channel>
+
+</n1:config>

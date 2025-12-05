@@ -1,0 +1,36 @@
+package hn.com.tigo.cpe.siebel.driver.operation.test;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.fail;
+
+import org.junit.BeforeClass;
+import org.junit.Test;
+
+import hn.com.tigo.cpe.siebel.driver.core.SiebelDriver;
+import hn.com.tigo.cpe.siebel.driver.operation.GetPersonalInformation;
+import hn.com.tigo.cpe.siebel.driver.operation.GetSimcardInfo;
+import hn.com.tigo.josm.common.adapter.dto.TaskResponseType;
+import hn.com.tigo.josm.common.exceptions.AdapterException;
+
+public class GetPersonalInformationTest implements ParameterTest{
+
+	private static SiebelDriver driver;
+	
+	@BeforeClass
+	public static void beforeClass() throws AdapterException {
+		EjbContainerContext.INSTANCE.getContainer();
+		driver = new SiebelDriver(endpointCA, endpoint, endpointGSCI, endpointGPI, endpointGS, userName, password);
+	}
+
+	@Test
+	public void execute() {
+		
+		try {
+			final GetPersonalInformation getPersonalInformation = new GetPersonalInformation("CRM","0801198720124");
+			TaskResponseType reponse = driver.executeDriver(getPersonalInformation);
+			assertEquals(0, reponse.getResponseCode());
+		} catch (AdapterException e) {
+			fail(e.getMessage());
+		}
+	}
+}

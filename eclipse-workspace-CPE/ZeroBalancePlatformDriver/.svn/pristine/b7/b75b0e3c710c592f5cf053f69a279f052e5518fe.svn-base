@@ -1,0 +1,35 @@
+package hn.com.tigo.josm.orchestrator.adapter.zbp;
+
+import hn.com.tigo.josm.common.adapter.dto.ParameterArray;
+
+public class ParseResult {
+	private ParameterArray arrayParam;
+	private Boolean successResult;
+	private String message;
+	private String code;
+	public final ParameterArray getArrayParam() {
+		return arrayParam;
+	}
+	public final void setArrayParam(ParameterArray arrayParam) {
+		this.arrayParam = arrayParam;
+	}
+	public final Boolean getSuccess_result() {
+		return successResult;
+	}
+	public final void setSuccess_result(Boolean success_result) {
+		this.successResult = success_result;
+	}
+	public final String getMessage() {
+		return message;
+	}
+	public final void setMessage(String message) {
+		this.message = message;
+	}
+	public final String getCode() {
+		return code;
+	}
+	public final void setCode(String code) {
+		this.code = code;
+	}
+	
+}

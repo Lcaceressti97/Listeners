@@ -1,0 +1,21 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:rm="http://www.millicom.com/jsf/rm">
+
+	<p:panel id="#{idSection}" header="#{header == null ? '': header}" style="margin-bottom:10px;">
+
+		<p:focus context="#{idSection}" for="#{FIELD_FOCUS == null ? idSection : FIELD_FOCUS}"/>
+
+		<div onclick="document.getElementById('#{idForm}'+':activeSectionForm').value = '#{idSection}'" 
+				onkeyup="document.getElementById('#{idForm}'+':activeSectionForm').value = '#{idSection}'">
+			<h:panelGrid columns="2">
+				<ui:insert />		
+			</h:panelGrid>
+			<h:outputText value="#{msg.message_info_requiredFields}" rendered="#{showRequiredFields == null ? true : false}"/>
+		</div>
+	</p:panel>
+	
+</ui:composition>

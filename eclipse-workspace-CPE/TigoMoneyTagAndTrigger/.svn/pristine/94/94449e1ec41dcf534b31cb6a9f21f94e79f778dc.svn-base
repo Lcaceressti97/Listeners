@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema"
+	targetNamespace="http://www.tigo.com/TigoMoney/TagAndTrigger/ResponseType/V1/schema"
+	xmlns:tns="http://www.tigo.com/TigoMoney/TagAndTrigger/ResponseType/V1/schema"
+	elementFormDefault="qualified">
+	<complexType name="TagAndTriggerResponseType">
+		<sequence>
+			<element name="code" type="string" minOccurs="1"
+				maxOccurs="1" />
+			<element name="message" type="string" minOccurs="1"
+				maxOccurs="1" />
+			<element name="transactionId" type="string"
+				minOccurs="1" maxOccurs="1" />
+		</sequence>
+	</complexType>
+</schema>

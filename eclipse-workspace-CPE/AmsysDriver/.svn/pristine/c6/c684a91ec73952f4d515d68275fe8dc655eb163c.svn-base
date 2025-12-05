@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WL5G3N2:definitions name="AmsyslowProcessService" targetNamespace="http://tigo.com/enterprise/amsysLowProcess/lowProcessService/v1" xmlns:WL5G3N0="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:WL5G3N1="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:WL5G3N2="http://schemas.xmlsoap.org/wsdl/" xmlns:WL5G3N3="http://tigo.com/enterprise/amsysLowProcess/lowProcessService/v1/schema" xmlns:WL5G3N4="http://tigo.com/commons/generalResponse/v1/schema" xmlns:WL5G3N5="http://tigo.com/enterprise/amsysLowProcess/lowProcessService/v1" xmlns:WL5G3N6="http://schemas.xmlsoap.org/wsdl/soap12/">
+<WL5G3N0:Policy WL5G3N1:Id="wss_username_token_service_policy">
+<sp:SupportingTokens xmlns:sp="http://schemas.xmlsoap.org/ws/2005/07/securitypolicy">
+<wsp:Policy xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy">
+<sp:UsernameToken sp:IncludeToken="http://schemas.xmlsoap.org/ws/2005/07/securitypolicy/IncludeToken/AlwaysToRecipient">
+<wsp:Policy>
+<sp:WssUsernameToken10/>
+</wsp:Policy>
+</sp:UsernameToken>
+</wsp:Policy>
+</sp:SupportingTokens>
+</WL5G3N0:Policy>
+    <WL5G3N2:types>
+        <xsd:schema targetNamespace="http://tigo.com/enterprise/amsysLowProcess/lowProcessService/v1" xmlns:WL5G3N0="http://schemas.xmlsoap.org/wsdl/" xmlns:WL5G3N1="http://tigo.com/enterprise/amsysLowProcess/lowProcessService/v1/schema" xmlns:WL5G3N2="http://tigo.com/commons/generalResponse/v1/schema" xmlns:WL5G3N3="http://tigo.com/enterprise/amsysLowProcess/lowProcessService/v1" xmlns:WL5G3N4="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:cmn="http://tigo.com/commons/generalResponse/v1/schema" xmlns:sch="http://tigo.com/enterprise/amsysLowProcess/lowProcessService/v1/schema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:tns="http://tigo.com/enterprise/amsysLowProcess/lowProcessService/v1" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+            <xsd:import namespace="http://tigo.com/enterprise/amsysLowProcess/lowProcessService/v1/schema" schemaLocation="http://192.168.161.61:8003/enterprise/amsysLowProcess/lowProcessService/v1?SCHEMA%2FAmsysLowProcess%2FXSD%2FProxyServices%2FBasicLowProcessService_schema"/>
+            <xsd:import namespace="http://tigo.com/commons/generalResponse/v1/schema" schemaLocation="http://192.168.161.61:8003/enterprise/amsysLowProcess/lowProcessService/v1?SCHEMA%2FTigoBusiness%2FXSD%2Fcommons%2FBasicGeneralResponse_schema"/>
+        </xsd:schema>
+    </WL5G3N2:types>
+    <WL5G3N2:message name="BasicAmsyslowProcessRequestMessage">
+        <WL5G3N2:part name="body" element="WL5G3N3:BasicAmsyslowProcessRequest"/>
+    </WL5G3N2:message>
+    <WL5G3N2:message name="BasicAmsyslowProcessResponseMessage">
+        <WL5G3N2:part name="body" element="WL5G3N3:BasicAmsyslowProcessResponse"/>
+    </WL5G3N2:message>
+    <WL5G3N2:message name="GeneralResponseMessage">
+        <WL5G3N2:part name="fault" element="WL5G3N4:GeneralResponse"/>
+    </WL5G3N2:message>
+    <WL5G3N2:portType name="AmsyslowProcessPort">
+        <WL5G3N2:operation name="AmsyslowProcess">
+            <WL5G3N2:input name="BasicAmsyslowProcessPortRequest" message="WL5G3N5:BasicAmsyslowProcessRequestMessage"/>
+            <WL5G3N2:output name="BasicAmsyslowProcessPortResponse" message="WL5G3N5:BasicAmsyslowProcessResponseMessage"/>
+            <WL5G3N2:fault name="fault" message="WL5G3N5:GeneralResponseMessage"/>
+        </WL5G3N2:operation>
+    </WL5G3N2:portType>
+    <WL5G3N2:binding name="AmsyslowProcess_wsSOAP" type="WL5G3N5:AmsyslowProcessPort">
+        <WL5G3N6:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+<WL5G3N0:Policy>
+<WL5G3N0:PolicyReference URI="#wss_username_token_service_policy"/>
+</WL5G3N0:Policy>
+        <WL5G3N2:operation name="AmsyslowProcess">
+            <WL5G3N6:operation soapActionRequired="false"/>
+            <WL5G3N2:input name="BasicAmsyslowProcessPortRequest">
+                <WL5G3N6:body use="literal"/>
+            </WL5G3N2:input>
+            <WL5G3N2:output name="BasicAmsyslowProcessPortResponse">
+                <WL5G3N6:body use="literal"/>
+            </WL5G3N2:output>
+            <WL5G3N2:fault name="fault">
+                <WL5G3N6:fault name="fault" use="literal"/>
+            </WL5G3N2:fault>
+        </WL5G3N2:operation>
+    </WL5G3N2:binding>
+    <WL5G3N2:service name="AmsyslowProcessService">
+        <WL5G3N2:documentation>OSB Service</WL5G3N2:documentation>
+        <WL5G3N2:port name="AmsyslowProcessPort" binding="WL5G3N5:AmsyslowProcess_wsSOAP">
+            <WL5G3N6:address location="http://srvmdw12ctgu12:8007/enterprise/amsysLowProcess/lowProcessService/v1"/>
+        </WL5G3N2:port>
+    </WL5G3N2:service>
+</WL5G3N2:definitions>

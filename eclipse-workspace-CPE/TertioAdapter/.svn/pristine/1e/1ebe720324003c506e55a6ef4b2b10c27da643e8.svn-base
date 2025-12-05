@@ -1,0 +1,29 @@
+/**
+ * TertioAdapterConstants.java
+ * TertioAdapter
+ * Copyright (c) Tigo Honduras.
+ */
+package hn.com.tigo.josm.orchestrator.adapter.tertio.utils;
+
+import java.io.Serializable;
+
+/**
+ * TertioAdapterConstants contain Constants necessary for TertioAdapter.
+ *
+ * @author Yuny Rene Rodriguez Perez <mailto: yrperez@stefanini.com />
+ * @version 1.0.0
+ * @see 
+ * @since 05-23-2019 02:40:53 PM 2019
+ */
+public class TertioAdapterConstants implements Serializable {
+
+	/** Attribute that determine a Constant of serialVersionUID. */
+	private static final long serialVersionUID = 1L;
+
+	/** Attribute that determine a Constant of JSON. */
+	public static final String JSON = "JSON";
+
+	/** Attribute that determine a Constant of PARAMETERS_ERROR. */
+	public static final String PARAMETERS_ERROR = "Invalid parameters";
+
+}

@@ -1,0 +1,9 @@
+
+†squid:S2293|"YReplace the type specification in this constructor call with the diamond operator ("<>").(»‹ΏqHΚªRMINORZ
+CODE_SMELL
+squid:S00116>"YRename this field "_notifyAdapter" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(‰κHΛªRMINORZ
+CODE_SMELL
+^squid:S20657"0Remove the "transient" modifier from this field.(΅ύκ¨HΜªRMINORZ
+CODE_SMELL
+~squid:S00116:"ORename this field "_url" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ρ»αΆHΝªRMINORZ
+CODE_SMELL

@@ -1,0 +1,146 @@
+package hn.com.tigo.cpe.siebel.driver.common;
+
+/**
+ * The class SiebelDriverConstants, it's used for establish the constants of driver.
+ *
+ * @author David Diaz
+ * @version 1.0
+ * @since 11/05/2018 2:37 P.M.
+ */
+public final class SiebelDriverConstants {
+	
+	/**  Constant to define the key to get the code of a response. */
+	public final static String CODE = "CODE";
+
+	/**  Constant to define the key to get the status of a response. */
+	public final static String  STATUS = "STATUS";
+
+	/**  Constant to define the key to get the message of a response. */
+	public final static String  MESSAGE = "MESSAGE";
+
+	/**  Constant to define the response uti. */
+	public final static String  UTI = "UTI";
+
+	/**  Constant to define the ubication of xml to request. */
+	public final static String REQUEST = "Request.xml";
+
+	/**  Constant to define the object root of response. */
+	public final static String ROOT_RESPONSE = "soap:Envelope";
+
+	/**  Constant to define the object root of response body. */
+	public final static String ROOT_RESPONSE_BODY = "soap:Body";
+
+	/**  Constant to define the object root of response result data. */
+	public final static String ROOT_RESULT_DATA = "v11:ResultData";
+
+	/**  Constant to define the object root of response of status. */
+	public final static String ROOT_STATUS = "Status";
+
+	/**  Constant to define the object root of response of message. */
+	public final static String ROOT_MESSAGE = "Message";
+
+	/**  Constant to define the object root of response uti. */
+	public final static String ROOT_UTI = "UTI";
+
+	/**  Constant to define the object root of response code. */
+	public final static String ROOT_CODE = "Code";
+
+	/**  Constant to define the object root of response content. */
+	public final static String ROOT_CONTENT = "content";
+	
+	/** Attribute that determine a Constant of GSCI_HEADER. */
+	public final static String GSCI_HEADER = "<soap:Envelope xmlns:soap=\"http://www.w3.org/2003/05/soap-envelope\" xmlns:sch=\"http://tigo.hn/platform/CRM_VASS/v2/schema\" xmlns:sch1=\"http://tigo.com/commons/basicRequest/v1/schema\" xmlns:sch2=\"http://tigo.com/enterprise/resources/parameters/simple/v1/schema\"><soap:Header/>";
+
+	/** Attribute that determine a Constant of GSCI_BODY. */
+	public final static String GSCI_BODY = "<soap:Body><sch:ConsultarDatosSimCardRequest> <sch1:basicRequest> <externalApplicationID>%s</externalApplicationID><externalTransactionID>%s</externalTransactionID></sch1:basicRequest><simcard>%s</simcard></sch:ConsultarDatosSimCardRequest> </soap:Body></soap:Envelope>";
+
+	/** Attribute that determine a Constant of GENERAL_RESPONSE. */
+	public static final String GENERAL_RESPONSE = "gen:GeneralResponse";
+
+    /** Attribute that determine a Constant of DETAILS_START_TAG. */
+    public static final String DETAILS_START_TAG = "</gen:GeneralResponse>";
+    
+    /** Attribute that determine a Constant of DETAILS_END_TAG. */
+    public static final String DETAILS_END_TAG = "</sch:SimCardInformation>";
+
+	/** Attribute that determine a Constant of DETAILS. */
+	public static final String DETAILS = "DETAILS";
+	
+	/** Attribute that determine a Constant of GPI_HEADER. */
+	public final static String GPI_HEADER ="<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:ser=\"http://servicios.tigo.com.hn/\"><soapenv:Header/>";
+	
+	/** Attribute that determine a Constant of GPI_BODY. */
+	public final static String GPI_BODY ="<soapenv:Body><ser:recuperacion><!--Optional:--><idapp>%s</idapp><!--Optional:--><identidad>%s</identidad></ser:recuperacion></soapenv:Body></soapenv:Envelope>";
+	
+	/** Attribute that determine a Constant of GENERAL_RESPONSE_GPI. */
+	public static final String GENERAL_RESPONSE_GPI = "v3:GeneralResponse";
+	
+	public static final String GENERAL_RESPONSE_GS = "GeneralResponse";
+	
+	/** Attribute that determine a Constant of GENERAL_RESPONSE_GPI_ENDTAG. */
+	public static final String GENERAL_RESPONSE_GPI_ENDTAG = "/v3:GeneralResponse";
+
+	/** Attribute that determine a Constant of INFORMATION. */
+	public static final String INFORMATION = "INFORMATION";
+
+	/** Attribute that determine a Constant of RETURN_START_TAG. */
+	public static final String RETURN_START_TAG = "<ser:recuperacionResponse>";
+
+	/** Attribute that determine a Constant of RETURN_END_TAG. */
+	public static final String RETURN_END_TAG = "</ser:recuperacionResponse>";
+
+	/** Attribute that determine a Constant of GS_HEADER. */
+	public static final String GS_HEADER = "<soap:Envelope xmlns:soap=\"http://www.w3.org/2003/05/soap-envelope\" xmlns:sch=\"http://xmlns.tigo.com.hn/crmscoring/Scoring/V1/schema\" xmlns:sch1=\"http://tigo.com/commons/resources/additional/v1/schema\"><soap:Header><wsse:Security xmlns:wsse=\"http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd\"><wsse:UsernameToken><wsse:Username wsu:Id=\"unt_907818524\" xmlns:wsu=\"http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd\">%s</wsse:Username><wsse:Password Type=\"http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText\">%s</wsse:Password></wsse:UsernameToken></wsse:Security></soap:Header>";
+
+	/** Attribute that determine a Constant of GS_BODY. */
+	public static final Object GS_BODY = "<soap:Body><sch:GetScoring_Request><ID>%s</ID><idType>%s</idType><Reason>%s</Reason><!--Zero or more repetitions:--><sch1:additionals><!--1 or more repetitions:--><additional><name/><value xsi:nil=\"true\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"/></additional></sch1:additionals></sch:GetScoring_Request></soap:Body></soap:Envelope>";
+
+	/** Attribute that determine a Constant of SCORING_START_TAG. */
+	public static final String SCORING_START_TAG = "</GeneralResponse>";
+	
+	/** Attribute that determine a Constant of SCORING_END_TAG. */
+	public static final String SCORING_END_TAG = "</sch:GetScoring_Response>";
+
+	/** Attribute that determine a Constant of SCORING. */
+	public static final String SCORING = "SCORING";
+
+	public static final String CODE_START_TAG = "<code>";
+
+	public static final String CODE_END_TAG = "</code>";
+
+	public static final String MESSAGE_START_TAG = "<message>";
+
+	public static final String MESSAGE_END_TAG = "</message>";
+
+	public static final String STATUS_START_TAG = "<status>";
+
+	public static final String STATUS_END_TAG = "</status>";
+
+	public static final String UTI_START_TAG = "<uti>";
+
+	public static final String UTI_END_TAG = "</uti>";
+
+	public static final String CODE_GPI_START_TAG = "<v3:code>";
+
+	public static final String CODE_GPI_END_TAG = "</v3:code>";
+
+	public static final String MESSAGE_GPI_START_TAG = "<v3:description>";
+
+	public static final String MESSAGE_GPI_END_TAG = "</v3:description>";
+
+	public static final String STATUS_GPI_START_TAG = "<v3:status>";
+
+	public static final String STATUS_GPI_END_TAG = "</v3:status>";
+
+	public static final String UTI_GPI_START_TAG = "<v3:correlationID>";
+
+	public static final String UTI_GPI_END_TAG = "</v3:correlationID>";
+	
+	/**
+	 * Instantiates a new siebel driver constants.
+	 */
+	private SiebelDriverConstants() {
+
+	}
+
+}

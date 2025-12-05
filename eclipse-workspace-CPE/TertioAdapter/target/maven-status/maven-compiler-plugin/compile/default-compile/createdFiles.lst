@@ -1,0 +1,5 @@
+hn\com\tigo\josm\orchestrator\adapter\tertio\task\ResponseMock.class
+hn\com\tigo\josm\orchestrator\adapter\tertio\utils\TertioAdapterConstants.class
+hn\com\tigo\josm\orchestrator\adapter\tertio\task\ServiceChangeTask.class
+hn\com\tigo\josm\orchestrator\adapter\tertio\core\TertioAdapter.class
+hn\com\tigo\josm\orchestrator\adapter\tertio\task\ServiceChangeMockTask.class

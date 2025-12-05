@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../.resources/report.css" type="text/css"/><link rel="shortcut icon" href="../.resources/report.gif" type="image/gif"/><title>HttpConnector.java</title><link rel="stylesheet" href="../.resources/prettify.css" type="text/css"/><script type="text/javascript" src="../.resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../.sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">TigoApiDriver</a> &gt; <a href="index.source.html" class="el_package">hn.com.tigo.josm.http</a> &gt; <span class="el_source">HttpConnector.java</span></div><h1>HttpConnector.java</h1><pre class="source lang-java linenums">package hn.com.tigo.josm.http;
+
+import java.util.Map;
+
+import hn.com.tigo.josm.common.exceptions.HttpClientException;
+import hn.com.tigo.josm.common.http.Buildable;
+import hn.com.tigo.josm.common.http.PoolingBuilder;
+import hn.com.tigo.josm.common.http.PostMethod;
+import hn.com.tigo.josm.constans.TigoApiDriverConstants;
+
+/**
+ * The Class TTHttpConnector, it's used for create HTTP connections and execute
+ * it in a specific endpoint.
+ *
+ * @author ana.sorto
+ * @version 1.0.0
+ * @since 02/10/2018
+ */
+public class HttpConnector extends PostMethod&lt;String&gt; {
+
+	/** The buildable. */
+<span class="fc" id="L22">	private static Buildable buildable = PoolingBuilder.getInstance(TigoApiDriverConstants.TIGOAPI_INVOKE);</span>
+
+	/**
+	 * Instantiates a new http connector.
+	 *
+	 * @param url the url
+	 * @param properties the properties
+	 */
+	public HttpConnector(final String staticUrl, final String url, final Map&lt;String, String&gt; properties) {
+<span class="fc" id="L31">		super(staticUrl, url, buildable, properties);</span>
+<span class="fc" id="L32">	}</span>
+
+	/**
+	 * Gets the response of a execution service.
+	 *
+	 * @param response the response
+	 * @param responseCode the response code
+	 * @param responseMessage the response message
+	 * @return the response
+	 * @throws HttpClientException the http client exception
+	 */
+	@Override
+	protected String getResponse(String response, int responseCode, String responseMessage) throws HttpClientException {
+<span class="fc" id="L45">		return response;</span>
+	}
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.eclemma.org/jacoco">JaCoCo</a> 0.7.1.201405082137</span></div></body></html>

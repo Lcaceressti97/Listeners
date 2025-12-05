@@ -1,0 +1,150 @@
+package hn.com.tigo.josm.calllocking.driver.operations;
+
+import java.io.IOException;
+
+import hn.com.tigo.josm.calllocking.constants.CallLockingConstants;
+import hn.com.tigo.josm.calllocking.driver.core.AbstractDriver;
+import hn.com.tigo.josm.common.adapter.dto.ParameterArray;
+import hn.com.tigo.josm.common.adapter.dto.TaskResponseType;
+import hn.com.tigo.josm.common.exceptions.AdapterException;
+import hn.com.tigo.josm.common.exceptions.enumerators.AdapterErrorCode;
+
+/**
+ * GetListNumbers.
+ *
+ * @author Gary Gonzalez Zepeda <mailto:ggzepeda@stefanini.com />
+ * @version
+ * @see
+ * @since 27/08/2018 09:55:59 AM 2018
+ */
+public class GetListNumbers extends AbstractDriver {
+
+	/**
+	 * Instantiates a new gets the list numbers.
+	 *
+	 * @param number
+	 *            the number
+	 * @param dsp
+	 *            the dsp
+	 * @param operation
+	 *            the operation
+	 * @throws AdapterException
+	 *             the adapter exception
+	 */
+	public GetListNumbers(final String number, final String dsp, final String operation) throws AdapterException {
+		super(number, dsp, operation);
+	}
+
+	/* (non-Javadoc)
+	 * @see hn.com.tigo.josm.calllocking.driver.core.AbstractDriver#execute()
+	 */
+	@Override
+	public TaskResponseType execute() throws AdapterException {
+		final TaskResponseType response = new TaskResponseType();
+
+		String result = "";
+		String commandTelnet = "";
+		boolean isCorrectCommand = true;
+
+		switch (operation) {
+
+		case CallLockingConstants.OPERATION_ALL_LIST:
+
+			commandTelnet = String.format(CallLockingConstants.COMMNAND_GET_ALL_LIST, dsp);
+
+			break;
+		case CallLockingConstants.OPERATION_LIST:
+
+			commandTelnet = String.format(CallLockingConstants.COMMAND_GET_LIST, dsp, number, number);
+
+			break;
+
+		default:
+			isCorrectCommand = false;
+			break;
+
+		}
+
+		if (!isCorrectCommand) {
+			throw new AdapterException(AdapterErrorCode.PLATFORM_ERROR, "The command operation must not be null.");
+		}
+
+		try {
+			this.login();
+			final ParameterArray paramArray = new ParameterArray();
+
+			result = getAllNumbers(CallLockingConstants.TGU_CITY, commandTelnet, operation);
+
+			paramArray.getParameter().add(getParameter(CallLockingConstants.JSON_TGU, result));
+
+			// reset();
+
+			result = getAllNumbers(CallLockingConstants.SPS_CITY, commandTelnet, operation);
+
+			paramArray.getParameter().add(getParameter(CallLockingConstants.JSON_SPS, result));
+
+			// reset();
+
+			this.logout();
+
+			response.setParameters(paramArray);
+
+		} catch (IOException e) {
+			LOGGER.error(e.getMessage());
+			throw new AdapterException(AdapterErrorCode.COMMUNICATION_ERROR,
+					e.getMessage() + " " + host + " - " + port);
+		}
+
+		response.setResponseCode(0);
+
+		response.setResponseDescription(CallLockingConstants.OPERATION_SUCCESS);
+
+		return response;
+	}
+
+	/**
+	 * Method for mapping the response obtained from TELNET subscribers to add them
+	 * to _listDiscrimination.
+	 *
+	 * @param city
+	 *            the city
+	 * @param command
+	 *            the command
+	 * @param operation
+	 *            the operation
+	 * @return the all numbers
+	 * @throws IOException
+	 *             Signals that an I/O exception has occurred.
+	 * @throws AdapterException
+	 *             the adapter exception
+	 */
+	private String getAllNumbers(final String city, final String command, final String operation)
+			throws IOException, AdapterException {
+
+		registerCity(city);
+		String response = "";
+		if (operation.equals(CallLockingConstants.OPERATION_ALL_LIST)) {
+			response = sendCommand3(command, CallLockingConstants.END_PROCESS_TELNET);
+		} else {
+			response = sendCommand(command, CallLockingConstants.END_PROCESS_TELNET);
+		}
+
+		verifyResult(response, CallLockingConstants.ERROR_GET_LIST);
+
+		if (!response.contains(CallLockingConstants.NO_MATCHING_RESULT)) {
+			if (operation.equals(CallLockingConstants.OPERATION_ALL_LIST)) {
+				response = String.format(CallLockingConstants.JSON_RESULT, response);
+			} else {
+				verifyList2(response);
+				response = response.substring(response.indexOf(CallLockingConstants.DISCRIMINATION_GROUP_NUMBER),
+						response.indexOf(CallLockingConstants.END_PROCESS_TELNET));
+			}
+
+		}
+
+		unRegisterCity(city);
+
+		return response;
+	}
+
+}

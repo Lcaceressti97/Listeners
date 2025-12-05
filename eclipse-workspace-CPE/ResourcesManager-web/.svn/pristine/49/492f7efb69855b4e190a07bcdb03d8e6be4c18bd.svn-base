@@ -1,0 +1,58 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<f:view xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:rm="http://www.millicom.com/jsf/rm"
+	xmlns:p="http://primefaces.org/ui" 
+	contentType="text/html"
+	locale="#{handlerLocale.locale}">
+
+<html>
+<h:head>
+
+	<meta http-equiv="content-type" content="text/html; charset=utf-8" />
+	<title>Log-in - Resource Manager</title>
+
+	<link rel="stylesheet" type="text/css" href="css/theme-login.css" media="screen"  />
+	
+	<script language="javascript">
+			//<![CDATA[
+			
+				var valido = window.opener?window.opener.validate(self):false;
+				
+				if(!valido){
+					if(!window.opener){
+						window.location = '#{facesContext.externalContext.requestContextPath}/index.xhtml';
+					}
+				}		
+
+				function showBlockUI(){
+		            PF('blockUI').show();
+		        }
+		 
+		        function hideBlockUI(){
+		            PF('blockUI').hide();
+		        }
+	            
+			//]]>
+	</script>
+	
+</h:head>
+
+<h:body>
+	<rm:locale/>
+	<div class="login-card">	
+			<h1>Resources Manager</h1><br/>				
+			<ui:insert name="body"/>
+
+		<div class="login-help">
+			<!-- 			<a href="#">Register</a> • <a href="#">Forgot Password</a> -->
+		</div>
+	</div>
+
+
+</h:body>
+</html>
+</f:view>

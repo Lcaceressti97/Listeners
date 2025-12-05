@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wlevs:config xmlns:wlevs="http://www.bea.com/ns/wlevs/config/application">
+  <jms-adapter>
+    <name>zeroBalance-jms-outbound-adapter</name>
+    <jndi-provider-url>t3://192.168.159.196,192.168.159.197,192.168.159.198,192.168.159.199:7004</jndi-provider-url>
+    <jndi-factory>weblogic.jndi.WLInitialContextFactory</jndi-factory>
+    <connection-jndi-name>jms/zeroBalanceCF</connection-jndi-name>
+    <destination-jndi-name>jms/zeroBalanceDQ</destination-jndi-name>
+    <session-transacted>false</session-transacted>	
+  </jms-adapter>
+</wlevs:config>

@@ -1,0 +1,22 @@
+package hn.com.tigo.josm.orchestrator.adapter.siebel.mock;
+
+import javax.ejb.Stateless;
+import javax.jws.WebService;
+
+import hn.com.tigo.cpe.siebel.driver.core.SiebelDriver;
+import hn.com.tigo.josm.common.adapter.config.MockTaskConfig;
+import hn.com.tigo.josm.common.adapter.dto.TaskResponseType;
+import hn.com.tigo.josm.common.adapter.task.Task;
+import hn.com.tigo.josm.common.exceptions.AdapterException;
+import hn.com.tigo.josm.orchestrator.adapter.siebel.task.SiebelGetScoringTask;
+
+@WebService
+@Stateless(mappedName = "SiebelGetPersonalInformationMockTask")
+public class SiebelGetScoringMockTask extends SiebelGetScoringTask implements Task{
+
+	@Override
+	protected TaskResponseType executeDriverTask(final SiebelDriver driver) throws AdapterException {
+		final MockTaskConfig mockConfig = findMockTaskConfig(SiebelGetScoringMockTask.class.getSimpleName());
+		return ResponseMock.responseMock(mockConfig);
+	}
+}

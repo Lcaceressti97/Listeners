@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../.resources/report.css" type="text/css"/><link rel="shortcut icon" href="../.resources/report.gif" type="image/gif"/><title>Consultar.java</title><link rel="stylesheet" href="../.resources/prettify.css" type="text/css"/><script type="text/javascript" src="../.resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../.sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">TigoApiDriver</a> &gt; <a href="index.source.html" class="el_package">_17._159._168._192</a> &gt; <span class="el_source">Consultar.java</span></div><h1>Consultar.java</h1><pre class="source lang-java linenums">
+package _17._159._168._192;
+
+import javax.xml.bind.annotation.XmlAccessType;
+import javax.xml.bind.annotation.XmlAccessorType;
+import javax.xml.bind.annotation.XmlType;
+
+
+/**
+ * &lt;p&gt;Java class for consultar complex type.
+ * 
+ * &lt;p&gt;The following schema fragment specifies the expected content contained within this class.
+ * 
+ * &lt;pre&gt;
+ * &amp;lt;complexType name=&quot;consultar&quot;&gt;
+ *   &amp;lt;complexContent&gt;
+ *     &amp;lt;restriction base=&quot;{http://www.w3.org/2001/XMLSchema}anyType&quot;&gt;
+ *       &amp;lt;sequence&gt;
+ *         &amp;lt;element name=&quot;channelID&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot; minOccurs=&quot;0&quot;/&gt;
+ *         &amp;lt;element name=&quot;externalTransactionId&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot; minOccurs=&quot;0&quot;/&gt;
+ *         &amp;lt;element name=&quot;subscriberID&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot; minOccurs=&quot;0&quot;/&gt;
+ *         &amp;lt;element name=&quot;product&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot; minOccurs=&quot;0&quot;/&gt;
+ *         &amp;lt;element name=&quot;additionalParameters&quot; type=&quot;{http://192.168.159.17}additionalParameter&quot; minOccurs=&quot;0&quot;/&gt;
+ *       &amp;lt;/sequence&gt;
+ *     &amp;lt;/restriction&gt;
+ *   &amp;lt;/complexContent&gt;
+ * &amp;lt;/complexType&gt;
+ * &lt;/pre&gt;
+ * 
+ * 
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = &quot;consultar&quot;, propOrder = {
+    &quot;channelID&quot;,
+    &quot;externalTransactionId&quot;,
+    &quot;subscriberID&quot;,
+    &quot;product&quot;,
+    &quot;additionalParameters&quot;
+})
+<span class="fc" id="L40">public class Consultar {</span>
+
+    protected String channelID;
+    protected String externalTransactionId;
+    protected String subscriberID;
+    protected String product;
+    protected AdditionalParameter additionalParameters;
+
+    /**
+     * Gets the value of the channelID property.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getChannelID() {
+<span class="nc" id="L57">        return channelID;</span>
+    }
+
+    /**
+     * Sets the value of the channelID property.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setChannelID(String value) {
+<span class="fc" id="L69">        this.channelID = value;</span>
+<span class="fc" id="L70">    }</span>
+
+    /**
+     * Gets the value of the externalTransactionId property.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getExternalTransactionId() {
+<span class="nc" id="L81">        return externalTransactionId;</span>
+    }
+
+    /**
+     * Sets the value of the externalTransactionId property.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setExternalTransactionId(String value) {
+<span class="fc" id="L93">        this.externalTransactionId = value;</span>
+<span class="fc" id="L94">    }</span>
+
+    /**
+     * Gets the value of the subscriberID property.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getSubscriberID() {
+<span class="nc" id="L105">        return subscriberID;</span>
+    }
+
+    /**
+     * Sets the value of the subscriberID property.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setSubscriberID(String value) {
+<span class="fc" id="L117">        this.subscriberID = value;</span>
+<span class="fc" id="L118">    }</span>
+
+    /**
+     * Gets the value of the product property.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getProduct() {
+<span class="nc" id="L129">        return product;</span>
+    }
+
+    /**
+     * Sets the value of the product property.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setProduct(String value) {
+<span class="fc" id="L141">        this.product = value;</span>
+<span class="fc" id="L142">    }</span>
+
+    /**
+     * Gets the value of the additionalParameters property.
+     * 
+     * @return
+     *     possible object is
+     *     {@link AdditionalParameter }
+     *     
+     */
+    public AdditionalParameter getAdditionalParameters() {
+<span class="nc" id="L153">        return additionalParameters;</span>
+    }
+
+    /**
+     * Sets the value of the additionalParameters property.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link AdditionalParameter }
+     *     
+     */
+    public void setAdditionalParameters(AdditionalParameter value) {
+<span class="nc" id="L165">        this.additionalParameters = value;</span>
+<span class="nc" id="L166">    }</span>
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.eclemma.org/jacoco">JaCoCo</a> 0.7.1.201405082137</span></div></body></html>

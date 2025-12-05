@@ -1,0 +1,396 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core" xmlns:h="http://java.sun.com/jsf/html" xmlns:p="http://primefaces.org/ui"
+	xmlns:rm="http://www.millicom.com/jsf/rm" template="/layout/template.xhtml">
+
+	<ui:define name="body">
+		<rm:form id="formViewInventory">
+			<ui:define name="contentSection">
+				<p:panel header="#{msg.label_actionMenu_viewInventory}">
+					<h:panelGrid id="pnlFilters" columns="2">
+						<ui:decorate template="/layout/edit.xhtml">
+							<ui:define name="label">#{msg.label_material_owner}</ui:define>
+							<p:selectOneMenu id="ownerType" required="true" requiredMessage="#{msg['message.error.common.valueRequired']}"
+								style="width:150px;" value="#{adminViewInventoryView.adminViewInventoryImpl.ownerType}" filter="true"
+								filterMatchMode="contains">
+								<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+								<f:selectItems value="#{adminViewInventoryView.adminViewInventoryImpl.enumMaterialOwnerList}" var="ownerType"
+									itemValue="#{ownerType}" itemLabel="#{msg[ownerType.label]}" />
+								<p:ajax partialSubmit="true" event="change"
+									listener="#{adminViewInventoryView.adminViewInventoryImpl.onOwnerChange}" update="formViewInventory:pnlFilters" />
+							</p:selectOneMenu>
+							<ui:param name="idField" value="ownerType" />
+							<ui:param name="required" value="false" />
+						</ui:decorate>
+
+						<h:panelGroup
+							rendered="#{(adminViewInventoryView.adminViewInventoryImpl.ownerType == null) or (adminViewInventoryView.adminViewInventoryImpl.ownerType.name != 'TECHNICIAN')}"
+							id="providerList">
+							<ui:decorate template="/layout/edit.xhtml">
+								<ui:define name="label">#{msg.label_common_name}</ui:define>
+								<p:selectOneMenu id="providerName" style="width:150px;"
+									required="#{(adminViewInventoryView.adminViewInventoryImpl.ownerType != null) or (adminViewInventoryView.adminViewInventoryImpl.ownerType.name != 'WAREHOUSE_SUPERVISOR')}"
+									requiredMessage="#{msg['message.error.common.valueRequired']}"
+									value="#{adminViewInventoryView.adminViewInventoryImpl.providerSelected}" filter="true"
+									filterMatchMode="contains">
+									<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+									<f:selectItems value="#{adminViewInventoryView.adminViewInventoryImpl.providerList}" var="provider"
+										itemValue="#{provider}" itemLabel="#{provider.name}" />
+									<f:converter converterId="entityConverter" />
+									<p:ajax partialSubmit="true" event="blur" />
+								</p:selectOneMenu>
+								<ui:param name="idField" value="providerName" />
+								<ui:param name="required" value="false" />
+							</ui:decorate>
+						</h:panelGroup>
+
+						<h:panelGroup
+							rendered="#{(adminViewInventoryView.adminViewInventoryImpl.ownerType.name != null) and (adminViewInventoryView.adminViewInventoryImpl.ownerType.name == 'TECHNICIAN')}"
+							id="technicianList">
+							<ui:decorate template="/layout/edit.xhtml">
+								<ui:define name="label">#{msg.label_common_name}</ui:define>
+								<p:selectOneMenu id="technicianName" style="width:150px;"
+									required="#{(adminViewInventoryView.adminViewInventoryImpl.ownerType != null) or (adminViewInventoryView.adminViewInventoryImpl.ownerType.name != 'WAREHOUSE_SUPERVISOR')}"
+									requiredMessage="#{msg['message.error.common.valueRequired']}"
+									value="#{adminViewInventoryView.adminViewInventoryImpl.technicianSelected}" filter="true"
+									filterMatchMode="contains">
+									<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+									<f:selectItems value="#{adminViewInventoryView.adminViewInventoryImpl.technicianList}" var="technician"
+										itemValue="#{technician}" itemLabel="#{technician.name}" />
+									<f:converter converterId="entityConverter" />
+									<p:ajax partialSubmit="true" event="blur" />
+								</p:selectOneMenu>
+								<ui:param name="idField" value="technicianName" />
+								<ui:param name="required" value="false" />
+							</ui:decorate>
+						</h:panelGroup>
+
+					</h:panelGrid>
+
+					<br />
+
+					<p:commandButton id="buttonSearchSectionAdminViewInventory" onstart="showBlockUI();"
+						oncomplete="hideBlockUI(); PF('tableViewInventory').clearFilters();" value="#{msg.label_common_search}"
+						title="#{msg.title_common_search}" actionListener="#{handlerActionEvent.handleEventSearch}"
+						update="formViewInventory" style="font-weight: normal; margin-right:4px;">
+						<f:attribute name="currentManagedBean" value="adminViewInventoryView" />
+					</p:commandButton>
+
+				</p:panel>
+
+
+				<rm:sectionFormTableNoPager idSection="sectionAdminViewInventory" idForm="formViewInventory"
+					managedBean="adminViewInventoryView" header="#{msg.message_header_materialsinventory}" showButtonExport="true"
+					render="tableViewInventory" table="tableViewInventory"
+					dataModel="#{adminViewInventoryView.adminViewInventoryImpl.warehouseMaterialList}">
+
+
+					<p:dataTable id="tableViewInventory" widgetVar="tableViewInventory" rowKey="#{data.id}" rowKeyVar="rkv" var="data"
+						height="350px" rowIndexVar="rowIndex" emptyMessage="#{msg.label_common_noData}"
+						value="#{adminViewInventoryView.adminViewInventoryImpl.warehouseMaterialList.resultList}"
+						selection="#{adminViewInventoryView.adminViewInventoryImpl.warehouseMaterialList.listSelected}"
+						rows="#{adminViewInventoryView.adminViewInventoryImpl.warehouseMaterialList.pageSize}" paginator="true"
+						rowsPerPageTemplate="10,50,100" rowStyleClass="#{data.invalidAvalaible ? 'invalidRow' : null}"
+						paginatorPosition="bottom" paginatorAlwaysVisible="true"
+						currentPageReportTemplate="#{msg.label_common_page} {currentPage} #{msg.label_common_page_of} {totalPages} - {totalRecords} #{msg.label_common_page_total}"
+						paginatorTemplate="{FirstPageLink} {PreviousPageLink} {RowsPerPageDropdown} {NextPageLink} {LastPageLink} {CurrentPageReport}"
+						sortMode="single">
+
+						<p:ajax event="toggleSelect"
+							update=":formViewInventory:buttonDeleteMaterials :formViewInventory:buttonReturnMaterials" />
+
+						<p:ajax event="rowSelectCheckbox"
+							update=":formViewInventory:buttonDeleteMaterials :formViewInventory:buttonReturnMaterials" process="@this" />
+
+						<p:ajax event="rowUnselectCheckbox"
+							update=" :formViewInventory:buttonDeleteMaterials :formViewInventory:buttonReturnMaterials" />
+
+						<p:ajax event="rowSelect"
+							update=" :formViewInventory:buttonDeleteMaterials :formViewInventory:buttonReturnMaterials" />
+
+						<p:ajax event="rowUnselect"
+							update=":formViewInventory:buttonDeleteMaterials :formViewInventory:buttonReturnMaterials" />
+
+						<p:ajax event="sort" listener="#{adminViewInventoryView.adminViewInventoryImpl.warehouseMaterialList.onSort}" />
+
+						<p:column styleClass="selectColumn" selectionMode="multiple" />
+
+						<p:column headerText="#{msg.label_material_code}" styleClass="codeColumn" sortBy="#{data.code}"
+							filterBy="#{data.code}" filterMatchMode="contains" filterMaxLength="20" filterStyleClass="filterColumnHeader">
+							<h:outputText styleClass="textfield" value="#{data.code}" />
+						</p:column>
+
+						<p:column headerText="#{msg.label_common_name}" styleClass="nameColumn" sortBy="#{data.name}"
+							filterBy="#{data.name}" filterMaxLength="64" filterMatchMode="contains" filterStyleClass="filterColumnHeader">
+							<h:outputText styleClass="textfield" value="#{data.name}" />
+						</p:column>
+
+						<p:column headerText="#{msg.label_common_description}" sortBy="#{data.description}" styleClass="dscColumn"
+							filterBy="#{data.description}" filterMatchMode="contains" filterStyleClass="filterColumnHeader"
+							filterMaxLength="100">
+							<h:outputText styleClass="textfield" value="#{data.description}" />
+						</p:column>
+
+						<p:column headerText="#{msg.label_common_type}" styleClass="typeColumn" sortBy="#{data.type}"
+							filterBy="#{data.type.label}" filterMatchMode="in" filterStyleClass="filterColumnHeader">
+
+							<f:facet name="filter">
+
+								<p:selectCheckboxMenu label="#{msg.label_common_noSelection}" onchange="PF('tableViewInventory').filter()"
+									value="#{adminViewInventoryView.adminViewInventoryImpl.warehouseMaterialList.selectedItems}"
+									panelStyleClass="checkboxMenuPanelStyle">
+									<f:selectItems value="#{handlerEnumValues.enumMaterialType}" var="cws" itemLabel="#{msg[cws.label]}"
+										itemValue="#{cws.label}" />
+									<p:ajax event="toggleSelect" oncomplete="PF('tableViewInventory').filter()" />
+								</p:selectCheckboxMenu>
+							</f:facet>
+							<h:outputText styleClass="textfield" value="#{msg[data.type.label]}" />
+						</p:column>
+
+						<p:column headerText="#{msg.label_material_serial}" styleClass="serialColumn" filterBy="#{data.serial}"
+							filterMatchMode="contains" filterStyleClass="filterColumnHeader">
+							<h:outputText styleClass="textfield" value="#{data.serial}" />
+						</p:column>
+
+						<p:column headerText="#{msg.label_material_owner}"
+							sortBy="#{(data.ownerType.name == 'WAREHOUSE_SUPERVISOR') ? data.supervisorOwner.name : ((data.ownerType.name == 'PROVIDER') ? data.providerOwner.name : data.technicianOwner.name)}">
+							<h:outputText
+								value="#{(data.ownerType.name == 'WAREHOUSE_SUPERVISOR') ? data.supervisorOwner.name : ((data.ownerType.name == 'PROVIDER') ? data.providerOwner.name : data.technicianOwner.name)}" />
+						</p:column>
+
+						<p:column headerText="#{msg.label_common_status}" sortBy="#{data.materialStatus.label}"
+							filterStyleClass="filterColumnHeader" styleClass="statusColumn" filterBy="#{data.materialStatus.label}"
+							filterMatchMode="in">
+
+							<f:facet name="filter">
+								<p:selectCheckboxMenu
+									value="#{adminViewInventoryView.adminViewInventoryImpl.warehouseMaterialList.selectedItems}"
+									label="#{msg.label_common_noSelection}" onchange="PF('tableViewInventory').filter()"
+									panelStyleClass="checkboxMenuPanelStyle">
+									<f:selectItems value="#{adminViewInventoryView.adminViewInventoryImpl.statusListForFilter}" var="cws"
+										itemLabel="#{msg[cws.label]}" itemValue="#{cws.label}" />
+									<p:ajax event="toggleSelect" oncomplete="PF('tableViewInventory').filter()" />
+								</p:selectCheckboxMenu>
+							</f:facet>
+
+							<h:outputText value="#{msg[data.materialStatus.label]}" />
+						</p:column>
+
+						<p:column headerText="#{msg.label_common_return_status}" filterStyleClass="filterColumnHeader"
+							styleClass="returnStatusColumn" sortBy="#{data.returnStatus}" filterBy="#{data.returnStatusLabelToFilter}"
+							filterMatchMode="in">
+
+							<f:facet name="filter">
+								<p:selectCheckboxMenu label="#{msg.label_common_noSelection}" onchange="PF('tableViewInventory').filter()"
+									value="#{adminViewInventoryView.adminViewInventoryImpl.warehouseMaterialList.selectedItems}"
+									panelStyleClass="checkboxMenuPanelStyle">
+									<f:selectItem itemLabel="#{msg.label_common_noStatus}" itemValue="label_common_noStatus" />
+									<f:selectItems value="#{handlerEnumValues.enumMaterialReturnStatus}" var="cws" itemLabel="#{msg[cws.label]}"
+										itemValue="#{cws.label}" />
+									<p:ajax event="toggleSelect" oncomplete="PF('tableViewInventory').filter()" />
+								</p:selectCheckboxMenu>
+							</f:facet>
+
+							<h:outputText styleClass="textfield" value="#{msg[data.returnStatus.label]}" />
+						</p:column>
+
+						<p:column headerText="#{msg.label_material_available}" styleClass="availableColumn">
+							<h:outputText id="outputAvailable" value="#{data.available}" styleClass="number">
+								<f:convertNumber integerOnly="true" groupingUsed="false" type="number" maxFractionDigits="0"
+									minFractionDigits="0" />
+							</h:outputText>
+						</p:column>
+
+
+						<p:column headerText="#{msg.label_material_quantity}" styleClass="availableColumn" id="selectedStatus1"
+							sortBy="#{data.selectedStatusToFilter}">
+
+							<p:inputText id="inputQuantity" autocomplete="off" rendered="#{data.type eq 'NO_SERIAL'}"
+								tabindex="#{rowIndex + 100}" value="#{data.quantity}" styleClass="number textFieldInCell" maxlength="6">
+								<f:convertNumber integerOnly="true" groupingUsed="false" type="number" maxFractionDigits="0"
+									minFractionDigits="0" />
+								<f:validateLongRange minimum="0" maximum="999999999" />
+								<p:ajax partialSubmit="true" event="blur" />
+							</p:inputText>
+
+							<h:outputText rendered="#{data.type eq 'SERIAL'}" styleClass="number textFieldInCell" />
+
+						</p:column>
+
+						<p:column headerText="#{msg.label_common_provisioning}" styleClass="provisioningColumn">
+
+							<p:commandButton id="buttonGetProvisioning" icon="ui-icon-search" title="#{msg.title_common_viewProvisioning}"
+								onstart="showBlockUI();" action="#{adminViewInventoryView.adminViewInventoryImpl.initProvisioningList}"
+								update="tableViewInventoryPopUpProvisioning" oncomplete="hideBlockUI(); PF('dialogProvisioning').show();">
+								<f:setPropertyActionListener value="#{data}"
+									target="#{adminViewInventoryView.adminViewInventoryImpl.materialSelected}" />
+							</p:commandButton>
+
+						</p:column>
+
+					</p:dataTable>
+
+					<p:blockUI id="tableBlockUI" widgetVar="tableBlockUI" block="tableViewInventory" trigger="tableViewInventory">
+						<h:panelGroup>
+							<h:graphicImage value="img/ajax-loader.gif" style="vertical-align: middle;" />
+						</h:panelGroup>
+					</p:blockUI>
+
+				</rm:sectionFormTableNoPager>
+
+				<h:panelGroup style="width:30%;">
+					<p:commandButton id="buttonDeleteMaterials" value="#{msg.label_common_delete}" title="#{msg.label_common_delete}"
+						rendered="#{adminViewInventoryView.adminViewInventoryImpl.showDeleteButton}"
+						disabled="#{(empty adminViewInventoryView.adminViewInventoryImpl.warehouseMaterialList.listSelected)}"
+						oncomplete="PF('modalConfirm').show()" update=":dialogConfirmForm" style="font-weight: normal; margin-right:4px;">
+					</p:commandButton>
+
+					<p:commandButton id="buttonReturnMaterials" value="#{msg.label_common_return}" title="#{msg.label_common_return}"
+						rendered="#{adminViewInventoryView.adminViewInventoryImpl.showReturnButton}"
+						actionListener="#{adminViewInventoryView.adminViewInventoryImpl.initReturnStatusModal}"
+						disabled="#{(empty adminViewInventoryView.adminViewInventoryImpl.warehouseMaterialList.listSelected)}"
+						oncomplete="PF('returnStatus').show()" update=":returnStatusForm :formViewInventory:tableViewInventory"
+						style="font-weight: normal; margin-right:4px;">
+					</p:commandButton>
+				</h:panelGroup>
+			</ui:define>
+		</rm:form>
+
+		<p:dialog id="dialogConfirm" modal="true" resizable="false" header="#{msg.header_dialog_confirmation}"
+			widgetVar="modalConfirm">
+
+
+			<h:form id="dialogConfirmForm">
+
+				<p:panel style="margin-bottom:10px;">
+					<h:outputText value="#{msg.message_confirmation_delete}" style="font-weight: bold;" />
+				</p:panel>
+
+				<h:panelGrid columns="2">
+
+					<p:commandButton value="#{msg.label_common_yes}" styleClass="ui-confirmdialog-yes" icon="ui-icon-check"
+						actionListener="#{adminViewInventoryView.adminViewInventoryImpl.deleteMaterials}" update=":formViewInventory"
+						oncomplete="PF('modalConfirm').hide();">
+					</p:commandButton>
+
+					<p:commandButton value="#{msg.label_common_no}" styleClass="ui-confirmdialog-no" icon="ui-icon-close"
+						actionListener="#{adminViewInventoryView.adminViewInventoryImpl.cancel}" oncomplete="PF('modalConfirm').hide();"
+						update=":formViewInventory">
+					</p:commandButton>
+
+				</h:panelGrid>
+			</h:form>
+		</p:dialog>
+
+		<p:dialog id="dialogReturnStatus" resizable="false" widgetVar="returnStatus"
+			header="#{msg.header_panel_return_materials}" modal="true" style="text-align:center;" position="center center"
+			draggable="false">
+
+
+			<h:form id="returnStatusForm">
+				<p:panel style="margin-bottom:10px;">
+					<h:panelGrid id="pnlDialogReturnStatus" columns="1">
+
+						<ui:decorate template="/layout/display.xhtml">
+							<ui:define name="label">#{msg.label_material_status}</ui:define>
+							<p:selectOneMenu id="enumReturnStatus" style="width:150px;"
+								value="#{adminViewInventoryView.adminViewInventoryImpl.warehouseMaterial.returnStatus}">
+								<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+								<f:selectItems value="#{handlerEnumValues.enumMaterialReturnStatus}" var="returnStatus"
+									itemValue="#{returnStatus}" itemLabel="#{msg[returnStatus.label]}" />
+								<p:ajax partialSubmit="true" event="change" update="buttonReturn" />
+							</p:selectOneMenu>
+							<ui:param name="idField" value="enumReturnStatus" />
+							<ui:param name="required" value="true" />
+						</ui:decorate>
+					</h:panelGrid>
+				</p:panel>
+
+				<h:panelGrid id="pnlButtons" columns="2">
+					<p:commandButton id="buttonReturn" value="#{msg.label_common_accept}" styleClass="ui-confirmdialog-yes"
+						icon="ui-icon-check" actionListener="#{adminViewInventoryView.adminViewInventoryImpl.returnMaterials}"
+						disabled="#{adminViewInventoryView.adminViewInventoryImpl.warehouseMaterial.returnStatus == null}"
+						update=":formViewInventory" oncomplete="PF('returnStatus').hide();">
+					</p:commandButton>
+
+					<p:commandButton value="#{msg.label_common_cancel}" styleClass="ui-confirmdialog-no" icon="ui-icon-close"
+						actionListener="#{adminViewInventoryView.adminViewInventoryImpl.cancel}" oncomplete="PF('returnStatus').hide();"
+						update=":formViewInventory">
+					</p:commandButton>
+				</h:panelGrid>
+			</h:form>
+		</p:dialog>
+
+		<p:dialog id="dialogProvisioning" modal="true" appendTo="@(body)" widgetVar="dialogProvisioning"
+			header="#{msg.title_provisioning_list}" draggable="false" resizable="false">
+			<p:dataTable id="tableViewInventoryPopUpProvisioning" widgetVar="tableViewInventoryPopUpProvisioning" var="dataList"
+				value="#{adminViewInventoryView.adminViewInventoryImpl.provisioningList}" resizableColumns="true" liveResize="true">
+
+				<p:column headerText="#{msg.label_common_provisioning_action}"
+					style="width: 40px !important; padding-left: 5px !important; padding-right: 5px !important; text-align: center;">
+					<h:outputText value="#{dataList.provisioningAction}" />
+				</p:column>
+
+				<p:column headerText="#{msg.label_common_provisioning_comment}">
+					<h:outputText value="#{dataList.provisioningComment}" />
+				</p:column>
+
+				<p:column headerText="#{msg.label_common_provisioning_status}">
+					<h:outputText value="#{dataList.provisioningStatus}" />
+				</p:column>
+
+				<p:column headerText="#{msg.label_common_level_1}">
+					<h:outputText value="#{dataList.level1}" />
+				</p:column>
+
+				<p:column headerText="#{msg.label_common_level_2}">
+					<h:outputText value="#{dataList.level2}" />
+				</p:column>
+
+				<p:column headerText="#{msg.label_common_level_3}">
+					<h:outputText value="#{dataList.level3}" />
+				</p:column>
+
+				<p:column headerText="#{msg.label_common_level_4}">
+					<h:outputText value="#{dataList.level4}" />
+				</p:column>
+
+				<p:column headerText="#{msg.label_common_level_5}">
+					<h:outputText value="#{dataList.level5}" />
+				</p:column>
+
+				<p:column headerText="#{msg.label_common_level_6}">
+					<h:outputText value="#{dataList.level6}" />
+				</p:column>
+
+				<p:column headerText="#{msg.label_common_level_7}">
+					<h:outputText value="#{dataList.level7}" />
+				</p:column>
+
+				<p:column headerText="#{msg.label_common_level_8}">
+					<h:outputText value="#{dataList.level8}" />
+				</p:column>
+
+				<p:column headerText="#{msg.label_common_level_9}">
+					<h:outputText value="#{dataList.level9}" />
+				</p:column>
+
+				<p:column headerText="#{msg.label_common_level_10}">
+					<h:outputText value="#{dataList.level10}" />
+				</p:column>
+
+			</p:dataTable>
+
+		</p:dialog>
+
+		<p:blockUI id="tableBlockUI2" widgetVar="tableBlockUI2" block="tableViewInventoryPopUpProvisioning"
+			trigger="tableViewInventoryPopUpProvisioning">
+			<h:panelGroup>
+				<h:graphicImage value="img/ajax-loader.gif" style="vertical-align: middle;" />
+			</h:panelGroup>
+		</p:blockUI>
+
+	</ui:define>
+</ui:composition>

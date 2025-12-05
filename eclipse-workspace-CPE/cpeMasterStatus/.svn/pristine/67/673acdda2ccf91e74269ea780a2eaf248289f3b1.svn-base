@@ -1,0 +1,89 @@
+package hn.com.tigo.josm.orchestrator.ms.driver.entities;
+
+import java.io.Serializable;
+
+import com.datastax.driver.mapping.annotations.Column;
+import com.datastax.driver.mapping.annotations.Table;
+
+import hn.com.tigo.cpe.cassandra.common.ConnectionManager;
+import hn.com.tigo.cpe.cassandra.dao.EntityBase;
+import hn.com.tigo.josm.orchestrator.ms.driver.constants.MasterStatusConstants;
+
+/**
+ * ProfilesBySubscriber.
+ *
+ * @author Gary Gonzalez Zepeda <mailto:ggzepeda@stefanini.com />
+ * @version
+ * @see
+ * @since 19/06/2018 11:30:15 AM 2018
+ */
+@Table(keyspace = MasterStatusConstants.KEY_SPACE, name = MasterStatusConstants.TABLE_PROFILE_SUBSCRIBER)
+public class ProfilesBySubscriber extends EntityBase<ProfilesBySubscriber> implements Serializable {
+
+	/** Attribute that determine a Constant of serialVersionUID. */
+	private static final long serialVersionUID = 1L;
+
+	/** Attribute that determine profile. */
+	@Column(name = "profile")
+	private String profile;
+
+	/** Attribute that determine subscriberNumber. */
+	@Column(name = "subscriber_number")
+	private long subscriberNumber;
+
+	/**
+	 * Instantiates a new profiles by subscriber.
+	 */
+	public ProfilesBySubscriber() {
+		super();
+	}
+
+	/**
+	 * Instantiates a new profiles by subscriber.
+	 *
+	 * @param connectionManager
+	 *            the connection manager
+	 */
+	public ProfilesBySubscriber(final ConnectionManager connectionManager) {
+		super(connectionManager, ProfilesBySubscriber.class);
+	}
+
+	/**
+	 * Gets the profile.
+	 *
+	 * @return the profile
+	 */
+	public String getProfile() {
+		return profile;
+	}
+
+	/**
+	 * Sets the profile.
+	 *
+	 * @param profile
+	 *            the new profile
+	 */
+	public void setProfile(String profile) {
+		this.profile = profile;
+	}
+
+	/**
+	 * Gets the subscriber number.
+	 *
+	 * @return the subscriber number
+	 */
+	public long getSubscriberNumber() {
+		return subscriberNumber;
+	}
+
+	/**
+	 * Sets the subscriber number.
+	 *
+	 * @param subscriberNumber
+	 *            the new subscriber number
+	 */
+	public void setSubscriberNumber(long subscriberNumber) {
+		this.subscriberNumber = subscriberNumber;
+	}
+
+}

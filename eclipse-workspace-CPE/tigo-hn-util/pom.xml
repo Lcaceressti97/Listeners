@@ -1,0 +1,90 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<groupId>hn.com.tigo.util</groupId>
+	<artifactId>tigo-hn-util</artifactId>
+	<version>0.0.1-SNAPSHOT</version>
+	<packaging>pom</packaging>
+	<name>Tigo Hn Util</name>
+
+	<properties>
+		<!-- Las versiones de las dependencias deben ser para JDK 1.7 -->
+
+		<!-- Version soportada por WL 12c en jdk 1.7 -->
+		<java.version.source>1.7</java.version.source>
+		<!-- Version soportada por WL 12c en jdk 1.7 -->
+		<java.version.target>1.7</java.version.target>
+		<!-- Json Web Token API Version para JDK 1.7 -->
+		<jwt.version>0.10.5</jwt.version>
+		<!-- Jersey 2 API Version para JDK 1.7 -->
+		<jersey.rs.api.version>2.0</jersey.rs.api.version>
+		<!-- jmapper core version para JDK 1.7 -->
+		<jmapper.core.version>1.4.1</jmapper.core.version>
+	</properties>
+
+	<build>
+		<resources>
+			<resource>
+				<directory>src/main/resources</directory>
+				<includes>
+					<include>**/*.*</include>
+				</includes>
+			</resource>
+		</resources>
+
+		<pluginManagement>
+			<plugins>
+				<plugin>
+					<artifactId>maven-compiler-plugin</artifactId>
+					<version>3.5.1</version>
+					<configuration>
+						<source>${java.version.source}</source>
+						<target>${java.version.target}</target>
+					</configuration>
+				</plugin>
+			</plugins>
+		</pluginManagement>
+	</build>
+
+	<dependencyManagement>
+		<dependencies>
+			<dependency>
+				<groupId>hn.com.tigo.util</groupId>
+				<artifactId>tigo-commons-util</artifactId>
+				<version>0.0.1-SNAPSHOT</version>
+			</dependency>
+		</dependencies>
+	</dependencyManagement>
+
+	<dependencies>
+		<dependency>
+			<groupId>javax</groupId>
+			<artifactId>javaee-api</artifactId>
+			<version>7.0</version>
+			<scope>provided</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.apache.logging.log4j</groupId>
+			<artifactId>log4j-api</artifactId>
+			<version>2.6.1</version>
+		</dependency>
+		<dependency>
+			<groupId>org.apache.logging.log4j</groupId>
+			<artifactId>log4j-core</artifactId>
+			<version>2.6.1</version>
+		</dependency>
+		<dependency>
+			<groupId>org.apache.commons</groupId>
+			<artifactId>commons-lang3</artifactId>
+			<version>3.8.1</version>
+		</dependency>
+	</dependencies>
+
+
+	<modules>
+		<module>tigo-commons-util</module>
+		<module>tigo-jersey2-util</module>
+		<module>tigo-jpa-util</module>
+	</modules>
+</project>

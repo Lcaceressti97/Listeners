@@ -1,0 +1,19 @@
+package hn.com.tigo.josm.orchestrator.adapter.zerobalance.driver.test;
+
+
+import org.junit.Test;
+
+import hn.com.tigo.josm.common.exceptions.AdapterException;
+import hn.com.tigo.josm.orchestrator.adapter.zerobalance.driver.operations.ChangeStatusOperation;
+
+public class ChangeStatusOperationTest extends AbstractTest{
+
+	@Test(expected = AdapterException.class)
+	public void testSuccess() throws AdapterException {
+		final ChangeStatusOperation operation = new ChangeStatusOperation("99569702", "4","7");
+		driver.executeDriver(operation);		
+	}
+	
+
+
+}

@@ -1,0 +1,54 @@
+package hn.com.tigo.josm.orchestrator.adapter.zerobalance.driver.operations;
+
+import java.util.Arrays;
+import java.util.List;
+
+import hn.com.tigo.josm.common.adapter.dto.TaskResponseType;
+import hn.com.tigo.josm.common.exceptions.AdapterException;
+import hn.com.tigo.josm.common.exceptions.enumerators.AdapterErrorCode;
+import hn.com.tigo.josm.orchestrator.adapter.zerobalance.driver.constants.Attribute;
+import hn.com.tigo.josm.orchestrator.adapter.zerobalance.driver.constants.Message;
+import hn.com.tigo.josm.orchestrator.adapter.zerobalance.driver.core.AbstractDriver;
+import hn.com.tigo.josm.orchestrator.adapter.zerobalance.driver.response.ResponseFactory;
+
+/**
+ * GetPaidLoansChargesOperation This class implements the operation to be executed in the GetPaidLoansChargesTask.
+ * 
+ * @author María de Lourdes Chaparro Candiani
+ * @version 1.0.0
+ * @since 29/05/2018
+ */
+public class GetPaidLoansChargesOperation extends AbstractDriver{
+	
+private final String msisdn;
+	
+	/**
+	 * Constructor for GetPaidLoansChargesOperation.
+	 * @param msisdn
+	 * 			Users phone number.
+	 */
+	public GetPaidLoansChargesOperation(String msisdn) {
+		super();
+		this.msisdn = msisdn;
+	}
+
+	/* (non-Javadoc)
+	 * @see hn.com.tigo.josm.orchestrator.adapter.zerobalance.driver.core.AbstractDriver#execute()
+	 */
+	@Override
+	public TaskResponseType execute() throws AdapterException {
+		final List<String> parameters = Arrays.asList(msisdn);
+		final String endpoint = buildEnpoint(Attribute.GET_PAID_LOAN_DETAILS_BY_CLIENT.getType(), Attribute.GET_PAID_LOAN_DETAILS_BY_CLIENT.getAction(),
+				Attribute.GET_PAID_LOAN_DETAILS_BY_CLIENT.getMethod(), parameters);
+		if (endpoint == null) {
+			throw new AdapterException(AdapterErrorCode.PLATFORM_ERROR, Message.ENDPOINT_NULL.getMessage());
+		}
+		final String response = super.get(endpoint);
+		if (response == null) {
+			final String message = String.format(Message.SERVICE_ERROR.getMessage(), Attribute.GET_PAID_LOAN_DETAILS_BY_CLIENT.getType());
+			throw new AdapterException(AdapterErrorCode.PLATFORM_ERROR, message);
+		}
+		return ResponseFactory.getTaskResponseType(Attribute.GET_PAID_LOAN_DETAILS_BY_CLIENT, response);
+	}
+
+}

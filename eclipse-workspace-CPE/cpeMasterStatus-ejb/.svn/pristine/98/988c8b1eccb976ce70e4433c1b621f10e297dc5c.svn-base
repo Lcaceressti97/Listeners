@@ -1,0 +1,12 @@
+{
+	"configExpiration": 604800000,
+	"maxThroughput": 600,
+	"driverPoolSize": 50,
+	"driverConfig": {
+		"timeout": 50000,
+		"connections": {
+			
+		}
+	},
+	"mockTaskDelay": []
+}

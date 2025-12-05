@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Copy element &apos;package-info.java&apos; to &apos;ProcessEmailNotifyDecomListener/ejbModule/hn.com.tigo.decommissioning.emailservice&apos;&#x0D;&#x0A;- Original project: &apos;ProcessEmailNotifyListener&apos;&#x0D;&#x0A;- Destination element: &apos;ProcessEmailNotifyDecomListener/ejbModule/hn.com.tigo.decommissioning.emailservice&apos;&#x0D;&#x0A;- Original element: &apos;hn.tigo.resources.emailservice.package-info.java&apos;" description="Copy compilation unit" destination="=ProcessEmailNotifyDecomListener/ejbModule&lt;hn.com.tigo.decommissioning.emailservice" element1="/ejbModule&lt;hn.tigo.resources.emailservice{package-info.java" files="0" flags="589830" folders="0" id="org.eclipse.jdt.ui.copy" policy="org.eclipse.jdt.ui.copyResources" stamp="1707425339004" units="1" version="1.0"/>
+</session>

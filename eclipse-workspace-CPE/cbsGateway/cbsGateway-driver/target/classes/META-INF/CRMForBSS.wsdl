@@ -1,0 +1,168 @@
+<wsdl:definitions targetNamespace="http://oss.huawei.com/webservice/bss/services" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns="http://schemas.xmlsoap.org/wsdl/" xmlns:crm="http://oss.huawei.com/webservice/bss/services" xmlns:ns="http://oss.huawei.com/webservice/bss/services" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:ns1="http://oss.huawei.com/webservice/bss/services" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ns2="http://crm.huawei.com/bss/basetype/">
+	<wsdl:types>
+		<schema attributeFormDefault="unqualified" elementFormDefault="qualified" targetNamespace="http://oss.huawei.com/webservice/bss/services" xmlns="http://www.w3.org/2001/XMLSchema">
+			<include schemaLocation="CRMForBSSService.xsd"/>
+		</schema>
+	</wsdl:types>
+	<wsdl:message name="ChangeSubscriberStatusRequestMessage">
+		<wsdl:part name="part1" element="crm:ChangeSubscriberStatusRequest"/>
+	</wsdl:message>
+	<wsdl:message name="ChangeSubscriberStatusResultMessage">
+		<wsdl:part name="part1" element="crm:ChangeSubscriberStatusResult"/>
+	</wsdl:message>
+	<wsdl:message name="ActiveSubscriberRequestMessage">
+		<wsdl:part name="part1" element="crm:ActiveSubscriberRequest"/>
+	</wsdl:message>
+	<wsdl:message name="ActiveSubscriberResultMessage">
+		<wsdl:part name="part1" element="crm:ActiveSubscriberResult"/>
+	</wsdl:message>
+	<wsdl:message name="ChangeOfferingStatusRequestMessage">
+		<wsdl:part name="part1" element="crm:ChangeOfferingStatusRequest"/>
+	</wsdl:message>
+	<wsdl:message name="ChangeOfferingStatusResultMessage">
+		<wsdl:part name="part1" element="crm:ChangeOfferingStatusResult"/>
+	</wsdl:message>
+	<wsdl:message name="NotifyBulkLoadRequestMessage">
+		<wsdl:part name="part1" element="crm:NotifyBulkLoadRequest"/>
+	</wsdl:message>
+	<wsdl:message name="NotifyBulkLoadResultMessage">
+		<wsdl:part name="part1" element="crm:NotifyBulkLoadResult"/>
+	</wsdl:message>
+	<wsdl:message name="ConsumptionLimitNotifyRequestMessage">
+		<wsdl:part name="part1" element="crm:ConsumptionLimitNotifyRequest"/>
+	</wsdl:message>
+	<wsdl:message name="ConsumptionLimitNotifyResultMessage">
+		<wsdl:part name="part1" element="crm:ConsumptionLimitNotifyResult"/>
+	</wsdl:message>
+	<wsdl:message name="CreditLimitNotifyRequestMessage">
+		<wsdl:part name="part1" element="crm:CreditLimitNotifyRequest"/>
+	</wsdl:message>
+	<wsdl:message name="CreditLimitNotifyResultMessage">
+		<wsdl:part name="part1" element="crm:CreditLimitNotifyResult"/>
+	</wsdl:message>
+	<wsdl:message name="CreditLimitSubscriberNotifyRequestMessage">
+		<wsdl:part name="part1" element="crm:CreditLimitSubscriberNotifyRequest"/>
+	</wsdl:message>
+	<wsdl:message name="CreditLimitSubscriberNotifyResultMessage">
+		<wsdl:part name="part1" element="crm:CreditLimitSubscriberNotifyResult"/>
+	</wsdl:message>
+	<wsdl:message name="TagTriggerRequestMessage">
+		<wsdl:part name="part1" element="crm:TagTriggerRequest"/>
+	</wsdl:message>
+	<wsdl:message name="TagTriggerResultMessage">
+		<wsdl:part name="part1" element="crm:TagTriggerResult"/>
+	</wsdl:message>
+	<wsdl:portType name="CRMForBSSPortType">
+		<wsdl:operation name="ChangeSubscriberStatus">
+			<wsdl:input message="crm:ChangeSubscriberStatusRequestMessage" wsaw:Action="ChangeSubscriberStatus"/>
+			<wsdl:output message="crm:ChangeSubscriberStatusResultMessage" wsaw:Action="//oss.huawei.com/webservice/cbs/services/CRMForCBS/ChangeSubscriberStatusResponse"/>
+		</wsdl:operation>
+		<wsdl:operation name="ActiveSubscriber">
+			<wsdl:input message="crm:ActiveSubscriberRequestMessage" wsaw:Action="ActiveSubscriber"/>
+			<wsdl:output message="crm:ActiveSubscriberResultMessage" wsaw:Action="//oss.huawei.com/webservice/cbs/services/CRMForCBS/ActiveSubscriberResponse"/>
+		</wsdl:operation>
+		<wsdl:operation name="ChangeOfferingStatus">
+			<wsdl:input message="crm:ChangeOfferingStatusRequestMessage" wsaw:Action="ChangeOfferingStatus"/>
+			<wsdl:output message="crm:ChangeOfferingStatusResultMessage" wsaw:Action="//oss.huawei.com/webservice/cbs/services/CRMForCBS/ChangeOfferingStatusResponse"/>
+		</wsdl:operation>
+		<wsdl:operation name="NotifyBulkLoadResult">
+			<wsdl:input message="crm:NotifyBulkLoadRequestMessage" wsaw:Action="NotifyBulkLoadResult"/>
+			<wsdl:output message="crm:NotifyBulkLoadResultMessage" wsaw:Action="//oss.huawei.com/webservice/cbs/services/CRMForCBS/NotifyBulkLoadResultResponse"/>
+		</wsdl:operation>
+		<wsdl:operation name="ConsumptionLimitNotify">
+			<wsdl:input message="crm:ConsumptionLimitNotifyRequestMessage" wsaw:Action="ConsumptionLimitNotify"/>
+			<wsdl:output message="crm:ConsumptionLimitNotifyResultMessage" wsaw:Action="//oss.huawei.com/webservice/cbs/services/CRMForCBS/ConsumptionLimitNotifyResponse"/>
+		</wsdl:operation>
+		<wsdl:operation name="CreditLimitNotify">
+			<wsdl:input message="crm:CreditLimitNotifyRequestMessage" wsaw:Action="CreditLimitNotify"/>
+			<wsdl:output message="crm:CreditLimitNotifyResultMessage" wsaw:Action="//oss.huawei.com/webservice/cbs/services/CRMForCBS/CreditLimitNotifyResponse"/>
+		</wsdl:operation>
+		<wsdl:operation name="CreditLimitSubscriberNotify">
+			<wsdl:input message="crm:CreditLimitSubscriberNotifyRequestMessage" wsaw:Action="CreditLimitSubscriberNotify"/>
+			<wsdl:output message="crm:CreditLimitSubscriberNotifyResultMessage" wsaw:Action="//oss.huawei.com/webservice/cbs/services/CRMForCBS/CreditLimitSubscriberNotifyResponse"/>
+		</wsdl:operation>
+		<wsdl:operation name="TagTrigger">
+			<wsdl:input message="crm:TagTriggerRequestMessage" wsaw:Action="TagTrigger"/>
+			<wsdl:output message="crm:TagTriggerResultMessage" wsaw:Action="//oss.huawei.com/webservice/cbs/services/CRMForCBS/TagTriggerResponse"/>
+		</wsdl:operation>
+	</wsdl:portType>
+	<wsdl:binding name="CRMForBSSSOAP11Binding" type="crm:CRMForBSSPortType">
+		<soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+		<wsdl:operation name="ChangeSubscriberStatus">
+			<soap:operation soapAction="ChangeSubscriberStatus" style="document"/>
+			<wsdl:input>
+				<soap:body use="literal"/>
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal"/>
+			</wsdl:output>
+		</wsdl:operation>
+		<wsdl:operation name="ActiveSubscriber">
+			<soap:operation soapAction="ActiveSubscriber" style="document"/>
+			<wsdl:input>
+				<soap:body use="literal"/>
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal"/>
+			</wsdl:output>
+		</wsdl:operation>
+		<wsdl:operation name="ChangeOfferingStatus">
+			<soap:operation soapAction="ChargeOfferingStatus" style="document"/>
+			<wsdl:input>
+				<soap:body use="literal"/>
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal"/>
+			</wsdl:output>
+		</wsdl:operation>
+		<wsdl:operation name="NotifyBulkLoadResult">
+			<soap:operation soapAction="urn:#NotifyBulkLoadResult"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</wsdl:operation>
+		<wsdl:operation name="ConsumptionLimitNotify">
+			<soap:operation soapAction="ConsumptionLimitNotify" style="document"/>
+			<wsdl:input>
+				<soap:body use="literal"/>
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal"/>
+			</wsdl:output>
+		</wsdl:operation>
+		<wsdl:operation name="CreditLimitNotify">
+			<soap:operation soapAction="CreditLimitNotify" style="document"/>
+			<wsdl:input>
+				<soap:body use="literal"/>
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal"/>
+			</wsdl:output>
+		</wsdl:operation>
+		<wsdl:operation name="CreditLimitSubscriberNotify">
+			<soap:operation soapAction="CreditLimitSubscriberNotify" style="document"/>
+			<wsdl:input>
+				<soap:body use="literal"/>
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal"/>
+			</wsdl:output>
+		</wsdl:operation>
+		<wsdl:operation name="TagTrigger">
+			<soap:operation soapAction="TagTrigger" style="document"/>
+			<wsdl:input>
+				<soap:body use="literal"/>
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal"/>
+			</wsdl:output>
+		</wsdl:operation>
+	</wsdl:binding>
+	<wsdl:service name="CRMForBSS">
+		<wsdl:port name="CRMForBSSSOAP11port_http" binding="crm:CRMForBSSSOAP11Binding">
+			<soap:address location="http://oss.huawei.com/webservice/cbs/services/CRMForCBS.wsdl"/>
+		</wsdl:port>
+	</wsdl:service></wsdl:definitions>

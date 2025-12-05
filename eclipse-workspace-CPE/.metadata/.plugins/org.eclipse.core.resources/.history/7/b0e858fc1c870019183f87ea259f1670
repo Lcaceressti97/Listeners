@@ -1,0 +1,37 @@
+package hn.com.tigo.josm.orchestrator.adapter.siebel.task;
+
+import javax.ejb.Stateless;
+import javax.jws.WebService;
+
+import hn.com.tigo.cpe.siebel.driver.core.SiebelDriver;
+import hn.com.tigo.cpe.siebel.driver.operation.GetSimcardInfo;
+import hn.com.tigo.josm.common.adapter.AbstractAdapter;
+import hn.com.tigo.josm.common.adapter.dto.TaskRequestType;
+import hn.com.tigo.josm.common.adapter.dto.TaskResponseType;
+import hn.com.tigo.josm.common.adapter.task.AbstractTask;
+import hn.com.tigo.josm.common.adapter.task.Task;
+import hn.com.tigo.josm.common.exceptions.AdapterException;
+
+@WebService
+@Stateless(mappedName = "GetScoringTask")
+public class GetScoringTask extends AbstractTask<GetSimcardInfo, SiebelDriver> implements Task{
+
+	@Override
+	protected GetSimcardInfo createRequest(TaskRequestType arg0) throws AdapterException {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	protected TaskResponseType executeDriverTask(SiebelDriver arg0) throws AdapterException {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	protected AbstractAdapter<SiebelDriver> getSingletonAdapter() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+}

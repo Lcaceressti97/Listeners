@@ -1,0 +1,7 @@
+<root>
+  <facet id="jpt.jaxb">
+    <node name="classgen">
+      <attribute name="package" value="hn.com.tigo.josm.policy.calendar.test"/>
+    </node>
+  </facet>
+</root>

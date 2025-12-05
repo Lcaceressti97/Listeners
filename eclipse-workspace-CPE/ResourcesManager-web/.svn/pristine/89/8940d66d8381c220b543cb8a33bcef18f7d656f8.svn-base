@@ -1,0 +1,110 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:rm="http://www.millicom.com/jsf/rm">
+
+	<h:panelGroup style="width:30%;">
+
+		<p:commandButton id="buttonClear" value="#{msg.label_common_clear}"
+			title="#{msg.title_common_clear}"
+			actionListener="#{handlerActionEvent.handleEventClear}"
+			disabled="#{disabledClear !=null and disabledClear==true}"
+			update="messages, #{render}"
+			oncomplete="#{oncompleteGlobal} #{oncompleteClear}"
+			style="font-weight: normal; margin-right:4px;"
+			rendered="#{showButtonClear == null ? true : false}">
+			<f:attribute name="currentManagedBean" value="#{managedBean}" />
+		</p:commandButton>
+
+		<p:commandButton id="buttonSearch" value="#{msg.label_common_search}"
+			title="#{msg.title_common_search}"
+			actionListener="#{handlerActionEvent.handleEventSearch}"
+			disabled="#{(disabledSearch !=null and disabledSearch==true) or (!dataModel.exclusiveInsertionActivaded)}"
+			update="messages, #{render}"
+			oncomplete="#{oncompleteGlobal} #{oncompleteSearch}"
+			style="font-weight: normal; margin-right:4px;"
+			rendered="#{showButtonSearch == null ? true : false}">
+			<f:attribute name="currentManagedBean" value="#{managedBean}" />
+		</p:commandButton>
+
+		<p:commandButton id="buttonBack" value="#{msg.label_common_back}"
+			title="#{msg.label_common_back}" immediate="true"
+			action="#{handlerActionEvent.handleEventForward}"
+			style="font-weight: normal; margin-right:4px;"
+			rendered="#{showButtonBack == null ? true : false}">
+			<f:param name="currentManagedBean" value="#{managedBean}" />
+			<f:param name="actionType" value="BACK" />
+		</p:commandButton>
+
+		<p:commandButton id="buttonCreate" value="#{msg.label_common_create}"
+			title="#{msg.label_common_create}" update="messages"
+			action="#{handlerActionEvent.handleEventForward}"
+			style="font-weight: normal; margin-right:4px;"
+			disabled="#{(disabledCreate !=null and disabledCreate==true)}"
+			rendered="#{showButtonCreate == null ? true : false}">
+			<f:param name="currentManagedBean" value="#{managedBean}" />
+			<f:param name="actionType" value="CREATE" />
+		</p:commandButton>
+
+		<p:commandButton id="buttonEdit" value="#{msg.label_common_update}"
+			title="#{msg.label_common_edit}" update="messages"
+			action="#{handlerActionEvent.handleEventForward}"
+			style="font-weight: normal; margin-right:4px;"
+			disabled="#{(disabledEdit !=null and disabledEdit==true) or (dataModel.singleSelection)}"
+			rendered="#{showButtonEdit == null ? true : false}">
+			<f:param name="currentManagedBean" value="#{managedBean}" />
+			<f:param name="actionType" value="EDIT" />
+		</p:commandButton>
+
+		<p:commandButton id="buttonSave" value="#{msg.label_common_save}"
+			title="#{msg.label_common_save}" update="activeSectionForm, messages, messageConfirm, dialogConfirm_save, #{render}"
+			actionListener="#{handlerActionEvent.preConfirmationSave}"
+			disabled="#{(disabledSave !=null and disabledSave==true) or (dataModel.exclusiveInsertionActivaded)}"
+			oncomplete="if(document.getElementById('#{idForm}'+':messageConfirm').value != ''){ PF('confirmation_save').show();} 
+					#{oncompleteGlobal} #{oncompleteSave}"
+			style="font-weight: normal; margin-right:4px;"
+			rendered="#{showButtonSave == null ? true : false}">
+			<f:attribute name="currentManagedBean" value="#{managedBean}" />
+		</p:commandButton>
+
+		<p:commandButton id="buttonDelete" value="#{msg.label_common_delete}"
+			title="#{msg.label_common_delete}"
+			actionListener="#{handlerActionEvent.preConfirmationDelete}"
+			disabled="#{(disabledDelete !=null and disabledDelete==true) or (empty dataModel.selectedRows)}"			
+			oncomplete="if(document.getElementById('#{idForm}'+':messageConfirm').value != ''){ PF('confirmation_delete').show();}"
+			update="messages, messageConfirm, dialogConfirm_delete, #{render}"
+			style="font-weight: normal; margin-right:4px;"
+			rendered="#{showButtonDelete == null ? true : false}">
+			<f:attribute name="currentManagedBean" value="#{managedBean}" />
+		</p:commandButton>
+		
+		<p:commandButton id="buttonImport" value="#{msg.label_common_import}"
+			title="#{msg.label_common_import}"
+			actionListener="#{fileUploadView.initFileUpload}"
+			disabled="#{disabledImport !=null and disabledImport==true}"			
+			oncomplete="PF('fileUpload').show();"
+			update="messages, messageConfirm, #{render}"
+			style="font-weight: normal; margin-right:4px;"
+			rendered="#{showButtonImport == null ? false : true}">
+			<f:attribute name="currentManagedBean" value="#{managedBean}" />
+		</p:commandButton>	
+	</h:panelGroup>
+
+	<rm:confirm action="save" nameBean="#{managedBean}"
+		bean="#{handlerActionEvent}" methodAccept="handleEventSave"
+		methodCancel="handleEventCancel" render="#{render}"
+		detailMessage="#{handlerActionEvent.messageConfirmation}" 
+		question="#{msg.message_confirmation_action}" />
+
+	<rm:confirm action="delete" nameBean="#{managedBean}"
+		bean="#{handlerActionEvent}" methodAccept="handleEventDelete"
+		methodCancel="handleEventCancel" render="#{render}"
+		detailMessage="#{handlerActionEvent.messageConfirmation}"
+		question="#{msg.message_confirmation_action}"/>	
+		
+</ui:composition>

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tns:pluginConfigurationResponse
+	xmlns:tns="http://tigo.com.hn/pluginconfiguration/V1" xmlns:tns1="http://www.tigo.com.hn/policy/calendar/V1"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://tigo.com.hn/pluginconfiguration/V1 PluginConfigurationResponse.xsd "
+	configurationType="Calendar">
+
+	<tns1:calendarPolicy instanceId="TEST_CALENDAR">
+		<tns1:schedule>
+			<tns1:name>Calendar 2018</tns1:name>
+			<tns1:startDate>2018-01-01T00:00:00</tns1:startDate>
+			<tns1:endDate>2018-12-30T23:59:00</tns1:endDate>
+		</tns1:schedule>
+		<tns1:interval>
+			<tns1:name>Day</tns1:name>
+			<tns1:initHour>12:00:00</tns1:initHour>
+			<tns1:endHour>13:00:00</tns1:endHour>
+		</tns1:interval>
+		<tns1:interval>
+			<tns1:name>Nigth</tns1:name>
+			<tns1:initHour>22:00:00</tns1:initHour>
+			<tns1:endHour>23:59:00</tns1:endHour>
+		</tns1:interval>
+	</tns1:calendarPolicy>
+
+	<tns1:calendarPolicy instanceId="TEST_CALENDAR_FAILED_1">
+		<tns1:schedule>
+			<tns1:name>Calendar 2014</tns1:name>
+			<tns1:startDate>2014-01-01T00:00:00</tns1:startDate>
+			<tns1:endDate>2014-12-30T23:59:00</tns1:endDate>
+		</tns1:schedule>
+		<tns1:interval>
+			<tns1:name>Day</tns1:name>
+			<tns1:initHour>08:00:00</tns1:initHour>
+			<tns1:endHour>22:00:00</tns1:endHour>
+		</tns1:interval>
+	</tns1:calendarPolicy>
+
+	<tns1:calendarPolicy instanceId="TEST_CALENDAR_FAILED_2">
+		<tns1:schedule>
+			<tns1:name>Calendar 2018</tns1:name>
+			<tns1:startDate>2018-01-01T00:00:00</tns1:startDate>
+			<tns1:endDate>2018-12-30T23:59:00</tns1:endDate>
+		</tns1:schedule>
+		<tns1:interval>
+			<tns1:name>Night</tns1:name>
+			<tns1:initHour>10:30:00</tns1:initHour>
+			<tns1:endHour>11:31:00</tns1:endHour>
+		</tns1:interval>
+	</tns1:calendarPolicy>
+
+
+
+</tns:pluginConfigurationResponse>

@@ -1,0 +1,10 @@
+package hn.com.tigo.ne.bean;
+
+import hn.com.tigo.ne.as400.writter.AbstractQueueWritter;
+
+public class As400Driver extends AbstractQueueWritter {
+	
+	public As400Driver() {
+	}
+
+}

@@ -1,0 +1,27 @@
+
+squid:CommentedOutCodeLine¿"<This block of commented-out lines of code should be removed.(½ð’ôùÿÿÿÿHß«RMAJORZ
+CODE_SMELL
+vsquid:UnusedPrivateMethod¤"4Remove this unused private "printXMLRequest" method.(éãµ÷ùÿÿÿÿHà«RMAJORZ
+CODE_SMELL
+squid:CommentedOutCodeLine¦"<This block of commented-out lines of code should be removed.(‘Þ¯¹ùÿÿÿÿHá«RMAJORZ
+CODE_SMELL
+zsquid:CommentedOutCodeLine¶"<This block of commented-out lines of code should be removed.(Ý™ýÔHâ«RMAJORZ
+CODE_SMELL
+csquid:S1172´"/Remove this unused method parameter "response".(Ðû«ŠøÿÿÿÿHã«RMAJORZ
+CODE_SMELL
+{squid:S3457F"AFormat specifiers should be used instead of string concatenation.(™’Úýÿÿÿÿ8†ºýó£.Hä«RMAJORZ
+CODE_SMELL
+“squid:S1192“"\Define a constant instead of duplicating this literal "message.error.invalid.param" 3 times.(Ý¦”ÍýÿÿÿÿHå«RCRITICALZ
+CODE_SMELL
+csquid:S1066œ"/Merge this if statement with the enclosing one.(«Ì˜ûÿÿÿÿHæ«RMAJORZ
+CODE_SMELL
+wsquid:UnusedPrivateMethod´"5Remove this unused private "printXMLResponse" method.(Ðû«ŠøÿÿÿÿHç«RMAJORZ
+CODE_SMELL
+squid:CommentedOutCodeLine°"<This block of commented-out lines of code should be removed.(½ð’ôùÿÿÿÿHè«RMAJORZ
+CODE_SMELL
+ksquid:UselessImportCheck"+Remove this unused import 'java.util.UUID'.(ÀãÄ£úÿÿÿÿHé«RMINORZ
+CODE_SMELL
+bsquid:S1172¤".Remove this unused method parameter "request".(éãµ÷ùÿÿÿÿHê«RMAJORZ
+CODE_SMELL
+–squid:S2629F"\Invoke method(s) only conditionally. Use the built-in formatting to construct this argument.(™’Úýÿÿÿÿ8†ºýó£.Hë«RMAJORZ
+CODE_SMELL

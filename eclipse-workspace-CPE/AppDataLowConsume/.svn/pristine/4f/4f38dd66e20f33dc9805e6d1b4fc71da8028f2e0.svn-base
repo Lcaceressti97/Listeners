@@ -1,0 +1,24 @@
+{
+	"retryConfiguration": [{
+			"name": "ScratchCards_SRAgent",
+			"timeOut": 6000,
+			"retries": 20
+		}, {
+			"name": "SuperRecargaCPEAgent",
+			"timeOut": 6000,
+			"retries": 20
+		}, {
+			"name": "AgentScratchCardsRecargas",
+			"timeOut": 6000,
+			"retries": 20
+		}, {
+			"name": "AgentAsteriscoDarCPE",
+			"timeOut": 6000,
+			"retries": 20
+		}, {
+			"name": "AgentDataLowConsume",
+			"timeOut": 6000,
+			"retries": 20
+		}
+	]
+}

@@ -1,0 +1,9 @@
+{
+    "event": [{
+	                 "name": "REWRITE_SUBSCRIBER"
+				  },
+				  {
+				     "name": "PROVISIONING_TEST"
+				  }
+			]
+}

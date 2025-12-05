@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../.resources/report.css" type="text/css"/><link rel="shortcut icon" href="../.resources/report.gif" type="image/gif"/><title>ExecuteComplexProductOrderRest.java</title><link rel="stylesheet" href="../.resources/prettify.css" type="text/css"/><script type="text/javascript" src="../.resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../.sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">cpe-api-gateway</a> &gt; <a href="index.source.html" class="el_package">hn.com.tigo.josm.gateway.services.rest</a> &gt; <span class="el_source">ExecuteComplexProductOrderRest.java</span></div><h1>ExecuteComplexProductOrderRest.java</h1><pre class="source lang-java linenums">/**
+ * ExecuteComplexProductOrderRest.java
+ * Gateway-web
+ * Copyright (c) Tigo Honduras.
+ */
+package hn.com.tigo.josm.gateway.services.rest;
+
+import javax.servlet.http.HttpServletRequest;
+import javax.ws.rs.Consumes;
+import javax.ws.rs.POST;
+import javax.ws.rs.Path;
+import javax.ws.rs.Produces;
+import javax.ws.rs.core.Context;
+import javax.ws.rs.core.MediaType;
+
+import org.apache.log4j.Logger;
+
+import hn.com.tigo.josm.common.dto.MetaOrderRequest;
+import hn.com.tigo.josm.common.exceptions.GatewayException;
+import hn.com.tigo.josm.common.interfaces.GatewayRemote;
+import hn.com.tigo.josm.common.interfaces.producer.InterfaceFactory;
+import hn.com.tigo.josm.common.order.ComplexOrderRequest;
+import hn.com.tigo.josm.common.order.OrderResponse;
+import hn.com.tigo.josm.gateway.services.rest.util.GatewayConstant;
+import hn.com.tigo.josm.gateway.services.rest.util.Json;
+import hn.com.tigo.josm.gateway.services.rest.util.JsonValidatorUtils;
+
+/**
+ * ExecuteComplexProductOrderRest. This rest service class, accessible as
+ * /complexproduct, publishes an execute method that validates a json request
+ * using a regex expression and, if the validation is fulfilled, it pass an
+ * complex order through gateway's executeOrder method.
+ * 
+ * This class implements Complex Order Rest interface, its execute method
+ * factorize an order request and pass it to the gateway.
+ * 
+ * @author Juan Pablo Gomez&lt;mailto:jgomezg@stefaninicolombia.com /&gt;
+ * @version 1.0.0
+ * @since 13/11/2014 09:05:25 AM 2014
+ */
+@Path(&quot;/complexproduct&quot;)
+public class ExecuteComplexProductOrderRest extends AbstractComplexOrderRest {
+
+	/** Attribute that determine a Constant of LOGGER. */
+<span class="fc" id="L45">	private static final Logger LOGGER = Logger.getLogger(ExecuteComplexProductOrderRest.class);</span>
+
+	/**
+	 * Instantiates a new execute complex product order rest.
+	 */
+	public ExecuteComplexProductOrderRest() {
+<span class="fc" id="L51">		super();</span>
+<span class="fc" id="L52">	}</span>
+
+	/*
+	 * (non-Javadoc)
+	 * 
+	 * @see
+	 * hn.com.tigo.josm.gatewayservices.rest.AbstractOrderRest#execute(java.lang
+	 * .String)
+	 */
+	@POST
+	@Consumes(MediaType.APPLICATION_JSON)
+	@Produces(MediaType.APPLICATION_JSON)
+	@Override
+	public String execute(@Context final HttpServletRequest request, final String gsonComplexProduct) {
+
+<span class="fc" id="L67">		LOGGER.info(new StringBuilder(&quot;Activate Complex Product Request Rest &quot;).append(gsonComplexProduct));</span>
+
+<span class="fc" id="L69">		String jsonResponse = ATTRIBUTE_CODE + &quot;\&quot;:0,\&quot;&quot; + ATTRIBUTE_MESSAGE + &quot;\&quot;:\&quot;Gateway has not been initialized\&quot;}&quot;;</span>
+
+<span class="fc" id="L71">		final InterfaceFactory interfaceFactory = new InterfaceFactory();</span>
+<span class="fc" id="L72">		final GatewayRemote gatewayRemote = interfaceFactory.getGatewayRemote();</span>
+
+		try {
+<span class="nc" id="L75">			JsonValidatorUtils.validateJsonInput(gsonComplexProduct, Boolean.TRUE);</span>
+<span class="nc" id="L76">			final ComplexOrderRequest complexProductRequestOrder = (ComplexOrderRequest) Json</span>
+					.toObject(ComplexOrderRequest.class, gsonComplexProduct);
+
+<span class="nc" id="L79">			final MetaOrderRequest metaOrderrequest = new MetaOrderRequest();</span>
+<span class="nc" id="L80">			metaOrderrequest.setComplexOrderRequest(complexProductRequestOrder);</span>
+<span class="nc bnc" id="L81" title="All 2 branches missed.">			metaOrderrequest.setIpAddress(request != null ? request.getRemoteAddr() : &quot;&quot;);</span>
+			
+<span class="nc" id="L83">			String userPrincipal = GatewayConstant.ANONYMOUS;</span>
+			
+<span class="nc bnc" id="L85" title="All 4 branches missed.">			if(request != null &amp;&amp; request.getUserPrincipal() != null) {</span>
+<span class="nc" id="L86">				userPrincipal = request.getUserPrincipal().getName();</span>
+			}
+			
+<span class="nc" id="L89">			metaOrderrequest.setUserPrincipal(userPrincipal);</span>
+
+<span class="nc" id="L91">			final OrderResponse orderResponse = gatewayRemote.executeOrder(metaOrderrequest);</span>
+<span class="nc" id="L92">			jsonResponse = Json.toJson(orderResponse);</span>
+
+<span class="fc" id="L94">		} catch (GatewayException e) {</span>
+<span class="fc" id="L95">			LOGGER.info(&quot;context&quot;, e);</span>
+<span class="fc" id="L96">			jsonResponse = ATTRIBUTE_CODE + &quot;\&quot;:&quot; + e.getErrorCode() + &quot;,\&quot;&quot; + ATTRIBUTE_MESSAGE + &quot;\&quot;:\&quot;&quot;</span>
+					+ e.getMessage() + &quot;\&quot;}&quot;;
+<span class="nc" id="L98">		}</span>
+<span class="fc" id="L99">		LOGGER.info(new StringBuilder(&quot;Activate Complex Product Response Rest &quot;).append(jsonResponse));</span>
+
+<span class="fc" id="L101">		return jsonResponse;</span>
+	}
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.eclemma.org/jacoco">JaCoCo</a> 0.7.1.201405082137</span></div></body></html>

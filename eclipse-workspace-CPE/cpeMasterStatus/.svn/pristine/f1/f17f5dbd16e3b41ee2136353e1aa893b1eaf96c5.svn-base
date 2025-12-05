@@ -1,0 +1,101 @@
+package hn.com.tigo.josm.orchestrator.adapter.pool;
+
+import java.io.Serializable;
+
+/**
+ * ProfileRConfig.
+ *
+ * @author Yuny Rene Rodriguez Perez <mailto: yrperez@stefanini.com />
+ * @version
+ * @see
+ * @since 07-06-2018 01:47:41 PM 2018
+ */
+public class ProfileRConfig implements Serializable {
+
+	/** Attribute that determine a Constant of serialVersionUID. */
+	private static final long serialVersionUID = 1L;
+
+	/** Attribute that determine initialRange. */
+	private int initialRange;
+
+	/** Attribute that determine finalRange. */
+	private int finalRange;
+
+	/** Attribute that determine threadConfig. */
+	private ThreadConfig threadConfig;
+
+	/**
+	 * Instantiates a new profile R config.
+	 *
+	 * @param initialRange
+	 *            the initial range
+	 * @param finalRange
+	 *            the final range
+	 */
+	public ProfileRConfig(int initialRange, int finalRange) {
+		super();
+		this.initialRange = initialRange;
+		this.finalRange = finalRange;
+	}
+
+	/**
+	 * Gets the initial range.
+	 *
+	 * @return the initial range
+	 */
+	public int getInitialRange() {
+		return initialRange;
+	}
+
+	/**
+	 * Sets the initial range.
+	 *
+	 * @param initialRange
+	 *            the new initial range
+	 */
+	public void setInitialRange(int initialRange) {
+		this.initialRange = initialRange;
+	}
+
+	/**
+	 * Gets the final range.
+	 *
+	 * @return the final range
+	 */
+	public int getFinalRange() {
+		return finalRange;
+	}
+
+	/**
+	 * Sets the final range.
+	 *
+	 * @param finalRange
+	 *            the new final range
+	 */
+	public void setFinalRange(int finalRange) {
+		this.finalRange = finalRange;
+	}
+
+	/**
+	 * Gets the thread config.
+	 *
+	 * @return the thread config
+	 */
+	public ThreadConfig getThreadConfig() {
+		if (threadConfig == null) {
+			threadConfig = new ThreadConfig();
+		}
+		return threadConfig;
+	}
+
+	/**
+	 * Sets the thread config.
+	 *
+	 * @param threadConfig
+	 *            the new thread config
+	 */
+	public void setThreadConfig(ThreadConfig threadConfig) {
+		this.threadConfig = threadConfig;
+	}
+
+}

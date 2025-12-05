@@ -1,0 +1,88 @@
+package hn.com.tigo.core.invoice.dto;
+
+
+/**
+ * Invoice Config Cycle Model.
+ *
+ * @author Laurent G. Cáceres <mailto:laurent.caceres@baas.hn />
+ * @version 1.0.0
+ * @see
+ * @since 12-09-2022
+ */
+public class InvoiceConfigCycleDTO extends DTO{
+	
+	/** Attribute that determine id. */
+	private long id;
+	/** Attribute that determine cycle. */
+	private String cycle;
+
+	/** Attribute that determine status. */
+	private long status;
+
+	/** Attribute that determine description. */
+	private String description;
+	
+	/**
+	 * Instantiates a new Config Cycle Model model.
+	 */
+	public InvoiceConfigCycleDTO() {
+	}
+
+	/**
+	 * @return the id
+	 */
+	public long getId() {
+		return id;
+	}
+
+	/**
+	 * @param id the id to set
+	 */
+	public void setId(long id) {
+		this.id = id;
+	}
+
+	/**
+	 * @return the cycle
+	 */
+	public String getCycle() {
+		return cycle;
+	}
+
+	/**
+	 * @param cycle the cycle to set
+	 */
+	public void setCycle(String cycle) {
+		this.cycle = cycle;
+	}
+
+	/**
+	 * @return the status
+	 */
+	public long getStatus() {
+		return status;
+	}
+
+	/**
+	 * @param description the description to set
+	 */
+	public void setStatus(long status) {
+		this.status = status;
+	}
+
+	/**
+	 * @return the description
+	 */
+	public String getDescription() {
+		return description;
+	}
+
+	/**
+	 * @param description the description to set
+	 */
+	public void setDescription(String description) {
+		this.description = description;
+	}
+
+
+}

@@ -1,0 +1,203 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:rm="http://www.millicom.com/jsf/rm"
+	template="/layout/template.xhtml">
+
+	<ui:define name="body">
+		<rm:form id="formJobScheduling">
+			<ui:define name="contentSection">
+				<rm:sectionFormTable idSection="sectionJobGroup"
+					idForm="formJobScheduling" managedBean="jobSchedulingView"
+					header="#{msg.header_panel_jobScheduling}" render="tableJobGroup"
+					dataModel="#{jobSchedulingView.jobSchedulingImpl.jobGroupList}"
+					table="tableJobGroup">
+
+					<p:dataTable rowKey="#{data.id}" rowKeyVar="rkv" id="tableJobGroup"
+						rowStyleClass="table" value="#{jobSchedulingView.jobSchedulingImpl.jobGroupList.resultList}"
+						var="data" editable="true" editMode="cell" height="350px"
+						rows="#{jobSchedulingView.jobSchedulingImpl.jobGroupList.pageSize + 1}">
+
+						<p:column style="width:16px;text-align:center">
+							<h:selectBooleanCheckbox value="#{data.selected}"
+								rendered="#{!data.isLastTable}">
+								<p:ajax event="change" update=":formJobScheduling:buttonDelete, :formJobScheduling:buttonEdit"
+									ajax="true" />
+							</h:selectBooleanCheckbox>
+						</p:column>
+						
+						<p:column headerText="#{msg.label_common_name}">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputName" value="#{data.name}" />
+									<p:message id="msgName" for="outputName" />
+								</f:facet>
+								<f:facet name="input">
+									<p:inputText id="inputName" value="#{data.name}"
+										readonly="#{!data.isLastTable}">
+										<p:ajax partialSubmit="true" event="blur" />
+									</p:inputText>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+
+						<p:column headerText="#{msg.label_jobGroup_executionType}">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputExecutionType"
+										value="#{msg[data.executionType.label]}" />
+									<p:message id="msgExecutionType" for="outputExecutionType" />
+								</f:facet>
+								<f:facet name="input">
+									<h:selectOneMenu id="executionType"
+										value="#{data.executionType}"
+										rendered="#{data.isLastTable and jobSchedulingView.jobSchedulingImpl.jobGroupList.exclusiveInsertionActivaded}">
+										<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+										<f:selectItems value="#{handlerEnumValues.executionType}"
+											var="executionType" itemValue="#{executionType}"
+											itemLabel="#{msg[executionType.label]}" />
+										<p:ajax partialSubmit="true" event="blur" />
+									</h:selectOneMenu>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+						
+						<p:column headerText="#{msg.label_jobGroup_measureTime}">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputMeasureTime"
+										value="#{msg[data.measureTime.label]}" />
+									<p:message id="msgMeasureTime" for="outputMeasureTime" />
+								</f:facet>
+								<f:facet name="input">
+									<p:selectOneMenu id="inputMeasureTime"
+										value="#{data.measureTime}"
+										rendered="#{data.isLastTable and jobSchedulingView.jobSchedulingImpl.jobGroupList.exclusiveInsertionActivaded}">
+										<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+										<f:selectItems value="#{handlerEnumValues.measureTime}"
+											var="measureTime" itemValue="#{measureTime}"
+											itemLabel="#{msg[measureTime.label]}" />
+										<p:ajax partialSubmit="true" event="blur" />	
+									</p:selectOneMenu>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+						
+						<p:column headerText="#{msg.label_jobGroup_executionStatus}">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputExecutionStatus"
+										value="#{msg[data.executionStatus.label]}" />
+									<p:message id="msgExecutionStatus" for="outputExecutionStatus" />
+								</f:facet>
+								<f:facet name="input">
+									<h:selectOneMenu id="inputExecutionStatus"
+										value="#{data.executionStatus}"
+										rendered="#{data.isLastTable and jobSchedulingView.jobSchedulingImpl.jobGroupList.exclusiveInsertionActivaded}">
+										<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+										<f:selectItems value="#{handlerEnumValues.executionStatus}"
+											var="executionStatus" itemValue="#{executionStatus}"
+											itemLabel="#{msg[executionStatus.label]}" />
+										<p:ajax partialSubmit="true" event="blur" />
+									</h:selectOneMenu>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+						
+						<p:column headerText="#{msg.label_common_status}">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputStatus"
+										value="#{msg[data.status.label]}" />
+									<p:message id="msgStatus" for="outputStatus" />
+								</f:facet>
+								<f:facet name="input">
+									<h:selectOneMenu id="status" value="#{data.status}"
+										rendered="#{data.isLastTable and jobSchedulingView.jobSchedulingImpl.jobGroupList.exclusiveInsertionActivaded}">
+										<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+										<f:selectItems value="#{handlerEnumValues.status}"
+											var="status" itemValue="#{status}"
+											itemLabel="#{msg[status.label]}" />
+										<p:ajax partialSubmit="true" event="blur" />
+									</h:selectOneMenu>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+
+						<p:column styleClass="actions">
+							<p:commandLink id="linkAssingJob" 
+								rendered="#{!data.isLastTable}"
+								disabled="#{data.executionStatus == handlerEnumValues.executionStatus[1]}"
+								value="#{msg.label_link_jobs}"
+								actionListener="#{jobSchedulingView.initAssignJob}"
+								update=":dialogAssignJobs"
+								oncomplete="PF('assignJobs').show();"
+								title="#{msg.title_jobGroup_assignJobs}">
+								<f:attribute name="jobGroup" value="#{data}" />
+								<p:ajax event="click" partialSubmit="true" />
+							</p:commandLink>
+						</p:column>	
+						
+						<p:column styleClass="actions">	
+							<p:commandLink id="linkStartJobGroup"
+								rendered="#{!data.isLastTable}"
+								actionListener="#{jobSchedulingView.initStartOrSuspend}"
+								disabled="#{data.executionStatus == handlerEnumValues.executionStatus[1]}"								
+								value="#{msg.label_link_start}"
+								title="#{msg.title_jobGroup_start}"
+								oncomplete ="PF('confirmation_start').show();"
+								update=":dialogConfirm_start">		
+								<f:attribute name="jobGroup" value="#{data}" />						
+								<p:ajax event="click" partialSubmit="true" update ="linkSuspendJobGroup, linkAssingJob"/>
+							</p:commandLink>
+						</p:column>	
+						
+						<p:column styleClass="actions" >		
+							<p:commandLink id="linkSuspendJobGroup"
+								rendered="#{!data.isLastTable}"
+								actionListener="#{jobSchedulingView.initStartOrSuspend}"
+								disabled="#{data.executionStatus == handlerEnumValues.executionStatus[0] or data.executionStatus == handlerEnumValues.executionStatus[2]}"
+								value="#{msg.label_link_suspend}"
+								title="#{msg.title_jobGroup_suspend}"
+								oncomplete ="PF('confirmation_suspend').show();"
+								update=":dialogConfirm_suspend">
+								<f:attribute name="jobGroup" value="#{data}" />	
+								<p:ajax event="click" partialSubmit="true" update ="linkStartJobGroup, linkAssingJob"/>
+							</p:commandLink>							
+						</p:column>				
+
+						<rm:columnEmpty />
+
+					</p:dataTable>
+				</rm:sectionFormTable>
+				
+				<rm:sectionActions render="formJobScheduling,tableJobGroup"
+					dataModel="#{jobSchedulingView.jobSchedulingImpl.jobGroupList}"
+					idForm="formJobScheduling" managedBean="jobSchedulingView"
+					showButtonSave="false" showButtonBack="false" idBlock="sectionJobGroup"/>
+			</ui:define>
+			
+					
+		</rm:form>
+		
+		<ui:include src="/pages/async/jobGroup/assignJob.xhtml">
+			<ui:param name="render" value=":formJobScheduling:messages" />
+		</ui:include>
+		
+		<rm:confirm action="start" bean="#{jobSchedulingView}" 
+			methodAccept="start" methodCancel="cancel" 
+			render="formJobScheduling, formJobScheduling:tableJobGroup, formJobScheduling:messages"
+			question="#{msg.message_confirmation_start}"/>
+			
+		<rm:confirm action="suspend" bean="#{jobSchedulingView}" 
+			methodAccept="suspend" methodCancel="cancel" 
+			render="formJobScheduling, formJobScheduling:tableJobGroup, formJobScheduling:messages"			
+			question="#{msg.message_confirmation_suspend}"/>
+		
+	</ui:define>
+</ui:composition>

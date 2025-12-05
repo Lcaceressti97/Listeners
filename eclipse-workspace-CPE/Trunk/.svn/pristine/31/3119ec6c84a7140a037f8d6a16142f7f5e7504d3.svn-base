@@ -1,0 +1,28 @@
+{
+	"configExpiration": 300,
+	"maxThroughput": 1000,
+	"driverPoolSize": 30,
+	"driverConfig": {
+		"timeout": 5000,
+		"connections": {
+			"activation": {
+				"parameters": {
+					"endpoint": "http://192.168.128.211:8003/siebel/activation/asset/v1"
+				}
+			},
+			"updateStatus": {
+				"parameters": {
+					"endpoint": "http://192.168.185.49:8003/NotificationServices/updateStatusNotification"
+				}
+			}
+		}
+	},
+	"mockTaskDelay": [{
+			"taskName": "SiebelCreateAssetMockTask",
+			"taskDelay": 200
+		}, {
+			"taskName": "SiebelUpdateStatusNotificationMockTask",
+			"taskDelay": 200
+		}
+	]
+}

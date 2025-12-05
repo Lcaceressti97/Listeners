@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Copy 3 packages to &apos;AgentScratchCardsRecargas/src/main/java&apos;&#x0D;&#x0A;- Original project: &apos;SuperRecargaCPE-Agent&apos;&#x0D;&#x0A;- Destination element: &apos;AgentScratchCardsRecargas/src/main/java&apos;&#x0D;&#x0A;- Original elements:&#x0D;&#x0A;     SuperRecargaCPE-Agent/src/main/java/hn.com.tigo.ne.handler&#x0D;&#x0A;     SuperRecargaCPE-Agent/src/main/java/hn.com.tigo.ne.bean&#x0D;&#x0A;     SuperRecargaCPE-Agent/src/main/java/hn.com.tigo.ne.utils" description="Copy packages" destination="=AgentScratchCardsRecargas/src\/main\/java" element1="/src\/main\/java&lt;hn.com.tigo.ne.handler" element2="/src\/main\/java&lt;hn.com.tigo.ne.bean" element3="/src\/main\/java&lt;hn.com.tigo.ne.utils" flags="589830" fragments="3" id="org.eclipse.jdt.ui.copy" policy="org.eclipse.jdt.ui.copyPackages" stamp="1585171577248" version="1.0"/>
+</session>

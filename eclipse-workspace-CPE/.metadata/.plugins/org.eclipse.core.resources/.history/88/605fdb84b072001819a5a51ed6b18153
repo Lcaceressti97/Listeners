@@ -1,0 +1,95 @@
+package hn.com.tigo.josm.orchestrator.driver.ms.test;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.fail;
+
+import java.util.Random;
+
+import org.junit.Test;
+
+import hn.com.tigo.josm.common.adapter.dto.TaskResponseType;
+import hn.com.tigo.josm.common.exceptions.AdapterException;
+import hn.com.tigo.josm.orchestrator.ms.driver.cassandra.ConnectionFactory;
+import hn.com.tigo.josm.orchestrator.ms.driver.core.Driver;
+import hn.com.tigo.josm.orchestrator.ms.driver.entities.SubscriberEntity;
+import hn.com.tigo.josm.orchestrator.ms.driver.operations.CreateSubscriberOperation;
+
+/**
+ * CreateSubscriberOperationTest.
+ *
+ * @author Gary Gonzalez Zepeda <mailto:ggzepeda@stefanini.com />
+ * @version
+ * @see
+ * @since 5/06/2018 10:52:03 AM 2018
+ */
+public class CreateSubscriberOperationTest extends AbstractTest {
+
+	/**
+	 * Instantiates a new creates the subscriber operation test.
+	 *
+	 * @throws Exception the exception
+	 */
+	public CreateSubscriberOperationTest() throws Exception {
+		super();
+	}
+
+	/**
+	 * Test.
+	 */
+	@Test
+	public void Numeros(){
+		   int n=6; 
+	       int k=n; 
+	        int[] numeros=new int[n];
+	        int[] resultado=new int[n];
+	        Random rnd=new Random();
+	        int res;
+	        
+	        
+	        for(int i=0;i<n;i++){
+	            numeros[i]=i+1;
+	        }
+	        
+	        for(int i=0;i<n;i++){
+	            res=rnd.nextInt(k);            
+	            resultado[i]=numeros[res];
+	            numeros[res]=numeros[k-1];
+	            k--;
+	            
+	        }
+	       
+	        for(int i=0;i<n;i++){
+	        test((long)resultado[i], Letras());
+	        
+	        }
+	
+    }			
+	
+	public static String Letras(){
+		
+				int num1 = 65;
+				int num2 = 68;
+				
+					int numAleatorio = (int)Math.floor(Math.random()*(num2 -num1)+num1);
+					
+					String letra = String.valueOf((char)numAleatorio);
+					return letra;
+	              
+	}
+	public static void test(long subscriber, String subscriber_type) {
+		final SubscriberEntity entity = new SubscriberEntity(ConnectionFactory.getConnectionManager());
+		entity.setState(DriverTest.STATE);
+		entity.setSubscriberNumber(subscriber);
+		entity.setType(subscriber_type);
+
+		try {
+			final Driver driver = new Driver();
+			final TaskResponseType response = driver.execute(new CreateSubscriberOperation(entity));
+			assertEquals(response.getResponseCode(), 0);
+		} catch (AdapterException e) {
+			e.printStackTrace();
+			fail();
+		}
+	}
+
+}

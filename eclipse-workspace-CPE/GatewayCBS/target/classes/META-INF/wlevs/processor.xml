@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wlevs:config xmlns:wlevs="http://www.bea.com/ns/wlevs/config/application">
+    <jms-adapter>
+        <name>cbsDQ-jms</name>
+        <jndi-provider-url>t3://127.0.0.1:7001</jndi-provider-url>
+        <jndi-factory>weblogic.jndi.WLInitialContextFactory</jndi-factory>
+        <connection-jndi-name>jms/cbsCF</connection-jndi-name>
+        <destination-jndi-name>jms/cbsDQ</destination-jndi-name>
+        <session-transacted>false</session-transacted>
+    </jms-adapter>
+</wlevs:config>

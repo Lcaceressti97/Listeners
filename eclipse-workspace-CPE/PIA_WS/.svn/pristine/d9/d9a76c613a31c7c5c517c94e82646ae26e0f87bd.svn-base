@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?><!-- Use this file to deploy some handlers/chains and services      --><!-- Two ways to do this:                                           --><!--   java org.apache.axis.client.AdminClient deploy.wsdd          --><!--      after the axis server is running                          --><!-- or                                                             --><!--   java org.apache.axis.utils.Admin client|server deploy.wsdd   --><!--      from the same directory that the Axis engine runs         --><deployment xmlns="http://xml.apache.org/axis/wsdd/" xmlns:java="http://xml.apache.org/axis/wsdd/providers/java">
+
+  <!-- Services from EnterpriseApplicationFrameworkService WSDL service -->
+
+  <service name="EnterpriseApplicationFramework" provider="java:RPC" style="wrapped" use="literal">
+      <parameter name="wsdlTargetNamespace" value="http://ws.eaf.tigo.com.hn"/>
+      <parameter name="wsdlServiceElement" value="EnterpriseApplicationFrameworkService"/>
+      <parameter name="schemaQualified" value="http://xml.apache.org/xml-soap,http://ws.eaf.tigo.com.hn,http://model.ws.eaf.tigo.com.hn,http://dto.eaf.tigo.com.hn,http://err.ws.eaf.tigo.com.hn"/>
+      <parameter name="wsdlServicePort" value="EnterpriseApplicationFramework"/>
+      <parameter name="className" value="hn.com.tigo.eaf.ws.EnterpriseApplicationFramework"/>
+      <parameter name="wsdlPortType" value="EnterpriseApplicationFramework"/>
+      <parameter name="typeMappingVersion" value="1.2"/>
+      <operation xmlns:operNS="http://ws.eaf.tigo.com.hn" xmlns:retNS="http://ws.eaf.tigo.com.hn" xmlns:rtns="http://www.w3.org/2001/XMLSchema" name="log" qname="operNS:log" returnQName="retNS:logReturn" returnType="rtns:boolean" soapAction="">
+        <parameter xmlns:pns="http://ws.eaf.tigo.com.hn" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:token" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.eaf.tigo.com.hn" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:type" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.eaf.tigo.com.hn" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:message" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.eaf.tigo.com.hn" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:appId" type="tns:long"/>
+        <fault xmlns:fns="http://ws.eaf.tigo.com.hn" xmlns:tns="http://err.ws.eaf.tigo.com.hn" name="InvalidTokenFaultException" qname="fns:fault" class="hn.com.tigo.eaf.ws.err.InvalidTokenFaultException" type="tns:InvalidTokenFaultException"/>
+      </operation>
+      <operation xmlns:operNS="http://ws.eaf.tigo.com.hn" xmlns:retNS="http://ws.eaf.tigo.com.hn" xmlns:rtns="http://dto.eaf.tigo.com.hn" name="getUserData" qname="operNS:getUserData" returnQName="retNS:getUserDataReturn" returnType="rtns:User" soapAction="">
+        <parameter xmlns:pns="http://ws.eaf.tigo.com.hn" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:token" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.eaf.tigo.com.hn" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:ipAddress" type="tns:string"/>
+        <fault xmlns:fns="http://ws.eaf.tigo.com.hn" xmlns:tns="http://err.ws.eaf.tigo.com.hn" name="InvalidUserFaultException" qname="fns:fault1" class="hn.com.tigo.eaf.ws.err.InvalidUserFaultException" type="tns:InvalidUserFaultException"/>
+      </operation>
+      <operation xmlns:operNS="http://ws.eaf.tigo.com.hn" xmlns:retNS="http://ws.eaf.tigo.com.hn" xmlns:rtns="http://www.w3.org/2001/XMLSchema" name="getUrlPortal" qname="operNS:getUrlPortal" returnQName="retNS:getUrlPortalReturn" returnType="rtns:string" soapAction="">
+        <parameter xmlns:pns="http://ws.eaf.tigo.com.hn" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:ip" type="tns:string"/>
+      </operation>
+      <operation xmlns:operNS="http://ws.eaf.tigo.com.hn" xmlns:retNS="http://ws.eaf.tigo.com.hn" xmlns:rtns="http://www.w3.org/2001/XMLSchema" name="findSession" qname="operNS:findSession" returnQName="retNS:findSessionReturn" returnType="rtns:boolean" soapAction="">
+        <parameter xmlns:pns="http://ws.eaf.tigo.com.hn" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:token" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.eaf.tigo.com.hn" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:ipAddress" type="tns:string"/>
+        <fault xmlns:fns="http://ws.eaf.tigo.com.hn" xmlns:tns="http://err.ws.eaf.tigo.com.hn" name="InvalidTokenFaultException" qname="fns:fault" class="hn.com.tigo.eaf.ws.err.InvalidTokenFaultException" type="tns:InvalidTokenFaultException"/>
+      </operation>
+      <operation xmlns:operNS="http://ws.eaf.tigo.com.hn" xmlns:retNS="http://ws.eaf.tigo.com.hn" xmlns:rtns="http://model.ws.eaf.tigo.com.hn" name="login" qname="operNS:login" returnQName="retNS:loginReturn" returnType="rtns:LoginResult" soapAction="">
+        <parameter xmlns:pns="http://ws.eaf.tigo.com.hn" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:user" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.eaf.tigo.com.hn" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:password" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.eaf.tigo.com.hn" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:ipAddress" type="tns:string"/>
+        <fault xmlns:fns="http://ws.eaf.tigo.com.hn" xmlns:tns="http://err.ws.eaf.tigo.com.hn" name="InvalidUserFaultException" qname="fns:fault1" class="hn.com.tigo.eaf.ws.err.InvalidUserFaultException" type="tns:InvalidUserFaultException"/>
+      </operation>
+      <operation xmlns:operNS="http://ws.eaf.tigo.com.hn" xmlns:retNS="http://ws.eaf.tigo.com.hn" xmlns:rtns="http://www.w3.org/2001/XMLSchema" name="logout" qname="operNS:logout" returnQName="retNS:logoutReturn" returnType="rtns:boolean" soapAction="">
+        <parameter xmlns:pns="http://ws.eaf.tigo.com.hn" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:token" type="tns:string"/>
+        <fault xmlns:fns="http://ws.eaf.tigo.com.hn" xmlns:tns="http://err.ws.eaf.tigo.com.hn" name="InvalidTokenFaultException" qname="fns:fault" class="hn.com.tigo.eaf.ws.err.InvalidTokenFaultException" type="tns:InvalidTokenFaultException"/>
+      </operation>
+      <operation xmlns:operNS="http://ws.eaf.tigo.com.hn" xmlns:retNS="http://ws.eaf.tigo.com.hn" xmlns:rtns="http://www.w3.org/2001/XMLSchema" name="updatePassword" qname="operNS:updatePassword" returnQName="retNS:updatePasswordReturn" returnType="rtns:boolean" soapAction="">
+        <parameter xmlns:pns="http://ws.eaf.tigo.com.hn" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:login" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.eaf.tigo.com.hn" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:newPassword" type="tns:string"/>
+        <fault xmlns:fns="http://ws.eaf.tigo.com.hn" xmlns:tns="http://err.ws.eaf.tigo.com.hn" name="InvalidUserFaultException" qname="fns:fault1" class="hn.com.tigo.eaf.ws.err.InvalidUserFaultException" type="tns:InvalidUserFaultException"/>
+      </operation>
+      <operation xmlns:operNS="http://ws.eaf.tigo.com.hn" xmlns:retNS="http://ws.eaf.tigo.com.hn" xmlns:rtns="http://www.w3.org/2001/XMLSchema" name="insertUserDealer" qname="operNS:insertUserDealer" returnQName="retNS:insertUserDealerReturn" returnType="rtns:boolean" soapAction="">
+        <parameter xmlns:pns="http://ws.eaf.tigo.com.hn" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:name" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.eaf.tigo.com.hn" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:email" type="tns:string"/>
+        <fault xmlns:fns="http://ws.eaf.tigo.com.hn" xmlns:tns="http://err.ws.eaf.tigo.com.hn" name="InvalidUserFaultException" qname="fns:fault1" class="hn.com.tigo.eaf.ws.err.InvalidUserFaultException" type="tns:InvalidUserFaultException"/>
+      </operation>
+      <operation xmlns:operNS="http://ws.eaf.tigo.com.hn" xmlns:retNS="http://ws.eaf.tigo.com.hn" xmlns:rtns="http://www.w3.org/2001/XMLSchema" name="validateUserPassword" qname="operNS:validateUserPassword" returnQName="retNS:validateUserPasswordReturn" returnType="rtns:boolean" soapAction="">
+        <parameter xmlns:pns="http://ws.eaf.tigo.com.hn" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:login" type="tns:string"/>
+        <parameter xmlns:pns="http://ws.eaf.tigo.com.hn" xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="pns:newPassword" type="tns:string"/>
+        <fault xmlns:fns="http://ws.eaf.tigo.com.hn" xmlns:tns="http://err.ws.eaf.tigo.com.hn" name="InvalidUserFaultException" qname="fns:fault1" class="hn.com.tigo.eaf.ws.err.InvalidUserFaultException" type="tns:InvalidUserFaultException"/>
+      </operation>
+      <parameter name="allowedMethods" value="findSession getUserData logout updatePassword validateUserPassword insertUserDealer login getUrlPortal log"/>
+
+      <arrayMapping xmlns:ns="http://ws.eaf.tigo.com.hn" xmlns:cmp-ns="http://www.w3.org/2001/XMLSchema" qname="ns:ArrayOf_xsd_anyType" type="java:java.lang.Object[]" innerType="cmp-ns:anyType" encodingStyle=""/>
+      <typeMapping xmlns:ns="http://err.ws.eaf.tigo.com.hn" qname="ns:InvalidUserFaultInfo" type="java:hn.com.tigo.eaf.ws.err.InvalidUserFaultInfo" serializer="org.apache.axis.encoding.ser.BeanSerializerFactory" deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory" encodingStyle=""/>
+      <typeMapping xmlns:ns="http://model.ws.eaf.tigo.com.hn" qname="ns:LoginResult" type="java:hn.com.tigo.eaf.ws.model.LoginResult" serializer="org.apache.axis.encoding.ser.BeanSerializerFactory" deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory" encodingStyle=""/>
+      <typeMapping xmlns:ns="http://err.ws.eaf.tigo.com.hn" qname="ns:InvalidUserFaultException" type="java:hn.com.tigo.eaf.ws.err.InvalidUserFaultException" serializer="org.apache.axis.encoding.ser.BeanSerializerFactory" deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory" encodingStyle=""/>
+      <typeMapping xmlns:ns="http://ws.eaf.tigo.com.hn" qname="ns:&gt;findSession" type="java:hn.com.tigo.eaf.ws.FindSession" serializer="org.apache.axis.encoding.ser.BeanSerializerFactory" deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory" encodingStyle=""/>
+      <typeMapping xmlns:ns="http://ws.eaf.tigo.com.hn" qname="ns:&gt;getUserData" type="java:hn.com.tigo.eaf.ws.GetUserData" serializer="org.apache.axis.encoding.ser.BeanSerializerFactory" deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory" encodingStyle=""/>
+      <typeMapping xmlns:ns="http://ws.eaf.tigo.com.hn" qname="ns:&gt;loginResponse" type="java:hn.com.tigo.eaf.ws.LoginResponse" serializer="org.apache.axis.encoding.ser.BeanSerializerFactory" deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory" encodingStyle=""/>
+      <typeMapping xmlns:ns="http://err.ws.eaf.tigo.com.hn" qname="ns:InvalidTokenFaultException" type="java:hn.com.tigo.eaf.ws.err.InvalidTokenFaultException" serializer="org.apache.axis.encoding.ser.BeanSerializerFactory" deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory" encodingStyle=""/>
+      <typeMapping xmlns:ns="http://ws.eaf.tigo.com.hn" qname="ns:&gt;getUserDataResponse" type="java:hn.com.tigo.eaf.ws.GetUserDataResponse" serializer="org.apache.axis.encoding.ser.BeanSerializerFactory" deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory" encodingStyle=""/>
+      <typeMapping xmlns:ns="http://ws.eaf.tigo.com.hn" qname="ns:&gt;logout" type="java:hn.com.tigo.eaf.ws.Logout" serializer="org.apache.axis.encoding.ser.BeanSerializerFactory" deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory" encodingStyle=""/>
+      <typeMapping xmlns:ns="http://model.ws.eaf.tigo.com.hn" qname="ns:AuthenticationToken" type="java:hn.com.tigo.eaf.ws.model.AuthenticationToken" serializer="org.apache.axis.encoding.ser.BeanSerializerFactory" deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory" encodingStyle=""/>
+      <typeMapping xmlns:ns="http://ws.eaf.tigo.com.hn" qname="ns:&gt;validateUserPasswordResponse" type="java:hn.com.tigo.eaf.ws.ValidateUserPasswordResponse" serializer="org.apache.axis.encoding.ser.BeanSerializerFactory" deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory" encodingStyle=""/>
+      <typeMapping xmlns:ns="http://dto.eaf.tigo.com.hn" qname="ns:User" type="java:hn.com.tigo.eaf.dto.User" serializer="org.apache.axis.encoding.ser.BeanSerializerFactory" deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory" encodingStyle=""/>
+      <typeMapping xmlns:ns="http://ws.eaf.tigo.com.hn" qname="ns:&gt;getUrlPortal" type="java:hn.com.tigo.eaf.ws.GetUrlPortal" serializer="org.apache.axis.encoding.ser.BeanSerializerFactory" deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory" encodingStyle=""/>
+      <typeMapping xmlns:ns="http://ws.eaf.tigo.com.hn" qname="ns:&gt;findSessionResponse" type="java:hn.com.tigo.eaf.ws.FindSessionResponse" serializer="org.apache.axis.encoding.ser.BeanSerializerFactory" deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory" encodingStyle=""/>
+      <typeMapping xmlns:ns="http://ws.eaf.tigo.com.hn" qname="ns:&gt;getUrlPortalResponse" type="java:hn.com.tigo.eaf.ws.GetUrlPortalResponse" serializer="org.apache.axis.encoding.ser.BeanSerializerFactory" deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory" encodingStyle=""/>
+      <typeMapping xmlns:ns="http://ws.eaf.tigo.com.hn" qname="ns:&gt;updatePassword" type="java:hn.com.tigo.eaf.ws.UpdatePassword" serializer="org.apache.axis.encoding.ser.BeanSerializerFactory" deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory" encodingStyle=""/>
+      <typeMapping xmlns:ns="http://ws.eaf.tigo.com.hn" qname="ns:&gt;insertUserDealer" type="java:hn.com.tigo.eaf.ws.InsertUserDealer" serializer="org.apache.axis.encoding.ser.BeanSerializerFactory" deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory" encodingStyle=""/>
+      <typeMapping xmlns:ns="http://ws.eaf.tigo.com.hn" qname="ns:&gt;validateUserPassword" type="java:hn.com.tigo.eaf.ws.ValidateUserPassword" serializer="org.apache.axis.encoding.ser.BeanSerializerFactory" deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory" encodingStyle=""/>
+      <typeMapping xmlns:ns="http://ws.eaf.tigo.com.hn" qname="ns:&gt;logResponse" type="java:hn.com.tigo.eaf.ws.LogResponse" serializer="org.apache.axis.encoding.ser.BeanSerializerFactory" deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory" encodingStyle=""/>
+      <typeMapping xmlns:ns="http://ws.eaf.tigo.com.hn" qname="ns:&gt;login" type="java:hn.com.tigo.eaf.ws.Login" serializer="org.apache.axis.encoding.ser.BeanSerializerFactory" deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory" encodingStyle=""/>
+      <typeMapping xmlns:ns="http://dto.eaf.tigo.com.hn" qname="ns:GenericDTO" type="java:hn.com.tigo.eaf.dto.GenericDTO" serializer="org.apache.axis.encoding.ser.BeanSerializerFactory" deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory" encodingStyle=""/>
+      <typeMapping xmlns:ns="http://err.ws.eaf.tigo.com.hn" qname="ns:InvalidTokenFaultInfo" type="java:hn.com.tigo.eaf.ws.err.InvalidTokenFaultInfo" serializer="org.apache.axis.encoding.ser.BeanSerializerFactory" deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory" encodingStyle=""/>
+      <typeMapping xmlns:ns="http://ws.eaf.tigo.com.hn" qname="ns:&gt;insertUserDealerResponse" type="java:hn.com.tigo.eaf.ws.InsertUserDealerResponse" serializer="org.apache.axis.encoding.ser.BeanSerializerFactory" deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory" encodingStyle=""/>
+      <typeMapping xmlns:ns="http://ws.eaf.tigo.com.hn" qname="ns:&gt;logoutResponse" type="java:hn.com.tigo.eaf.ws.LogoutResponse" serializer="org.apache.axis.encoding.ser.BeanSerializerFactory" deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory" encodingStyle=""/>
+      <typeMapping xmlns:ns="http://ws.eaf.tigo.com.hn" qname="ns:&gt;updatePasswordResponse" type="java:hn.com.tigo.eaf.ws.UpdatePasswordResponse" serializer="org.apache.axis.encoding.ser.BeanSerializerFactory" deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory" encodingStyle=""/>
+      <typeMapping xmlns:ns="http://ws.eaf.tigo.com.hn" qname="ns:&gt;log" type="java:hn.com.tigo.eaf.ws.Log" serializer="org.apache.axis.encoding.ser.BeanSerializerFactory" deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory" encodingStyle=""/>
+  </service>
+</deployment>

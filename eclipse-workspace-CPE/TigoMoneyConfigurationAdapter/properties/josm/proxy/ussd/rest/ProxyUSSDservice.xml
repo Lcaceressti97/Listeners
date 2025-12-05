@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tns:ResponseJOSM xmlns:tns="http://www.tigo.com.hn/ResponseJOSM"
+	xmlns:tns9="http://tigo.com.hn/ProxyUSSDConfig/V1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:tns1="http://tigo.com.hn/ProxyConfigType/V1"
+	xsi:schemaLocation="http://www.tigo.com.hn/ResponseJOSM ../../../../../Common-xsd/src/hn/com/tigo/josm/common/configuration/xsd/ResponseJOSM.xsd ">
+	<tns:Configurations>
+		<tns:configExpiration>0</tns:configExpiration>
+		<tns9:ProxyUSSDConfig>
+			<tns1:jndiGatewayRemote>java:global.JOSM-1.0-SNAPSHOT.Gateway-1.0.Gateway!hn.com.tigo.josm.common.interfaces.GatewayRemote</tns1:jndiGatewayRemote>
+			<tns1:jndiPlatformMappingAdapterRemote>PlatformMappingGetAttributesTask#hn.com.tigo.josm.common.adapter.task.Task</tns1:jndiPlatformMappingAdapterRemote>
+		</tns9:ProxyUSSDConfig>
+	</tns:Configurations>
+	<tns:status>
+		<tns:status>tns:status</tns:status>
+		<tns:code>tns:code</tns:code>
+	</tns:status>
+</tns:ResponseJOSM>

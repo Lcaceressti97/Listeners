@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XML Spy v4.4 U (http://www.xmlspy.com) by Wangzhandong (Huawei) -->
+<!-- 编辑使用 XMLSpy v2006 U (http://www.altova.com) 由 any (any) -->
+<!-- 编辑使用 XMLSpy v2006 U (http://www.altova.com) 由 any (any) -->
+<xs:schema xmlns:bbcommon="http://www.huawei.com/bme/cbsinterface/bbcommon" xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" attributeFormDefault="unqualified">
+	<xs:import namespace="http://www.huawei.com/bme/cbsinterface/bbcommon" schemaLocation="CBSInterface_BB_Common.xsd"/>
+	<!--Query Unbilled Usage Last CDR Date-->
+	<xs:complexType name="QueryUnbilledUsageLastCDRDateRequest">
+		<xs:sequence>
+			<xs:element name="SubAccessCode" type="bbcommon:SubAccessCode"/>
+			<xs:element name="UsageCategoryList" maxOccurs="unbounded">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="UsageCategory" type="xs:string"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="QueryUnbilledUsageLastCDRDateResult">
+		<xs:sequence>
+			<xs:element name="UnbilledUsageLastCDRDateInfo" minOccurs="0" maxOccurs="unbounded">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="UsageCategory" type="xs:string"/>
+						<xs:element name="StartTime" type="xs:string">
+							<xs:annotation>
+								<xs:documentation>CDR 开始时间，用户归属地时间</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+						<xs:element name="EndTime" type="xs:string" minOccurs="0">
+							<xs:annotation>
+								<xs:documentation>CDR 结束时间，用户归属地时间</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+</xs:schema>

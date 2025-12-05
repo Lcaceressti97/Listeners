@@ -1,0 +1,240 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+	   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core" xmlns:h="http://java.sun.com/jsf/html" xmlns:p="http://primefaces.org/ui"
+	xmlns:rm="http://www.millicom.com/jsf/rm" template="/layout/template.xhtml">
+
+	<ui:define name="body">
+		<rm:form id="formProviderActions">
+			<ui:define name="contentSection">
+				<rm:sectionForm idSection="sectionProviderForm" idForm="formProviderActions" managedBean="adminProviderView"
+					header="#{msg[adminProviderView.actionForward.label]} #{msg.header_panel_provider}">
+					<p:panelGrid style="width: 100%;">
+						<p:row>
+							<p:column>
+								<ui:decorate template="/layout/edit.xhtml">
+									<ui:define name="label">#{msg.label_provider_legalName}</ui:define>
+									<p:inputText id="legalName" value="#{adminProviderView.adminProviderImpl.provider.legalName}"
+										onkeyup="acceptAlphanumericCharacters(this, event)">
+										<p:ajax partialSubmit="true" event="blur" />
+									</p:inputText>
+									<ui:param name="idField" value="legalName" />
+									<ui:param name="required" value="true" />
+								</ui:decorate>
+							</p:column>
+							<p:column>
+								<ui:decorate template="/layout/edit.xhtml">
+									<ui:define name="label">#{msg.label_common_name}</ui:define>
+									<p:inputText id="name" value="#{adminProviderView.adminProviderImpl.provider.name}" />
+									<ui:param name="idField" value="name" />
+									<ui:param name="required" value="true" />
+								</ui:decorate>
+							</p:column>
+						</p:row>
+						<p:row>
+							<p:column>
+								<ui:decorate template="/layout/edit.xhtml">
+									<ui:define name="label">#{msg.label_provider_address}</ui:define>
+									<p:inputText id="providerAddress" value="#{adminProviderView.adminProviderImpl.provider.address}"
+										maxlength="100">
+										<p:ajax partialSubmit="true" event="blur" />
+									</p:inputText>
+									<ui:param name="idField" value="providerAddress" />
+									<ui:param name="required" value="false" />
+								</ui:decorate>
+							</p:column>
+							<p:column>
+								<ui:decorate template="/layout/edit.xhtml">
+									<ui:define name="label">#{msg.label_provider_longitude}</ui:define>
+									<p:inputText id="provlongitude" value="#{adminProviderView.adminProviderImpl.provider.longitude}"
+										maxlength="19" converterMessage="#{msg.message_error_provider_longitude}" />
+									<ui:param name="idField" value="provlongitude" />
+									<ui:param name="required" value="false" />
+								</ui:decorate>
+							</p:column>
+						</p:row>
+						<p:row>
+							<p:column>
+								<ui:decorate template="/layout/edit.xhtml">
+									<ui:define name="label">#{msg.label_provider_latitude}</ui:define>
+									<p:inputText id="provlatitude" value="#{adminProviderView.adminProviderImpl.provider.latitude}" maxlength="19"
+										converterMessage="#{msg.message_error_provider_latitude}" />
+									<ui:param name="idField" value="provlatitude" />
+									<ui:param name="required" value="false" />
+								</ui:decorate>
+							</p:column>
+							<p:column>
+								<ui:decorate template="/layout/edit.xhtml">
+									<ui:define name="label">#{msg.label_provider_contractType}</ui:define>
+									<h:selectOneMenu id="contractType" styleClass="select-edit"
+										value="#{adminProviderView.adminProviderImpl.provider.contractType}">
+										<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+										<f:selectItems value="#{handlerEntityValues.MCContractTypes}" var="contractTypeVar"
+											itemValue="#{contractTypeVar}" itemLabel="#{msg[contractTypeVar.message]}" />
+										<f:converter converterId="entityConverter" />
+										<p:ajax partialSubmit="true" event="blur" />
+									</h:selectOneMenu>
+									<ui:param name="idField" value="contractType" />
+									<ui:param name="required" value="true" />
+								</ui:decorate>
+							</p:column>
+						</p:row>
+						<p:row>
+							<p:column>
+								<ui:decorate template="/layout/edit.xhtml">
+									<ui:define name="label">#{msg.label_provider_contactName}</ui:define>
+									<p:inputText id="contactName" value="#{adminProviderView.adminProviderImpl.provider.contactName}"
+										onkeyup="acceptAlphanumericCharacters(this, event)" />
+									<ui:param name="idField" value="contactName" />
+									<ui:param name="required" value="true" />
+								</ui:decorate>
+							</p:column>
+							<p:column>
+								<ui:decorate template="/layout/edit.xhtml">
+									<ui:define name="label">#{msg.label_provider_numberContact1}</ui:define>
+									<p:inputText id="phoneNumberContact1" value="#{adminProviderView.adminProviderImpl.provider.contactPhone1}"
+										onkeyup="acceptAlphanumericCharacters(this, event)" />
+									<ui:param name="idField" value="phoneNumberContact1" />
+									<ui:param name="required" value="true" />
+								</ui:decorate>
+							</p:column>
+						</p:row>
+						<p:row>
+							<p:column>
+								<ui:decorate template="/layout/edit.xhtml">
+									<ui:define name="label">#{msg.label_provider_numberContact2}</ui:define>
+									<p:inputText id="phoneNumberContact2" value="#{adminProviderView.adminProviderImpl.provider.contactPhone2}"
+										onkeyup="acceptAlphanumericCharacters(this, event)" />
+									<ui:param name="idField" value="phoneNumberContact2" />
+									<ui:param name="required" value="false" />
+								</ui:decorate>
+							</p:column>
+						</p:row>
+						<p:row style="vertical-align:top;">
+							<p:column rowspan="2">
+								<ui:decorate template="/layout/edit.xhtml">
+									<ui:define name="label">#{msg.label_common_email}</ui:define>
+									<p:inputText id="email1" value="#{adminProviderView.adminProviderImpl.email1}" />
+									<ui:param name="idField" value="email1" />
+									<ui:param name="required" value="true" />
+								</ui:decorate>
+
+								<h:panelGrid style="margin-bottom: 0px;" rendered="#{adminProviderView.adminProviderImpl.emailCount >= 2}"
+									columns="2">
+									<ui:decorate template="/layout/edit.xhtml">
+										<p:inputText id="email2" rendered="#{adminProviderView.adminProviderImpl.emailCount >= 2}"
+											value="#{adminProviderView.adminProviderImpl.email2}" />
+										<ui:param name="idField" value="email2" />
+										<ui:param name="required" value="false" />
+									</ui:decorate>
+
+									<p:commandLink id="linkRemoveEmail2" title="#{msg.label_common_removeEmail}"
+										rendered="#{adminProviderView.adminProviderImpl.emailCount >= 2}"
+										action="#{adminProviderView.adminProviderImpl.removeEmail}" update="formProviderActions">
+										<h:graphicImage value="img/cross.png" />
+									</p:commandLink>
+								</h:panelGrid>
+
+								<h:panelGrid style="margin-bottom: 0px;" rendered="#{adminProviderView.adminProviderImpl.emailCount >= 3}"
+									columns="2">
+									<ui:decorate template="/layout/edit.xhtml">
+										<p:inputText id="email3" rendered="#{adminProviderView.adminProviderImpl.emailCount >= 3}"
+											value="#{adminProviderView.adminProviderImpl.email3}">
+										</p:inputText>
+										<ui:param name="idField" value="email3" />
+										<ui:param name="required" value="false" />
+									</ui:decorate>
+
+									<p:commandLink id="linkRemoveEmail3" title="#{msg.label_common_removeEmail}"
+										rendered="#{adminProviderView.adminProviderImpl.emailCount >= 3}"
+										action="#{adminProviderView.adminProviderImpl.removeEmail}" update="formProviderActions">
+										<h:graphicImage value="img/cross.png" />
+									</p:commandLink>
+								</h:panelGrid>
+
+								<h:panelGrid style="margin-bottom: 0px;" rendered="#{adminProviderView.adminProviderImpl.emailCount >= 4}"
+									columns="2">
+									<ui:decorate template="/layout/edit.xhtml">
+										<p:inputText id="email4" value="#{adminProviderView.adminProviderImpl.email4}">
+										</p:inputText>
+										<ui:param name="idField" value="email4" />
+										<ui:param name="required" value="false" />
+									</ui:decorate>
+
+									<p:commandLink id="linkRemoveEmail4" title="#{msg.label_common_removeEmail}"
+										action="#{adminProviderView.adminProviderImpl.removeEmail}" update="formProviderActions">
+										<h:graphicImage value="img/cross.png" />
+									</p:commandLink>
+								</h:panelGrid>
+
+								<h:panelGrid style="margin-bottom: 0px;" rendered="#{adminProviderView.adminProviderImpl.emailCount >= 5}"
+									columns="2">
+									<ui:decorate template="/layout/edit.xhtml">
+										<p:inputText id="email5" value="#{adminProviderView.adminProviderImpl.email5}">
+										</p:inputText>
+										<ui:param name="idField" value="email5" />
+										<ui:param name="required" value="false" />
+									</ui:decorate>
+
+									<p:commandLink id="linkRemoveEmail5" title="#{msg.label_common_removeEmail}"
+										action="#{adminProviderView.adminProviderImpl.removeEmail}" update="formProviderActions">
+										<h:graphicImage value="img/cross.png" />
+									</p:commandLink>
+								</h:panelGrid>
+
+								<ui:decorate template="/layout/edit.xhtml">
+									<p:commandLink id="linkAddEmail" style="float: right;"
+										disabled="#{adminProviderView.adminProviderImpl.emailCount >= 5}"
+										action="#{adminProviderView.adminProviderImpl.addEmail}" value="#{msg.label_addNewEmail}"
+										update="formProviderActions">
+									</p:commandLink>
+									<ui:param name="idField" value="linkAddEmail" />
+									<ui:param name="required" value="false" />
+								</ui:decorate>
+							</p:column>
+
+							<p:column>
+								<h:panelGrid columns="2">
+									<p:selectBooleanCheckbox style="margin-right: 10px"
+										disabled="#{adminProviderView.adminProviderImpl.disableSupervisor}"
+										value="#{adminProviderView.adminProviderImpl.provider.supervisor}">
+										<p:ajax update="providers" />
+									</p:selectBooleanCheckbox>
+									<h:outputText value="#{msg.label_provider_supervisor}" />
+								</h:panelGrid>
+							</p:column>
+						</p:row>
+						<p:row>
+							<p:column>
+								<h:panelGrid id="supervisorName" columns="2" rendered="#{adminProviderView.adminProviderImpl.disableSupervisor}">
+									<ui:decorate template="/layout/edit.xhtml">
+										<ui:define name="label">#{msg['label_provider_supervisor']}</ui:define>
+										<p:inputText id="nameSupervisor" value="#{adminProviderView.adminProviderImpl.nameSupervisor}" disabled="true" />
+										<ui:param name="idField" value="nameSupervisor" />
+										<ui:param name="required" value="false" />
+									</ui:decorate>
+								</h:panelGrid>
+
+								<h:panelGrid id="providers" columns="1" rendered="#{not adminProviderView.adminProviderImpl.disableSupervisor}">
+									<p:outputLabel for="pickListProviders" value="#{msg['label_provider_providers']}" />
+									<p:pickList id="pickListProviders" disabled="#{not adminProviderView.adminProviderImpl.provider.supervisor}"
+										value="#{adminProviderView.adminProviderImpl.providerDualList}" var="provider" itemLabel="#{provider.name}"
+										itemValue="#{provider}" filter="true" filterMatchMode="contains">
+										<f:converter converterId="entityConverter" />
+									</p:pickList>
+								</h:panelGrid>
+							</p:column>
+						</p:row>
+					</p:panelGrid>
+
+				</rm:sectionForm>
+
+				<rm:sectionActions render="formProviderActions" idForm="formProviderActions" managedBean="adminProviderView"
+					showButtonCreate="false" showButtonEdit="false" showButtonClear="false" showButtonDelete="false"
+					showButtonSearch="false" idBlock="sectionProviderForm" />
+
+			</ui:define>
+		</rm:form>
+	</ui:define>
+</ui:composition>

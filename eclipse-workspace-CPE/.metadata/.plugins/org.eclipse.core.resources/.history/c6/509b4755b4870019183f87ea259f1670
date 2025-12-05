@@ -1,0 +1,13 @@
+package hn.com.tigo.josm.orchestrator.adapter.siebel.mock;
+
+import javax.ejb.Stateless;
+import javax.jws.WebService;
+
+import hn.com.tigo.josm.common.adapter.task.Task;
+import hn.com.tigo.josm.orchestrator.adapter.siebel.task.SiebelGetPersonalInformationTask;
+
+@WebService
+@Stateless(mappedName = "SiebelGetPersonalInformationMockTask")
+public class SiebelGetPersonalInformationMockTask extends SiebelGetPersonalInformationTask implements Task{
+
+}

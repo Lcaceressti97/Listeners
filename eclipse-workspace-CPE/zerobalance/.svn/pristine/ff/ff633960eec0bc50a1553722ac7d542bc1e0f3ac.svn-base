@@ -1,0 +1,65 @@
+package hn.com.tigo.josm.orchestrator.adapter.zerobalance.driver.test;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.fail;
+
+import org.junit.Test;
+
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
+
+import hn.com.tigo.josm.common.adapter.config.AdapterConfig;
+import hn.com.tigo.josm.common.adapter.config.ConnectionConfig;
+import hn.com.tigo.josm.common.adapter.config.DriverConfig;
+import hn.com.tigo.josm.common.adapter.config.MockTaskConfig;
+import hn.com.tigo.josm.common.exceptions.AdapterException;
+import hn.com.tigo.josm.orchestrator.adapter.zerobalance.driver.operations.CancelLoanOperation;
+
+public class CancelLoanOperationTest extends AbstractTest{
+	
+	@Test
+	public void test() throws JsonProcessingException {
+		
+		final ConnectionConfig connectionConfig = new ConnectionConfig();
+		connectionConfig.getParameters().put("url", "https://testapi.tigo.com.hn/ZBPGateway/zbpgw/api/v1/{{action}}/{{method}}{{parameters}}");
+		
+		final DriverConfig driverConfig = new DriverConfig();
+		driverConfig.setTimeout(30000);		
+		driverConfig.getConnections().put("endPoint", connectionConfig);
+		
+		final MockTaskConfig mockTaskConfig = new MockTaskConfig();
+		mockTaskConfig.setTaskDelay(100);
+		mockTaskConfig.setTaskName("ZeroBalancePlatformRegisterDefaultScoringMockTask");
+		
+		final AdapterConfig config = new AdapterConfig();
+		config.setConfigExpiration(10000);
+		config.setDriverPoolSize(50);
+		config.setMaxThroughput(800);
+		config.setDriverConfig(driverConfig);		
+		config.getMockTaskDelay().add(mockTaskConfig);
+		
+		final ObjectMapper mapper = new ObjectMapper();
+		final String json = mapper.writeValueAsString(config);
+		
+		System.out.println(json);
+	}
+	
+	@Test(expected = AdapterException.class)
+	public void testSuccess() throws AdapterException {
+		final CancelLoanOperation operation = new CancelLoanOperation("99569702", "123", "324");
+		driver.executeDriver(operation);			
+	}
+	
+	//@Test
+	public void testFail() {
+		final CancelLoanOperation operation = new CancelLoanOperation("99569703", "123","324");
+		try {
+			driver.executeDriver(operation);
+			fail("Test failed, must catch exception.");
+		} catch (AdapterException e) {
+			assertEquals(211, e.getErrorCode());
+		}
+	}
+
+
+}

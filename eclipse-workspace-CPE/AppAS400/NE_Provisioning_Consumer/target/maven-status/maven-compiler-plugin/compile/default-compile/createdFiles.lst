@@ -1,0 +1,5 @@
+hn\com\tigo\ne\bean\ProvisioningConsumer.class
+hn\com\tigo\ne\handler\AgentAs400FaultHandler.class
+hn\com\tigo\ne\bean\ProvisioningBean.class
+hn\com\tigo\ne\bean\MessageHandler.class
+hn\com\tigo\ne\bean\ProcessorRedis.class

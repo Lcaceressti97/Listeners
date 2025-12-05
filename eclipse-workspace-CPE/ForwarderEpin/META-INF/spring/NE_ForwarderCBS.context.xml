@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:osgi="http://www.springframework.org/schema/osgi"
+       xmlns:wlevs="http://www.bea.com/ns/wlevs/spring"
+       xmlns:jdbc="http://www.oracle.com/ns/ocep/jdbc"
+       xmlns:hadoop="http://www.oracle.com/ns/oep/hadoop"
+       xmlns:nosqldb="http://www.oracle.com/ns/oep/nosqldb"
+       xsi:schemaLocation="
+  http://www.springframework.org/schema/beans
+  http://www.springframework.org/schema/beans/spring-beans.xsd
+  http://www.springframework.org/schema/osgi
+  http://www.springframework.org/schema/osgi/spring-osgi.xsd
+  http://www.bea.com/ns/wlevs/spring
+  http://www.bea.com/ns/wlevs/spring/ocep-epn.xsd
+  http://www.oracle.com/ns/ocep/jdbc
+  http://www.oracle.com/ns/ocep/jdbc/ocep-jdbc.xsd
+  http://www.oracle.com/ns/oep/hadoop
+  http://www.oracle.com/ns/oep/hadoop/oep-hadoop.xsd
+  http://www.oracle.com/ns/oep/nosqldb
+  http://www.oracle.com/ns/oep/nosqldb/oep-nosqldb.xsd">
+  
+      <wlevs:event-type-repository>
+        <wlevs:event-type type-name="CBSEvent">
+            <wlevs:class>hn.com.tigo.ne.event.CBSEvent</wlevs:class>
+        </wlevs:event-type>
+    </wlevs:event-type-repository>
+    
+    <bean id="JSONCBSJmsMessageConverter"
+          class="hn.com.tigo.ne.common.converter.json.JSONCBSJmsMessageConverter"/>  
+
+    <wlevs:adapter id="cbs-jms-inbound" provider="jms-inbound">
+        <wlevs:instance-property name="converterBean" ref="JSONCBSJmsMessageConverter"/>
+        <wlevs:listener ref="cbsJmsChannel"/>
+    </wlevs:adapter>
+    <wlevs:adapter id="cbsR-jms-inbound" provider="jms-inbound">
+        <wlevs:instance-property name="converterBean" ref="JSONCBSJmsMessageConverter"/>
+        <wlevs:listener ref="cbsJmsChannel"/>
+    </wlevs:adapter>
+	
+	    <!-- channel -->
+    <wlevs:channel id="cbsJmsChannel" event-type="CBSEvent">
+        <wlevs:listener ref="cbsProcessor"/>
+    </wlevs:channel>
+    
+    <wlevs:processor id="cbsProcessor"/>
+	
+	
+	<!-- recharge-->
+    <!-- channel -->
+      <wlevs:channel id="cbsrechargeStream" event-type="CBSEvent">
+        <wlevs:listener ref="recharge-jms-outbound"/>
+        <wlevs:source ref="cbsProcessor"/>
+    </wlevs:channel>
+    
+    <!-- outbound adapter -->
+    <wlevs:adapter id="recharge-jms-outbound" provider="jms-outbound">
+        <wlevs:instance-property name="converterBean" ref="JSONCBSJmsMessageConverter"/>
+    </wlevs:adapter> 
+    
+    <!-- rechargetm-->
+    <!-- channel -->
+      <wlevs:channel id="tmStream" event-type="CBSEvent">
+        <wlevs:listener ref="tm-jms-outbound"/>
+        <wlevs:source ref="cbsProcessor"/>
+    </wlevs:channel>
+    
+    <!-- outbound adapter -->
+    <wlevs:adapter id="tm-jms-outbound" provider="jms-outbound">
+        <wlevs:instance-property name="converterBean" ref="JSONCBSJmsMessageConverter"/>
+    </wlevs:adapter> 
+	
+	<!-- recharge welcomePack-->
+    <!-- channel -->
+      <wlevs:channel id="cbsrechargeWelcomePackStream" event-type="CBSEvent">
+        <wlevs:listener ref="rechargeWP-jms-outbound"/>
+        <wlevs:source ref="cbsProcessor"/>
+    </wlevs:channel>
+    
+    <!-- outbound adapter -->
+    <wlevs:adapter id="rechargeWP-jms-outbound" provider="jms-outbound">
+        <wlevs:instance-property name="converterBean" ref="JSONCBSJmsMessageConverter"/>
+    </wlevs:adapter> 
+	
+	<!-- recharge Retention-->
+    <!-- channel -->
+      <wlevs:channel id="cbsrechargeRetentionStream" event-type="CBSEvent">
+        <wlevs:listener ref="rechargeRetention-jms-adapter"/>
+        <wlevs:source ref="cbsProcessor"/>
+    </wlevs:channel>
+    
+    <!-- outbound adapter -->
+    <wlevs:adapter id="rechargeRetention-jms-adapter" provider="jms-outbound">
+        <wlevs:instance-property name="converterBean" ref="JSONCBSJmsMessageConverter"/>
+    </wlevs:adapter> 
+	
+	<!-- recharge International-->
+    <!-- channel -->
+      <wlevs:channel id="cbsrechargeInternationalStream" event-type="CBSEvent">
+        <wlevs:listener ref="rechargeInternational-jms-adapter"/>
+        <wlevs:source ref="cbsProcessor"/>
+    </wlevs:channel>
+    
+    <!-- outbound adapter -->
+    <wlevs:adapter id="rechargeInternational-jms-adapter" provider="jms-outbound">
+        <wlevs:instance-property name="converterBean" ref="JSONCBSJmsMessageConverter"/>
+    </wlevs:adapter> 	
+	
+    <osgi:service interface="com.bea.wlevs.ede.api.FaultHandler">
+        <osgi:service-properties>
+        <entry key="application.identity" value="ne.forwarderEpin"/>
+        <entry key="stage.identity" value="cbsProcessor"/>
+        </osgi:service-properties>
+        <bean class="hn.com.tigo.ne.handler.ForwarderCBSFaultHandler"/>
+    </osgi:service>    
+
+</beans>

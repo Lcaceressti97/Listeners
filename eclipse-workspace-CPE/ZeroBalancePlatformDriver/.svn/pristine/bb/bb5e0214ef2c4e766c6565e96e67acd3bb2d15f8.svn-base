@@ -1,0 +1,15 @@
+package hn.com.tigo.josm.orchestrator.driver.constants;
+
+public class RecycleSubscriberRequest {
+
+	private String MSISDN;
+	
+	public void setMSISDN(String mSISDN){
+		this.MSISDN = mSISDN;
+		
+	}
+	public String getMSISDN() {
+		return MSISDN;
+	}
+
+}

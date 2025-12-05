@@ -1,0 +1,42 @@
+package hn.com.tigo.josm.orchestrator.adapter.siebel.task;
+
+import javax.ejb.EJB;
+import javax.ejb.Stateless;
+import javax.jws.WebService;
+
+import hn.com.tigo.cpe.siebel.driver.core.SiebelDriver;
+import hn.com.tigo.cpe.siebel.driver.operation.UpdateStatusNotification;
+import hn.com.tigo.josm.common.adapter.AbstractAdapter;
+import hn.com.tigo.josm.common.adapter.dto.TaskRequestType;
+import hn.com.tigo.josm.common.adapter.dto.TaskResponseType;
+import hn.com.tigo.josm.common.adapter.task.AbstractTask;
+import hn.com.tigo.josm.common.adapter.task.Task;
+import hn.com.tigo.josm.common.exceptions.AdapterException;
+import hn.com.tigo.josm.orchestrator.adapter.siebel.SiebelAdapter;
+
+@WebService
+@Stateless(mappedName = "GetSimcardInfoTask")
+public class GetSimcardInfoTask extends AbstractTask<UpdateStatusNotification, SiebelDriver> implements Task {
+
+	@EJB
+	private SiebelAdapter adapter;
+	
+	@Override
+	protected UpdateStatusNotification createRequest(TaskRequestType arg0) throws AdapterException {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	protected TaskResponseType executeDriverTask(SiebelDriver arg0) throws AdapterException {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	protected AbstractAdapter<SiebelDriver> getSingletonAdapter() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+}

@@ -1,0 +1,11 @@
+hn\com\tigo\josm\drivers\as400\entity\test\GetSubscribersByClientOperationTest.class
+hn\com\tigo\josm\drivers\as400\entity\test\AllTests.class
+hn\com\tigo\josm\drivers\as400\entity\test\IndexedQueueWriteOperationTest.class
+hn\com\tigo\josm\drivers\as400\entity\test\QueueWritterOperationTest.class
+hn\com\tigo\josm\drivers\as400\entity\test\ExecuteProgramOperationTest.class
+hn\com\tigo\josm\drivers\as400\entity\test\GetSubscribersBasicInfoOperationTest.class
+hn\com\tigo\josm\drivers\as400\entity\test\EjbContainerContext.class
+hn\com\tigo\josm\drivers\as400\entity\test\AbstractDriverTest.class
+hn\com\tigo\josm\drivers\as400\entity\test\GetDepositOperationTest.class
+hn\com\tigo\josm\drivers\as400\entity\test\QueueReaderOperationTest.class
+hn\com\tigo\josm\drivers\as400\entity\test\IndexedQueueReadOperationTest.class

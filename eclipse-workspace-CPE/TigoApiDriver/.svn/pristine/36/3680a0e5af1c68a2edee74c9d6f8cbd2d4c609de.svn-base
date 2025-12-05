@@ -1,0 +1,11 @@
+-------------------------------------------------------------------------------
+Test set: hn.com.tigo.josm.tigoapi.driver.test.AllTest
+-------------------------------------------------------------------------------
+Tests run: 19, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 6.745 sec <<< FAILURE! - in hn.com.tigo.josm.tigoapi.driver.test.AllTest
+rulesExecuterSuccess(hn.com.tigo.josm.tigoapi.driver.test.RuleExecuterTest)  Time elapsed: 1.14 sec  <<< FAILURE!
+java.lang.AssertionError: null
+	at org.junit.Assert.fail(Assert.java:86)
+	at org.junit.Assert.assertTrue(Assert.java:41)
+	at org.junit.Assert.assertTrue(Assert.java:52)
+	at hn.com.tigo.josm.tigoapi.driver.test.RuleExecuterTest.rulesExecuterSuccess(RuleExecuterTest.java:89)
+

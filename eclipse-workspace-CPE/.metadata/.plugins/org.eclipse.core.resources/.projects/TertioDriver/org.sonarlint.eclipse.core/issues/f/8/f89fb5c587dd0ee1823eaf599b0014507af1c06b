@@ -1,0 +1,7 @@
+
+Œsquid:S00117,"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ìÜá§øÿÿÿÿ8Àý¾²®-Hæ¾RMINORZ
+CODE_SMELL
+‡squid:S00117>"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¿³ÆÂ8Àý¾²®-Hç¾RMINORZ
+CODE_SMELL
+·squid:S1186"€Add a nested comment explaining why this method is empty, throw an UnsupportedOperationException or complete the implementation.(¯ýÝŽþÿÿÿÿHá¾RCRITICALZ
+CODE_SMELL

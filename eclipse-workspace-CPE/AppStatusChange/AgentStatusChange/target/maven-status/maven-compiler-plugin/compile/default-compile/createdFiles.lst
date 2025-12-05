@@ -1,0 +1,5 @@
+hn\com\tigo\ne\utils\AgentStatusChangeConstants.class
+hn\com\tigo\ne\bean\AgentStatusChangeBean.class
+hn\com\tigo\ne\bean\StatusChangeBean.class
+hn\com\tigo\ne\utils\AgentStatusChangeTools.class
+hn\com\tigo\ne\handler\AgentStatusChangeFaultHandler.class

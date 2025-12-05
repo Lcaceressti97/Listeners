@@ -1,0 +1,7 @@
+
+csquid:S1191"5Use classes from the Java API instead of Sun classes.(ïÑ“ÇHõÀRMAJORZ
+CODE_SMELL
+Ñsquid:S1149("VReplace the synchronized class "Hashtable" by an unsynchronized one such as "HashMap".(åŸ±€HúÀRMAJORZ
+CODE_SMELL
+ásquid:S2293("YReplace the type specification in this constructor call with the diamond operator ("<>").(åŸ±€HùÀRMINORZ
+CODE_SMELL

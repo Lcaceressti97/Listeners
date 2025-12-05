@@ -1,0 +1,67 @@
+package hn.com.tigo.josm.orchestrator.adapter.zerobalance.driver.operations;
+
+import java.util.Arrays;
+import java.util.List;
+
+import hn.com.tigo.josm.common.adapter.dto.TaskResponseType;
+import hn.com.tigo.josm.common.exceptions.AdapterException;
+import hn.com.tigo.josm.common.exceptions.enumerators.AdapterErrorCode;
+import hn.com.tigo.josm.orchestrator.adapter.zerobalance.driver.constants.Attribute;
+import hn.com.tigo.josm.orchestrator.adapter.zerobalance.driver.constants.Message;
+import hn.com.tigo.josm.orchestrator.adapter.zerobalance.driver.core.AbstractDriver;
+import hn.com.tigo.josm.orchestrator.adapter.zerobalance.driver.response.ResponseFactory;
+
+/**
+ * ChangeStatusOperation This class implements the operation to be executed in the ChangeStatusTask.
+ * 
+ * @author María de Lourdes Chaparro Candiani
+ * @version 1.0.0
+ * @since 05/06/2018
+ */
+public class ChangeStatusOperation extends AbstractDriver{
+	
+	/** The subscriber id. */
+	private final String subscriberId;
+	
+	/** The MSISDN old. */
+	private final String oldStatus;
+	
+	/** The MSISDN new. */
+	private final String newStatus;
+
+	/**
+	 * Instantiates a new Change Status Operation.
+	 *
+	 * @param subscriberId the subscriber Id.
+	 * @param oldStatus the old status.
+	 * @param newStatus the new status.
+	 */
+	public ChangeStatusOperation(String subscriberId, String oldStatus, String newStatus) {
+		super();
+		this.subscriberId = subscriberId;
+		this.oldStatus = oldStatus;
+		this.newStatus = newStatus;
+	}
+	
+	/* (non-Javadoc)
+	 * @see hn.com.tigo.josm.orchestrator.adapter.zerobalance.driver.core.AbstractDriver#execute()
+	 */
+	@Override
+	public TaskResponseType execute() throws AdapterException {
+
+		final List<String> parameters = Arrays.asList(subscriberId, oldStatus, newStatus);
+		final String endpoint = buildEnpoint(Attribute.CHANGE_STATUS.getType(), Attribute.CHANGE_STATUS.getAction(),
+				Attribute.CHANGE_STATUS.getMethod(), parameters);
+		if (endpoint == null) {
+			throw new AdapterException(AdapterErrorCode.PLATFORM_ERROR, Message.ENDPOINT_NULL.getMessage());
+		}
+		final String response = super.post(endpoint);
+		if (response == null) {
+			final String message = String.format(Message.SERVICE_ERROR.getMessage(), Attribute.CHANGE_STATUS.getType());
+			throw new AdapterException(AdapterErrorCode.PLATFORM_ERROR, message);
+		}
+
+		return ResponseFactory.getTaskResponseType(Attribute.CHANGE_STATUS, response);
+	}
+	
+}

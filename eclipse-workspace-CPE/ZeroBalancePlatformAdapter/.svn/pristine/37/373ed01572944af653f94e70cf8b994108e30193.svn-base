@@ -1,0 +1,49 @@
+package hn.com.tigo.josm.orchestrator.adapter.zbp;
+
+import hn.com.tigo.josm.common.adapter.AbstractAdapter;
+import hn.com.tigo.josm.common.adapter.dto.TaskRequestType;
+import hn.com.tigo.josm.common.adapter.dto.TaskResponseType;
+import hn.com.tigo.josm.common.adapter.task.AbstractTask;
+import hn.com.tigo.josm.common.adapter.task.Task;
+import hn.com.tigo.josm.common.exceptions.AdapterException;
+import hn.com.tigo.josm.orchestrator.driver.constants.RegisterLoanRequest;
+
+import javax.ejb.EJB;
+import javax.ejb.Stateless;
+import javax.jws.WebService;
+
+/**
+ * ZeroBalancePlatformRegisterLoanMockTask.
+ *
+ * @author Leonardo Vijil <mailto:lvijil@hngsystems.com />
+ * @since 14/03/2016
+ */
+@WebService
+@Stateless(mappedName="ZeroBalancePlatformRegisterLoanMockTask")
+public class ZeroBalancePlatformRegisterLoanMockTask extends AbstractTask<RegisterLoanRequest, ZeroBalancePlatformDriver> implements Task{
+	
+	/** The zbp adapter. */
+	@EJB
+	private ZeroBalancePlatformAdapter zbPlatformAdapter;
+	
+	ZeroBalancePlatformRegisterLoanTask request;
+	/**
+	 * Instantiates a new ZeroBalancePlatformRegisterLoanMockTask.
+	 */
+	public ZeroBalancePlatformRegisterLoanMockTask(){
+		super();
+		request = new ZeroBalancePlatformRegisterLoanTask();
+	}
+	@Override
+	protected AbstractAdapter<ZeroBalancePlatformDriver> getSingletonAdapter() {
+		return zbPlatformAdapter;
+	}
+	@Override
+	protected TaskResponseType executeDriverTask(ZeroBalancePlatformDriver driver)throws AdapterException {
+		return ResponseMock.responseMock();
+	}
+	@Override
+	protected RegisterLoanRequest createRequest(TaskRequestType taskType)throws AdapterException {
+		return request.createRequest(taskType);
+	}
+}

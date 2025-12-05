@@ -1,0 +1,58 @@
+package hn.com.tigo.josm.orchestrator.adapter.notify.test;
+
+import java.io.IOException;
+
+import org.junit.Test;
+
+import com.tigo.commons.basicrequest.v1.schema.BasicRequestType;
+import com.tigo.resource.sendemail.v1.schema.NotificationRequestType;
+import com.tigo.resource.sendemail.v1.schema.SendEmailType;
+import com.tigo.resource.sendemail.v1.schema.SendType;
+import com.tigo.resource.sendemail.v1.schema.ToType;
+
+import hn.com.tigo.josm.common.cache.ObjectFactoryCache;
+
+public class EmailNotifyOperationTest {
+
+	private static ObjectFactoryCache objectFactoryCache = ObjectFactoryCache.getInstance();
+
+	@Test
+	public void test() {
+
+		String json = "";
+		try {
+			json = objectFactoryCache.getObjectMapper().writeValueAsString(this.getRequestSendEmailType());
+			System.out.println(json);
+			objectFactoryCache.getObjectMapper().readValue(json, SendEmailType.class);
+		} catch (IOException e) {
+			e.printStackTrace();
+		}
+
+	}
+
+	private SendEmailType getRequestSendEmailType() {
+
+		final BasicRequestType basicRequestType = new BasicRequestType();
+		basicRequestType.setExternalApplicationID("1234");
+		basicRequestType.setExternalTransactionID("2134");
+		basicRequestType.setUtiReference("");
+
+		final ToType toType = new ToType();
+		toType.setTo("aquintero@hngsystems.com");
+
+		final SendType sendType = new SendType();
+		sendType.getSend().add(toType);
+
+		final NotificationRequestType notificationRequestType = new NotificationRequestType();
+		notificationRequestType.setBody("This is an email of test no attachment");
+		notificationRequestType.setFrom("MDW");
+		notificationRequestType.setSendTo(sendType);
+		notificationRequestType.setSubject("Email test");
+
+		final SendEmailType sendEmailType = new SendEmailType();
+		sendEmailType.setBasicRequest(basicRequestType);
+		sendEmailType.setNotificationRequest(notificationRequestType);
+		return sendEmailType;
+	}
+
+}

@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../.resources/report.css" type="text/css"/><link rel="shortcut icon" href="../.resources/report.gif" type="image/gif"/><title>CalendarPolicyImpl.java</title><link rel="stylesheet" href="../.resources/prettify.css" type="text/css"/><script type="text/javascript" src="../.resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../.sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">CalendarPolicy</a> &gt; <a href="index.source.html" class="el_package">hn.com.tigo.josm.policy.calendar</a> &gt; <span class="el_source">CalendarPolicyImpl.java</span></div><h1>CalendarPolicyImpl.java</h1><pre class="source lang-java linenums">/**
+ * CalendarPolicyImpl.java
+ * CalendarPolicy
+ * Copyright (C) Tigo Honduras
+ */
+package hn.com.tigo.josm.policy.calendar;
+
+import java.text.SimpleDateFormat;
+import java.util.Calendar;
+import java.util.Date;
+
+import javax.annotation.PostConstruct;
+import javax.ejb.Stateless;
+
+import org.apache.log4j.Logger;
+
+import hn.com.tigo.josm.common.exceptions.GatewayPolicyException;
+import hn.com.tigo.josm.common.interceptor.PluginInterceptorBinding;
+import hn.com.tigo.josm.common.interfaces.GatewayPolicyRemote;
+import hn.com.tigo.josm.common.interfaces.PluginConfigurationRemote;
+import hn.com.tigo.josm.common.interfaces.producer.InterfaceFactory;
+import hn.com.tigo.josm.common.locator.ServiceLocator;
+import hn.com.tigo.josm.common.locator.ServiceLocatorException;
+import hn.com.tigo.josm.common.order.PluginRequest;
+import hn.com.tigo.josm.common.order.PluginResponse;
+import hn.com.tigo.josm.plugin.configuration.dto.CalendarPolicy;
+
+/**
+ * Session Bean implementation class CalendarPolicyImpl.
+ *
+ * @author Gary Gonzalez Zepeda &lt;mailto:ggzepeda@stefanini.com /&gt;
+ * @version 1.0.0
+ * @see
+ * @since 13/08/2018 08:34:03 AM 2018
+ */
+@Stateless(mappedName = &quot;CalendarPolicyImpl&quot;)
+<span class="fc" id="L37">public class CalendarPolicyImpl implements GatewayPolicyRemote {</span>
+
+	/** Attribute that determine log. */
+<span class="fc" id="L40">	private static transient final Logger LOGGER = Logger.getLogger(CalendarPolicyImpl.class);</span>
+
+	/** Attribute that determine POLICY_FILE. */
+	private static final String POLICY_FILE = &quot;calendar.calendar_policy&quot;;
+
+	/** Attribute that determine pluginConfiguration. */
+	private PluginConfigurationRemote pluginConfiguration;
+
+	/**
+	 * Inits the configuration of the plugin.
+	 */
+	@PostConstruct
+	public void init() {
+<span class="fc" id="L53">		final ServiceLocator locator = ServiceLocator.getInstance();</span>
+		try {
+<span class="fc" id="L55">			this.pluginConfiguration = locator.getService(InterfaceFactory.PLUGIN_CONFIGURATION_REMOTE);</span>
+<span class="nc" id="L56">		} catch (ServiceLocatorException e) {</span>
+<span class="nc" id="L57">			LOGGER.error(e.getMessage(), e);</span>
+<span class="nc" id="L58">			throw new IllegalArgumentException(e);</span>
+<span class="fc" id="L59">		}</span>
+<span class="fc" id="L60">	}</span>
+
+	/* (non-Javadoc)
+	 * @see hn.com.tigo.josm.common.interfaces.GatewayPolicyRemote#validate(hn.com.tigo.josm.common.order.PluginRequest)
+	 */
+	@PluginInterceptorBinding
+	@Override
+	public PluginResponse validate(final PluginRequest pluginRequest) throws GatewayPolicyException {
+
+<span class="fc" id="L69">		final Date currentDateTime = Calendar.getInstance().getTime();</span>
+<span class="fc" id="L70">		final int currentHour = Integer.parseInt(new SimpleDateFormat(&quot;HHmm&quot;).format(currentDateTime));</span>
+
+<span class="fc" id="L72">		final CalendarPolicyUtil calPolicyUtil = new CalendarPolicyUtil();</span>
+
+<span class="fc" id="L74">		LOGGER.info(&quot;Execute Calendar Policy &quot; + pluginRequest.getPolicy() + &quot;;&quot; + pluginRequest.getInstance());</span>
+
+<span class="fc" id="L76">		final String instance = pluginRequest.getInstance();</span>
+<span class="fc" id="L77">		final CalendarPolicy policy = (CalendarPolicy) pluginConfiguration.getConfiguration(POLICY_FILE, instance);</span>
+
+<span class="fc" id="L79">		return calPolicyUtil.compareDates(currentDateTime, currentHour, policy, instance);</span>
+	}
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.eclemma.org/jacoco">JaCoCo</a> 0.7.1.201405082137</span></div></body></html>

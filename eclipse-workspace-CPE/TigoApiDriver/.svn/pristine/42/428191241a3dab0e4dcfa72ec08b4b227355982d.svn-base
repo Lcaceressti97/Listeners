@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../.resources/report.css" type="text/css"/><link rel="shortcut icon" href="../.resources/report.gif" type="image/gif"/><title>GeneralConsumerInfoType.java</title><link rel="stylesheet" href="../.resources/prettify.css" type="text/css"/><script type="text/javascript" src="../.resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../.sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">TigoApiDriver</a> &gt; <a href="index.source.html" class="el_package">hn.com.tigo.josm.tigoapi.xmlns.requestheader.v3</a> &gt; <span class="el_source">GeneralConsumerInfoType.java</span></div><h1>GeneralConsumerInfoType.java</h1><pre class="source lang-java linenums">package hn.com.tigo.josm.tigoapi.xmlns.requestheader.v3;
+
+
+import java.io.Serializable;
+
+import javax.xml.bind.JAXBElement;
+import javax.xml.bind.annotation.XmlAccessType;
+import javax.xml.bind.annotation.XmlAccessorType;
+import javax.xml.bind.annotation.XmlElement;
+import javax.xml.bind.annotation.XmlElementRef;
+import javax.xml.bind.annotation.XmlRootElement;
+import javax.xml.bind.annotation.XmlType;
+
+
+/**
+ * &lt;p&gt;Java class for GeneralConsumerInfoType complex type at its request it contains consumerId, transactionID, country and correlationId.
+ * 
+ * &lt;p&gt;The following schema fragment specifies the expected content contained within this class.
+ * 
+ * &lt;pre&gt;
+ * &amp;lt;complexType name=&quot;GeneralConsumerInfoType&quot;&gt;
+ *   &amp;lt;complexContent&gt;
+ *     &amp;lt;restriction base=&quot;{http://www.w3.org/2001/XMLSchema}anyType&quot;&gt;
+ *       &amp;lt;sequence&gt;
+ *         &amp;lt;element name=&quot;consumerID&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot; minOccurs=&quot;0&quot;/&gt;
+ *         &amp;lt;element name=&quot;transactionID&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot; minOccurs=&quot;0&quot;/&gt;
+ *         &amp;lt;element name=&quot;country&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot; minOccurs=&quot;0&quot;/&gt;
+ *         &amp;lt;element name=&quot;correlationID&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot;/&gt;
+ *       &amp;lt;/sequence&gt;
+ *     &amp;lt;/restriction&gt;
+ *   &amp;lt;/complexContent&gt;
+ * &amp;lt;/complexType&gt;
+ * &lt;/pre&gt;
+ *
+ * @author Hsabillon &lt;mailto:hsabillon@stefaninicolombia.com/&gt;
+ * @version 1.0.0
+ * @since 27-abr-2016
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = &quot;GeneralConsumerInfoType2&quot;, propOrder = {
+    &quot;consumerID&quot;,
+    &quot;transactionID&quot;,
+    &quot;country&quot;,
+    &quot;correlationID&quot;
+})
+//@XmlRootElement(name = &quot;GeneralConsumerInfoType2&quot;)
+<span class="fc" id="L47">public class GeneralConsumerInfoType implements Serializable {</span>
+
+    /** The consumer id. */
+    @XmlElementRef(name = &quot;consumerID&quot;, namespace = &quot;http://xmlns.tigo.com/RequestHeader/V3&quot;, type = JAXBElement.class)
+    protected JAXBElement&lt;String&gt; consumerID;
+    
+    /** The transaction id. */
+    @XmlElementRef(name = &quot;transactionID&quot;, namespace = &quot;http://xmlns.tigo.com/RequestHeader/V3&quot;, type = JAXBElement.class)
+    protected JAXBElement&lt;String&gt; transactionID;
+    
+    /** The country. */
+    @XmlElementRef(name = &quot;country&quot;, namespace = &quot;http://xmlns.tigo.com/RequestHeader/V3&quot;, type = JAXBElement.class)
+    protected JAXBElement&lt;String&gt; country;
+    
+    /** The correlation id. */
+    @XmlElement(required = true)
+    protected String correlationID;
+    
+
+    /**
+     * Gets the value of the consumerID property.
+     * 
+     * @return
+     *     possible object is
+     *     {@link JAXBElement }{@code &lt;}{@link String }{@code &gt;}
+     *     
+     */
+    public JAXBElement&lt;String&gt; getConsumerID() {
+<span class="nc bnc" id="L75" title="All 2 branches missed.">        if (consumerID == null){</span>
+<span class="nc" id="L76">            ObjectFactory factory = new ObjectFactory();</span>
+<span class="nc" id="L77">            consumerID = factory.createGeneralConsumerInfoTypeConsumerID(&quot;&quot;);</span>
+        }
+<span class="nc" id="L79">        return consumerID;</span>
+    }
+
+    /**
+     * Sets the value of the consumerID property.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link JAXBElement }{@code &lt;}{@link String }{@code &gt;}
+     *     
+     */
+    public void setConsumerID(JAXBElement&lt;String&gt; value) {
+<span class="fc" id="L91">        this.consumerID = value;</span>
+<span class="fc" id="L92">    }</span>
+
+    /**
+     * Gets the value of the transactionID property.
+     * 
+     * @return
+     *     possible object is
+     *     {@link JAXBElement }{@code &lt;}{@link String }{@code &gt;}
+     *     
+     */
+    public JAXBElement&lt;String&gt; getTransactionID() {
+<span class="nc bnc" id="L103" title="All 2 branches missed.">        if (transactionID == null) {</span>
+<span class="nc" id="L104">            ObjectFactory factory = new ObjectFactory();</span>
+<span class="nc" id="L105">            transactionID = factory.createGeneralConsumerInfoTypeTransactionID(&quot;&quot;);</span>
+        }
+<span class="nc" id="L107">        return transactionID;</span>
+    }
+
+    /**
+     * Sets the value of the transactionID property.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link JAXBElement }{@code &lt;}{@link String }{@code &gt;}
+     *     
+     */
+    public void setTransactionID(JAXBElement&lt;String&gt; value) {
+<span class="fc" id="L119">        this.transactionID = value;</span>
+<span class="fc" id="L120">    }</span>
+
+    /**
+     * Gets the value of the country property.
+     * 
+     * @return
+     *     possible object is
+     *     {@link JAXBElement }{@code &lt;}{@link String }{@code &gt;}
+     *     
+     */
+    public JAXBElement&lt;String&gt; getCountry() {
+<span class="nc bnc" id="L131" title="All 2 branches missed.">        if (country == null) {</span>
+<span class="nc" id="L132">            ObjectFactory factory = new ObjectFactory();</span>
+<span class="nc" id="L133">            country = factory.createGeneralConsumerInfoTypeCountry(&quot;&quot;);</span>
+        }
+<span class="nc" id="L135">        return country;</span>
+    }
+
+    /**
+     * Sets the value of the country property.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link JAXBElement }{@code &lt;}{@link String }{@code &gt;}
+     *     
+     */
+    public void setCountry(JAXBElement&lt;String&gt; value) {
+<span class="fc" id="L147">        this.country = value;</span>
+<span class="fc" id="L148">    }</span>
+
+    /**
+     * Gets the value of the correlationID property.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getCorrelationID() {
+<span class="nc bnc" id="L159" title="All 2 branches missed.">        if (correlationID == null)</span>
+<span class="nc" id="L160">            correlationID = &quot;&quot;;</span>
+<span class="nc" id="L161">        return correlationID;</span>
+    }
+
+    /**
+     * Sets the value of the correlationID property.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setCorrelationID(String value) {
+<span class="fc" id="L173">        this.correlationID = value;</span>
+<span class="fc" id="L174">    }</span>
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.eclemma.org/jacoco">JaCoCo</a> 0.7.1.201405082137</span></div></body></html>

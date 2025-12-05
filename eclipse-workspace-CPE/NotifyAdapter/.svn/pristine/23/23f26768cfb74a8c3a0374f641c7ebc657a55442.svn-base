@@ -1,0 +1,28 @@
+{
+	"configExpiration": 604800000,
+	"maxThroughput": 600,
+	"driverPoolSize": 50,
+	"driverConfig": {
+		"timeout": 50000,
+		"connections": {
+			"epinEvent": {
+				"parameters": {
+					"endpoint": "http://192.168.159.196:9002/epinEvent"
+				}
+			},
+			"email": {
+				"parameters": {
+					"endpoint": "http://192.168.161.61:8003/resources/utility/sendMail/v1",
+					"user": "boalertUser",
+					"pass": "boalert#z018$"
+				}
+			}
+		}
+	},
+	"mockTaskDelay": [
+		{
+			"taskName": "NotifyTriggerMockTask",
+			"taskDelay": 200
+		}
+	]
+}

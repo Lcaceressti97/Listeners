@@ -1,0 +1,1272 @@
+body {
+	line-height: 1;
+}
+
+ol, ul {
+	list-style: none;
+}
+
+blockquote, q {
+	quotes: none;
+}
+
+blockquote:before, blockquote:after, q:before, q:after {
+	content: '';
+	content: none;
+}
+
+/* remember to define focus styles! */
+:focus {
+	outline: 0;
+}
+
+/* remember to highlight inserts somehow! */
+ins {
+	text-decoration: none;
+}
+
+del {
+	text-decoration: line-through;
+}
+
+/* tables still need 'cellspacing="0"' in the markup */
+table {
+	border-collapse: collapse;
+	border-spacing: 0;
+}
+/*
+	960 Grid System ~ Text CSS.
+	Learn more ~ http://960.gs/
+
+	Licensed under GPL and MIT.
+*/
+
+/* =Basic HTML
+--------------------------------------------------------------------------------*/
+body {
+	font: 13px/1.5 Tahoma, Helvetica, Arial, 'Liberation Sans', FreeSans,
+		sans-serif;
+	color: #045C72;
+}
+
+hr {
+	border-color: #ccc;
+	border-style: solid;
+	border-width: 1px 0 0;
+	clear: both;
+	height: 0;
+}
+
+/* =Headings
+--------------------------------------------------------------------------------*/
+ol {
+	list-style: decimal;
+}
+
+ul {
+	list-style: square;
+}
+
+li {
+	margin-left: 30px;
+}
+
+p, dl, hr, h1, h2, h3, h4, h5, h6, ol, ul, pre, table, address, fieldset
+	{
+	margin-bottom: 10px;
+	color: #045C72;
+}
+
+/*
+	960 Grid System ~ Core CSS.
+	Learn more ~ http://960.gs/
+
+	Licensed under GPL and MIT.
+*/
+
+/* =Containers
+--------------------------------------------------------------------------------*/
+.container_12, .container_16 {
+	width: 100%;
+	height: 800px;
+}
+
+/* =Grid >> Global
+--------------------------------------------------------------------------------*/
+.grid_1, .grid_2, .grid_3, .grid_4, .grid_5, .grid_6, .grid_7, .grid_8,
+	.grid_9, .grid_10, .grid_11, .grid_12, .grid_13, .grid_14, .grid_15,
+	.grid_16 {
+	display: inline;
+	float: left;
+	margin-left: 1%;
+	margin-right: 1%;
+}
+
+.container_12 .grid_3, .container_16 .grid_4 {
+	width: 23%;
+}
+
+.container_12 .grid_6, .container_16 .grid_8 {
+	width: 48%;
+}
+
+.container_12 .grid_9, .container_16 .grid_12 {
+	width: 73%;
+}
+
+.container_12 .grid_12, .container_16 .grid_16 {
+	width: 98%;
+}
+
+/* =Grid >> Children (Alpha ~ First, Omega ~ Last)
+--------------------------------------------------------------------------------*/
+.alpha {
+	margin-left: 0;
+}
+
+.omega {
+	margin-right: 0;
+}
+
+/* =Grid >> 12 Columns
+--------------------------------------------------------------------------------*/
+.container_12 .grid_1 {
+	width: 6.333%;
+}
+
+.container_12 .grid_2 {
+	width: 14.666%;
+}
+
+.container_12 .grid_4 {
+	width: 31.333%;
+}
+
+.container_12 .grid_5 {
+	width: 39.666%;
+}
+
+.container_12 .grid_7 {
+	width: 56.333%;
+}
+
+.container_12 .grid_8 {
+	width: 64.666%;
+}
+
+.container_12 .grid_10 {
+	width: 81.333%;
+}
+
+.container_12 .grid_11 {
+	width: 89.666%;
+}
+
+/* =Grid >> 16 Columns
+--------------------------------------------------------------------------------*/
+.container_16 .grid_1 {
+	width: 4.25%;
+}
+
+.container_16 .grid_2 {
+	width: 10.5%;
+}
+
+.container_16 .grid_3 {
+	width: 16.75%;
+}
+
+.container_16 .grid_5 {
+	width: 29.25%;
+}
+
+.container_16 .grid_6 {
+	width: 35.5%;
+}
+
+.container_16 .grid_7 {
+	width: 41.75%;
+}
+
+.container_16 .grid_9 {
+	width: 54.25%;
+}
+
+.container_16 .grid_10 {
+	width: 60.5%;
+}
+
+.container_16 .grid_11 {
+	width: 66.75%;
+}
+
+.container_16 .grid_13 {
+	width: 79.25%;
+}
+
+.container_16 .grid_14 {
+	width: 85.5%;
+}
+
+.container_16 .grid_15 {
+	width: 91.75%;
+}
+
+/* =Prefix Extra Space >> Global
+--------------------------------------------------------------------------------*/
+.container_12 .prefix_3, .container_16 .prefix_4 {
+	padding-left: 25%;
+}
+
+.container_12 .prefix_6, .container_16 .prefix_8 {
+	padding-left: 50%;
+}
+
+.container_12 .prefix_9, .container_16 .prefix_12 {
+	padding-left: 75%;
+}
+
+/* =Prefix Extra Space >> 12 Columns
+--------------------------------------------------------------------------------*/
+.container_12 .prefix_1 {
+	padding-left: 8.333%;
+}
+
+.container_12 .prefix_2 {
+	padding-left: 16.666%;
+}
+
+.container_12 .prefix_4 {
+	padding-left: 33.333%;
+}
+
+.container_12 .prefix_5 {
+	padding-left: 41.666%;
+}
+
+.container_12 .prefix_7 {
+	padding-left: 58.333%;
+}
+
+.container_12 .prefix_8 {
+	padding-left: 66.666%;
+}
+
+.container_12 .prefix_10 {
+	padding-left: 83.333%;
+}
+
+.container_12 .prefix_11 {
+	padding-left: 91.666%;
+}
+
+/* =Prefix Extra Space >> 16 Columns
+--------------------------------------------------------------------------------*/
+.container_16 .prefix_1 {
+	padding-left: 6.25%;
+}
+
+.container_16 .prefix_2 {
+	padding-left: 12.5%;
+}
+
+.container_16 .prefix_3 {
+	padding-left: 18.75%;
+}
+
+.container_16 .prefix_5 {
+	padding-left: 31.25%;
+}
+
+.container_16 .prefix_6 {
+	padding-left: 37.5%;
+}
+
+.container_16 .prefix_7 {
+	padding-left: 43.75%;
+}
+
+.container_16 .prefix_9 {
+	padding-left: 56.25%;
+}
+
+.container_16 .prefix_10 {
+	padding-left: 62.5%;
+}
+
+.container_16 .prefix_11 {
+	padding-left: 68.75%;
+}
+
+.container_16 .prefix_13 {
+	padding-left: 81.25%;
+}
+
+.container_16 .prefix_14 {
+	padding-left: 87.5%;
+}
+
+.container_16 .prefix_15 {
+	padding-left: 93.75%;
+}
+
+/* =Suffix Extra Space >> Global
+--------------------------------------------------------------------------------*/
+.container_12 .suffix_3, .container_16 .suffix_4 {
+	padding-right: 25%;
+}
+
+.container_12 .suffix_6, .container_16 .suffix_8 {
+	padding-right: 50%;
+}
+
+.container_12 .suffix_9, .container_16 .suffix_12 {
+	padding-right: 75%;
+}
+
+/* =Suffix Extra Space >> 12 Columns
+--------------------------------------------------------------------------------*/
+.container_12 .suffix_1 {
+	padding-right: 8.333%;
+}
+
+.container_12 .suffix_2 {
+	padding-right: 16.666%;
+}
+
+.container_12 .suffix_4 {
+	padding-right: 33.333%;
+}
+
+.container_12 .suffix_5 {
+	padding-right: 41.666%;
+}
+
+.container_12 .suffix_7 {
+	padding-right: 58.333%;
+}
+
+.container_12 .suffix_8 {
+	padding-right: 66.666%;
+}
+
+.container_12 .suffix_10 {
+	padding-right: 83.333%;
+}
+
+.container_12 .suffix_11 {
+	padding-right: 91.666%;
+}
+
+/* =Suffix Extra Space >> 16 Columns
+--------------------------------------------------------------------------------*/
+.container_16 .suffix_1 {
+	padding-right: 6.25%;
+}
+
+.container_16 .suffix_2 {
+	padding-right: 16.5%;
+}
+
+.container_16 .suffix_3 {
+	padding-right: 18.75%;
+}
+
+.container_16 .suffix_5 {
+	padding-right: 31.25%;
+}
+
+.container_16 .suffix_6 {
+	padding-right: 37.5%;
+}
+
+.container_16 .suffix_7 {
+	padding-right: 43.75%;
+}
+
+.container_16 .suffix_9 {
+	padding-right: 56.25%;
+}
+
+.container_16 .suffix_10 {
+	padding-right: 62.5%;
+}
+
+.container_16 .suffix_11 {
+	padding-right: 68.75%;
+}
+
+.container_16 .suffix_13 {
+	padding-right: 81.25%;
+}
+
+.container_16 .suffix_14 {
+	padding-right: 87.5%;
+}
+
+.container_16 .suffix_15 {
+	padding-right: 93.75%;
+}
+
+/* =Clear Floated Elements
+--------------------------------------------------------------------------------*/
+
+/* http://sonspring.com/journal/clearing-floats */
+html body * span.clear, html body * div.clear, html body * li.clear,
+	html body * dd.clear {
+	background: none;
+	border: 0;
+	clear: both;
+	display: block;
+	float: none;
+	font-size: 0;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	overflow: hidden;
+	visibility: hidden;
+	width: 0;
+	height: 0;
+}
+
+/* http://www.positioniseverything.net/easyclearing.html */
+.clearfix:after {
+	clear: both;
+	content: '.';
+	display: block;
+	visibility: hidden;
+	height: 0;
+}
+
+.clearfix {
+	display: inline-block;
+}
+
+* html .clearfix {
+	height: 1%;
+}
+
+.clearfix {
+	display: block;
+}
+
+/*
+-----------------------------------------------
+Grey Box Method - Layout CSS
+----------------------------------------------- */
+body {
+	background: #F8F8F8;
+	color: #333;
+	font-size: 11px;
+	padding: 0 0 0px;
+}
+
+/* commons
+----------------------------------------------- */
+.floatleft {
+	float: left;
+}
+
+.floatright {
+	float: right;
+}
+
+.fontwhite {
+	color: #fff;
+}
+
+.small {
+	font-size: 9px;
+}
+
+.inline-ul li {
+	display: inline;
+	color: #fff;
+}
+
+.marginleft10 {
+	margin-left: 10px;
+}
+
+.grey {
+	color: #C2C2C2;
+}
+
+/* 960 grid system container background
+----------------------------------------------- */
+.container_12, .container_16 {
+	background: #F8F8F8;
+}
+
+/* branding
+----------------------------------------------- */
+#branding {
+	font-weight: normal;
+	text-align: left;
+	padding: 2em 1em 1.6em 3em;
+	margin-bottom: 0;
+}
+
+.header-repeat {
+	background: url(../img/header-repeat.jpg) repeat-x;
+}
+
+#branding a {
+	color: #A1EAFF;
+	font-weight: normal;
+}
+
+#branding a:hover {
+	color: #fff;
+}
+
+#branding a:before {
+	content: " | ";
+	color: #fff;
+}
+
+#branding ul, #branding ul li {
+	margin: 0px;
+	padding: 0px;
+}
+
+#branding li {
+	padding: 0px 0px 0px 0px !important;
+}
+
+.top-10 {
+	margin-top: -10px;
+}
+
+/* boxes
+----------------------------------------------- */
+.box {
+	background: #fff;
+	margin-bottom: 20px;
+	padding: 10px 10px 10px 10px;
+	margin-left: -8px;
+}
+
+.box.grid {
+	padding-bottom: 40px;
+}
+
+.box.round {
+	-moz-border-radius: 5px 5px 0px 0px; /* Firefox */
+	-webkit-border-radius: 5px 5px 0px 0px; /* Safari, Chrome */
+	border-radius: 5px 5px 0px 0px; /* CSS3 */
+}
+
+.box h2 {
+	font-size: 1.2em;
+	font-weight: bold;
+	color: #1B548D;
+	background: #E6F0F3;
+	margin: -10px -10px 0 -10px;
+	padding: 10px 12px;
+	border-bottom: 1px solid #B3CBD6;
+	-moz-border-radius: 5px 5px 0px 0px; /* Firefox */
+	-webkit-border-radius: 5px 5px 0px 0px; /* Safari, Chrome */
+	border-radius: 5px 5px 0px 0px; /* CSS3 */
+}
+
+.box h2 a, .box h2 a.visible {
+	color: #1B548D;
+	background: url("../img/switch_minus.gif") 97% 50% no-repeat;
+	display: block;
+	padding: 6px 12px;
+	margin: -6px -12px;
+	border: none;
+	-moz-border-radius: 5px 5px 0px 0px; /* Firefox */
+	-webkit-border-radius: 5px 5px 0px 0px; /* Safari, Chrome */
+	border-radius: 5px 5px 0px 0px; /* CSS3 */
+}
+
+.grid_4 .box h2 a {
+	background-position: 97% 50%;
+}
+
+.grid_5 .box h2 a {
+	background-position: 98% 50%;
+}
+
+.grid_12 .box h2 a {
+	background-position: 99% 50%;
+}
+
+.box h2 a.hidden, .box h2 a.hidden:hover {
+	background-image: url("../img/switch_plus.gif");
+}
+
+.box h2 a:hover {
+	background-color: transparent;
+}
+
+.box.first {
+	margin-top: 20px;
+}
+
+.block {
+	padding-top: 20px;
+}
+
+/* sidebar menu
+----------------------------------------------- */
+.box.sidemenu {
+	background-color: #D1DEE4;
+	border-right: 1px solid #3A5665;
+	padding: 0px;
+	margin: 0px;
+	cursor: pointer;
+}
+
+.box.sidemenu .block {
+	padding-top: 0px;
+	margin-top: 0px;
+}
+
+/* paragraphs, quotes and lists
+----------------------------------------------- */
+p {
+	margin-bottom: 1em;
+}
+
+blockquote {
+	font-family: Georgia, 'Times New Roman', serif;
+	font-size: 1.2em;
+	padding-left: 1em;
+	border-left: 4px solid #ccc;
+}
+
+/* site information
+----------------------------------------------- */
+#site_info {
+	color: #fff;
+	background: #204562;
+	padding-left: 20px;
+}
+
+#site_info p {
+	line-height: 35px;
+	margin-bottom: 0px;
+}
+
+#site_info a {
+	color: #9ab6cc;
+}
+
+#site_info a:hover {
+	color: #000;
+}
+
+/* AJAX sliding shelf
+----------------------------------------------- */
+#loading {
+	float: right;
+	margin-right: 14px;
+	margin-top: -2px;
+}
+
+.block {
+	padding-bottom: 1px;
+	/* background-color:red; margin-left:-10px; padding-left:10px;*/
+}
+
+/* Accordian
+----------------------------------------------- */
+.toggler {
+	color: #222;
+	margin: 0;
+	padding: 2px 5px;
+	background: #eee;
+	border-bottom: 1px solid #ddd;
+	border-right: 1px solid #ddd;
+	border-top: 1px solid #f5f5f5;
+	border-left: 1px solid #f5f5f5;
+	font-size: 1.1em;
+	font-weight: normal;
+}
+
+.element h4 {
+	margin: 0;
+	padding: 4px;
+	line-height: 1.2em;
+}
+
+.element p {
+	margin: 0;
+	padding: 4px;
+}
+
+.float-right {
+	padding: 10px 20px;
+	float: right;
+}
+
+#accordian-block {
+	padding-bottom: 10px;
+}
+
+/* Mootools Kwicks
+----------------------------------------------- */
+#kwick-box {
+	padding: 0;
+	overflow: hidden;
+}
+
+#kwick-box h2 {
+	margin: 0;
+}
+
+#kwick {
+	position: relative;
+}
+
+#kwick .kwicks {
+	display: block;
+	background: #999;
+	height: 120px;
+	list-style: none;
+	margin: 0;
+	overflow: hidden;
+}
+
+#kwick li {
+	float: left;
+	margin: 0;
+	padding: 0;
+}
+
+#kwick .kwick {
+	display: block;
+	cursor: pointer;
+	overflow: hidden;
+	height: 100px;
+	width: 215px;
+	padding: 10px;
+	background: #fff;
+}
+
+#kwick .kwick span {
+	color: #fff;
+}
+
+#kwick .one {
+	background: #666;
+}
+
+#kwick .two {
+	background: #777;
+}
+
+#kwick .three {
+	background: #888;
+}
+
+#kwick .four {
+	background: #999;
+}
+
+.stat-col {
+	float: left;
+	margin: 0px;
+	margin-right: 30px;
+}
+
+.stat-col span {
+	font-weight: bold;
+	font-size: 1.1em;
+	font-family: Helvetica Neue, Arial;
+}
+
+.stat-col p {
+	font-family: Helvetica Neue, Arial;
+	font-size: 3em;
+	color: #fff;
+	font-weight: bold;
+	text-shadow: 1px 1px 0px rgba(27, 27, 27, 0.4);;
+	filter: dropshadow(color = #1b1b1b, offx = 1, offy = 1) /* IE */
+	  -moz-border-radius: 4px; /* Firefox */
+	-webkit-border-radius: 4px; /* Safari, Chrome */
+	border-radius: 4px; /* CSS3 */
+	line-height: 1.1em;
+	padding: 4px 12px;
+	margin-bottom: 10px;
+	margin-top: 4px;
+}
+
+.stat-col p.purple {
+	background-color: #47196e;
+	background: -webkit-gradient(linear, left top, left bottom, from(#a072c7),
+		to(#47196e));
+	background: -webkit-linear-gradient(top, #a072c7, #47196e);
+	background: -moz-linear-gradient(top, #a072c7, #47196e);
+	background: -ms-linear-gradient(top, #a072c7, #47196e);
+	backgroun: -o-linear-gradient(top, #a072c7, #47196e);
+	background: linear-gradient(top, #a072c7, #47196e);
+	filter: progid:DXImageTransform.Microsoft.gradient(startColorStr='#a072c7',
+		EndColorStr='#47196e');
+}
+
+.stat-col p.yellow {
+	background-color: #ffb400;
+	background-image: -webkit-gradient(linear, left top, left bottom, from(#ffc22e),
+		to(#d19400));
+	background-image: -webkit-linear-gradient(top, #ffc22e, #d19400);
+	background-image: -moz-linear-gradient(top, #ffc22e, #d19400);
+	background-image: -ms-linear-gradient(top, #ffc22e, #d19400);
+	background-image: -o-linear-gradient(top, #ffc22e, #d19400);
+	background-image: linear-gradient(top, #ffc22e, #d19400);
+	filter: progid:DXImageTransform.Microsoft.gradient(startColorStr='#ffc22e',
+		EndColorStr='#d19400');
+}
+
+.stat-col p.darkblue {
+	background-color: #163247;
+	background-image: -webkit-gradient(linear, left top, left bottom, from(#5d798e),
+		to(#163247));
+	background-image: -webkit-linear-gradient(top, #5d798e, #163247);
+	background-image: -moz-linear-gradient(top, #5d798e, #163247);
+	background-image: -ms-linear-gradient(top, #5d798e, #163247);
+	background-image: -o-linear-gradient(top, #5d798e, #163247);
+	background-image: linear-gradient(top, #5d798e, #163247);
+	filter: progid:DXImageTransform.Microsoft.gradient(startColorStr='#5d798e',
+		EndColorStr='#163247');
+}
+
+.stat-col p.green {
+	background-color: #5c8000;
+	background-image: -webkit-gradient(linear, left top, left bottom, from(#a3c747),
+		to(#5c8000));
+	background-image: -webkit-linear-gradient(top, #a3c747, #5c8000);
+	background-image: -moz-linear-gradient(top, #a3c747, #5c8000);
+	background-image: -ms-linear-gradient(top, #a3c747, #5c8000);
+	background-image: -o-linear-gradient(top, #a3c747, #5c8000);
+	background-image: linear-gradient(top, #a3c747, #5c8000);
+	filter: progid:DXImageTransform.Microsoft.gradient(startColorStr='#a3c747',
+		EndColorStr='#5c8000');
+}
+
+.stat-col p.blue {
+	background-color: #074676;
+	background-image: -webkit-gradient(linear, left top, left bottom, from(#4d8cbc),
+		to(#074676));
+	background-image: -webkit-linear-gradient(top, #4d8cbc, #074676);
+	background-image: -moz-linear-gradient(top, #4d8cbc, #074676);
+	background-image: -ms-linear-gradient(top, #4d8cbc, #074676);
+	background-image: -o-linear-gradient(top, #4d8cbc, #074676);
+	background-image: linear-gradient(top, #4d8cbc, #074676);
+	filter: progid:DXImageTransform.Microsoft.gradient(startColorStr='#4d8cbc',
+		EndColorStr='#074676');
+}
+
+.stat-col p.red {
+	background-color: #a40312;
+	background-image: -webkit-gradient(linear, left top, left bottom, from(#ea4958),
+		to(#a40312));
+	background-image: -webkit-linear-gradient(top, #ea4958, #a40312);
+	background-image: -moz-linear-gradient(top, #ea4958, #a40312);
+	background-image: -ms-linear-gradient(top, #ea4958, #a40312);
+	background-image: -o-linear-gradient(top, #ea4958, #a40312);
+	background-image: linear-gradient(top, #ea4958, #a40312);
+	filter: progid:DXImageTransform.Microsoft.gradient(startColorStr='#ea4958',
+		EndColorStr='#a40312');
+}
+
+.stat-col.last {
+	margin-right: 0px;
+}
+
+.fullpage {
+	margin-left: 0px;
+}
+
+/* form */
+.table-form {
+	
+}
+
+/* PrettyPhoto styling */
+.prettygallery {
+	margin-top: 10px;
+}
+
+.prettygallery li {
+	display: inline;
+	padding: 0px 70px 40px 10px;
+	margin: 0px;
+	float: left;
+}
+
+.prettygallery img {
+	box-shadow: 0px 0px 5px #ccc;
+	-moz-box-shadow: 0px 0px 5px #ccc;
+	-webkit-box-shadow: 0px 0px 5px #ccc;
+	border-radius: 5px;
+	-moz-border-radius: 5px;
+	-webkit-border-radius: 5px;
+	padding: 5px;
+	background: #fff;
+}
+
+/* Data Tables */
+.dataTables_info, .dataTables_paginate {
+	margin-bottom: 3em;
+}
+
+.dataTables_wrapper {
+	position: relative;
+	min-height: 302px;
+	clear: both;
+	_height: 302px;
+	zoom: 1; /* Feeling sorry for IE */
+}
+
+.dataTables_processing {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: 250px;
+	height: 30px;
+	margin-left: -125px;
+	margin-top: -15px;
+	padding: 14px 0 2px 0;
+	border: 1px solid #ddd;
+	text-align: center;
+	color: #999;
+	font-size: 14px;
+	background-color: white;
+}
+
+.dataTables_length {
+	width: 40%;
+	float: left;
+	margin-bottom: 1em;
+}
+
+.dataTables_filter {
+	width: 50%;
+	float: right;
+	text-align: right;
+	margin-bottom: 1em;
+}
+
+.dataTables_info {
+	width: 60%;
+	float: left;
+	margin-top: 1em;
+}
+
+.dataTables_paginate {
+	float: right;
+	text-align: right;
+	margin-top: 1em;
+}
+
+/* Pagination nested */
+.paginate_disabled_previous, .paginate_enabled_previous,
+	.paginate_disabled_next, .paginate_enabled_next {
+	height: 19px;
+	width: 19px;
+	margin-left: 3px;
+	float: left;
+	cursor: pointer;
+}
+
+.paginate_disabled_previous {
+	background-image: url(../img/table/back_disabled.png);
+}
+
+.paginate_enabled_previous {
+	background-image: url(../img/table/back_enabled.png);
+}
+
+.paginate_disabled_next {
+	background-image: url(../img/table/forward_disabled.png);
+}
+
+.paginate_enabled_next {
+	background-image: url(../img/table/forward_enabled.png);
+}
+
+/* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+ * DataTables display
+ */
+table.display {
+	margin: 0 auto;
+	clear: both;
+	width: 100%;
+
+	/* Note Firefox 3.5 and before have a bug with border-collapse
+	 * ( https://bugzilla.mozilla.org/show%5Fbug.cgi?id=155955 ) 
+	 * border-spacing: 0; is one possible option. Conditional-css.com is
+	 * useful for this kind of thing
+	 *
+	 * Further note IE 6/7 has problems when calculating widths with border width.
+	 * It subtracts one px relative to the other browsers from the first column, and
+	 * adds one to the end...
+	 *
+	 * If you want that effect I'd suggest setting a border-top/left on th/td's and 
+	 * then filling in the gaps with other borders.
+	 */
+}
+
+table.display th { /* background:#8f8f8f;   */
+	
+}
+
+a {
+	color: #000;
+	text-decoration: un;
+}
+
+a:hover {
+	color: #333;
+}
+
+.ui-widget {
+	font-family: inherit;
+	font-size: inherit;
+	color: #045C72;
+}
+
+.label {
+	vertical-align: top;
+	float: left;
+	padding: 3px;
+	margin-top: 3px;
+	clear: left;
+	color: #045C72;
+	width: 100px;
+}
+
+.value {
+	float: left;
+	padding-left: 2px;
+	padding-top: 3px;
+	padding-bottom: 3px;
+	padding-right: 3px;
+	margin-top: 3px;
+	margin-right: 20px;
+	vertical-align: middle;
+}
+
+.message {
+	float: left;
+	padding: 5px 5px 5px 0px;
+}
+
+.ui-widget-header {
+	color: #045C72;
+}
+
+.ui-widget-content a {
+	color: #045C72;
+}
+
+.ui-widget-content {
+	color: #045C72;
+}
+
+.ui-state-default, .ui-widget-content .ui-state-default,
+	.ui-widget-header .ui-state-default {
+	color: #045C72;
+	font-weight: bold;
+}
+
+.ui-menu .ui-menuitem-link .ui-menuitem-icon {
+	background-image: url("../img/kdb_form.png");
+}
+
+.ui-menu .ui-menuitem-text {
+	margin-left: 3px;
+}
+
+.required {
+	color: #FF0000;
+	padding-left: 2px;
+}
+
+.table .actions {
+	text-align: center;
+	width: 16px;
+}
+
+.table .actions a {
+	color: #F90;
+}
+
+.ui-datatable-tablewrapper {
+    overflow: auto;
+    width: 100%;
+}
+
+.select-edit {
+	width: 170px;
+}
+
+.invalidRow {
+	background-color: #fca752 !important;
+	background-image: none !important;
+	color: #000000 !important;
+}
+
+.filterColumnHeader {
+	width: 95% !important;
+	padding-left: 1px;
+	padding-right: 1px;
+}
+
+.number {
+	text-align: right !important;
+}
+
+.textFieldInCell {
+	width: 95%;
+	padding-left: 1px !important;
+	padding-right: 1px !important;
+}
+
+.decimal {
+	text-align: right !important;
+}
+
+.textfield {
+	width: 100%;
+	word-break: break-word;
+}
+
+/* For 10 characters 43px + padding-left + padding-right  */
+/* For +1 charater add 4,3px */
+.codeColumn {
+	width: 96px; /* max 20 characters*/
+	padding-left: 5px !important;
+	padding-right: 5px !important;
+}
+
+.nameColumn {
+	max-width: 96px; /* max 20 characters*/
+	padding-left: 5px !important;
+	padding-right: 5px !important;
+}
+
+.dscColumn {
+	/*width auto*/
+	padding-left: 5px !important;
+	padding-right: 5px !important;
+	min-width: 40px !important;
+}
+
+.typeColumn {
+	width: 75px; /* max 15 characters*/
+	padding-left: 5px !important;
+	padding-right: 5px !important;
+}
+
+.serialColumn {
+	max-width: 96px;
+	padding-left: 5px !important;
+	padding-right: 5px !important;
+}
+
+.measureColumn {
+	width: 67px; /* max 9 characters*/
+	padding-left: 5px !important;
+	padding-right: 5px !important;
+}
+
+.statusColumn {
+	max-width: 58px; /* max 11 characters*/
+	padding-left: 5px !important;
+	padding-right: 5px !important;
+}
+
+.returnStatusColumn {
+	max-width: 110px; /* max 20 characters*/
+	padding-left: 5px !important;
+	padding-right: 5px !important;
+}
+
+.availableColumn {
+	width: 50px;
+	text-align: right;
+	padding-left: 5px !important;
+	padding-right: 5px !important;
+}
+
+.selectColumn {
+	width: 16px;
+	text-align: center
+}
+
+.optionColumn {
+	max-width: 96px; /* max 20 characters*/
+	padding-left: 5px !important;
+	padding-right: 5px !important;
+}
+
+.ownerColumn {
+	/*width auto*/
+	padding-left: 5px !important;
+	padding-right: 5px !important;
+}
+
+.checkboxMenuPanelStyle {
+	width: 150px;
+	max-height: 150px;
+	overflow: auto;
+}
+
+.ui-panelgrid>*>tr,
+.ui-panelgrid .ui-panelgrid-cell {
+    border: none;
+}
+
+
+.dateShipping {
+	width: 150px; /* max 11 characters*/
+	padding-left: 5px !important;
+	padding-right: 5px !important;
+	text-align: right;
+}
+
+.fieldForForm {
+	width : 150px;
+}
+
+input[readonly]
+{
+    background-color:#dddddd;
+}
+
+.show-scroll .ui-dialog-content {
+  overflow: scroll !important;
+}
+
+
+.ui-inputfield[readonly], .ui-inputfield[readonly].ui-state-focus {
+    background-color:#dddddd;
+}
+
+.provisioningColumn {
+	width: 40px; /* max 20 characters*/
+	padding-left: 5px !important;
+	padding-right: 5px !important;
+	text-align: center;
+}
+
+.dlgProv{
+	top: 0px !important;
+}
+
+.actionColunm {
+	width: 40px !important; 
+	padding-left: 5px !important; 
+	padding-right: 5px !important; 
+	text-align: center;
+}
+
+.historicalColumn {
+	width: 45px; /* max 20 characters*/
+	text-align: center;
+}

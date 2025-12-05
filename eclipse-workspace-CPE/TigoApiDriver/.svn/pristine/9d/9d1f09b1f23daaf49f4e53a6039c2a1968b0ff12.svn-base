@@ -1,0 +1,386 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../.resources/report.css" type="text/css"/><link rel="shortcut icon" href="../.resources/report.gif" type="image/gif"/><title>GetOnTheFlyBalanceResponse.java</title><link rel="stylesheet" href="../.resources/prettify.css" type="text/css"/><script type="text/javascript" src="../.resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../.sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">TigoApiDriver</a> &gt; <a href="index.source.html" class="el_package">com.tigo.xmlns.mfs.getontheflybalanceresponse.v1.schema</a> &gt; <span class="el_source">GetOnTheFlyBalanceResponse.java</span></div><h1>GetOnTheFlyBalanceResponse.java</h1><pre class="source lang-java linenums">
+package com.tigo.xmlns.mfs.getontheflybalanceresponse.v1.schema;
+
+import java.util.ArrayList;
+import java.util.List;
+import javax.xml.bind.annotation.XmlAccessType;
+import javax.xml.bind.annotation.XmlAccessorType;
+import javax.xml.bind.annotation.XmlElement;
+import javax.xml.bind.annotation.XmlRootElement;
+import javax.xml.bind.annotation.XmlType;
+import com.tigo.xmlns.parametertype.v2.ParameterType;
+import com.tigo.xmlns.responseheader.v3.ResponseHeader;
+
+
+/**
+ * &lt;p&gt;Java class for anonymous complex type.
+ * 
+ * &lt;p&gt;The following schema fragment specifies the expected content contained within this class.
+ * 
+ * &lt;pre&gt;
+ * &amp;lt;complexType&gt;
+ *   &amp;lt;complexContent&gt;
+ *     &amp;lt;restriction base=&quot;{http://www.w3.org/2001/XMLSchema}anyType&quot;&gt;
+ *       &amp;lt;sequence&gt;
+ *         &amp;lt;element ref=&quot;{http://xmlns.tigo.com/ResponseHeader/V3}ResponseHeader&quot;/&gt;
+ *         &amp;lt;element name=&quot;responseBody&quot;&gt;
+ *           &amp;lt;complexType&gt;
+ *             &amp;lt;complexContent&gt;
+ *               &amp;lt;restriction base=&quot;{http://www.w3.org/2001/XMLSchema}anyType&quot;&gt;
+ *                 &amp;lt;sequence&gt;
+ *                   &amp;lt;element name=&quot;reference&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot;/&gt;
+ *                   &amp;lt;element name=&quot;date&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot;/&gt;
+ *                   &amp;lt;element name=&quot;status&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot;/&gt;
+ *                   &amp;lt;element name=&quot;susbcriberAccount&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot;/&gt;
+ *                   &amp;lt;element name=&quot;amount&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot;/&gt;
+ *                   &amp;lt;element name=&quot;additionalResults&quot; minOccurs=&quot;0&quot;&gt;
+ *                     &amp;lt;complexType&gt;
+ *                       &amp;lt;complexContent&gt;
+ *                         &amp;lt;restriction base=&quot;{http://www.w3.org/2001/XMLSchema}anyType&quot;&gt;
+ *                           &amp;lt;sequence&gt;
+ *                             &amp;lt;element ref=&quot;{http://xmlns.tigo.com/ParameterType/V2}ParameterType&quot; maxOccurs=&quot;unbounded&quot; minOccurs=&quot;0&quot;/&gt;
+ *                           &amp;lt;/sequence&gt;
+ *                         &amp;lt;/restriction&gt;
+ *                       &amp;lt;/complexContent&gt;
+ *                     &amp;lt;/complexType&gt;
+ *                   &amp;lt;/element&gt;
+ *                 &amp;lt;/sequence&gt;
+ *               &amp;lt;/restriction&gt;
+ *             &amp;lt;/complexContent&gt;
+ *           &amp;lt;/complexType&gt;
+ *         &amp;lt;/element&gt;
+ *       &amp;lt;/sequence&gt;
+ *     &amp;lt;/restriction&gt;
+ *   &amp;lt;/complexContent&gt;
+ * &amp;lt;/complexType&gt;
+ * &lt;/pre&gt;
+ * 
+ * 
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = &quot;&quot;, propOrder = {
+    &quot;responseHeader&quot;,
+    &quot;responseBody&quot;
+})
+@XmlRootElement(name = &quot;getOnTheFlyBalanceResponse&quot;)
+<span class="fc" id="L66">public class GetOnTheFlyBalanceResponse {</span>
+
+    @XmlElement(name = &quot;ResponseHeader&quot;, namespace = &quot;http://xmlns.tigo.com/ResponseHeader/V3&quot;, required = true)
+    protected ResponseHeader responseHeader;
+    @XmlElement(required = true)
+    protected GetOnTheFlyBalanceResponse.ResponseBody responseBody;
+
+    /**
+     * Gets the value of the responseHeader property.
+     * 
+     * @return
+     *     possible object is
+     *     {@link ResponseHeader }
+     *     
+     */
+    public ResponseHeader getResponseHeader() {
+<span class="fc" id="L82">        return responseHeader;</span>
+    }
+
+    /**
+     * Sets the value of the responseHeader property.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link ResponseHeader }
+     *     
+     */
+    public void setResponseHeader(ResponseHeader value) {
+<span class="nc" id="L94">        this.responseHeader = value;</span>
+<span class="nc" id="L95">    }</span>
+
+    /**
+     * Gets the value of the responseBody property.
+     * 
+     * @return
+     *     possible object is
+     *     {@link GetOnTheFlyBalanceResponse.ResponseBody }
+     *     
+     */
+    public GetOnTheFlyBalanceResponse.ResponseBody getResponseBody() {
+<span class="fc" id="L106">        return responseBody;</span>
+    }
+
+    /**
+     * Sets the value of the responseBody property.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link GetOnTheFlyBalanceResponse.ResponseBody }
+     *     
+     */
+    public void setResponseBody(GetOnTheFlyBalanceResponse.ResponseBody value) {
+<span class="nc" id="L118">        this.responseBody = value;</span>
+<span class="nc" id="L119">    }</span>
+
+
+    /**
+     * &lt;p&gt;Java class for anonymous complex type.
+     * 
+     * &lt;p&gt;The following schema fragment specifies the expected content contained within this class.
+     * 
+     * &lt;pre&gt;
+     * &amp;lt;complexType&gt;
+     *   &amp;lt;complexContent&gt;
+     *     &amp;lt;restriction base=&quot;{http://www.w3.org/2001/XMLSchema}anyType&quot;&gt;
+     *       &amp;lt;sequence&gt;
+     *         &amp;lt;element name=&quot;reference&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot;/&gt;
+     *         &amp;lt;element name=&quot;date&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot;/&gt;
+     *         &amp;lt;element name=&quot;status&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot;/&gt;
+     *         &amp;lt;element name=&quot;susbcriberAccount&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot;/&gt;
+     *         &amp;lt;element name=&quot;amount&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot;/&gt;
+     *         &amp;lt;element name=&quot;additionalResults&quot; minOccurs=&quot;0&quot;&gt;
+     *           &amp;lt;complexType&gt;
+     *             &amp;lt;complexContent&gt;
+     *               &amp;lt;restriction base=&quot;{http://www.w3.org/2001/XMLSchema}anyType&quot;&gt;
+     *                 &amp;lt;sequence&gt;
+     *                   &amp;lt;element ref=&quot;{http://xmlns.tigo.com/ParameterType/V2}ParameterType&quot; maxOccurs=&quot;unbounded&quot; minOccurs=&quot;0&quot;/&gt;
+     *                 &amp;lt;/sequence&gt;
+     *               &amp;lt;/restriction&gt;
+     *             &amp;lt;/complexContent&gt;
+     *           &amp;lt;/complexType&gt;
+     *         &amp;lt;/element&gt;
+     *       &amp;lt;/sequence&gt;
+     *     &amp;lt;/restriction&gt;
+     *   &amp;lt;/complexContent&gt;
+     * &amp;lt;/complexType&gt;
+     * &lt;/pre&gt;
+     * 
+     * 
+     */
+    @XmlAccessorType(XmlAccessType.FIELD)
+    @XmlType(name = &quot;&quot;, propOrder = {
+        &quot;reference&quot;,
+        &quot;date&quot;,
+        &quot;status&quot;,
+        &quot;susbcriberAccount&quot;,
+        &quot;amount&quot;,
+        &quot;additionalResults&quot;
+    })
+<span class="fc" id="L165">    public static class ResponseBody {</span>
+
+        @XmlElement(required = true)
+        protected String reference;
+        @XmlElement(required = true)
+        protected String date;
+        @XmlElement(required = true)
+        protected String status;
+        @XmlElement(required = true)
+        protected String susbcriberAccount;
+        @XmlElement(required = true)
+        protected String amount;
+        protected GetOnTheFlyBalanceResponse.ResponseBody.AdditionalResults additionalResults;
+
+        /**
+         * Gets the value of the reference property.
+         * 
+         * @return
+         *     possible object is
+         *     {@link String }
+         *     
+         */
+        public String getReference() {
+<span class="fc" id="L188">            return reference;</span>
+        }
+
+        /**
+         * Sets the value of the reference property.
+         * 
+         * @param value
+         *     allowed object is
+         *     {@link String }
+         *     
+         */
+        public void setReference(String value) {
+<span class="nc" id="L200">            this.reference = value;</span>
+<span class="nc" id="L201">        }</span>
+
+        /**
+         * Gets the value of the date property.
+         * 
+         * @return
+         *     possible object is
+         *     {@link String }
+         *     
+         */
+        public String getDate() {
+<span class="fc" id="L212">            return date;</span>
+        }
+
+        /**
+         * Sets the value of the date property.
+         * 
+         * @param value
+         *     allowed object is
+         *     {@link String }
+         *     
+         */
+        public void setDate(String value) {
+<span class="nc" id="L224">            this.date = value;</span>
+<span class="nc" id="L225">        }</span>
+
+        /**
+         * Gets the value of the status property.
+         * 
+         * @return
+         *     possible object is
+         *     {@link String }
+         *     
+         */
+        public String getStatus() {
+<span class="fc" id="L236">            return status;</span>
+        }
+
+        /**
+         * Sets the value of the status property.
+         * 
+         * @param value
+         *     allowed object is
+         *     {@link String }
+         *     
+         */
+        public void setStatus(String value) {
+<span class="nc" id="L248">            this.status = value;</span>
+<span class="nc" id="L249">        }</span>
+
+        /**
+         * Gets the value of the susbcriberAccount property.
+         * 
+         * @return
+         *     possible object is
+         *     {@link String }
+         *     
+         */
+        public String getSusbcriberAccount() {
+<span class="fc" id="L260">            return susbcriberAccount;</span>
+        }
+
+        /**
+         * Sets the value of the susbcriberAccount property.
+         * 
+         * @param value
+         *     allowed object is
+         *     {@link String }
+         *     
+         */
+        public void setSusbcriberAccount(String value) {
+<span class="nc" id="L272">            this.susbcriberAccount = value;</span>
+<span class="nc" id="L273">        }</span>
+
+        /**
+         * Gets the value of the amount property.
+         * 
+         * @return
+         *     possible object is
+         *     {@link String }
+         *     
+         */
+        public String getAmount() {
+<span class="fc" id="L284">            return amount;</span>
+        }
+
+        /**
+         * Sets the value of the amount property.
+         * 
+         * @param value
+         *     allowed object is
+         *     {@link String }
+         *     
+         */
+        public void setAmount(String value) {
+<span class="nc" id="L296">            this.amount = value;</span>
+<span class="nc" id="L297">        }</span>
+
+        /**
+         * Gets the value of the additionalResults property.
+         * 
+         * @return
+         *     possible object is
+         *     {@link GetOnTheFlyBalanceResponse.ResponseBody.AdditionalResults }
+         *     
+         */
+        public GetOnTheFlyBalanceResponse.ResponseBody.AdditionalResults getAdditionalResults() {
+<span class="nc" id="L308">            return additionalResults;</span>
+        }
+
+        /**
+         * Sets the value of the additionalResults property.
+         * 
+         * @param value
+         *     allowed object is
+         *     {@link GetOnTheFlyBalanceResponse.ResponseBody.AdditionalResults }
+         *     
+         */
+        public void setAdditionalResults(GetOnTheFlyBalanceResponse.ResponseBody.AdditionalResults value) {
+<span class="nc" id="L320">            this.additionalResults = value;</span>
+<span class="nc" id="L321">        }</span>
+
+
+        /**
+         * &lt;p&gt;Java class for anonymous complex type.
+         * 
+         * &lt;p&gt;The following schema fragment specifies the expected content contained within this class.
+         * 
+         * &lt;pre&gt;
+         * &amp;lt;complexType&gt;
+         *   &amp;lt;complexContent&gt;
+         *     &amp;lt;restriction base=&quot;{http://www.w3.org/2001/XMLSchema}anyType&quot;&gt;
+         *       &amp;lt;sequence&gt;
+         *         &amp;lt;element ref=&quot;{http://xmlns.tigo.com/ParameterType/V2}ParameterType&quot; maxOccurs=&quot;unbounded&quot; minOccurs=&quot;0&quot;/&gt;
+         *       &amp;lt;/sequence&gt;
+         *     &amp;lt;/restriction&gt;
+         *   &amp;lt;/complexContent&gt;
+         * &amp;lt;/complexType&gt;
+         * &lt;/pre&gt;
+         * 
+         * 
+         */
+        @XmlAccessorType(XmlAccessType.FIELD)
+        @XmlType(name = &quot;&quot;, propOrder = {
+            &quot;parameterType&quot;
+        })
+<span class="fc" id="L347">        public static class AdditionalResults {</span>
+
+            @XmlElement(name = &quot;ParameterType&quot;, namespace = &quot;http://xmlns.tigo.com/ParameterType/V2&quot;)
+            protected List&lt;ParameterType&gt; parameterType;
+
+            /**
+             * Gets the value of the parameterType property.
+             * 
+             * &lt;p&gt;
+             * This accessor method returns a reference to the live list,
+             * not a snapshot. Therefore any modification you make to the
+             * returned list will be present inside the JAXB object.
+             * This is why there is not a &lt;CODE&gt;set&lt;/CODE&gt; method for the parameterType property.
+             * 
+             * &lt;p&gt;
+             * For example, to add a new item, do as follows:
+             * &lt;pre&gt;
+             *    getParameterType().add(newItem);
+             * &lt;/pre&gt;
+             * 
+             * 
+             * &lt;p&gt;
+             * Objects of the following type(s) are allowed in the list
+             * {@link ParameterType }
+             * 
+             * 
+             */
+            public List&lt;ParameterType&gt; getParameterType() {
+<span class="nc bnc" id="L375" title="All 2 branches missed.">                if (parameterType == null) {</span>
+<span class="nc" id="L376">                    parameterType = new ArrayList&lt;ParameterType&gt;();</span>
+                }
+<span class="nc" id="L378">                return this.parameterType;</span>
+            }
+
+        }
+
+    }
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.eclemma.org/jacoco">JaCoCo</a> 0.7.1.201405082137</span></div></body></html>

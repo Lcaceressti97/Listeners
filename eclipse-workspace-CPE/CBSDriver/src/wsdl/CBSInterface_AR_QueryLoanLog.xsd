@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 编辑使用 XMLSpy v2006 U (http://www.altova.com) 由 any (any) -->
+
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+	xmlns:arcommon="http://cbs.huawei.com/ar/wsservice/arcommon" elementFormDefault="qualified"
+	attributeFormDefault="unqualified">
+	<xs:import namespace="http://cbs.huawei.com/ar/wsservice/arcommon"
+		schemaLocation="CBSInterface_AR_Common.xsd"/>
+	<!--query loan log-->
+	<xs:complexType name="QueryLoanLogRequest">
+		<xs:sequence>
+			<xs:element name="SubAccessCode" type="arcommon:SubAccessCode"/>
+			<xs:element maxOccurs="unbounded" minOccurs="0" name="AdditionalProperty"
+				type="arcommon:SimpleProperty">
+				<xs:annotation>
+					<xs:documentation>It is reserved for future extension</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="QueryLoanLogResult">
+		<xs:sequence>
+			<xs:element name="LoanLogSummary" minOccurs="0" maxOccurs="1">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="TotalDebtAMT" type="xs:long">
+							<xs:annotation>
+								<xs:documentation>total amount that should be paid by subscriber to close all his debts</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+						<xs:element name="BlacklistStatus" type="xs:string">
+							<xs:annotation>
+								<xs:documentation>loan black status: Y:yes  N:no</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+						<xs:element name="BlacelistDate" type="xs:string"/>
+						<xs:element name="AdditionalProperty" minOccurs="0" maxOccurs="unbounded">
+							<xs:annotation>
+								<xs:documentation>It is reserved for future extension</xs:documentation>
+							</xs:annotation>
+							<xs:complexType>
+								<xs:sequence>
+									<xs:element name="Code" type="xs:string"/>
+									<xs:element name="Value" type="xs:string"/>
+								</xs:sequence>
+							</xs:complexType>
+						</xs:element>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="LoanLogDetail" minOccurs="0" maxOccurs="unbounded">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="LoanID" type="xs:string">
+							<xs:annotation>
+								<xs:documentation>a unique identifier for each loan
+format:Subid+":"+entry_date</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+						<xs:element name="InitLoanAMT" type="xs:long">
+							<xs:annotation>
+								<xs:documentation>Amount granted to subscriber using loan service</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+						<xs:element name="initLoanDate" type="xs:string">
+							<xs:annotation>
+								<xs:documentation>申请借贷时间</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+						<xs:element name="InitLoanPoundage" type="xs:long" minOccurs="0">
+							<xs:annotation>
+								<xs:documentation>fees deducted once subscriber gets the loan successfully.</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+						<xs:element name="RepaymentAMT" type="xs:long">
+							<xs:annotation>
+								<xs:documentation>Total amount subscriber must pay against this loan</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+						<xs:element name="LoanStatus" type="xs:string">
+							<xs:annotation>
+								<xs:documentation>O: open.
+C: close.
+
+If subscriber repaid the loan totally, status should be “Closed”
+If subscriber didn’t pay full loan, status will be “Open”.
+</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+						<xs:element name="PaidAMT" type="xs:long">
+							<xs:annotation>
+								<xs:documentation>Amount collected from subscriber against that loan</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+						<xs:element name="RemainingAMT" type="xs:long">
+							<xs:annotation>
+								<xs:documentation>Amount remaining on subscriber to close that loan</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+						<xs:element name="GraceDate" type="xs:string" minOccurs="0">
+							<xs:annotation>
+								<xs:documentation>Date when subscriber should close that loan, else, he will be blacklisted</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+						<xs:element name="AdditionalProperty" minOccurs="0" maxOccurs="unbounded">
+							<xs:annotation>
+								<xs:documentation>It is reserved for future extension</xs:documentation>
+							</xs:annotation>
+							<xs:complexType>
+								<xs:sequence>
+									<xs:element name="Code" type="xs:string"/>
+									<xs:element name="Value" type="xs:string"/>
+								</xs:sequence>
+							</xs:complexType>
+						</xs:element>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+</xs:schema>

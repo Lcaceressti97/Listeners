@@ -1,0 +1,139 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:rm="http://www.millicom.com/jsf/rm"
+	template="/layout/template.xhtml">
+
+	<ui:define name="body">
+		<rm:form id="formLogAudit">
+			<ui:define name="contentSection">
+
+				<p:fieldset legend="#{msg.label_filter}" toggleable="true"
+					toggleSpeed="500" collapsed="true">
+
+					<h:panelGrid columns="2">
+
+						<ui:decorate template="/layout/display.xhtml">
+							<ui:define name="label">#{msg.label_audit_user}</ui:define>
+							<p:inputText id="userExecutor"
+								value="#{adminLogAuditView.adminLogAuditImpl.logAuditFilter.userExecutor}">
+							</p:inputText>
+							<ui:param name="idField" value="userExecutor" />
+						</ui:decorate>
+
+						<ui:decorate template="/layout/display.xhtml">
+							<ui:define name="label">#{msg.label_audit_typeAction}</ui:define>
+							<h:selectOneMenu id="typeAction"
+								value="#{adminLogAuditView.adminLogAuditImpl.logAuditFilter.typeAction}"
+								styleClass="select-edit">
+								<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+								<f:selectItems value="#{handlerEnumValues.typeAction}"
+									var="typeAction" itemValue="#{typeAction}"
+									itemLabel="#{msg[typeAction.label]}" />
+							</h:selectOneMenu>
+							<ui:param name="idField" value="typeAction" />
+						</ui:decorate>
+
+						<ui:decorate template="/layout/display.xhtml">
+							<ui:define name="label">#{msg.label_common_entity}</ui:define>
+							<h:selectOneMenu id="entity" styleClass="select-edit"
+								value="#{adminLogAuditView.adminLogAuditImpl.logAuditFilter.entity}">
+								<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+								<f:selectItems value="#{handlerEntityValues.classConfigAudit}"
+									var="classConfigAudit" itemValue="#{classConfigAudit}"
+									itemLabel="#{msg[classConfigAudit.keyMessage]}" />
+								<f:converter converterId="entityConverter" />
+								<p:ajax partialSubmit="true" event="blur" />
+							</h:selectOneMenu>
+							<ui:param name="idField" value="entity" />
+						</ui:decorate>
+
+						<ui:decorate template="/layout/display.xhtml">
+							<ui:define name="label">#{msg.label_audit_dateEvent}</ui:define>
+							<p:calendar id="dateEvent"
+								value="#{adminLogAuditView.adminLogAuditImpl.logAuditFilter.dateEventStart}"
+								pattern="MM/dd/yyyy HH:mm:ss" />
+							<p:calendar
+								value="#{adminLogAuditView.adminLogAuditImpl.logAuditFilter.dateEventEnd}"
+								pattern="MM/dd/yyyy HH:mm:ss" />
+							<ui:param name="idField" value="dateEvent" />
+						</ui:decorate>
+
+					</h:panelGrid>
+
+					<p:commandButton id="buttonSearch"
+						value="#{msg.label_common_search}"
+						title="#{msg.title_common_search}"
+						actionListener="#{handlerActionEvent.handleEventSearch}"
+						style="font-weight: normal; margin-right:4px;"
+						update="formLogAudit, tableLogAudit">
+						<f:attribute name="currentManagedBean" value="adminLogAuditView" />
+					</p:commandButton>
+
+				</p:fieldset>
+
+				<br />
+
+				<rm:sectionFormTable idSection="sectionLogAudit"
+					idForm="formLogAudit" managedBean="adminLogAuditView"
+					header="#{msg.header_panel_adminLogAudit}" render="tableLogAudit"
+					dataModel="#{adminLogAuditView.adminLogAuditImpl.logAuditList}"
+					table="tableLogAudit">
+
+					<p:dataTable rowKey="#{data.id}" rowKeyVar="rkv" id="tableLogAudit"
+						value="#{adminLogAuditView.adminLogAuditImpl.logAuditList.resultList}"
+						var="data" editable="true" editMode="cell" height="350px"
+						rows="#{adminLogAuditView.adminLogAuditImpl.logAuditList.pageSize}">
+
+						<p:column headerText="#{msg.label_audit_user}">
+							<h:outputText value="#{data.userExecutor}" />
+						</p:column>
+
+						<p:column headerText="#{msg.label_audit_sourceHost}">
+							<h:outputText value="#{data.sourceHost}" />
+						</p:column>
+
+						<p:column headerText="#{msg.label_audit_typeAction}">
+							<h:outputText value="#{msg[data.typeAction.label]}" />
+						</p:column>
+
+						<p:column headerText="#{msg.label_audit_dateEvent}">
+							<h:outputText value="#{data.dateEvent}" />
+						</p:column>
+
+						<p:column headerText="#{msg.label_common_entity}">
+							<h:outputText value="#{data.entity.name}" />
+						</p:column>
+
+						<p:column headerText="#{msg.label_common_fieldName}">
+							<h:outputText value="#{data.fieldName}" />
+						</p:column>
+
+						<p:column styleClass="actions">
+							<p:commandButton id="linkViewDetail" icon="ui-icon-search"
+								oncomplete="PF('viewDetail').show();"
+								actionListener="#{adminLogAuditView.viewDetail}"
+								update=":dialogViewDetail"
+								title="#{msg.title_common_viewDetail}">
+								<f:attribute name="logAudit" value="#{data}" />
+								<p:ajax event="click" partialSubmit="true" />
+							</p:commandButton>
+						</p:column>
+
+						<rm:columnEmpty />
+
+					</p:dataTable>
+
+				</rm:sectionFormTable>
+
+			</ui:define>
+		</rm:form>
+		<ui:include src="/pages/audit/log/viewDetailLogAudit.xhtml">
+		</ui:include>
+	</ui:define>
+</ui:composition>

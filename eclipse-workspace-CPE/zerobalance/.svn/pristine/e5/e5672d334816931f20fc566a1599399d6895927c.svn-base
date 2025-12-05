@@ -1,0 +1,30 @@
+package hn.com.tigo.josm.orchestrator.adapter.zerobalance.driver.test;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.fail;
+
+import org.junit.Test;
+
+import hn.com.tigo.josm.common.exceptions.AdapterException;
+import hn.com.tigo.josm.orchestrator.adapter.zerobalance.driver.operations.ChangeNumberOperation;
+
+public class ChangeNumberOperationTest extends AbstractTest {
+
+	@Test
+	public void test() throws AdapterException {
+		final ChangeNumberOperation operation = new ChangeNumberOperation("99569702", "99569703");
+		driver.executeDriver(operation);
+	}
+	
+	@Test
+	public void test2() {
+		final ChangeNumberOperation operation = new ChangeNumberOperation("99569703", "99569703");
+		try {
+			driver.executeDriver(operation);
+			fail("Test failed, must catch exception.");
+		} catch (AdapterException e) {
+			assertEquals(211, e.getErrorCode());
+		}
+	}
+
+}

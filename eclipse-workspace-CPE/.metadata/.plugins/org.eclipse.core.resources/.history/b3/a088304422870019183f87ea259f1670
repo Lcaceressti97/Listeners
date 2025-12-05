@@ -1,0 +1,40 @@
+package hn.com.tigo.cpe.siebel.driver.operation;
+
+import org.apache.log4j.Logger;
+
+import hn.com.tigo.cpe.siebel.driver.common.SiebelDriverConstants;
+import hn.com.tigo.cpe.siebel.driver.core.AbstractDriver;
+import hn.com.tigo.josm.common.adapter.dto.TaskResponseType;
+import hn.com.tigo.josm.common.exceptions.AdapterException;
+
+public class GetScoring extends AbstractDriver<Object>{
+
+	private static final Logger LOGGER = Logger.getLogger(GetScoring.class);
+	
+	private String id;
+	
+	private String idType;
+	
+	private String reason;
+	
+	public GetScoring(final String id, final String idType, final String reason) throws AdapterException {
+		super();
+		this.id = id;
+		this.idType = idType;
+		this.reason = reason;
+	}
+
+	@Override
+	public TaskResponseType execute() throws AdapterException {
+		// TODO Auto-generated method stub
+		return null;
+	}
+	
+	private String generateRequest() {
+		final StringBuilder xmlCommand = new StringBuilder(SiebelDriverConstants.GSCI_HEADER);
+		xmlCommand.append(SiebelDriverConstants.GSCI_BODY);
+		return String.format(xmlCommand.toString(), this.id, this.idType,
+				this.reason);
+	}
+
+}

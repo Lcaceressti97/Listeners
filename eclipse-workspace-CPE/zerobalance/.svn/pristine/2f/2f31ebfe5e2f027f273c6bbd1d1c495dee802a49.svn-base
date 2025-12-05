@@ -1,0 +1,175 @@
+package hn.com.tigo.josm.orchestrator.adapter.zerobalance.driver.constants;
+
+public enum Parameter {
+	
+	LOANS_UPDATED("loansUpdated"),
+	
+	NUMBER_OF_LOANS_UPDATED("numberOfLoansUpdated"),
+	
+	LOAN_CANCELLED("loanCancelled"),
+	
+	LOANS_CANCELLED("loansCancelled"),
+	
+	LOAN_RECOVERY_CANCELLED("loanRecoveryCancelled"),
+	
+	NUMBER_OF_LOANS_CANCELLED("numberOfLoansCancelled"),
+	
+	IS_DEFAULT("isDefault"),
+	
+	DEBT_AGE("DEBT_AGE","debtAge"),
+	
+	DEBT_DATE("DEBT_DATE","debtDate"),
+	
+	DEBT_AMOUNT("DEBT_AMOUNT","debtAmount"),
+	
+	LOANS("loans"),
+	
+	ID_LOAN("ID_LOAN","ID_PRESTAMO","idLoan"),
+	
+	LOAN_ID("loanId"),
+	
+	DUE_AMOUNT("DUE_AMOUNT","SALDO","dueAmount"),
+	
+	LOAN_DATE("LOAN_DATE","FECHA","loanDate"),
+	
+	PRODUCT_ID("PRODUCT_ID", "PRODUCTO","productId"),
+	
+	LOAN_AMOUNT("LOAN_AMOUNT","MONTO","loanAmount"),
+	
+	LOAN_COMISSION("LOAN_COMISSION","COMISION","loanComission"),
+	
+	ID_OLD_LOAN("ID_OLD_LOAN","ID_PRESTAMO_OLD","idOldLoan"),
+	
+	FAMILY("FAMILY","FAMILIA_","family"),
+	
+	FAMILIES("families"),
+	
+	FAMILY_ID("FAMILY_ID","FAMILIA","familyId"),
+	
+	FAMILY_NAME("FAMILY_NAME","familyName"),
+	
+	FAMILY_DESCRIPTION("FAMILY_DESCRIPTION","familyDescription"),
+	
+	FAMILY_TYPE("FAMILY_TYPE","familyType"),
+	
+	FAMILY_CATEGORY("FAMILY_CATEGORY","familyCategory"),
+	
+	FAMILY_DEBT("familyDebt"),
+	
+	FAMILY_SCORING("familyScoring"),
+	
+	SCORING("scoring"),
+	
+	INTERNAL_CODE("INTERNAL_CODE","internalCode"),
+	
+	RECOVERIES("recoveries"),
+	
+	RECOVERY_ID("ID_RECOVERY","recoveryId"),
+	
+	RECOVERY_DATE("DATE_RECOVERY","recoveryDate"),
+	
+	RECOVERY_TYPE("TYPE_RECOVERY","recoveryType"),
+	
+	RECOVERY_AMOUNT("AMOUNT_RECOVERY","recoveryAmount"),
+	
+	ACC_DEBT("accDebt"),
+	
+	GLOBAL_DEBT("globalDebt"),
+	
+	GLOBAL("GLOBAL"),
+	
+	REQUEST_MSISDN("msisdn="),
+	
+	REQUEST_AMOUNT("amount="),
+	
+	REQUEST_COMISSION("comission="),
+	
+	REQUEST_TOTALDEBT("totalDebt="),
+	
+	REQUEST_STATUS("status=0"),
+	
+	REQUEST_TOTALDUE("totalDue="),
+	
+	REQUEST_PRODUCTID("productId="),
+	
+	REQUEST_FAMILYID("familyId="),
+	
+	REQUEST_TRANSACTIONID("transactionId="),
+	
+	REQUEST_LOANID("loanId="),
+	
+	REQUEST_CHARGETYPE("chargeType="),
+	
+	REQUEST_CHARGEAMOUNT("chargeAmount="),
+	
+	GLOBAL_SCORING("globalScoring"),
+	
+	CANCELED("CANCELADOS"),
+	
+	VALUE("VALUE"),
+	
+	UPDATED("ACTUALIZADOS"),
+	
+	TRUE("TRUE"),
+	
+	FALSE("FALSE"),
+	
+	SUCCESS("SUCCESS"),
+	
+	FAILURE("FAILURE"),
+	
+	RESPONSE("response"),
+	
+	RESPONSE_CODE("responseCode"),
+	
+	RESPONSE_MESSAGE("responseMessage"),
+	
+	RESPONSE_STATUS("status"),
+	
+	RESPONSE_ERROR("responseError"),
+	
+	DESCRIPTION("description"),
+	
+	RESPONSE_OK("OK"),
+	
+	CONFIG_JSON("ZeroBalanceAdapter"),
+	
+	ZERO_BALANCE_BASE("ZeroBalanceBase"),
+	
+	ENDPOINT("endpoint");
+	
+	private String name;
+	
+	private String spanishName;
+	
+	private String value;
+	
+
+	private Parameter(final String value) {
+		this.value = value;
+	}
+	
+	private Parameter(final String name, final String value) {
+		this.name = name;
+		this.value=value;
+	}
+	
+	private Parameter(final String name, final String spanishName, final String value) {
+		this.name = name;
+		this.spanishName = spanishName;
+		this.value = value;
+	}
+	
+	public String getName() {
+		return name;
+	}
+	
+	public String getSpanishName() {
+		return spanishName;
+	}
+
+	public String getValue() {
+		return value;
+	}
+
+}

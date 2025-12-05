@@ -1,0 +1,399 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:pt="http://xmlns.jcp.org/jsf/passthrough"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:opt="http://primefaces.prime.com.tr/optimus"
+	xmlns:p="http://primefaces.org/ui">
+
+<ui:composition template="Template.xhtml">
+	<ui:define name="cuerpo">
+			<div>
+			<h:outputLabel value="Configuracion Eventos" class="cabecera" />
+			<br />
+			<h:outputLabel value="" class="tigoMoney-SubEncabezado" />
+		</div>
+
+
+		<div class="tigoMoneyBodyUP">
+			<f:view>
+				<h:form>
+					<table class="tigoMoneyTableConfiguration">
+						<tr>
+							<td  class="tigoMoneyBold" style="width: 25%">Nombre del Evento</td>
+							<td style="width: 30%" align="left"><h:inputText
+									value="#{mbTigoMoney.nombreEvento}" /></td>							
+							<td style="width: 20%"><h:form >
+							<p:commandButton id="btnBuscarConfig"
+										update=":formDataTable, :msgs"
+										actionListener="#{mbTigoMoney.buscarConfiguracion}"									
+										title="Buscar" value="Buscar Configuracion" />
+							
+								</h:form></td>
+							<td></td>
+							
+							<td style="width: 20%;">																		
+									<p:commandButton id="btnConfiguracionmostrar"
+										update=":formDataTable, :msgs"
+										actionListener="#{mbTigoMoney.mostrarConfiguraciones}"										
+										title="Cargar" value="Cargar Configuraciones" />													
+							</td>
+						</tr>
+					</table>
+				</h:form>
+			</f:view>
+		</div>		
+		
+
+		<div class="tigoMoneyBodyUP" >
+			<br />
+			<p:growl id="msgs" showDetail="true" />
+			<h:form style="    width: 98%;    margin-left: auto;    margin-right: auto;" >			
+				<p:commandButton id="btnConfigCreate"  update=":formCreate"
+					oncomplete="PF('dialogConfigCreate').show()"
+					icon="ui-icon-document" title="Crear" value="Crear Configuracion" 
+					actionListener="#{mbTigoMoney.crearNuevaConfiguracion(actionEvent)}"/>
+			</h:form>
+			<br/>
+			
+			<div id="container">
+				<br />
+			<h:form id="formDataTable">
+
+				<p:dataTable id="avaliableProducts" var="config"
+					value="#{mbTigoMoney.listaTT}"
+					paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}"
+					paginator="true" rows="10" paginatorPosition="bottom"
+					style="margin-bottom:20px">
+
+					<f:facet name="header">Lista de Configuraciones</f:facet>
+
+
+					<p:column headerText="Nombre" style="width: 10%">
+						<h:outputText value="#{config.configurationName}" />
+					</p:column>
+
+
+					<p:column headerText="Tipo" style="width: 10%">
+						<h:outputText value="#{config.configurationType}" />
+					</p:column>
+
+					<p:column headerText="Producto" style="width:11%">
+						<!--<h:outputText value="#{mbTigoMoney.rProductId}" /> 	-->
+						<h:selectOneMenu value="#{config.productId}" onchange="submit()"
+							disabled="true"  style="border: none;">									
+							<f:selectItems value="#{mbTigoMoney.listaMostrarProductos}"
+								var="pro" itemValue="#{pro.productid}"
+								itemLabel="#{pro.productname}" />
+						</h:selectOneMenu>
+					</p:column>
+					
+					<p:column headerText="Cantidad" style="width: 10%; text-align: center;">
+						<h:outputText value="#{config.amount}" />
+					</p:column>
+
+					<p:column headerText="PDV" style="width: 10%">
+						<h:outputText value="#{config.msisdnPdv}" />
+					</p:column>
+					
+					<p:column headerText="Msj Previo" style="width: 20%">
+						<h:outputText value="#{config.previousMessage}" />
+					</p:column>
+					
+			
+
+					<p:column headerText="Msj Final" style="width: 20%">
+						<h:outputText value="#{config.finalMessage}" />
+					</p:column>
+
+					<p:column headerText="Msj Error" style="width: 20%">
+						<h:outputText value="#{config.errorMessage}" />
+					</p:column>							
+					
+					 <p:column headerText="Estado" style="width: 9%; text-align: center">
+						  	<h:selectOneMenu value="#{config.active}" onchange="submit()"
+									disabled="true"  style="border: none;" >
+				   			<f:selectItems value="#{mbTigoMoney.estadosConfigList}" var="e"
+				   			itemLabel="#{e.estadoValue}" itemValue="#{e.estadoLabel}" />
+				   			</h:selectOneMenu>								
+					</p:column>
+					
+					<p:column style="width:5%" headerText="Editar" >
+						<p:commandButton id="btnUpdate" update=":formUpdate"
+							oncomplete="PF('dialogConfigUpdate').show()"
+							icon="ui-icon-pencil" title="Modificar">
+							<f:setPropertyActionListener value="#{config}"
+								target="#{mbTigoMoney.config}" />
+						</p:commandButton>
+					</p:column>
+
+				</p:dataTable>
+			</h:form>
+			</div>
+
+
+			<h:form id="formCreate">
+
+				<p:dialog header="Crear configuracion"
+					widgetVar="dialogConfigCreate" resizable="false"
+					id="dlgconfigCreate" draggable="false" showEffect="fade"
+					hideEffect="fade" modal="true">
+					<p:outputPanel id="display">
+
+						<table>
+							<tbody>
+								<tr>
+									<td><h:outputText value="Nombre:                 " /></td>
+									<td><h:inputText
+											value="#{mbTigoMoney.config.configurationName}" size="50" /></td>
+								</tr>
+								<tr>
+									<td><br /></td>
+								</tr>
+								<tr>
+									<td><h:outputText value="Tipo Evento:           " /></td>
+								 	<td>								 
+								 	
+									<h:selectOneMenu value="#{mbTigoMoney.eventoId}" >										
+									<f:selectItem itemValue="0" itemLabel="--Seleccione--" />
+									<f:selectItems value="#{mbTigoMoney.listaMostrarEventos}"
+										var="event" itemValue="#{event.eventId}"
+										itemLabel="#{event.name}" />
+									</h:selectOneMenu>	
+									</td> 
+								</tr>
+								<tr>
+									<td><br /></td>
+								</tr>
+								<tr>
+									<td><h:outputText value="Producto:              " /></td>
+									<td>
+										<h:selectOneMenu value="#{mbTigoMoney.productId}"  >										
+									<f:selectItem itemValue="0" itemLabel="--Seleccione--" />
+									<f:selectItems value="#{mbTigoMoney.listaMostrarProductos}"
+										var="pro" itemValue="#{pro.productid}"
+										itemLabel="#{pro.productname}" />
+									</h:selectOneMenu>
+									</td>
+								</tr>
+								<tr>
+									<td><br /></td>
+								</tr>
+								<tr>
+									<td><h:outputText value="Cantidad Acreditar:     " /></td>
+									<td><h:inputText value="#{mbTigoMoney.config.amount}"
+											size="50" /></td>
+
+								</tr>
+								<tr>
+									<td><br /></td>
+								</tr>
+								<tr>
+									<td><h:outputText value="Celular del PDV:       " /></td>
+									<td><h:inputText value="#{mbTigoMoney.config.msisdnPdv}"
+											size="50" /></td>
+
+								</tr>
+								<tr>
+									<td><br /></td>
+								</tr>
+								<tr>
+									<td><h:outputText value="PIN del PDV:           " /></td>
+									<td><h:inputText value="#{mbTigoMoney.config.pin}"
+											size="50" /></td>
+
+								</tr>
+								<tr>
+									<td><br /></td>
+								</tr>
+
+								<tr>
+									<td><h:outputText value="Mensaje Previo:        " /></td>
+									<td><h:inputText
+											value="#{mbTigoMoney.config.previousMessage}" size="50" /></td>
+
+								</tr>
+								<tr>
+									<td><br /></td>
+								</tr>
+								<tr>
+									<td><h:outputText value="Mensaje Final:         " /></td>
+									<td><h:inputText
+											value="#{mbTigoMoney.config.finalMessage}" size="50" /></td>
+
+								</tr>
+								<tr>
+									<td><br /></td>
+								</tr>
+								<tr>
+									<td><h:outputText value="Mensaje De Error:      " /></td>
+									<td><h:inputText
+											value="#{mbTigoMoney.config.errorMessage}" size="50" /></td>
+
+								</tr>
+								<tr><td><br /></td></tr>
+								<tr><td><br /></td></tr>		
+
+							</tbody>
+						</table>
+					</p:outputPanel>
+					<f:facet name="footer">
+						<p:separator />
+						<p:commandButton id="btnCreateAceptar"
+							update=":formDataTable, :msgs"
+							actionListener="#{mbTigoMoney.addNewConfiguration(actionEvent)}"
+							oncomplete="PF('dialogConfigCreate').hide()" icon="ui-icon-disk"
+							title="Guardar" value="Guardar" />
+						<p:commandButton id="btnCreateCancelar"
+							oncomplete="PF('dialogConfigCreate').hide()" icon="ui-icon-close"
+							title="Cancelar" value="Cancelar" />
+					</f:facet>
+				</p:dialog>
+			</h:form>
+
+			<h:form id="formUpdate">
+
+				<p:dialog header="Modificar Query" widgetVar="dialogConfigUpdate"
+					resizable="false" id="dlgConfigUpdate" draggable="false"
+					showEffect="fade" hideEffect="fade" modal="true">
+					<p:outputPanel id="display">
+						<table>
+							<tbody>
+
+							 	<tr>
+									<td><h:outputText value="Nombre:               " /></td>
+									<td><h:inputText id="txtNombreUpdate"
+									value="#{mbTigoMoney.config.configurationName}" size="50"
+									style="font-weight:bold" required="true" label="(Campo Nombre)" /></td>
+									<td><h:messages for="txtNombreUpdate"></h:messages></td>
+								</tr>
+								<tr><td><br /></td></tr>							
+														
+								
+								<tr>
+									<td><h:outputText value="Tipo Evento:               " /></td>
+									<td>									
+										<h:selectOneMenu id="cmbTypeUpdate" value="#{mbTigoMoney.eventoId}" >											
+											<f:selectItems value="#{mbTigoMoney.listaMostrarEventos}"
+												var="event" itemValue="#{event.eventId}"
+												itemLabel="#{event.name}" />
+										</h:selectOneMenu>	
+									</td>
+									<td><h:messages for="cmbTypeUpdate"></h:messages></td>
+								</tr>
+								<tr><td><br /></td></tr>							
+																																											
+								<tr>
+									<td><h:outputText value="Producto:               " /></td>
+									<td><h:selectOneMenu id="cmbProductoUpdate"  value="#{mbTigoMoney.productId}" >									
+										<f:selectItems value="#{mbTigoMoney.listaMostrarProductos}"
+											var="pro" itemValue="#{pro.productid}"
+											itemLabel="#{pro.productname}" />
+										</h:selectOneMenu></td>										
+									<td><h:messages for="cmbProductoUpdate"></h:messages></td>
+								</tr>
+								<tr><td><br /></td></tr>
+
+															
+								<tr>
+									<td>	<h:outputText value="Cantidad Acreditar:               " /></td>
+									<td><h:inputText id="txtAmountUpdate"
+									value="#{mbTigoMoney.config.amount}" size="50"
+									style="font-weight:bold" required="true" label="(Campo amount)" /></td>
+									<td><h:messages for="txtAmountUpdate"></h:messages></td>
+								</tr>
+								<tr><td><br /></td></tr>							
+															
+								<tr>
+									<td><h:outputText value="PDV:               " /></td>
+									<td><h:inputText id="txtPdvUpdate"
+									value="#{mbTigoMoney.config.msisdnPdv}" size="50"
+									style="font-weight:bold" required="true" label="(Campo PDV)" /></td>
+									<td>	<h:messages for="txtPdvUpdate"></h:messages></td>
+								</tr>
+								<tr><td><br /></td></tr>
+												
+									<tr>
+									<td>	<h:outputText value="PIN PDV:               " /></td>
+									<td>	<h:inputText id="txtPinPdvUpdate"
+									value="#{mbTigoMoney.config.pin}" size="50"
+									style="font-weight:bold" required="true" label="(Campo Pin PDV" /></td>
+									<td>	<h:messages for="txtPinPdvUpdate"></h:messages></td>
+								</tr>
+								<tr><td><br /></td></tr>			
+							
+								
+								<tr>
+									<td>		<h:outputText value="Mensaje Previo:               " /></td>
+									<td><h:inputText id="txtPreMsgUpdate"
+									value="#{mbTigoMoney.config.previousMessage}" size="50"
+									style="font-weight:bold" required="true"
+									label="(Campo Mensaje Previo" /></td>
+									<td><h:messages for="txtPreMsgUpdate"></h:messages></td>
+								</tr>
+								<tr><td><br /></td></tr>	
+							
+																					
+								<tr>
+									<td><h:outputText value="Mensaje Final:               " /></td>
+									<td><h:inputText id="txtFinalMsgUpdate"
+									value="#{mbTigoMoney.config.finalMessage}" size="50"
+									style="font-weight:bold" required="true"
+									label="(Campo Mensaje Final" /></td>
+									<td><h:messages for="txtFinalMsgUpdate"></h:messages>
+								
+									</td>
+								</tr>
+								<tr><td><br /></td></tr>
+								
+								<tr>
+									<td>	<h:outputText value="Mensaje Error:               " /></td>
+									<td>	<h:inputText id="txtErrorMsgUpdate"
+									value="#{mbTigoMoney.config.errorMessage}" size="50"
+									style="font-weight:bold" required="true"
+									label="(Campo Mensaje Error" /></td>
+									<td>	<h:messages for="txtErrorMsgUpdate"></h:messages></td>
+								</tr>
+								<tr><td><br /></td></tr>
+								
+								
+								
+								<tr>
+									<td><h:outputText value="Estado:                          " /></td>
+									<td><h:selectOneMenu id="chkEditar"  value="#{mbTigoMoney.config.active}" >									
+										<f:selectItems value="#{mbTigoMoney.estadosConfigList}" var="e"
+				   							itemLabel="#{e.estadoValue}" itemValue="#{e.estadoLabel}" />
+										</h:selectOneMenu></td>										
+									<td><h:messages for="chkEditar"></h:messages></td>
+								</tr>
+								<tr><td><br /></td></tr>	
+								<tr><td><br /></td></tr>																				
+						
+							</tbody>
+
+						</table>
+					</p:outputPanel>
+					<f:facet name="footer">
+						<br />
+						<p:commandButton id="btnUpdateAceptar"
+							update=":formDataTable, :msgs"
+							actionListener="#{mbTigoMoney.updateConfig(actionEvent)}"
+							oncomplete="PF('dialogConfigUpdate').hide()" icon="ui-icon-disk"
+							title="Guardar" value="Guardar" />
+						<p:commandButton id="btnUpdateCancelar"
+							oncomplete="PF('dialogConfigUpdate').hide()" icon="ui-icon-close"
+							title="Cancelar" value="Cancelar" />
+					</f:facet>
+				</p:dialog>
+			</h:form>
+
+		</div>
+
+	</ui:define>
+
+</ui:composition>
+
+</html>

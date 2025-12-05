@@ -1,0 +1,15 @@
+{
+  "channelId" : 1,
+  "subscriberId": "95911080",
+  "productId": 131,
+  "quantity": 1,
+  "externalTransacionId": "XXXXXXXX",
+  "additionalParameters": {
+    "parameter": [
+      {
+        "key": "SMSTOKEN",
+        "value": "consulta"
+      }
+    ]
+  }
+}

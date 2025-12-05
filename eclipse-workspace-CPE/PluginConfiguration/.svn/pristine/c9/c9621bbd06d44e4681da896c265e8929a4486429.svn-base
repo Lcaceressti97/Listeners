@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tns:PluginConfigurationType
+	xmlns:tns="http://tigo.com.hn/pluginConfigurationProperties/V1"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://tigo.com.hn/pluginConfigurationProperties/V1 PluginConfigurationProperties.xsd ">
+	<tns:delayCache>1000</tns:delayCache>
+	<tns:policyXsdArray>
+	<!--The first XSD declaration should be PluginConfiguration.xsd -->
+		<tns:xsdNameList>PluginConfiguration.xsd</tns:xsdNameList>
+		<tns:xsdNameList>IpAclPolicy.xsd</tns:xsdNameList>
+		<tns:xsdNameList>CalendarPolicy.xsd</tns:xsdNameList>
+		<tns:xsdNameList>SubscriberACLPolicyConfig.xsd</tns:xsdNameList>
+		<tns:xsdNameList>SubscriberNumberPolicyConfig.xsd</tns:xsdNameList>
+		<tns:xsdNameList>ProductIncompatibility.xsd</tns:xsdNameList>
+		<tns:xsdNameList>PeriodType.xsd</tns:xsdNameList>
+		<tns:xsdNameList>TransactionLimitPolicy.xsd</tns:xsdNameList>
+		<tns:xsdNameList>TransactionAmountPolicy.xsd</tns:xsdNameList>
+		<tns:xsdNameList>ChannelPolicy.xsd</tns:xsdNameList>
+		<tns:xsdNameList>CosPolicy.xsd</tns:xsdNameList>
+		<tns:xsdNameList>SubscriberTypePolicy.xsd</tns:xsdNameList>
+	</tns:policyXsdArray>
+</tns:PluginConfigurationType>

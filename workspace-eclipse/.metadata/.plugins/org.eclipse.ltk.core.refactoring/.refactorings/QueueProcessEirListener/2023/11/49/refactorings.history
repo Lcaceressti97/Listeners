@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Copy element &apos;log4j2.xml&apos; to &apos;SimcardListener/src/resources&apos;&#x0D;&#x0A;- Original project: &apos;QueueProcessListener&apos;&#x0D;&#x0A;- Destination element: &apos;SimcardListener/src/resources&apos;&#x0D;&#x0A;- Original element: &apos;log4j2.xml&apos;" description="Copy file" destination="=SimcardListener/src\/resources" element1="src/resources/log4j2.xml" files="1" flags="589830" folders="0" id="org.eclipse.jdt.ui.copy" policy="org.eclipse.jdt.ui.copyResources" stamp="1701192775322" units="0" version="1.0"/>
+</session>

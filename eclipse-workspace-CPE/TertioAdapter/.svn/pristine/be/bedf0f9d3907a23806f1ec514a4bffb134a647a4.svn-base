@@ -1,0 +1,31 @@
+/**
+ * TertioAdapterConstants.java
+ * TertioAdapter
+ * Copyright (c) Tigo Honduras.
+ */
+package hn.com.tigo.josm.orchestrator.adapter.tertio.utils;
+
+/**
+ * TertioAdapterConstants.
+ * 
+ * Class that stores constants for the adapter Tertio.
+ *
+ * @author Harold Castillo
+ * @version 1.0
+ * @since 31/07/2015 12:05:41
+ */
+public class TertioAdapterConstants {
+
+	/** Attribute that determine the constant max throughput. */
+	public static final int MAX_THROUGHPUT = 40;
+
+	/** Attribute that determine a constant of driver pool size. */
+	public static final int DRIVER_POOL_SIZE = 40;
+
+	/** Attribute that determine a constant of request timeout value. */
+	public static final int REQUEST_TIMEOUT_VALUE = 3000;
+
+	/** Attribute that determine a constant of connect timeout value. */
+	public static final int CONNECT_TIMEOUT_VALUE = 3000;
+
+}

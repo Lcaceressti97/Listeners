@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ====================================================================== 
+     May 14, 2012 3:44:00 PM                                                        
+
+     project    
+     description
+                   
+     acarcamo                                                                
+     ====================================================================== -->
+<project name="pia_ws" default="default">
+    <description>
+            Generacion de wsdl de PIA_WS
+    </description>
+	
+	<!-- Esta propiedad cambiará de acuerdo al directorio de los proyectos -->
+	<property name="pia_ws.dir" value="D:/Laboral/HondurasWS/PIA_WS/" />
+	
+	<property name="pia_ws.classes.dir.path" value="${pia_ws.dir}build/classes"/>
+	<property name="pia_ws.wsdl.dir.path" value="${pia_ws.dir}WebContent/WEB-INF/wsdl"/>
+	<property name="pia_ws.dist.dir.path" value="${pia_ws.dir}dist"/> 
+	
+	
+	<!-- Esta propiedad se cambiará de acuerdo a la ubicación de los binarios de JAX-WS -->
+	<property name="jax-ws.path" value="D:/Libs/JAX-WS/jaxws-ri/bin/"/>
+	
+
+    <!-- ================================= 
+          target: default              
+         ================================= -->
+    <target name="default" depends="wsdl.dir.create" description="Ejecuta comandos para crear wsdl">
+    	<exec executable="cmd" >
+    	    <arg value="/c" />
+    	    <arg value="${jax-ws.path}wsgen" />
+    	    <arg value="-cp" />
+    		<arg value="${pia_ws.classes.dir.path}" />
+    		<arg value="-d" />
+    		<arg value="${pia_ws.classes.dir.path}" />
+    		<arg value="-verbose" />
+    		<arg value="-r" />
+    		<arg value="${pia_ws.wsdl.dir.path}" />
+    		<arg value="-wsdl" />
+			<arg value="hn.com.tigo.eaf.ws.EnterpriseApplicationFramework" />
+    	</exec>
+    	
+    </target>
+
+    <!-- - - - - - - - - - - - - - - - - - 
+          target: wsdl.dir.create                     
+         - - - - - - - - - - - - - - - - - -->
+    <target name="wsdl.dir.create" depends="wsdl.dir.check" unless="${pia_ws.wsdl.dir.exists}" description="Crea el directorio wsdl si no existe">
+    	<mkdir dir="${pia_ws.wsdl.dir.path}"/>
+    	<echo>Directorio wsdl creado...</echo>
+    </target>
+
+	<!-- - - - - - - - - - - - - - - - - - 
+          target: wsdl.dir.check              
+         - - - - - - - - - - - - - - - - - -->
+    <target name="wsdl.dir.check" description="Verifica si el directorio wsdl existe">
+    	<condition property="pia_ws.wsdl.dir.exists" >
+    		<available file="${pia_ws.wsdl.dir.path}" type="dir"/>
+    	</condition>
+    </target>
+	
+	
+	
+	
+	<!-- ================================= 
+	          targets para generar war              
+	         ================================= -->
+	<!-- - - - - - - - - - - - - - - - - - 
+	          target: war.dir.create                     
+	         - - - - - - - - - - - - - - - - - -->
+	    <target name="war.dir.create" depends="war.dir.check" unless="${pia_ws.dist.dir.exists}" description="Crea el directorio dist si no existe">
+	    	<mkdir dir="${pia_ws.dist.dir.path}"/>
+	    	<echo>Directorio dist creado...</echo>
+	    </target>
+	
+	<!-- - - - - - - - - - - - - - - - - - 
+		          target: war.dir.check                     
+		         - - - - - - - - - - - - - - - - - -->
+	<target name="war.dir.check" description="Verifica si el directorio dist existe">
+	    	<condition property="pia_ws.dist.dir.exists" >
+	    		<available file="${pia_ws.dist.dir.path}" type="dir"/>
+	    	</condition>
+	    </target>
+	
+	<!-- - - - - - - - - - - - - - - - - - 
+		          target: war.generate                     
+		         - - - - - - - - - - - - - - - - - -->
+	<target name="war.generate" depends="war.dir.create" description="Creación del war">
+	<war destfile="${pia_ws.dist.dir.path}/PIA_WS.war" webxml="${pia_ws.dir}WebContent/WEB-INF/web.xml">
+		<fileset dir="${pia_ws.dir}WebContent/"/>
+		<classes dir="${pia_ws.classes.dir.path}"/>
+	</war>
+	</target>
+	
+</project>

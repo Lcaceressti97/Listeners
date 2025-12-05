@@ -1,0 +1,154 @@
+/**
+ * TertioDriverTest.java
+ * TertioDriver
+ * Copyright (c) Tigo Honduras.
+ */
+package hn.com.tigo.josm.orchestrator.adapter.tertio.driver.test;
+
+import static hn.com.tigo.josm.orchestrator.adapter.tertio.driver.test.TestConstant.IMSI;
+import static hn.com.tigo.josm.orchestrator.adapter.tertio.driver.test.TestConstant.IMSI_VALUE;
+import static hn.com.tigo.josm.orchestrator.adapter.tertio.driver.test.TestConstant.MSISDN;
+import static hn.com.tigo.josm.orchestrator.adapter.tertio.driver.test.TestConstant.MSISDN_VALUE;
+import static hn.com.tigo.josm.orchestrator.adapter.tertio.driver.test.TestConstant.PRIORITY;
+import static hn.com.tigo.josm.orchestrator.adapter.tertio.driver.test.TestConstant.SERVICE_ORDER_TYPE;
+import static hn.com.tigo.josm.orchestrator.adapter.tertio.driver.test.TestConstant.XML;
+import hn.com.tigo.josm.orchestrator.adapter.tertio.driver.TertioDriver;
+import hn.com.tigo.josm.orchestrator.adapter.tertio.service.ServiceRequest;
+import hn.com.tigo.josm.orchestrator.adapter.tertio.service.ServiceRequest.ApplicationKeys;
+import hn.com.tigo.josm.orchestrator.adapter.tertio.service.ServiceRequest.ApplicationKeys.ApplicationKey;
+import hn.com.tigo.josm.orchestrator.adapter.tertio.service.ServiceRequestAcknowledgement;
+import hn.com.tigo.josm.orchestrator.adapter.tertio.service.ServiceRequestAsync;
+
+import java.text.MessageFormat;
+import java.util.Date;
+import java.util.GregorianCalendar;
+import java.util.UUID;
+
+import javax.xml.datatype.DatatypeConfigurationException;
+import javax.xml.datatype.DatatypeFactory;
+import javax.xml.datatype.XMLGregorianCalendar;
+
+import org.apache.log4j.Logger;
+import org.junit.Test;
+
+/**
+ * TertioDriverTest.
+ *
+ * @author Harold Castillo
+ * @version 1.0
+ * @since 31/07/2015 8:56:52
+ */
+public class TertioDriverTest {
+
+	/**
+	 * This attribute will store an instance of log4j for TertioDriverTest
+	 * class.
+	 */
+	private static final transient Logger LOGGER = Logger.getLogger(TertioDriverTest.class);
+
+	/**
+	 * The service request test.
+	 */
+	@Test
+	public void serviceRequest() {
+		TertioDriver tertioDriver = new TertioDriver();
+		ServiceRequestAcknowledgement serviceRequestAcknowledgement = tertioDriver
+				.serviceRequest(getServiceRequestAsync());
+
+		LOGGER.info("Response".concat(serviceRequestAcknowledgement.getTransactionId()));
+	}
+
+	/**
+	 * Gets the service request async.
+	 *
+	 * @return the service request async
+	 */
+	public ServiceRequestAsync getServiceRequestAsync() {
+
+		final ServiceRequestAsync serviceRequestAsync = new ServiceRequestAsync();
+		serviceRequestAsync.setServiceRequest(this.getServiceRequest());
+		serviceRequestAsync.setEndpointURL(null);
+
+		return serviceRequestAsync;
+	}
+
+	/**
+	 * Gets the service request object.
+	 *
+	 * @return the service request
+	 */
+	public ServiceRequest getServiceRequest() {
+
+		final String transactionId = UUID.randomUUID().toString().replace("-", "");
+		final ServiceRequest serviceRequest = new ServiceRequest();
+		serviceRequest.setApplicationKeys(this.getApplicationKeys());
+		serviceRequest.setPriority(PRIORITY);
+		serviceRequest.setReceivedTimestamp(null);
+		serviceRequest.setRecovery(null);
+		serviceRequest.setRegionName(null);
+		serviceRequest.setServiceOrderType(SERVICE_ORDER_TYPE);
+		serviceRequest.setSOData(this.getSOData(transactionId));
+		serviceRequest.setSuspendSeq(null);
+		serviceRequest.setTransactionId(transactionId);
+
+		return serviceRequest;
+	}
+
+	/**
+	 * Gets the application keys.
+	 *
+	 * @return the application keys
+	 */
+	public ApplicationKeys getApplicationKeys() {
+
+		final ApplicationKeys applicationKeys = new ApplicationKeys();
+		ApplicationKey applicationKey = new ApplicationKey();
+		applicationKey.setName(IMSI);
+		applicationKey.setValue(IMSI_VALUE);
+		applicationKeys.getApplicationKey().add(applicationKey);
+
+		applicationKey = new ApplicationKey();
+		applicationKey.setName(MSISDN);
+		applicationKey.setValue(MSISDN_VALUE);
+		applicationKeys.getApplicationKey().add(applicationKey);
+
+		return applicationKeys;
+	}
+
+	/**
+	 * Convert to xml gregorian calendar.
+	 *
+	 * @param date
+	 *            the date
+	 * @return the XML gregorian calendar
+	 */
+	public static XMLGregorianCalendar convertToXMLGregorianCalendar(final Date date) {
+
+		XMLGregorianCalendar xmlGregorianCalendar = null;
+
+		try {
+			final GregorianCalendar gregorianCalendar = new GregorianCalendar();
+			gregorianCalendar.setTime(date);
+			xmlGregorianCalendar = DatatypeFactory.newInstance().newXMLGregorianCalendar(gregorianCalendar);
+		} catch (DatatypeConfigurationException e) {
+
+		}
+
+		return xmlGregorianCalendar;
+	}
+
+	/**
+	 * Gets the SOData in format xml.
+	 *
+	 * @param transactionId
+	 *            the transaction id
+	 * @return the SO data
+	 */
+	public String getSOData(final String transactionId) {
+		final Object[] params = { transactionId, PRIORITY, SERVICE_ORDER_TYPE, MSISDN_VALUE, IMSI_VALUE };
+		final MessageFormat messageFormat = new MessageFormat(XML);
+
+		return messageFormat.format(params);
+	}
+
+}

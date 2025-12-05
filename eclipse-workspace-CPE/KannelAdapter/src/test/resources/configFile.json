@@ -1,0 +1,38 @@
+{
+	"configExpiration": 0,
+	"maxThroughput": 600,
+	"driverPoolSize": 100,
+	"driverConfig": {
+		"endPoint": "",
+		"requestTimeOut": 95000,
+		"userName": "",
+		"password": "",
+		"connectTimeOut": 95000
+	},
+	"mockTaskDelayList": [{
+		"taskName": "KannelSendSMSMockTask",
+		"taskDelay": 100
+	}],
+	"instances": [
+		{
+			"name": "DEFAULT",
+			"kannelDriverConfig": [
+				{
+					"endPoint": "http://192.168.161.4:13013/cgi-bin/sendsms",
+					"user": "hngcms2",
+					"password": "Tigo2015"
+				}
+			]
+		},
+		{
+			"name": "PROMOTION",
+			"kannelDriverConfig": [
+				{
+					"endPoint": "http://192.168.161.4:13013/cgi-bin/sendsms",
+					"user": "hngcms1",
+					"password": "Tigo2015"
+				}
+			]
+		}
+	]
+}

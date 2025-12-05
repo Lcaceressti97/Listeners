@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WL5G3N0:definitions name="CKGService" targetNamespace="http://www.tigo.com/resource/ckg/v1" xmlns:WL5G3N0="http://schemas.xmlsoap.org/wsdl/" xmlns:WL5G3N1="http://www.tigo.com/resource/ckg/v1/schema" xmlns:WL5G3N2="http://tigo.hn/commons/resources/generalResponse" xmlns:WL5G3N3="http://www.tigo.com/resource/ckg/v1" xmlns:WL5G3N4="http://schemas.xmlsoap.org/wsdl/soap12/">
+  <WL5G3N0:types>
+    <xsd:schema targetNamespace="http://www.tigo.com/resource/ckg/v1" xmlns:cmn="http://tigo.hn/commons/resources/generalResponse" xmlns:sch="http://www.tigo.com/resource/ckg/v1/schema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:tns="http://www.tigo.com/resource/ckg/v1" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+      <xsd:import namespace="http://www.tigo.com/resource/ckg/v1/schema" schemaLocation="http://192.168.128.105:8003/CKG/PS/CKGService?SCHEMA%2FCKG%2FXSD%2FBasicCKGService_schema"/>
+      <xsd:import namespace="http://tigo.hn/commons/resources/generalResponse" schemaLocation="http://192.168.128.105:8003/CKG/PS/CKGService?SCHEMA%2FTigoUtilities%2FXSD%2Fcommons%2FGeneralResponse"/>
+    </xsd:schema>
+  </WL5G3N0:types>
+  <WL5G3N0:message name="getCKGRequest_msg">
+    <WL5G3N0:part element="WL5G3N1:getCKGRequest" name="body"/>
+  </WL5G3N0:message>
+  <WL5G3N0:message name="getCKGResponse_msg">
+    <WL5G3N0:part element="WL5G3N1:getCKGResponse" name="body"/>
+  </WL5G3N0:message>
+  <WL5G3N0:message name="SetCKGRequest_msg">
+    <WL5G3N0:part element="WL5G3N1:setCKGRequest" name="body"/>
+  </WL5G3N0:message>
+  <WL5G3N0:message name="SetCKGResponse_msg">
+    <WL5G3N0:part element="WL5G3N1:setCKGResponse" name="body"/>
+  </WL5G3N0:message>
+  <WL5G3N0:message name="GetSeqCKGRequest_msg">
+    <WL5G3N0:part element="WL5G3N1:getSeqCKGRequest" name="body"/>
+  </WL5G3N0:message>
+  <WL5G3N0:message name="GetSeqCKGResponse_msg">
+    <WL5G3N0:part element="WL5G3N1:getSeqCKGResponse" name="body"/>
+  </WL5G3N0:message>
+  <WL5G3N0:message name="generalResponseMsg">
+    <WL5G3N0:part element="WL5G3N2:GeneralResponse" name="fault"/>
+  </WL5G3N0:message>
+  <WL5G3N0:portType name="CKGService_Port">
+    <WL5G3N0:operation name="Get">
+      <WL5G3N0:input message="WL5G3N3:getCKGRequest_msg" name="GetCKGFieldRequest_Port"/>
+      <WL5G3N0:output message="WL5G3N3:getCKGResponse_msg" name="GetCKGFieldResponse_Port"/>
+      <WL5G3N0:fault message="WL5G3N3:generalResponseMsg" name="Fault_Port"/>
+    </WL5G3N0:operation>
+    <WL5G3N0:operation name="Set">
+      <WL5G3N0:input message="WL5G3N3:SetCKGRequest_msg" name="SetCKGFieldRequest_Port"/>
+      <WL5G3N0:output message="WL5G3N3:SetCKGResponse_msg" name="SetCKGFieldResponse_Port"/>
+      <WL5G3N0:fault message="WL5G3N3:generalResponseMsg" name="Fault_Port"/>
+    </WL5G3N0:operation>
+    <WL5G3N0:operation name="GetKey">
+      <WL5G3N0:input message="WL5G3N3:GetSeqCKGRequest_msg" name="GetCKGKeyRequest_Port"/>
+      <WL5G3N0:output message="WL5G3N3:GetSeqCKGResponse_msg" name="GetCKGKeyResponse_Port"/>
+      <WL5G3N0:fault message="WL5G3N3:generalResponseMsg" name="Fault_Port"/>
+    </WL5G3N0:operation>
+  </WL5G3N0:portType>
+  <WL5G3N0:binding name="CKGService_SOAP" type="WL5G3N3:CKGService_Port">
+    <WL5G3N4:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <WL5G3N0:operation name="Get">
+      <WL5G3N4:operation/>
+      <WL5G3N0:input name="GetCKGFieldRequest_Port">
+        <WL5G3N4:body use="literal"/>
+      </WL5G3N0:input>
+      <WL5G3N0:output name="GetCKGFieldResponse_Port">
+        <WL5G3N4:body use="literal"/>
+      </WL5G3N0:output>
+      <WL5G3N0:fault name="Fault_Port">
+        <WL5G3N4:fault name="Fault_Port" use="literal"/>
+      </WL5G3N0:fault>
+    </WL5G3N0:operation>
+    <WL5G3N0:operation name="Set">
+      <WL5G3N4:operation/>
+      <WL5G3N0:input name="SetCKGFieldRequest_Port">
+        <WL5G3N4:body use="literal"/>
+      </WL5G3N0:input>
+      <WL5G3N0:output name="SetCKGFieldResponse_Port">
+        <WL5G3N4:body use="literal"/>
+      </WL5G3N0:output>
+      <WL5G3N0:fault name="Fault_Port">
+        <WL5G3N4:fault name="Fault_Port" use="literal"/>
+      </WL5G3N0:fault>
+    </WL5G3N0:operation>
+    <WL5G3N0:operation name="GetKey">
+      <WL5G3N4:operation/>
+      <WL5G3N0:input name="GetCKGKeyRequest_Port">
+        <WL5G3N4:body use="literal"/>
+      </WL5G3N0:input>
+      <WL5G3N0:output name="GetCKGKeyResponse_Port">
+        <WL5G3N4:body use="literal"/>
+      </WL5G3N0:output>
+      <WL5G3N0:fault name="Fault_Port">
+        <WL5G3N4:fault name="Fault_Port" use="literal"/>
+      </WL5G3N0:fault>
+    </WL5G3N0:operation>
+  </WL5G3N0:binding>
+  <WL5G3N0:service name="CKGService_SOAPQSService">
+    <WL5G3N0:port binding="WL5G3N3:CKGService_SOAP" name="CKGService_SOAPQSPort">
+      <WL5G3N4:address location="http://localhost:8003/CKG/PS/CKGService"/>
+    </WL5G3N0:port>
+  </WL5G3N0:service>
+</WL5G3N0:definitions>

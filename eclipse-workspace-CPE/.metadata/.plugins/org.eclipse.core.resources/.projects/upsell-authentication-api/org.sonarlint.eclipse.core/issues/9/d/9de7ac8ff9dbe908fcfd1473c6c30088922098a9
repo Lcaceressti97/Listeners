@@ -1,0 +1,8 @@
+
+squid:S2293"YReplace the type specification in this constructor call with the diamond operator ("<>").(Ï‹¯Ø8¾‡º‡ç-HÍRMINORZ
+CODE_SMELL
+‹squid:S1149"VReplace the synchronized class "Hashtable" by an unsynchronized one such as "HashMap".(Ï‹¯Ø8¾‡º‡ç-HÍRMAJORZ
+CODE_SMELL
+¨squid:S2068"n'java.naming.security.credentials' detected in this expression, review this potentially hard-coded credential.(Ê Å»8Ùèã‡ç-H¿ÍRBLOCKERZVULNERABILITY
+nsquid:S1118":Add a private constructor to hide the implicit public one.(¥ó¸8¾‡º‡ç-HœÍRMAJORZ
+CODE_SMELL

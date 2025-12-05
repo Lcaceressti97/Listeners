@@ -1,0 +1,7 @@
+
+ásquid:S2293Y"YReplace the type specification in this constructor call with the diamond operator ("<>").(€Õ£‰H•‘RMINORZ
+CODE_SMELL
+çsquid:S1488v"_Immediately return this expression instead of assigning it to the temporary variable "urlPath".(ı¡ÙáH¶‘RMINORZ
+CODE_SMELL
+vsquid:S00107J"BConstructor has 10 parameters, which is greater than 7 authorized.(∞°‹Á˛ˇˇˇˇHß‘RMAJORZ
+CODE_SMELL

@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../.resources/report.css" type="text/css"/><link rel="shortcut icon" href="../.resources/report.gif" type="image/gif"/><title>RnpAdapter.java</title><link rel="stylesheet" href="../.resources/prettify.css" type="text/css"/><script type="text/javascript" src="../.resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../.sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">rnp-adapter</a> &gt; <a href="index.source.html" class="el_package">hn.com.tigo.josm.orchestrator.adapter.rnp</a> &gt; <span class="el_source">RnpAdapter.java</span></div><h1>RnpAdapter.java</h1><pre class="source lang-java linenums">package hn.com.tigo.josm.orchestrator.adapter.rnp;
+
+import static javax.ejb.ConcurrencyManagementType.BEAN;
+
+import java.util.Map;
+
+import javax.ejb.ConcurrencyManagement;
+import javax.ejb.DependsOn;
+import javax.ejb.Singleton;
+import javax.ejb.Startup;
+
+import org.apache.log4j.Logger;
+
+import hn.com.tigo.josm.common.adapter.AbstractAdapter;
+import hn.com.tigo.josm.common.adapter.config.ConnectionConfig;
+import hn.com.tigo.josm.common.exceptions.AdapterException;
+
+
+/**
+ * The Class RnpDriver class singleton, used to manage the configuration for
+ * attributes Throughput and TimeOut for tasks in RnpDriver .This attributes
+ * come from ConfigurationJosm service from Cassandra Database. Also create a
+ * Driver's Pool to manage the maintenance threads execution and monitoring.
+ * 
+ * @author Andres Felipe Hinestroza &lt;mailto:afhinestroza@stefanini.com /&gt;
+ * @version 1.0
+ * @since 22/05/2019
+ */
+@Singleton
+@Startup
+@DependsOn(&quot;MonitoringManager&quot;)
+@ConcurrencyManagement(BEAN)
+public class RnpAdapter extends AbstractAdapter&lt;RNPDriver&gt; {
+
+	/**
+	 * Attribute that determine the value of LOGGER.
+	 */
+<span class="fc" id="L38">	private static final Logger LOGGER = Logger.getLogger(RnpAdapter.class);</span>
+	
+	/** Attribute that determine the configuration object. */
+	private static final String CONNECTION = &quot;rnpConf&quot;;
+	
+	/**
+	 * Attribute that determine the value of CONNECT_TIMEOUT_PARAM.
+	 */
+	private static final String CONNECT_TIMEOUT_PARAM = &quot;connectTimeout&quot;;
+	
+	/**
+	 * Attribute that determine the value of READ_TIMEOUT_PARAM.
+	 */
+	private static final String READ_TIMEOUT_PARAM = &quot;readimeout&quot;;
+	
+	/**
+	 * Attribute that determine the value of TIMEOUT.
+	 */
+	private static final int TIMEOUT = 15000;
+	
+	/**
+	 * Instantiates a new Pretups adapter and create a PretupsAdapterMonitor
+	 * instance. Also Load the configuration and create the drivers.
+	 */
+	public RnpAdapter() {
+<span class="fc" id="L63">		super();</span>
+<span class="fc" id="L64">		LOGGER.info(&quot;Init RnpAdapter Singleton&quot;);</span>
+<span class="fc" id="L65">	}</span>
+	
+	/**
+	 * Method responsible to create a new RnpDriver instance
+	 */
+	@Override
+	protected RNPDriver createDriver() throws AdapterException {
+<span class="fc" id="L72">		final Map&lt;String, ConnectionConfig&gt; connection = this.getConfigurationType().getDriverConfig().getConnections();</span>
+<span class="fc" id="L73">		final String endpoint = connection.get(CONNECTION).getParameters().get(&quot;endpoint&quot;);</span>
+<span class="fc" id="L74">		final int connectTimeout = getConfigurationValue(connection, CONNECT_TIMEOUT_PARAM);</span>
+<span class="fc" id="L75">		final int readTimeout = getConfigurationValue(connection, READ_TIMEOUT_PARAM);</span>
+<span class="fc" id="L76">		return new RNPDriver(endpoint, connectTimeout, readTimeout);</span>
+	}
+	
+	/**
+	 * Method responsible to get the connection and readtimeout value and validate
+	 * if exists.
+	 * 
+	 * @param connection
+	 * @param parameter
+	 * @return
+	 */
+	private int getConfigurationValue(final Map&lt;String, ConnectionConfig&gt; connection, final String parameter) {
+<span class="fc" id="L88">		String param = connection.get(CONNECTION).getParameters().get(parameter);</span>
+<span class="fc" id="L89">		int value = TIMEOUT;</span>
+<span class="pc bpc" id="L90" title="1 of 2 branches missed.">		if(param != null) {</span>
+<span class="fc" id="L91">			value = Integer.parseInt(param);</span>
+		}
+<span class="fc" id="L93">		return value;</span>
+	}
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.eclemma.org/jacoco">JaCoCo</a> 0.7.1.201405082137</span></div></body></html>

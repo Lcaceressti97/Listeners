@@ -1,0 +1,35 @@
+{
+	"offeringInst": [
+		{
+			"offeringOwner": {
+				"subAccessCode": null,
+				"acctAccessCode": null,
+				"custAccessCode": null,
+				"subGroupAccessCode": {
+					"subGroupKey": "0b0afc1e-ad91-4c42-93ea-ce481ae75597",
+					"subGroupCode": null
+				}
+			},
+			"offeringKey": {
+				"offeringID": 771471051,
+				"purchaseSeq": "CPECBS-tesd11"
+			},
+			"offeringInstProperty": {
+				"addProperty": [],
+				"delProperty": [
+					{
+						"propCode": "C_CALLED_GROUP_KEY",
+						"propType": "1",
+						"value": "18041616:03:3697799973_AS400_TEST",
+						"subPropInst": [],
+						"expirationTime": {
+							"mode": "S",
+							"time": "20180503100000"
+						}
+					}
+				]
+			},
+			"productInst": []
+		}
+	]
+}

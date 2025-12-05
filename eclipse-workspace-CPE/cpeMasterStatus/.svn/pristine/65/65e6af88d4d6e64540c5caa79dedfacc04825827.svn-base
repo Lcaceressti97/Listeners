@@ -1,0 +1,52 @@
+package hn.com.tigo.josm.orchestrator.adapter.pool;
+
+/**
+ * Subscriber.
+ *
+ * @author Yuny Rene Rodriguez Perez <mailto: yrperez@stefanini.com />
+ * @version 
+ * @see 
+ * @since 07-27-2018 08:11:13 AM 2018
+ */
+public class Subscriber {
+
+	/** Attribute that determine subscriber. */
+	private String subscriber;
+
+	/**
+	 * Instantiates a new subscriber.
+	 *
+	 * @param subscriber the subscriber
+	 */
+	public Subscriber(String subscriber) {
+		super();
+		this.subscriber = subscriber;
+	}
+
+	/**
+	 * Gets the subscriber.
+	 *
+	 * @return the subscriber
+	 */
+	public String getSubscriber() {
+		return subscriber;
+	}
+
+	/**
+	 * Sets the subscriber.
+	 *
+	 * @param subscriber the new subscriber
+	 */
+	public void setSubscriber(String subscriber) {
+		this.subscriber = subscriber;
+	}
+
+	/* (non-Javadoc)
+	 * @see java.lang.Object#toString()
+	 */
+	@Override
+	public String toString() {
+		return subscriber.toString();
+	}
+
+}

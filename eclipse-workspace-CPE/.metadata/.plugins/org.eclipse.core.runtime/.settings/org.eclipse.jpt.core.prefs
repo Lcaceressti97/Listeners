@@ -1,0 +1,7 @@
+defaultJpaPlatform_1.0=org.eclipse.eclipselink.platform
+defaultJpaPlatform_2.0=eclipselink2_4
+eclipse.preferences.version=1
+entitygen.DEFAULT_PACKAGE=model
+jpqlIdentifier.CASE=lowercase
+jpqlIdentifier.MATCH_FIRST_CHARACTER_CASE=true
+jpqlQueryEditorNumberOfLines=5

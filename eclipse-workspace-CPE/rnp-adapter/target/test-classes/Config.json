@@ -1,0 +1,23 @@
+{
+  "configExpiration": 60000,
+  "maxThroughput": 500,
+  "driverPoolSize": 50,
+  "driverConfig": {
+    "timeout": 50000,
+    "connections": {
+      "rnpConf": {
+        "parameters": {
+          "endpoint": "http://192.168.109.65:8080/RNPServiceV2/services/ServicePort",
+          "connectTimeout": "10000",
+          "readimeout": "10000"
+        }
+      }
+    }
+  },
+  "mockTaskDelay": [
+    {
+      "taskName": "RnpGetInformationMockTask",
+      "taskDelay": 200
+    }
+  ]
+}

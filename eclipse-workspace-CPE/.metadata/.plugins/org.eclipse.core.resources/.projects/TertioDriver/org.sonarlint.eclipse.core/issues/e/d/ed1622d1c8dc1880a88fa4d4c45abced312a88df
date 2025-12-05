@@ -1,0 +1,21 @@
+
+‰squid:S00116"SRename this field "Priority" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(‚´Æ÷8ê˜½Û¯-H¾üRMINORZ
+CODE_SMELL
+²squid:S11860"€Add a nested comment explaining why this method is empty, throw an UnsupportedOperationException or complete the implementation.(Ú˜©æHºüRCRITICALZ
+CODE_SMELL
+squid:S00116""SRename this field "Recovery" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ç„å€ıÿÿÿÿ8†êÄÛ¯-HÃüRMINORZ
+CODE_SMELL
+squid:S00116%"URename this field "RegionName" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÂŠâ¡ıÿÿÿÿ8†êÄÛ¯-HÄüRMINORZ
+CODE_SMELL
+Œsquid:S00116+"QRename this field "SOData" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(£‚¡ÿÿÿÿÿ8ê˜½Û¯-H¿üRMINORZ
+CODE_SMELL
+–squid:S00116"[Rename this field "ServiceOrderType" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(æÆÏŒúÿÿÿÿ8ê˜½Û¯-H»üRMINORZ
+CODE_SMELL
+Šsquid:S00116"URename this field "SuspendSeq" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¬“ÏJ8†êÄÛ¯-HÂüRMINORZ
+CODE_SMELL
+squid:S00116"XRename this field "TransactionId" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(šˆû¶8ê˜½Û¯-H¼üRMINORZ
+CODE_SMELL
+—squid:S00116("\Rename this field "ReceivedTimestamp" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(çƒœÁùÿÿÿÿ8†êÄÛ¯-HÅüRMINORZ
+CODE_SMELL
+•squid:S00116"ZRename this field "ApplicationKeys" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ê¦„–ÿÿÿÿÿ8ê˜½Û¯-H½üRMINORZ
+CODE_SMELL

@@ -1,0 +1,5 @@
+hn\com\tigo\josm\orchestrator\adapter\tigomoney\TigoMoneyAdapterConstants.class
+hn\com\tigo\josm\orchestrator\adapter\tigomoney\ResponseMock.class
+hn\com\tigo\josm\orchestrator\adapter\tigomoney\TigoMoneyQueryTask.class
+hn\com\tigo\josm\orchestrator\adapter\tigomoney\TigoMoneyConfigurationAdapter.class
+hn\com\tigo\josm\orchestrator\adapter\tigomoney\TigoMoneyQueryMockTask.class

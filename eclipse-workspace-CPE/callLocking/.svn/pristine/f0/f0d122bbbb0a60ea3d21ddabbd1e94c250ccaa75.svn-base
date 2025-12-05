@@ -1,0 +1,110 @@
+package hn.com.tigo.josm.calllocking.driver.test;
+
+import java.io.IOException;
+
+import org.junit.FixMethodOrder;
+import org.junit.Test;
+import org.junit.runners.MethodSorters;
+
+import hn.com.tigo.josm.calllocking.driver.core.CallLockingDriver;
+import hn.com.tigo.josm.common.adapter.dto.TaskResponseType;
+import hn.com.tigo.josm.common.exceptions.AdapterException;
+
+/**
+ * The class CallLockingTest contains the <Usage of this class> for
+ * callLocking-driver project.
+ *
+ * @author HectorFernando <mailto:hsabillon@stefaninicolombia.com/>
+ * @version 1.0.0
+ * @since 17-ago-2017
+ */
+@FixMethodOrder(MethodSorters.NAME_ASCENDING)
+public class CallLockingTest {
+
+	/** The driver. */
+	private CallLockingDriver driver;
+
+	/**
+	 * Instantiates a new call locking test.
+	 *
+	 * @throws IOException
+	 *             Signals that an I/O exception has occurred.
+	 * @throws AdapterException
+	 *             the adapter exception
+	 */
+	public CallLockingTest() throws IOException, AdapterException {
+
+		driver = new CallLockingDriver("10.11.3.22", 31114, "userwebserver", "T1g0#17RA");
+
+	}
+
+	/**
+	 * Test a lock number.
+	 *
+	 * @throws AdapterException
+	 *             the adapter exception
+	 */
+	// @Test
+	public void test_a_LockNumber() throws AdapterException {
+		System.out.println("=== [BLOQUEO] ===");
+		/*TaskResponseType response = driver.executeDriver("55555555", "31", "lock");
+		imprimir(response);*/
+	}
+
+	/**
+	 * Test b get number list.
+	 *
+	 * @throws AdapterException
+	 *             the adapter exception
+	 */
+	@Test
+	public void test_b_getNumberList() throws AdapterException {
+		System.out.println("=== [LISTA POR NUMERO] ===");
+		/*TaskResponseType response = driver.getListNumbers("31", "55555556", "one");
+		imprimir(response);*/
+	}
+
+	/**
+	 * Test c unlock number.
+	 *
+	 * @throws AdapterException
+	 *             the adapter exception
+	 */
+	// @Test
+	public void test_c_unlockNumber() throws AdapterException {
+		System.out.println("=== [DESBLOQUEO] ===");
+		/*TaskResponseType response = driver.manageNumber("50433223301", "31", "unlock");
+		imprimir(response);*/
+
+	}
+
+	/**
+	 * Test d get all number list.
+	 *
+	 * @throws AdapterException
+	 *             the adapter exception
+	 */
+	//@Test
+	public void test_d_getAllNumberList() throws AdapterException {
+		System.out.println("=== [LISTA ALL] ===");
+		/*TaskResponseType response = driver.getListNumbers("1", null, "all");
+		imprimir(response);*/
+	}
+
+	/**
+	 * Imprimir.
+	 *
+	 * @param response
+	 *            the response
+	 */
+	private void imprimir(TaskResponseType response) {
+		System.out.println(response.getResponseCode());
+		System.out.println(response.getResponseDescription());
+		System.out.println(response.getParameters().getParameter().get(0).getName());
+		System.out.println(response.getParameters().getParameter().get(0).getValue());
+		System.out.println(response.getParameters().getParameter().get(1).getName());
+		System.out.println(response.getParameters().getParameter().get(1).getValue());
+
+	}
+
+}

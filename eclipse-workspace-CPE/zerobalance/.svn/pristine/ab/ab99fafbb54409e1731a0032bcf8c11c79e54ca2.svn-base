@@ -1,0 +1,27 @@
+package hn.com.tigo.josm.orchestrator.adapter.zerobalance;
+
+import java.util.UUID;
+import javax.ejb.embeddable.EJBContainer;
+import org.apache.log4j.Logger;
+import hn.com.tigo.josm.common.adapter.task.Task;
+import hn.com.tigo.josm.orchestrator.adapter.zerobalance.EjbContainerContext;
+
+
+public class AbstractTest {
+	
+	protected static final Logger LOGGER = Logger.getLogger(AbstractTest.class);
+
+	protected static EJBContainer container;
+
+	protected Task task;
+
+	protected ZeroBalanceAdapter zeroBalanceAdapter;
+
+	protected static final String transactionId = UUID.randomUUID().toString();
+	
+	public AbstractTest(final String jndi) throws Exception {
+		container = EjbContainerContext.INSTANCE.getContainer();
+		task = (Task) container.getContext().lookup(jndi);
+	}
+
+}

@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:rm="http://www.millicom.com/jsf/rm"
+	template="/layout/template.xhtml">
+	<ui:define name="body">
+		<div align="center">
+
+			<p:dialog id="about" widgetVar="aboutPageDialog" visible="true"
+				height="80" width="300" draggable="false" modal="true"
+				header="#{msg.label_actionMenu_about_page}" resizable="false"
+				style="display:inline-block; left:600px; top:250px;">
+				<p:graphicImage url="/img/tigo-icon.png" style="float:left;"></p:graphicImage>
+				<div align="center">
+					<h:outputText value="#{msg.label_app_name}" />
+				</div>
+				<div align="center">
+					<h:outputText value="#{versionView.version}" />
+				</div>
+				<div align="center">
+					<br></br>
+					<h:outputText value="#{msg.label_app_copy_right}" />
+				</div>
+			</p:dialog>
+		</div>
+	</ui:define>
+</ui:composition>

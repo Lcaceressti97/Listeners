@@ -1,0 +1,61 @@
+
+package hn.com.tigo.josm.orchestrator.adapter.zerobalance.driver.core;
+
+import java.util.Map;
+
+import hn.com.tigo.josm.common.exceptions.HttpClientException;
+import hn.com.tigo.josm.common.http.Buildable;
+import hn.com.tigo.josm.common.http.PoolingBuilder;
+import hn.com.tigo.josm.orchestrator.adapter.zerobalance.driver.constants.Parameter;
+import hn.com.tigo.josm.common.http.GetMethod;
+
+import javax.ws.rs.core.Response;
+
+
+/**
+ * HttpConnectorGet. This class provides the bridge for Http connection methods necessary
+ * to execute the operations with get methods.
+ *
+ * @author María de Lourdes Chaparro Candiani
+ * @version 1.0.0
+ * @since 28/05/2018 09:26:24 PM
+ */
+public class HttpConnectorGet  extends GetMethod<String>{
+
+	/**
+	 * Property that exposes the methods for obtaining the specifically
+	 * configuration and of the HTTP builders instances
+	 */
+	private static Buildable buildable = PoolingBuilder.getInstance(Parameter.CONFIG_JSON.getValue());
+
+	/**
+	 * Method that instantiates a new HttpConnector.
+	 * 
+	 * @param url
+	 *            The URL that contains web services used by the CkgDriver.
+	 * @param properties
+	 *            Properties needed for the Http connection.
+	 */
+	public HttpConnectorGet(final String url, final Map<String, String> properties) {
+		super(url, buildable, properties);
+	}
+
+	/**
+	 * Method that returns a string with the response.
+	 * 
+	 * @param response
+	 *            The response body.
+	 * @param responseCode
+	 *            Code of the response status.
+	 * @param responseMessage
+	 *            Message of the response status.
+	 * @return String containing the response body.
+	 */
+	@Override
+	public String getResponse(final String response, final int responseCode, final String responseMessage) {
+		if (responseCode == Response.Status.OK.getStatusCode()) {
+			return response;
+		}
+		throw new HttpClientException(response);
+	}
+}

@@ -1,0 +1,34 @@
+package hn.com.tigo.cpe.siebel.adapter.test;
+
+import hn.com.tigo.josm.common.adapter.dto.ParameterArray;
+import hn.com.tigo.josm.common.adapter.dto.ParameterType;
+import hn.com.tigo.josm.common.adapter.dto.TaskRequestType;
+import hn.com.tigo.josm.orchestrator.adapter.siebel.common.SiebelAdapterConstant;
+
+public class SiebelGetPersonalInformationTaskTest extends SiebelAbstractTest{
+
+	public SiebelGetPersonalInformationTaskTest() throws Exception {
+		super("");
+		
+	}
+
+	public TaskRequestType createRequest(String idApp, String identidad){
+		final TaskRequestType request = new TaskRequestType();
+		final ParameterArray params = new ParameterArray();
+		
+		request.setTransactionId(transactionId);
+		
+		ParameterType param = new ParameterType();
+		param.setName(SiebelAdapterConstant.ID_APP);
+		param.setValue(idApp);
+		params.getParameter().add(param);
+		
+		param = new ParameterType();
+		param.setName(SiebelAdapterConstant.IDENTIDAD);
+		param.setValue(identidad);
+		params.getParameter().add(param);
+			
+		request.setParameters(params);
+		return request;
+	}
+}

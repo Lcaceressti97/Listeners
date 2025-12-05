@@ -1,0 +1,331 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:p="http://primefaces.org/ui">
+
+<h:inputHidden id="_staticProductId"
+	value="#{productParamBean.setStaticProductObject(isStaticProduct,staticProduct)}" />
+
+
+<p:commandButton id="_showPPPanelGrid" icon="#{txt['icons.plus']}"
+	process="@this"
+	update="#{parentForm}:_dataPPPanel
+                     "
+	actionListener="#{productParamBean.showPanel()}"
+	rendered="#{productParamBean.isStaticProduct}" />
+
+<p:outputPanel id="_dataPPPanel">
+	<h:panelGroup id="_dataPPPanelGroup">
+		<h:panelGrid id="_dataProductParam" styleClass="panelGrid"
+			rendered="#{productParamBean.showPPPanel}" columns="2">
+
+			<h:inputHidden />
+			<h:inputHidden id="_idProductParamVal" value="#{productParamBean.idProductParam}" />
+			
+			<h:outputText id="idProductTxt" value="#{txt['generic.product']}"
+				style="float:left;" />
+			<p:selectOneMenu id="_productList" required="true"
+				value="#{productParamBean.product}"
+				panelStyle="width:250px height:200px"
+				converter="productForPPConverter" effect="fade" var="t"
+				style="width:160px" filter="true" filterMatchMode="contains"
+				disabled="#{isStaticProduct}">
+				<f:selectItems value="#{productParamBean.products}" var="product"
+					itemLabel="#{product.nameProduct}" itemValue="#{product}" />
+				<p:column>
+					<h:outputText value="#{t.idProduct}" />
+				</p:column>
+				<p:column>
+					<h:outputText value="#{t.nameProduct}" />
+				</p:column>
+			</p:selectOneMenu>
+
+			<h:outputText id="idParamTxt" value="#{txt['generic.param']}"
+				style="float:left;" />
+			<h:panelGrid columns="2">
+				<p:selectOneMenu id="_paramList" required="true"
+					value="#{productParamBean.paramSelected}"
+					panelStyle="width:250px height:200px" converter="paramConverter"
+					effect="fade" var="t2" style="width:160px" filter="true"
+					filterMatchMode="contains">
+
+					<f:selectItems value="#{productParamBean.params}" var="paramSel"
+						itemLabel="#{paramSel.nameParam}" itemValue="#{paramSel}" />
+
+					<p:column>
+						<h:outputText value="#{t2.idParam}" />
+					</p:column>
+					<p:column>
+						<h:outputText value="#{t2.nameParam}" />
+					</p:column>
+				</p:selectOneMenu>
+				<p:commandButton id="_newParam" icon="#{txt['icons.plus']}"
+					onclick="PF('_paramAddWidget').show()" type="button"
+					disabled="#{not productParamBean.authorizations.contains('param')}" />
+			</h:panelGrid>
+
+			<h:outputText id="_orderType" value="#{txt['generic.orderType']}"
+				style="float:left;" />
+			<p:selectOneMenu id="_orderTypeMenu"
+				value="#{productParamBean.selectedOrderType}" effect="fade"
+				required="true" label="#{txt['generic.orderType']}">
+				<f:selectItem itemLabel="#{txt['generic.EmptySelection']}"
+					itemValue="#{null}" noSelectionOption="true" />
+				<f:selectItems value="#{productParamBean.orderTypes}" />
+			</p:selectOneMenu>
+
+			<h:outputText id="valueTxt" value="#{txt['pParam.value']}"
+				style="float:left;" />
+			<p:inputText id="_valuePPVal" value="#{productParamBean.valuePP}"
+				label="#{txt['pParam.value']}">
+				<f:validateLength minimum="0" maximum="1000" />
+			</p:inputText>
+
+			<h:outputText id="isAdditionalTxt"
+				value="#{txt['pParam.isAdditional']}" style="float:left;" />
+			<p:inputSwitch id="_isAdditionalMenu"
+				value="#{productParamBean.bolIsAdditional}" onLabel="True"
+				offLabel="False" />
+
+			<p:commandButton styleClass="panelButton"
+				actionListener="#{productParamBean.saveProductParam()}"
+				process="@this,
+                                 _idProductParamVal,
+                                 _productList,
+                                 _paramList,
+                                 _orderTypeMenu,
+                                 _valuePPVal,
+                                 _isAdditionalMenu"
+				id="_saveproductParams" icon="#{txt['icons.save']}"
+				update="
+                                 #{parentForm}:_idProductParamVal
+                                 #{parentForm}:_productList
+                                 #{parentForm}:_paramList
+                                 #{parentForm}:_orderTypeMenu
+                                 #{parentForm}:_valuePPVal
+                                 #{parentForm}:_isAdditionalMenu
+                                 #{parentForm}:_productParamTable
+                                 formJosm:_growlJOSM"
+				oncomplete="PF('_productParamOTFilter').selectValue('');
+                                 PF('_productParamIsAdditionalFilter').select($('.ui-radiobutton-box').first());
+                                 PF('_productParamTableWidget').clearFilters();"
+				disabled="#{not productParamBean.authorizations.contains(txt['authorization.create'])}" />
+			<h:panelGrid columns="2">
+				<p:commandButton icon="#{txt['icons.refresh']}"
+					styleClass="panelButton"
+					update="
+                                 #{parentForm}:_idProductParamVal
+                                 #{parentForm}:_productList
+                                 #{parentForm}:_paramList
+                                 #{parentForm}:_orderTypeMenu
+                                 #{parentForm}:_valuePPVal
+                                 #{parentForm}:_isAdditionalMenu
+                                 #{parentForm}:_productParamTable
+                                 formJosm:_growlJOSM"
+					actionListener="#{productParamBean.refreshProductParam(false)}"
+					process="@this,
+                                 _productList,
+                                 _paramList"
+					id="_refreshproductParam"
+					oncomplete="PF('_productParamOTFilter').selectValue('');
+                                 PF('_productParamIsAdditionalFilter').select($('.ui-radiobutton-box').first());
+                                 PF('_productParamTableWidget').clearFilters();"
+					disabled="#{not productParamBean.authorizations.contains(txt['authorization.clear'])}">
+					<p:resetInput target="#{parentForm}:_dataProductParam" />
+				</p:commandButton>
+				<p:commandButton icon="#{txt['icons.search']}"
+					styleClass="panelButton"
+					update="
+                                 #{parentForm}:_idProductParamVal
+                                 #{parentForm}:_productList
+                                 #{parentForm}:_paramList
+                                 #{parentForm}:_orderTypeMenu
+                                 #{parentForm}:_valuePPVal
+                                 #{parentForm}:_isAdditionalMenu
+                                 #{parentForm}:_productParamTable
+                                 formJosm:_growlJOSM"
+					actionListener="#{productParamBean.refreshProductParam(true)}"
+					process="@this,
+                                 _productList,
+                                 _paramList"
+					id="_searchproductParam"
+					oncomplete="PF('_productParamOTFilter').selectValue('');
+                                 PF('_productParamIsAdditionalFilter').select($('.ui-radiobutton-box').first());
+                                 PF('_productParamTableWidget').clearFilters();"
+					disabled="#{not productParamBean.authorizations.contains(txt['authorization.search'])}"
+					rendered="#{not isStaticProduct}">
+					<p:resetInput target="#{parentForm}:_dataProductParam" />
+				</p:commandButton>
+				<p:tooltip id="_savepParamTooltip" for="_saveproductParams"
+					value="#{txt['tooltip.save']}" trackMouse="true" />
+				<p:tooltip id="_refreshpParamTooltip" for="_refreshproductParam"
+					value="#{txt['tooltip.refresh']}" trackMouse="true" />
+				<p:tooltip id="_addParamToolTip" for="_newParam"
+					value="#{txt['tooltip.addParam']}" trackMouse="true" />
+				<p:tooltip id="_searchParamToolTip" for="_searchproductParam"
+					value="#{txt['tooltip.search']}" trackMouse="true" />
+			</h:panelGrid>
+		</h:panelGrid>
+	</h:panelGroup>
+</p:outputPanel>
+
+<p:dataTable id="_productParamTable"
+    var="productParam"
+	value="#{productParamBean.productParams}" 
+	styleClass="wrapTable"
+	paginator="true" 
+	rows="5"
+	filteredValue="#{productParamBean.productParamsFiltered}"
+	paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+	rowsPerPageTemplate="5,10,15" 
+	paginatorPosition="bottom"
+	emptyMessage="#{txt['emptyTbl']}" 
+	widgetVar="_productParamTableWidget"
+	filterDelay="1000">
+	<f:facet name="header">
+		<h:outputLabel value="#{txt['pParam.Title']}" />
+	</f:facet>
+	<p:column filterBy="#{productParam.productParam}"
+		filterMatchMode="exact" headerText="#{txt['pParam.Id']}"
+		styleClass="columnStyle" sortBy="#{productParam.productParam}">
+		<h:outputText value="#{productParam.productParam}" />
+	</p:column>
+
+	<p:column filterBy="#{productParam.idProduct}" filterMatchMode="exact"
+		headerText="#{txt['generic.idProduct']}" styleClass="columnStyle"
+		sortBy="#{productParam.idProduct}">
+		<h:outputText value="#{productParam.idProduct}" />
+	</p:column>
+
+	<p:column filterBy="#{productParam.nameProduct}"
+		filterMatchMode="contains" headerText="#{txt['generic.nameProduct']}"
+		styleClass="columnStyle" sortBy="#{productParam.nameProduct}">
+		<h:outputText value="#{productParam.nameProduct}" />
+	</p:column>
+
+	<p:column filterBy="#{productParam.idParam}" filterMatchMode="exact"
+		headerText="#{txt['generic.idParam']}" styleClass="columnStyle"
+		sortBy="#{productParam.idParam}">
+		<h:outputText value="#{productParam.idParam}" />
+	</p:column>
+
+	<p:column headerText="#{txt['generic.nameParam']}"
+		filterBy="#{productParam.nameParam}" filterMatchMode="contains"
+		styleClass="columnStyle" sortBy="#{productParam.nameParam}">
+		<h:outputText value="#{productParam.nameParam}" />
+	</p:column>
+
+	<p:column filterBy="#{productParam.orderType}" filterMatchMode="exact"
+		headerText="#{txt['generic.orderType']}" styleClass="columnStyle"
+		sortBy="#{productParam.orderType}">
+		<f:facet name="filter">
+			<p:selectOneMenu onchange="PF('_productParamTableWidget').filter()"
+				widgetVar="_productParamOTFilter">
+				<f:selectItem itemLabel="#{txt['generic.EmptySelection']}"
+					itemValue="#{null}" noSelectionOption="true" />
+				<f:selectItems value="#{productParamBean.orderTypes}" />
+			</p:selectOneMenu>
+		</f:facet>
+		<h:outputText value="#{productParam.orderType}" />
+	</p:column>
+
+	<p:column filterBy="#{productParam.value}" filterMatchMode="contains"
+		headerText="#{txt['pParam.value']}" styleClass="columnStyle"
+		sortBy="#{productParam.value}">
+		<h:outputText value="#{productParam.value}" />
+	</p:column>
+
+	<p:column headerText="#{txt['pParam.isAdditional']}"
+		filterBy="#{productParam.isAdditional}" filterMatchMode="exact"
+		styleClass="columnStyle" sortBy="#{productParam.isAdditional}">
+		<f:facet name="filter">
+			<p:selectOneButton widgetVar="_productParamIsAdditionalFilter"
+				onchange="PF('_productParamTableWidget').filter()">
+				<f:selectItem itemLabel="All" itemValue="" />
+				<f:selectItem itemLabel="True" itemValue="1" />
+				<f:selectItem itemLabel="False" itemValue="0" />
+			</p:selectOneButton>
+		</f:facet>
+		<h:outputText
+			value="#{productParam.isAdditional =='0'?'False':'True'}" />
+
+	</p:column>
+
+	<p:column styleClass="columnStyle">
+		<p:commandButton icon="#{txt['icons.pencil']}"
+			actionListener="#{productParamBean.updateProductParamDetail(productParam)}"
+			process="@this" id="_editproductParams"
+			update="#{parentForm}:_dataProductParam
+                             #{parentForm}:_dataPPPanel
+                             formJosm:_growlJOSM"
+			disabled="#{not productParamBean.authorizations.contains(txt['authorization.edit'])}">
+			<p:resetInput target="#{parentForm}:_dataProductParam" />
+		</p:commandButton>
+		<p:commandButton icon="#{txt['icons.close']}" immediate="true"
+			process="@this"
+			onclick="PF('_ConfirmDeleteproductParamWidget').show()" id="_delete"
+			disabled="#{not productParamBean.authorizations.contains(txt['authorization.delete'])}">
+			<f:setPropertyActionListener value="#{productParam.productParam}"
+				target="#{productParamBean.idProductParamDelete}" />
+			<p:resetInput target="#{parentForm}:_dataProductParam" />
+		</p:commandButton>
+		<p:tooltip id="_deletepParamTooltip" for="_delete"
+			value="#{txt['tooltip.delete']}" trackMouse="true" />
+		<p:tooltip id="_editpParamTooltip" for="_editproductParams"
+			value="#{txt['tooltip.edit']}" trackMouse="true" />
+	</p:column>
+
+</p:dataTable>
+
+<p:confirmDialog id="_ConfirmDeleteproductParam"
+	widgetVar="_ConfirmDeleteproductParamWidget" global="true"
+	showEffect="fade" hideEffect="fade" closable="false"
+	header="#{txt['confirmDel.header']}"
+	message="#{txt['confirmDel.message']}">
+
+	<p:commandButton value="#{txt['confirmDel.yes']}" immediate="true"
+		process="@this"
+		actionListener="#{productParamBean.deleteProductParam()}"
+		styleClass="ui-confirmdialog-yes" icon="#{txt['icons.check']}"
+		oncomplete="PF('_productParamOTFilter').selectValue('');
+                         PF('_productParamIsAdditionalFilter').select($('.ui-radiobutton-box').first());
+                         PF('_productParamTableWidget').clearFilters();
+                         PF('_ConfirmDeleteproductParamWidget').hide();"
+		onsuccess="PF('_productParamOTFilter').selectValue('');
+                         PF('_productParamIsAdditionalFilter').select($('.ui-radiobutton-box').first());
+                         PF('_productParamTableWidget').clearFilters();
+                         PF('_ConfirmDeleteproductParamWidget').hide();
+                         PF('_productParamTableWidget').clearFilters();"
+		style="margin-left: 70px;"
+		update="#{parentForm}:_productParamTable
+                         formJosm:_growlJOSM
+                         " />
+	<p:commandButton value="#{txt['confirmDel.no']}" process="@this"
+		styleClass="ui-confirmdialog-no" icon="#{txt['icons.close']}"
+		oncomplete="PF('_ConfirmDeleteproductParamWidget').hide()"
+		onsuccess="PF('_ConfirmDeleteproductParamWidget').hide()" />
+</p:confirmDialog>
+
+
+<p:dialog id="_addParamInclude" width="80%" height="auto"
+	widgetVar="_paramAddWidget" draggable="false" resizable="true"
+	closable="true" modal="true" header="#{txt['param.Title']}">
+
+	<p:ajax event="close"
+		update="#{parentForm}:_paramList
+                formJosm:_growlJOSM"
+		listener="#{productParamBean.loadParams()}" />
+	<ui:include src="/Body/ParamBody.xhtml">
+		<ui:param name="u" value="u" />
+		<ui:param name="sid" value="sid" />
+		<ui:param name="fromParent" value="true" />
+		<ui:param name="parentForm" value="#{parentForm}" />
+	</ui:include>
+
+</p:dialog>
+
+</html>

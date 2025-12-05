@@ -1,0 +1,330 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:p="http://primefaces.org/ui">
+
+<h:inputHidden id="_staticProductIdPPI"
+	value="#{productPolicyInstanceBean.setStaticProductObject(isStaticProduct,staticProduct)}" />
+
+<p:commandButton id="_showPanelPPIGrid" icon="#{txt['icons.plus']}"
+	process="@this" update="#{parentForm}:_dataPPIPanel"
+	actionListener="#{productPolicyInstanceBean.showPanel()}"
+	rendered="#{productPolicyInstanceBean.isStaticProduct}" />
+
+<p:outputPanel id="_dataPPIPanel">
+	<h:panelGroup id="_dataPPInstancePanelGroup">
+
+		<h:panelGrid styleClass="panelGrid"
+			rendered="#{productPolicyInstanceBean.showPPIPanel}" columns="1">
+			<h:panelGrid id="dataproductPolicyInstance" styleClass="panelGrid"
+				columns="4">
+
+				<h:inputHidden />
+				<h:inputHidden id="_idPorductPolicyInstanceValue" value="#{productPolicyInstanceBean.idProductPolicyInstance}" />
+				
+				<h:outputText id="_tmp1" value="" />
+				<h:outputText id="_tmp2" value="" />
+
+				<h:outputText value="#{txt['productPolicyInstance.product']}"
+					style="float: left;" />
+				<p:selectOneMenu id="_PPIProductList"
+					label="#{txt['productPolicyInstance.product']}"
+					value="#{productPolicyInstanceBean.product}"
+					panelStyle="width:440px"
+					converter="productConverterProductPolicyInstance" effect="fade"
+					var="t" style="width:160px" filter="true"
+					filterMatchMode="startsWith" disabled="#{isStaticProduct}">
+					<f:selectItems value="#{productPolicyInstanceBean.productMap}"
+						var="product" itemLabel="#{product.nameProduct}"
+						itemValue="#{product}" />
+					<p:column>
+						<h:outputText value="#{t.idProduct}" />
+					</p:column>
+					<p:column>
+						<h:outputText value="#{t.nameProduct}" />
+					</p:column>
+				</p:selectOneMenu>
+				<h:outputText id="_tmp3" value="" />
+				<h:outputText id="_tmp4" value="" />
+
+				<h:outputText value="#{txt['productPolicyInstance.policyInstance']}"
+					style="float: left;" />
+				<h:panelGrid columns="2">
+					<p:selectOneMenu id="_idPolicyInstanceValue"
+						label="#{txt['productPolicyInstance.policyInstance']}"
+						value="#{productPolicyInstanceBean.policyInstance}"
+						panelStyle="width:440px" converter="policyInstanceConverter"
+						effect="fade" var="t" style="float: left;width:160px"
+						filter="true" filterMatchMode="startsWith">
+						<f:selectItems
+							value="#{productPolicyInstanceBean.policyInstanceMap}"
+							var="policy" itemLabel="#{policy.namePolicyInstance}"
+							itemValue="#{policy}" />
+						<p:column>
+							<h:outputText value="#{t.idPolicyInstance}" />
+						</p:column>
+						<p:column>
+							<h:outputText value="#{t.namePolicyInstance}" />
+						</p:column>
+					</p:selectOneMenu>
+					<p:commandButton id="_newPI" icon="#{txt['icons.plus']}"
+						onclick="PF('_policyInstanceAddWidget').show()" type="button"
+						disabled="#{not productPolicyInstanceBean.authorizations.contains('policy_instance')}" />
+				</h:panelGrid>
+				<h:outputText id="_tmp5" value="" />
+				<h:outputText id="_tmp6" value="" />
+
+				<h:outputText value="#{txt['productPolicyInstance.startDate']}"
+					style="float: left;" />
+
+				<p:calendar id="_startDateValue"
+					value="#{productPolicyInstanceBean.startDate}" required="true"
+					pattern="yyyy-MM-dd HH:mm:ss" mask="true" style="float: left;"
+					label="#{txt['productPolicyInstance.startDate']}" />
+
+				<h:outputText value="#{txt['productPolicyInstance.orderType']}"
+					style="float: left;" />
+
+				<p:selectOneMenu id="_orderTypeValue" style="float: left;"
+					required="false" value="#{productPolicyInstanceBean.orderType}"
+					label="#{txt['productPolicyInstance.orderType']}">
+					<f:selectItem itemLabel="#{txt['generic.EmptySelection']}"
+						itemValue="#{null}" noSelectionOption="true" />
+					<f:selectItems
+						value="#{productPolicyInstanceBean.orderTypeMap.entrySet()}"
+						var="entry" itemValue="#{entry.key}" itemLabel="#{entry.value}" />
+				</p:selectOneMenu>
+
+				<h:outputText value="#{txt['productPolicyInstance.endDate']}"
+					style="float: left;" />
+
+				<p:calendar id="_endDateValue" style="float: left;" required="true"
+					value="#{productPolicyInstanceBean.endDate}"
+					pattern="yyyy-MM-dd HH:mm:ss" mask="true"
+					label="#{txt['productPolicyInstance.endDate']}" />
+
+				<h:outputText value="#{txt['productPolicyInstance.priority']}"
+					style="float: left;" />
+
+				<p:inputText id="priority_value" style="float: left;"
+					value="#{productPolicyInstanceBean.priority}"
+					label="#{txt['productPolicyInstance.priority']}">
+					<f:validateLongRange minimum="0" maximum="999999999999" />
+				</p:inputText>
+
+				<p:tooltip id="_addPolicyInstanceToolTip" for="_newPI"
+					value="#{txt['tooltip.addPI']}" trackMouse="true" />
+
+			</h:panelGrid>
+
+			<h:panelGrid columns="3">
+				<p:commandButton styleClass="panelButton"
+					actionListener="#{productPolicyInstanceBean.insertProductPolicyInstance(productPolicyInstanceBean.idProductPolicyInstance,productPolicyInstanceBean.startDate,productPolicyInstanceBean.endDate,productPolicyInstanceBean.priority,productPolicyInstanceBean.orderType)}"
+					process="@this,_idPorductPolicyInstanceValue,_startDateValue,_endDateValue,priority_value,_orderTypeValue,_PPIProductList,_idPolicyInstanceValue,_productPolicyInstanceTable"
+					update="#{parentForm}:_idPorductPolicyInstanceValue,
+                    #{parentForm}:_startDateValue,
+                    #{parentForm}:_endDateValue,
+                    #{parentForm}:priority_value,
+                    #{parentForm}:_orderTypeValue,
+                    #{parentForm}:_PPIProductList,
+                    #{parentForm}:_idPolicyInstanceValue,
+                    formJosm:_growlJOSM,
+                    #{parentForm}:_productPolicyInstanceTable"
+					id="_saveProductPolicyInstances" icon="#{txt['icons.save']}"
+					oncomplete="PF('_policyInstanceOrderTypeFilter').selectValue('');
+                    PF('_productPolicyInstanceTableWidget').clearFilters();"
+					disabled="#{not productPolicyInstanceBean.authorizations.contains(txt['authorization.create'])}" />
+
+				<p:commandButton styleClass="panelButton"
+					actionListener="#{productPolicyInstanceBean.refreshProductPolicyInstanceBean('refresh')}"
+					process="@this,_PPIProductList"
+					update="
+                        #{parentForm}:_productPolicyInstanceTable,
+                        #{parentForm}:dataproductPolicyInstance"
+					id="_refreshProductPoliciyInstances" icon="#{txt['icons.refresh']}"
+					oncomplete="PF('_policyInstanceOrderTypeFilter').selectValue('');
+                        PF('_productPolicyInstanceTableWidget').clearFilters();"
+					disabled="#{not productPolicyInstanceBean.authorizations.contains(txt['authorization.clear'])}">
+					<p:resetInput target="#{parentForm}:dataproductPolicyInstance" />
+				</p:commandButton>
+				
+				<p:tooltip id="_toolTipTrack_saveProductPolicyInstances"
+					for="_saveProductPolicyInstances" value="#{txt['tooltip.save']}"
+					trackMouse="true" />
+				<p:tooltip id="_toolTipTrack_refreshProductPoliciyInstances"
+					for="_refreshProductPoliciyInstances"
+					value="#{txt['tooltip.refresh']}" trackMouse="true" />
+				
+			</h:panelGrid>
+		</h:panelGrid>
+
+	</h:panelGroup>
+</p:outputPanel>
+
+<p:dataTable id="_productPolicyInstanceTable"
+	var="productPolicyInstance"
+	value="#{productPolicyInstanceBean.productPolicyInstanceDetail}"
+	styleClass="wrapTable" paginator="true" rows="5"
+	paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+	rowsPerPageTemplate="5,10,15" paginatorPosition="bottom"
+	emptyMessage="#{txt['emptyTbl']}"
+	widgetVar="_productPolicyInstanceTableWidget"
+	filteredValue="#{productPolicyInstanceBean.productPolicyInstanceDetailFiltered}"
+	filterDelay="1000">
+
+	<f:facet name="header">
+		<h:outputLabel value="#{txt['productPolicyInstance.Title']}" />
+	</f:facet>
+	<p:column headerText="#{txt['productPolicyInstance.id']}"
+		filterBy="#{productPolicyInstance.idProductPolicyInstance}"
+		filterMatchMode="exact" styleClass="columnStyle"
+		sortBy="#{productPolicyInstance.idProductPolicyInstance}">
+		<h:outputText value="#{productPolicyInstance.idProductPolicyInstance}" />
+	</p:column>
+
+	<p:column headerText="#{txt['productPolicyInstance.productId']}"
+		filterBy="#{productPolicyInstance.idProduct}" filterMatchMode="exact"
+		styleClass="columnStyle" sortBy="#{productPolicyInstance.idProduct}">
+		<h:outputText value="#{productPolicyInstance.idProduct}" />
+	</p:column>
+
+	<p:column headerText="#{txt['productPolicyInstance.product']}"
+		filterBy="#{productPolicyInstance.nameProduct}"
+		filterMatchMode="contains" styleClass="columnStyle"
+		sortBy="#{productPolicyInstance.nameProduct}">
+		<h:outputText value="#{productPolicyInstance.nameProduct}" />
+	</p:column>
+
+	<p:column headerText="#{txt['productPolicyInstance.idPolicyInstance']}"
+		filterBy="#{productPolicyInstance.idPolicyInstance}"
+		filterMatchMode="exact" styleClass="columnStyle"
+		sortBy="#{productPolicyInstance.idPolicyInstance}">
+		<h:outputText value="#{productPolicyInstance.idPolicyInstance}" />
+	</p:column>
+
+	<p:column headerText="#{txt['productPolicyInstance.policyInstance']}"
+		filterBy="#{productPolicyInstance.namePolicyInstance}"
+		filterMatchMode="contains" styleClass="columnStyle"
+		sortBy="#{productPolicyInstance.namePolicyInstance}">
+		<h:outputText value="#{productPolicyInstance.namePolicyInstance}" />
+	</p:column>
+
+	<p:column headerText="#{txt['productPolicyInstance.startDate']}"
+		filterBy="#{productPolicyInstanceBean.convertGregorianToString(productPolicyInstance.startDate)}"
+		filterMatchMode="startsWith" styleClass="columnStyle"
+		sortBy="#{productPolicyInstanceBean.convertGregorianToString(productPolicyInstance.startDate)}">
+		<h:outputText
+			value="#{productPolicyInstanceBean.convertGregorianToString(productPolicyInstance.startDate)}" />
+	</p:column>
+
+	<p:column headerText="#{txt['productPolicyInstance.endDate']}"
+		filterBy="#{productPolicyInstanceBean.convertGregorianToString(productPolicyInstance.endDate)}"
+		filterMatchMode="startsWith" styleClass="columnStyle"
+		sortBy="#{productPolicyInstanceBean.convertGregorianToString(productPolicyInstance.endDate)}">
+		<h:outputText
+			value="#{productPolicyInstanceBean.convertGregorianToString(productPolicyInstance.endDate)}" />
+	</p:column>
+
+	<p:column headerText="#{txt['productPolicyInstance.priority']}"
+		filterBy="#{productPolicyInstance.priority}" filterMatchMode="exact"
+		styleClass="columnStyle" sortBy="#{productPolicyInstance.priority}">
+		<h:outputText value="#{productPolicyInstance.priority}" />
+	</p:column>
+
+	<p:column headerText="#{txt['productPolicyInstance.orderType']}"
+		filterBy="#{productPolicyInstance.orderType}" filterMatchMode="exact"
+		styleClass="columnStyle" sortBy="#{productPolicyInstance.orderType}">
+		<f:facet name="filter">
+			<p:selectOneMenu
+				onchange="PF('_productPolicyInstanceTableWidget').filter()"
+				widgetVar="_policyInstanceOrderTypeFilter">
+				<f:selectItem itemLabel="#{txt['generic.EmptySelection']}"
+					itemValue="" />
+				<f:selectItems
+					value="#{productPolicyInstanceBean.orderTypeMap.entrySet()}"
+					var="entry" itemValue="#{entry.key}" itemLabel="#{entry.value}" />
+			</p:selectOneMenu>
+		</f:facet>
+		<h:outputText value="#{productPolicyInstance.orderType}" />
+	</p:column>
+
+	<p:column styleClass="columnStyle">
+		<p:commandButton icon="#{txt['icons.pencil']}"
+			actionListener="#{productPolicyInstanceBean.updateProductPolicyInstance(productPolicyInstance)}"
+			process="@this"
+			update="#{parentForm}:dataproductPolicyInstance
+                #{parentForm}:_dataPPIPanel"
+			id="_editProductPoliciyInstances"
+			disabled="#{not productPolicyInstanceBean.authorizations.contains(txt['authorization.edit'])}">
+			<p:resetInput target="#{parentForm}:dataproductPolicyInstance" />
+		</p:commandButton>
+		<p:tooltip id="_toolTipTrack_editProductPoliciyInstances"
+			for="_editProductPoliciyInstances" value="#{txt['tooltip.edit']}"
+			trackMouse="true" />
+		<p:commandButton icon="#{txt['icons.close']}" process="@this"
+			onclick="PF('_ConfirmDeletePPIWidgetProductPolicy').show()"
+			id="_deleteProductPolicyInstances"
+			disabled="#{not productPolicyInstanceBean.authorizations.contains(txt['authorization.delete'])}">
+			<p:resetInput target="#{parentForm}:dataproductPolicyInstance" />
+			<f:setPropertyActionListener
+				value="#{productPolicyInstance.idProductPolicyInstance}"
+				target="#{productPolicyInstanceBean.idProductPolicyInstanceDelete}" />
+		</p:commandButton>
+		<p:tooltip id="_toolTipTrack__deleteProductPolicyInstances"
+			for="_deleteProductPolicyInstances" value="#{txt['tooltip.delete']}"
+			trackMouse="true" />
+
+	</p:column>
+
+</p:dataTable>
+
+<p:confirmDialog id="_ConfirmDeletePPI"
+	widgetVar="_ConfirmDeletePPIWidgetProductPolicy" global="true"
+	showEffect="fade" hideEffect="fade" closable="false"
+	header="#{txt['confirmDel.header']}"
+	message="#{txt['confirmDel.message']}">
+
+	<p:commandButton value="#{txt['confirmDel.yes']}" immediate="true"
+		actionListener="#{productPolicyInstanceBean.deleteProductPolicyInstance()}"
+		styleClass="ui-confirmdialog-yes" icon="#{txt['icons.check']}"
+		oncomplete="PF('_policyInstanceOrderTypeFilter').selectValue('');
+                         PF('_productPolicyInstanceTableWidget').clearFilters();
+                         PF('_ConfirmDeletePPIWidgetProductPolicy').hide();"
+		onsuccess="PF('_policyInstanceOrderTypeFilter').selectValue('');
+                         PF('_productPolicyInstanceTableWidget').clearFilters();
+                         PF('_ConfirmDeletePPIWidgetProductPolicy').hide();
+                         "
+		process="@this"
+		update="
+                         formJosm:_growlJOSM,
+                         #{parentForm}:_productPolicyInstanceTable"
+		style="margin-left: 70px;" />
+
+	<p:commandButton value="#{txt['confirmDel.no']}" process="@this"
+		styleClass="ui-confirmdialog-no" icon="#{txt['icons.close']}"
+		oncomplete="PF('_ConfirmDeletePPIWidgetProductPolicy').hide()"
+		onsuccess="PF('_ConfirmDeletePPIWidgetProductPolicy').hide()" />
+</p:confirmDialog>
+
+<p:dialog id="_addMessageIncludeProductPolicyInstance" width="80%"
+	height="500" widgetVar="_policyInstanceAddWidget" draggable="false"
+	resizable="true" closable="true" modal="true"
+	header="#{txt['policyInstance.Title']}">
+
+	<p:ajax event="close" update="#{parentForm}:_idPolicyInstanceValue"
+		listener="#{productPolicyInstanceBean.loadPoliciesInstances()}" />
+	<ui:include src="/Body/policyInstanceBody.xhtml">
+		<ui:param name="u" value="u" />
+		<ui:param name="sid" value="sid" />
+		<ui:param name="fromParent" value="true" />
+		<ui:param name="parentForm" value="#{parentForm}" />
+
+	</ui:include>
+
+</p:dialog>
+
+</html>

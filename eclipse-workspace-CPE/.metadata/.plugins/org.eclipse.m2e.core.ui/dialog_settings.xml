@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section name="Workbench">
+	<section name="org.eclipse.m2e.core.pom.dependencies">
+	</section>
+	<section name="MavenProjectWizardArtifactPage">
+		<list key="groupId">
+			<item value="hn.com.tigo.josm.orchestrator..driver.core"/>
+			<item value="hn.com.tigo.josm.orchestrator.othprovisioning.driver.core"/>
+			<item value="hn.com.tigo.josm.orchestrator.apihome.driver.core"/>
+			<item value="hn.com.tigo.josm"/>
+		</list>
+		<list key="name">
+			<item value="OTHomeProvisioningDriver"/>
+			<item value="ApiHomeDriver"/>
+			<item value="DAAdapter"/>
+		</list>
+		<list key="artifactId">
+			<item value="ApiHomeDriver"/>
+			<item value="OTHomeProvisioningDriver"/>
+			<item value="ISymphonicaAdapter"/>
+			<item value="IDAAdapter"/>
+			<item value="DAAdapter"/>
+		</list>
+		<list key="projectNameTemplate">
+			<item value="[artifactId]"/>
+			<item value="[artifactId]-TRUNK"/>
+			<item value="[artifactId]-[version]"/>
+			<item value="[groupId].[artifactId]"/>
+			<item value="[groupId].[artifactId]-[version]"/>
+			<item value="[name]"/>
+		</list>
+		<list key="version">
+			<item value="1.0.0"/>
+			<item value="0.0.1-SNAPSHOT"/>
+			<item value="1.0.1"/>
+		</list>
+	</section>
+	<section name="org.eclipse.m2e.core.pom.overview">
+		<list key="ciManagementUrl">
+		</list>
+		<list key="ciManagementSystem">
+		</list>
+		<list key="issueManagementSystem">
+		</list>
+		<list key="issueManagementUrl">
+		</list>
+	</section>
+	<section name="org.eclipse.m2e.core.ui.internal.wizards.MavenProjectSelectionDialog">
+		<item key="width" value="480"/>
+		<item key="x" value="443"/>
+		<item key="y" value="0"/>
+		<item key="height" value="738"/>
+	</section>
+	<section name="MavenProjectImportWizardPage">
+		<list key="rootDirectory">
+			<item value="C:\Users\HTC\eclipse-workspace"/>
+			<item value="C:\Users\HTC\eclipse-workspace\Gateways\GatewayCPE"/>
+			<item value="C:\Users\HTC\eclipse-workspace\AppAsteriscoDarCPE\AgentAsteriscoDarCPE"/>
+			<item value="C:\Users\HTC\eclipse-workspace\SymphonicaAdapterEAR"/>
+			<item value="C:\Users\HTC\eclipse-workspace\SymphonicaAdapter"/>
+			<item value="C:\Users\HTC\eclipse-workspace\SymphonicaDriver"/>
+			<item value="C:\Users\HTC\eclipse-workspace\Trunk\siebel-ear"/>
+			<item value="C:\Users\HTC\eclipse-workspace\Trunk\siebel-ejb"/>
+			<item value="C:\Users\HTC\eclipse-workspace\Trunk\siebel-driver"/>
+			<item value="C:\Users\HTC\eclipse-workspace\Trunk"/>
+			<item value="C:\Users\yunir\eclipse-workspace\AppStatusChange"/>
+			<item value="C:\Users\yunir\eclipse-workspace\AppScratchCardsRecargas"/>
+			<item value="C:\Users\yunir\eclipse-workspace\App_CPE_Core"/>
+			<item value="C:\Users\yunir\eclipse-workspace\TigoMoneyConfiguration"/>
+			<item value="C:\Users\yunir\eclipse-workspace\ITigoMoneyTagAndTrigger"/>
+		</list>
+		<list key="projectNameTemplate">
+			<item value="[artifactId]"/>
+			<item value="[artifactId]-TRUNK"/>
+			<item value="[artifactId]-[version]"/>
+			<item value="[groupId].[artifactId]"/>
+			<item value="[groupId].[artifactId]-[version]"/>
+			<item value="[name]"/>
+		</list>
+	</section>
+	<section name="MavenProjectWizardArchetypePage">
+		<item key="catalog" value="All Catalogs"/>
+		<list key="projectNameTemplate">
+			<item value="[artifactId]"/>
+			<item value="[artifactId]-TRUNK"/>
+			<item value="[artifactId]-[version]"/>
+			<item value="[groupId].[artifactId]"/>
+			<item value="[groupId].[artifactId]-[version]"/>
+			<item value="[name]"/>
+		</list>
+	</section>
+	<section name="wizardPage">
+		<list key="groupId">
+			<item value="OTHomeProvisioningAdapter"/>
+			<item value="hn.com.tigo.josm"/>
+			<item value="ApiTest"/>
+			<item value="Test"/>
+			<item value="aa"/>
+			<item value="dddd"/>
+			<item value="RNPAdapterEAR"/>
+			<item value="com.stefanini.hn"/>
+			<item value="RNPAdapter"/>
+			<item value="ExampleRedis"/>
+			<item value="Provisioning"/>
+			<item value="Provisioning_CPE"/>
+		</list>
+		<list key="name">
+		</list>
+		<list key="artifactId">
+			<item value="OTHomeProvisioningAdapter"/>
+			<item value="TestEJB"/>
+			<item value="DAAdapterEAR"/>
+			<item value="DAAdapter"/>
+			<item value="ApiTest"/>
+			<item value="Test"/>
+			<item value="aa"/>
+			<item value="dddd"/>
+			<item value="IRNPAdapter"/>
+			<item value="RNPAdapterEAR"/>
+			<item value="RNPAdapter"/>
+			<item value="RNP"/>
+			<item value="ExampleRedis"/>
+			<item value="Provisioning"/>
+			<item value="Provisioning_CPE"/>
+		</list>
+		<list key="version">
+			<item value="1.0.0"/>
+			<item value="0.0.1-SNAPSHOT"/>
+			<item value="1.0"/>
+		</list>
+	</section>
+	<section name="MavenModuleWizardParentPage">
+		<list key="moduleName">
+			<item value="AgentDataLowConsume"/>
+			<item value="AgentAsteriscoDarCPE"/>
+			<item value="AgentScratchCardsRecargas"/>
+			<item value="SuperRecargaCPE-Agent"/>
+			<item value="ScratchCards_SR-Gateway"/>
+			<item value="ScratchCards_SR-Agent"/>
+			<item value="Scratchcard-Agent"/>
+			<item value="TigoSports-Forwarder"/>
+			<item value="TigoSports-Agent"/>
+			<item value="TigoSports-Gateway"/>
+			<item value="AgentTigoSports"/>
+		</list>
+		<list key="projectNameTemplate">
+			<item value="[artifactId]"/>
+			<item value="[artifactId]-TRUNK"/>
+			<item value="[artifactId]-[version]"/>
+			<item value="[groupId].[artifactId]"/>
+			<item value="[groupId].[artifactId]-[version]"/>
+			<item value="[name]"/>
+		</list>
+	</section>
+	<section name="MavenProjectWizardLocationPage">
+		<list key="location">
+			<item value="C:\Users\HTC\eclipse-workspace\Common-xsd\pom.xml"/>
+			<item value="C:\Users\HTC\eclipse-workspace\IDAAdapter"/>
+			<item value="C:\Users\HTC\eclipse-workspace\ITertioAdapter\pom.xml"/>
+			<item value="C:\Users\HTC\eclipse-workspace"/>
+			<item value="C:\Users\HTC\eclipse-workspace\TertioAdapter\ejbModule\hn\com\tigo\josm\orchestrator\adapter\tertio\core"/>
+			<item value="C:\Users\HTC\eclipse-workspace\DADriver\src\main\java\hn\com\tigo\josm\orchestrator\da\driver\core\HttpDA.java"/>
+			<item value="C:\Users\HTC\eclipse-workspace\TertioDriver\pom.xml"/>
+			<item value="C:\Users\yunir\eclipse-workspace\AppAsteriscoDarCPE\pom.xml"/>
+			<item value="C:\Users\yunir\eclipse-workspace"/>
+			<item value="C:\Users\yunir\eclipse-workspace\AppScratchCardsRecargas"/>
+			<item value="C:\Users\yunir\eclipse-workspace\AppScratchCards_SR\pom.xml"/>
+			<item value="C:\Users\yunir\eclipse-workspace\AppAS400"/>
+			<item value="C:\Users\yunir\eclipse-workspace\my-archetype-id"/>
+			<item value="C:\Users\yunir\eclipse-workspace\RNPAdapter"/>
+			<item value="C:\Users\yunir\eclipse-workspace\AppAS400\NE_AS400_Consumer"/>
+		</list>
+		<list key="projectNameTemplate">
+			<item value="[artifactId]"/>
+			<item value="[artifactId]-TRUNK"/>
+			<item value="[artifactId]-[version]"/>
+			<item value="[groupId].[artifactId]"/>
+			<item value="[groupId].[artifactId]-[version]"/>
+			<item value="[name]"/>
+		</list>
+	</section>
+	<section name="Maven2ProjectWizardArchifactPage">
+		<list key="package">
+		</list>
+		<list key="groupId">
+		</list>
+		<list key="artifactId">
+		</list>
+		<list key="projectNameTemplate">
+			<item value="[artifactId]"/>
+			<item value="[artifactId]-TRUNK"/>
+			<item value="[artifactId]-[version]"/>
+			<item value="[groupId].[artifactId]"/>
+			<item value="[groupId].[artifactId]-[version]"/>
+			<item value="[name]"/>
+		</list>
+		<list key="version">
+			<item value="0.0.1-SNAPSHOT"/>
+		</list>
+	</section>
+</section>

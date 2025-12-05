@@ -1,0 +1,245 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:rm="http://www.millicom.com/jsf/rm"
+	template="/layout/template.xhtml">
+
+	<ui:define name="body">
+		<rm:form id="formAdminUsers">
+			<ui:define name="contentSection">
+							
+				<h:inputHidden id="textPassword" value="#{adminUserView.adminUserImpl.textPassword}"/>
+			
+				<rm:sectionFormTable idSection="sectionAdminUsers"
+					idForm="formAdminUsers" managedBean="adminUserView"
+					header="#{msg.header_panel_adminUsers}" render="tableAdminUsers"
+					table="tableAdminUsers"
+					dataModel="#{adminUserView.adminUserImpl.userList}">
+
+					<p:dataTable rowKey="#{data.id}" rowKeyVar="rkv"
+						id="tableAdminUsers" rowStyleClass="table"
+						value="#{adminUserView.adminUserImpl.userList.resultList}"
+						var="data" editable="true" editMode="cell" height="350px"
+						rows="#{adminUserView.adminUserImpl.userList.pageSize + 1}">
+
+						<p:column style="width:16px;text-align:center">
+							<h:selectBooleanCheckbox value="#{data.selected}"
+								rendered="#{!data.isLastTable}">
+								<p:ajax event="change" update=":formAdminUsers:buttonDelete"
+									ajax="true" />
+							</h:selectBooleanCheckbox>
+						</p:column>
+
+						<p:column headerText="#{msg.label_user_username}">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputUsername" value="#{data.username}" />
+									<p:message id="msgUsername" for="outputUsername" />
+								</f:facet>
+								<f:facet name="input">
+									<p:inputText id="inputUsername" value="#{data.username}"
+										style="width:50%" readonly="#{!data.isLastTable}">
+										<p:ajax partialSubmit="true" event="blur" />
+									</p:inputText>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+
+						<p:column headerText="#{msg.label_user_firstName}">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputFirstName" value="#{data.firstName}" />
+									<p:message id="msgFirstName" for="outputFirstName" />
+								</f:facet>
+								<f:facet name="input">
+									<p:inputText id="inputFirstName" value="#{data.firstName}"
+										style="width:50%">
+										<p:ajax partialSubmit="true" event="blur" />
+									</p:inputText>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+
+						<p:column headerText="#{msg.label_user_middleName}">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputMiddleName" value="#{data.middleName}" />
+									<p:message id="msgMiddleName" for="outputMiddleName" />
+								</f:facet>
+								<f:facet name="input">
+									<p:inputText id="inputMiddleName" value="#{data.middleName}"
+										style="width:50%">
+										<p:ajax partialSubmit="true" event="blur" />
+									</p:inputText>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+
+						<p:column headerText="#{msg.label_user_lastName}">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputLastName" value="#{data.lastName}" />
+									<p:message id="msgLastName" for="outputLastName" />
+								</f:facet>
+								<f:facet name="input">
+									<p:inputText id="inputLastName" value="#{data.lastName}"
+										style="width:50%">
+										<p:ajax partialSubmit="true" event="blur" />
+									</p:inputText>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+
+						<p:column headerText="#{msg.label_user_surname}">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputSurname" value="#{data.surname}" />
+									<p:message id="msgSurname" for="outputSurname" />
+								</f:facet>
+								<f:facet name="input">
+									<p:inputText id="inputSurname" value="#{data.surname}"
+										style="width:50%">
+										<p:ajax partialSubmit="true" event="blur" />
+									</p:inputText>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+
+						<p:column headerText="#{msg.label_common_email}">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputEmail" value="#{data.email}" />
+									<p:message id="msgEmail" for="outputEmail" />
+								</f:facet>
+								<f:facet name="input">
+									<p:inputText id="inputEmail" value="#{data.email}"
+										style="width:50%">
+										<p:ajax partialSubmit="true" event="blur" />
+									</p:inputText>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+						
+						<p:column headerText="#{msg.label_user_provider}">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputProvider"
+										value="#{data.provider.name}" />
+								</f:facet>
+								<f:facet name="input">
+									<h:selectOneMenu id="provider" value="#{data.provider}">
+										<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+										<f:selectItems value="#{handlerEntityValues.providers}"
+											var="provider" itemValue="#{provider}"
+											itemLabel="#{provider.name}" />
+										<f:converter converterId="entityConverter" />
+										<p:ajax partialSubmit="true" event="blur" />
+									</h:selectOneMenu>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+
+						<p:column headerText="#{msg.label_user_authMode}">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputAuthMode"
+										value="#{msg[data.authMode.label]}" />
+									<p:message id="msgAuthMode" for="outputAuthMode" />
+								</f:facet>
+								<f:facet name="input">
+									<h:selectOneMenu id="authMode" value="#{data.authMode}">
+										<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+										<f:selectItems value="#{handlerEnumValues.authMode}"
+											var="authMode" itemValue="#{authMode}"
+											itemLabel="#{msg[authMode.label]}" />
+										<p:ajax partialSubmit="true" event="blur" />
+									</h:selectOneMenu>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+
+						<p:column headerText="#{msg.label_common_status}" width="35">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputStatus"
+										value="#{msg[data.status.label]}" />
+									<p:message id="msgStatus" for="outputStatus" />
+								</f:facet>
+								<f:facet name="input">
+									<h:selectOneMenu id="status" value="#{data.status}"
+										rendered="#{data.isLastTable and adminUserView.adminUserImpl.userList.exclusiveInsertionActivaded}">
+										<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+										<f:selectItems value="#{handlerEnumValues.status}"
+											var="status" itemValue="#{status}"
+											itemLabel="#{msg[status.label]}" />
+										<p:ajax partialSubmit="true" event="blur" />
+									</h:selectOneMenu>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+
+						<p:column styleClass="actions" width="20">
+							<p:commandLink id="linkRole" value="#{msg.label_link_roles}"
+								title="#{msg.title_user_assignRoles}"
+								onstart="showBlockUI();"
+								oncomplete="PF('assignRoles').show();hideBlockUI();" rendered="#{!data.isLastTable}"
+								actionListener="#{adminUserView.initAssignRole}"
+								update=":dialogAssignRoles">
+								<f:attribute name="user" value="#{data}" />
+								<p:ajax event="click" partialSubmit="true" />
+							</p:commandLink>						
+						
+						</p:column>
+						
+						<p:column styleClass="actions" width="50">
+							<p:commandLink id="linkPermission" value="#{msg.label_link_permissions}"
+								title="#{msg.title_user_assignPermissions}"
+								onstart="showBlockUI();"
+								oncomplete="PF('assignPermissions').show();hideBlockUI();" rendered="#{!data.isLastTable}"
+								actionListener="#{adminUserView.initAssignPermission}"
+								update=":dialogAssignPermissions">
+								<f:attribute name="user" value="#{data}" />
+								<p:ajax event="click" partialSubmit="true" />
+							</p:commandLink>
+						</p:column>	
+						
+						<p:column styleClass="actions" width="45">
+							<p:commandLink id="linkPassword" value="#{msg.label_link_password}"
+								title="#{msg.title_user_password}"								
+								oncomplete="if(document.getElementById('formAdminUsers:textPassword').value != ''){PF('generatePassword').show();}" 
+								rendered="#{!data.isLastTable}"
+								actionListener="#{adminUserView.initGeneratePassword}"
+								update=":formAdminUsers:textPassword, :formAdminUsers:messages, :dialogGeneratePassword">
+								<f:attribute name="user" value="#{data}" />
+								<p:ajax event="click" partialSubmit="true" />
+							</p:commandLink>
+						</p:column>	
+
+						<rm:columnEmpty />
+
+					</p:dataTable>
+				</rm:sectionFormTable>
+
+				<rm:sectionActions render="formAdminUsers,tableAdminUsers"
+					dataModel="#{adminUserView.adminUserImpl.userList}"
+					idForm="formAdminUsers" managedBean="adminUserView"
+					showButtonCreate="false" showButtonEdit="false"
+					showButtonBack="false" idBlock="sectionAdminUsers"/>
+			</ui:define>
+		</rm:form>
+		<ui:include src="/pages/security/user/assignRole.xhtml">
+			<ui:param name="render" value=":formAdminUsers:messages" />
+		</ui:include>
+		<ui:include src="/pages/security/user/assignPermission.xhtml">
+			<ui:param name="render" value=":formAdminUsers:messages" />
+		</ui:include>
+		<ui:include src="/pages/security/user/confirmPassword.xhtml">
+			<ui:param name="render" value=":formAdminUsers:messages" />
+		</ui:include>
+	</ui:define>
+</ui:composition>

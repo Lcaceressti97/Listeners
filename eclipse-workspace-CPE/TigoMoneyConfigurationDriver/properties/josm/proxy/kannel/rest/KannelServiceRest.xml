@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tns:ResponseJOSM
+	xmlns:tns="http://www.tigo.com.hn/ResponseJOSM" xmlns:tns7="http://tigo.com.hn/KannelConfig/V1" xmlns:tns1="http://tigo.com.hn/ProxyConfigType/V1"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.tigo.com.hn/ResponseJOSM ResponseJOSM.xsd ">
+	<tns:Configurations>
+		<tns7:ProxyKannelConfig>
+			<tns1:jndiGatewayRemote>java:global.JOSM-1.0-SNAPSHOT.Gateway-1.0.Gateway!hn.com.tigo.josm.common.interfaces.GatewayRemote</tns1:jndiGatewayRemote>
+			<tns1:jndiPlatformMappingAdapterRemote>proxyConfiguration#hn.com.tigo.josm.common.interfaces.ProxyConfigurationRemote</tns1:jndiPlatformMappingAdapterRemote>
+			<tns7:jndiProxyConfigurationRemote>java:global.JOSM-1.0-SNAPSHOT.ProxyConfiguration-1.0.ProxyConfiguration!hn.com.tigo.josm.common.interfaces.ProxyConfigurationRemote</tns7:jndiProxyConfigurationRemote>
+			<tns7:errorMessageAutoCorrect>AutoCorrector: Palabra incorrecta </tns7:errorMessageAutoCorrect>
+		</tns7:ProxyKannelConfig>
+	</tns:Configurations>
+	<tns:status>
+		<tns:status>OK</tns:status>
+		<tns:code>0000</tns:code>
+	</tns:status>
+</tns:ResponseJOSM>

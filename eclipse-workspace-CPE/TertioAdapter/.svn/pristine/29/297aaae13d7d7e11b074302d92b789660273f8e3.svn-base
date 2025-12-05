@@ -1,0 +1,102 @@
+/**
+ * TertioAdapterTest.java
+ * TertioAdapter
+ * Copyright (c) Tigo Honduras.
+ */
+package hn.com.tigo.josm.orchestrator.adapter.tertio.test;
+
+import static org.junit.Assert.assertTrue;
+import hn.com.tigo.josm.common.adapter.task.Task;
+import hn.com.tigo.josm.common.interfaces.producer.InterfaceFactory;
+
+import javax.ejb.embeddable.EJBContainer;
+import javax.naming.NamingException;
+
+import org.apache.log4j.Logger;
+import org.junit.AfterClass;
+import org.junit.BeforeClass;
+import org.junit.Test;
+
+/**
+ * TertioAdapterTest.
+ * 
+ * Class that allows test the tertio adapter.
+ *
+ * @author Harold Castillo
+ * @version 1.0
+ * @since 31/07/2015 14:56:55
+ */
+public class TertioAdapterTest {
+
+	/**
+	 * This attribute will store an instance of log4j for TertioAdapterTest
+	 * class.
+	 */
+	private static final Logger LOGGER = Logger.getLogger(TertioAdapterTest.class);
+
+	/**
+	 * Attribute that determine a constant with the jndi of common configuration
+	 * component.
+	 */
+	private static final String COMMON_CONFIGURATION_REMOTE = "java:global/Common-Configuration/"
+			+ "ConfigurationJosm!hn.com.tigo.josm.common.interfaces.ConfigurationJosmRemote";
+
+	/**
+	 * Attribute that determine a constant with the jndi of monitoring manager
+	 * component.
+	 */
+	private static final String MONITORING_MANAGER_JNDI_URL = "java:global/MonitoringManager/"
+			+ "MonitoringManagerExternal!hn.com.tigo.josm.common.interfaces.MonitoringManagerRemote";
+
+	/**
+	 * Attribute that determine a constant with the jndi of service request
+	 * task.
+	 */
+	private static final String SERVICE_REQUEST_TASK = "java:global/TertioAdapter/"
+			+ "TertioServiceRequestTask!hn.com.tigo.josm.common.adapter.task.Task";
+
+	/** Attribute that determine the ejb container. */
+	private static EJBContainer _ejbContainer;
+
+	/** Attribute that determine the instaface or endpoint of the tasks. */
+	private Task _taskInterface;
+
+	/**
+	 * Sets the up before class.
+	 *
+	 * @throws NamingException
+	 *             the naming exception
+	 */
+	@BeforeClass
+	public static void setUpBeforeClass() throws NamingException {
+		InterfaceFactory.COMMON_CONFIGURATION_REMOTE = COMMON_CONFIGURATION_REMOTE;
+		InterfaceFactory.MONITORING_MANAGER_REMOTE = MONITORING_MANAGER_JNDI_URL;
+		_ejbContainer = EJBContainer.createEJBContainer();
+	}
+
+	/**
+	 * Tear down after class.
+	 */
+	@AfterClass
+	public static void tearDownAfterClass() {
+
+		if (_ejbContainer != null) {
+			_ejbContainer.close();
+		}
+
+	}
+
+	/**
+	 * Service request test.
+	 *
+	 * @throws NamingException
+	 *             the naming exception
+	 */
+	@Test
+	public void serviceRequest() throws NamingException {
+		_taskInterface = (Task) _ejbContainer.getContext().lookup(SERVICE_REQUEST_TASK);
+		assertTrue(_taskInterface != null);
+		LOGGER.info("Test " + _taskInterface != null);
+	}
+
+}

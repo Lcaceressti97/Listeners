@@ -1,0 +1,50 @@
+package hn.com.tigo.amsys.manager.entity;
+
+import java.sql.ResultSet;
+import java.util.List;
+
+import hn.com.tigo.josm.persistence.core.EntityBase;
+import hn.com.tigo.josm.persistence.core.SessionBase;
+import hn.com.tigo.josm.persistence.exception.PersistenceException;
+
+/**
+ * This Class manages the execution of a pl to data base.
+ *
+ * @author Gary Gonzalez Zepeda <mailto:ggzepeda@stefanini.com />
+ * @version 1.0.1
+ * @see
+ * @since 10/05/2018 05:47:57 PM 2018
+ */
+public class NotificationEntity extends EntityBase<NotificationEntity> {
+
+	/**
+	 * Instantiates a new notification entity.
+	 */
+	public NotificationEntity() {
+		super();
+	}
+
+	/**
+	 * Instantiates a new notification entity.
+	 *
+	 * @param sessionBase
+	 *            the session base
+	 * @throws PersistenceException
+	 *             the persistence exception
+	 */
+	public NotificationEntity(final SessionBase sessionBase) throws PersistenceException {
+		super(sessionBase);
+	}
+
+	/*
+	 * (non-Javadoc)
+	 * 
+	 * @see
+	 * hn.com.tigo.josm.persistence.core.EntityBase#fillList(java.sql.ResultSet)
+	 */
+	@Override
+	protected List<NotificationEntity> fillList(ResultSet resultSet) throws PersistenceException {
+		return null;
+	}
+
+}

@@ -1,0 +1,5 @@
+
+”squid:UselessImportCheck"TRemove this unnecessary import: same package classes are always implicitly imported.(ÓýóÞøÿÿÿÿHÙðRMINORZ
+CODE_SMELL
+²squid:S1186"€Add a nested comment explaining why this method is empty, throw an UnsupportedOperationException or complete the implementation.(ÐÑ©ªHÚðRCRITICALZ
+CODE_SMELL

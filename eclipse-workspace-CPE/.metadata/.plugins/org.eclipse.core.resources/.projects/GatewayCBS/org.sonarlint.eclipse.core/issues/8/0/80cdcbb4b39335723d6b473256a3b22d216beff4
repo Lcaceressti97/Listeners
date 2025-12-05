@@ -1,0 +1,9 @@
+
+xsquid:CommentedOutCodeLine"<This block of commented-out lines of code should be removed.(ÉæÉiHÌïRMAJORZ
+CODE_SMELL
+dsquid:S1135|"2Complete the task associated to this TODO comment.(ÆÂàÙúÿÿÿÿHËïRINFOZ
+CODE_SMELL
+·squid:S1186"€Add a nested comment explaining why this method is empty, throw an UnsupportedOperationException or complete the implementation.(é£øËüÿÿÿÿHÊïRCRITICALZ
+CODE_SMELL
+zsquid:CommentedOutCodeLine‰"<This block of commented-out lines of code should be removed.(Çµí‘HÍïRMAJORZ
+CODE_SMELL

@@ -1,0 +1,28 @@
+package hn.com.tigo.josm.orchestrator.adapter.pool;
+
+public class Subscriber {
+
+	private String subscriber;
+
+	public Subscriber(String subscriber) {
+		super();
+		this.subscriber = subscriber;
+	}
+
+	public String getSubscriber() {
+		return subscriber;
+	}
+
+	public void setSubscriber(String subscriber) {
+		this.subscriber = subscriber;
+	}
+
+	@Override
+	public String toString() {
+		return subscriber.toString();
+	}
+
+	
+	
+	
+}

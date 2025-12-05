@@ -1,0 +1,203 @@
+
+package com.tigo.tigomoney.tagandtrigger.requesttype.v1.schema;
+
+import javax.xml.bind.annotation.XmlAccessType;
+import javax.xml.bind.annotation.XmlAccessorType;
+import javax.xml.bind.annotation.XmlElement;
+import javax.xml.bind.annotation.XmlType;
+import com.tigo.enterprise.resources.parameters.simple.v1.schema.ParameterArray;
+
+
+/**
+ * <p>Java class for TagAndTriggerRequestType complex type.
+ * 
+ * <p>The following schema fragment specifies the expected content contained within this class.
+ * 
+ * <pre>
+ * &lt;complexType name="TagAndTriggerRequestType">
+ *   &lt;complexContent>
+ *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType">
+ *       &lt;sequence>
+ *         &lt;element name="transactionID" type="{http://www.w3.org/2001/XMLSchema}string" form="qualified"/>
+ *         &lt;element name="channelID" type="{http://www.w3.org/2001/XMLSchema}string" form="qualified"/>
+ *         &lt;element name="subscriberID" type="{http://www.w3.org/2001/XMLSchema}string" form="qualified"/>
+ *         &lt;element name="productID" type="{http://www.w3.org/2001/XMLSchema}string" form="qualified"/>
+ *         &lt;element name="amount" type="{http://www.w3.org/2001/XMLSchema}string" form="qualified"/>
+ *         &lt;element ref="{http://tigo.com/enterprise/resources/parameters/simple/v1/schema}parameters"/>
+ *       &lt;/sequence>
+ *     &lt;/restriction>
+ *   &lt;/complexContent>
+ * &lt;/complexType>
+ * </pre>
+ * 
+ * 
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = "TagAndTriggerRequestType", propOrder = {
+    "transactionID",
+    "channelID",
+    "subscriberID",
+    "productID",
+    "amount",
+    "parameters"
+})
+public class TagAndTriggerRequestType {
+
+    @XmlElement(required = true)
+    protected String transactionID;
+    @XmlElement(required = true)
+    protected String channelID;
+    @XmlElement(required = true)
+    protected String subscriberID;
+    @XmlElement(required = true)
+    protected String productID;
+    @XmlElement(required = true)
+    protected String amount;
+    @XmlElement(namespace = "http://tigo.com/enterprise/resources/parameters/simple/v1/schema", required = true)
+    protected ParameterArray parameters;
+
+    /**
+     * Gets the value of the transactionID property.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getTransactionID() {
+        return transactionID;
+    }
+
+    /**
+     * Sets the value of the transactionID property.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setTransactionID(String value) {
+        this.transactionID = value;
+    }
+
+    /**
+     * Gets the value of the channelID property.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getChannelID() {
+        return channelID;
+    }
+
+    /**
+     * Sets the value of the channelID property.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setChannelID(String value) {
+        this.channelID = value;
+    }
+
+    /**
+     * Gets the value of the subscriberID property.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getSubscriberID() {
+        return subscriberID;
+    }
+
+    /**
+     * Sets the value of the subscriberID property.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setSubscriberID(String value) {
+        this.subscriberID = value;
+    }
+
+    /**
+     * Gets the value of the productID property.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getProductID() {
+        return productID;
+    }
+
+    /**
+     * Sets the value of the productID property.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setProductID(String value) {
+        this.productID = value;
+    }
+
+    /**
+     * Gets the value of the amount property.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getAmount() {
+        return amount;
+    }
+
+    /**
+     * Sets the value of the amount property.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setAmount(String value) {
+        this.amount = value;
+    }
+
+    /**
+     * Gets the value of the parameters property.
+     * 
+     * @return
+     *     possible object is
+     *     {@link ParameterArray }
+     *     
+     */
+    public ParameterArray getParameters() {
+        return parameters;
+    }
+
+    /**
+     * Sets the value of the parameters property.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link ParameterArray }
+     *     
+     */
+    public void setParameters(ParameterArray value) {
+        this.parameters = value;
+    }
+
+}

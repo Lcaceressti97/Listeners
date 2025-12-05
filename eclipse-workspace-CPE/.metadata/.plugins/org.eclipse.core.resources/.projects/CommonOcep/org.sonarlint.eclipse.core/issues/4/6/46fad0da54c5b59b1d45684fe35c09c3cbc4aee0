@@ -1,0 +1,7 @@
+
+’squid:S1488ª"^Immediately return this expression instead of assigning it to the temporary variable "result".(­ŸûÎüÿÿÿÿHğÖRMINORZ
+CODE_SMELL
+Zsquid:S1168±"+Return an empty collection instead of null.(¥¹ïHñÖRMAJORZ
+CODE_SMELL
+…squid:S11920"TDefine a constant instead of duplicating this literal "dd/MM/yyyy HH:mm:ss" 3 times.(ÛõšŒHïÖRCRITICALZ
+CODE_SMELL

@@ -1,0 +1,88 @@
+package hn.com.tigo.josm.orchestrator.adapter.calllocking;
+
+import javax.ejb.Stateless;
+import javax.jws.WebService;
+
+import org.apache.log4j.Logger;
+
+import hn.com.tigo.josm.calllocking.driver.core.CallLockingDriver;
+import hn.com.tigo.josm.common.adapter.dto.ParameterArray;
+import hn.com.tigo.josm.common.adapter.dto.ParameterType;
+import hn.com.tigo.josm.common.adapter.dto.TaskResponseType;
+import hn.com.tigo.josm.common.adapter.task.Task;
+import hn.com.tigo.josm.common.configuration.dto.TaskMockDelayType;
+import hn.com.tigo.josm.common.exceptions.AdapterException;
+import hn.com.tigo.josm.common.exceptions.enumerators.AdapterErrorCode;
+import hn.com.tigo.josm.orchestrator.adapter.calllocking.utils.CallLockingAdapterContants;
+
+/**
+ * The class UnlockNumberListMockTask contains objects that mimic the behavior
+ * of the UnlockNumberListTask operation in a controlled manner by displaying a
+ * successful response when unlocking a subscriber in the TGU and SPS domains.
+ *
+ * @author HectorFernando <mailto:hsabillon@stefaninicolombia.com/>
+ * @version 1.0.0
+ * @since 01-sep-2017
+ */
+@WebService
+@Stateless(mappedName = "UnlockNumberListMocktTask")
+public class UnlockNumberListMockTask extends UnlockNumberListTask implements Task {
+
+	/** The Constant LOGGER. */
+	private static final transient Logger LOGGER = Logger.getLogger(UnlockNumberListMockTask.class);
+
+	/**
+	 * Instantiates a new unlock number list mock task.
+	 */
+	public UnlockNumberListMockTask() {
+		super();
+	}
+
+	/**
+	 * Inherited method (non-Javadoc) .
+	 *
+	 * @param driver
+	 *            the driver
+	 * @return the task response type
+	 * @throws AdapterException
+	 *             the adapter exception
+	 * @see hn.com.tigo.josm.orchestrator.adapter.calllocking.UnlockNumberListTask#executeDriverTask(hn.com.tigo.cpe.calllocking.driver.core.CallLockingDriver)
+	 */
+	@Override
+	protected TaskResponseType executeDriverTask(CallLockingDriver driver) throws AdapterException {
+
+		final TaskMockDelayType mockTaskConfig = findByTaskName(UnlockNumberListMockTask.class.getSimpleName());
+		if (mockTaskConfig != null) {
+			try {
+				LOGGER.info("Executing mock task with delay of: " + mockTaskConfig.getTaskDelay());
+				Thread.sleep(mockTaskConfig.getTaskDelay());
+			} catch (InterruptedException e) {
+				LOGGER.error(e.getMessage(), e);
+				throw new AdapterException(AdapterErrorCode.INTERNAL_EXECUTOR_ERROR, e.getMessage(), e);
+			}
+		}
+
+		final TaskResponseType response = new TaskResponseType();
+		response.setResponseCode(0);
+		response.setResponseDescription(CallLockingAdapterContants.SUCCESS);
+
+		ParameterArray paramArray = new ParameterArray();
+
+		ParameterType paramTGU = new ParameterType();
+		paramTGU.setName(CallLockingAdapterContants.PARAMETER_TGU);
+		paramTGU.setValue(CallLockingAdapterContants.RETCODE);
+
+		ParameterType paramSPS = new ParameterType();
+		paramSPS.setName(CallLockingAdapterContants.PARAMETER_SPS);
+		paramSPS.setValue(CallLockingAdapterContants.RETCODE);
+
+		paramArray.getParameter().add(paramTGU);
+		paramArray.getParameter().add(paramSPS);
+
+		response.setParameters(paramArray);
+		LOGGER.info(CallLockingAdapterContants.SUCCESS);
+
+		return response;
+	}
+
+}

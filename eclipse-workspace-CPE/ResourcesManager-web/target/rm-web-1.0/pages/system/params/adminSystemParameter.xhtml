@@ -1,0 +1,92 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:rm="http://www.millicom.com/jsf/rm"
+	template="/layout/template.xhtml">
+
+	<ui:define name="body">
+		<rm:form id="formAdminSystemParameters">
+			<ui:define name="contentSection">
+				<rm:sectionFormTable idSection="sectionAdminSystemParameters"
+					idForm="formAdminSystemParameters"
+					managedBean="adminSystemParameterView"
+					header="#{msg.header_panel_adminSystemParameters}"
+					render="tableAdminSystemParameters"
+					table="tableAdminSystemParameters"
+					dataModel="#{adminSystemParameterView.adminSystemParameterImpl.systemParameterList}">
+
+					<p:dataTable rowKey="#{data.id}" rowKeyVar="rkv"
+						id="tableAdminSystemParameters"
+						value="#{adminSystemParameterView.adminSystemParameterImpl.systemParameterList.resultList}"
+						var="data" editable="true" editMode="cell" height="350px"
+						rows="#{adminSystemParameterView.adminSystemParameterImpl.systemParameterList.pageSize + 1}">
+
+						<p:column headerText="#{msg.label_common_name}" style="width:25%">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputName" styleClass="textfield"
+										value="#{data.name}" />
+									<p:message id="msgName" for="outputName" />
+								</f:facet>
+								<f:facet name="input">
+									<p:inputText id="inputName" value="#{data.name}"
+										styleClass="textFieldInCell" readonly="#{!data.isLastTable}">
+										<p:ajax partialSubmit="true" event="blur" />
+									</p:inputText>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+
+						<p:column headerText="#{msg.label_common_value}" style="width:35%">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputValue" styleClass="textfield"
+										value="#{data.value}" />
+									<p:message id="msgValue" for="outputValue" />
+								</f:facet>
+								<f:facet name="input">
+									<p:inputText id="inputValue" value="#{data.value}"
+										styleClass="textFieldInCell">
+										<p:ajax partialSubmit="true" event="blur" />
+									</p:inputText>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+
+						<p:column headerText="#{msg.label_common_description}" style="width:37%">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputDescription"
+										value="#{data.description}" styleClass="textfield" />
+									<p:message id="msgDescription" for="outputDescription" />
+								</f:facet>
+								<f:facet name="input">
+									<p:inputText id="inputDescription" value="#{data.description}"
+										readonly="#{!data.isLastTable}" styleClass="textFieldInCell">
+										<p:ajax partialSubmit="true" event="blur" />
+									</p:inputText>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+
+						<rm:columnEmpty />
+
+					</p:dataTable>
+				</rm:sectionFormTable>
+
+				<rm:sectionActions
+					render="formAdminSystemParameters,tableAdminSystemParameters"
+					dataModel="#{adminSystemParameterView.adminSystemParameterImpl.systemParameterList}"
+					idForm="formAdminSystemParameters"
+					managedBean="adminSystemParameterView" showButtonCreate="false"
+					showButtonEdit="false" showButtonBack="false"
+					idBlock="sectionAdminSystemParameters" showButtonDelete="false" />
+			</ui:define>
+		</rm:form>
+	</ui:define>
+</ui:composition>

@@ -1,0 +1,788 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions targetNamespace="http://ws.pia.tigo.com.hn" xmlns:apachesoap="http://xml.apache.org/xml-soap" xmlns:impl="http://ws.pia.tigo.com.hn" xmlns:intf="http://ws.pia.tigo.com.hn" xmlns:tns1="http://err.ws.pia.tigo.com.hn" xmlns:tns2="http://dto.pia.tigo.com.hn" xmlns:tns3="http://model.ws.pia.tigo.com.hn" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:wsdlsoap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+<!--WSDL created by Apache Axis version: 1.4
+Built on Apr 22, 2006 (06:55:48 PDT)-->
+ <wsdl:types>
+  <schema elementFormDefault="qualified" targetNamespace="http://ws.pia.tigo.com.hn" xmlns="http://www.w3.org/2001/XMLSchema">
+   <import namespace="http://xml.apache.org/xml-soap"/>
+   <import namespace="http://err.ws.pia.tigo.com.hn"/>
+   <import namespace="http://dto.pia.tigo.com.hn"/>
+   <import namespace="http://model.ws.pia.tigo.com.hn"/>
+   <element name="log">
+    <complexType>
+     <sequence>
+      <element name="token" type="xsd:string"/>
+      <element name="type" type="xsd:string"/>
+      <element name="message" type="xsd:string"/>
+      <element name="appId" type="xsd:long"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="logResponse">
+    <complexType>
+     <sequence>
+      <element name="logReturn" type="xsd:boolean"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="fault" type="tns1:InvalidTokenFaultException"/>
+   <element name="getUserData">
+    <complexType>
+     <sequence>
+      <element name="token" type="xsd:string"/>
+      <element name="ipAddress" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="getUserDataResponse">
+    <complexType>
+     <sequence>
+      <element name="getUserDataReturn" type="tns2:User"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="fault1" type="tns1:InvalidUserFaultException"/>
+   <element name="login">
+    <complexType>
+     <sequence>
+      <element name="user" type="xsd:string"/>
+      <element name="password" type="xsd:string"/>
+      <element name="ipAddress" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="loginResponse">
+    <complexType>
+     <sequence>
+      <element name="loginReturn" type="tns3:LoginResult"/>
+     </sequence>
+    </complexType>
+   </element>
+   <complexType name="ArrayOf_xsd_anyType">
+    <sequence>
+     <element maxOccurs="unbounded" minOccurs="0" name="item" type="xsd:anyType"/>
+    </sequence>
+   </complexType>
+   <element name="insertUserDealer">
+    <complexType>
+     <sequence>
+      <element name="name" type="xsd:string"/>
+      <element name="email" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="insertUserDealerResponse">
+    <complexType>
+     <sequence>
+      <element name="insertUserDealerReturn" type="xsd:boolean"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="validateUserPassword">
+    <complexType>
+     <sequence>
+      <element name="login" type="xsd:string"/>
+      <element name="newPassword" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="validateUserPasswordResponse">
+    <complexType>
+     <sequence>
+      <element name="validateUserPasswordReturn" type="xsd:boolean"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="updatePassword">
+    <complexType>
+     <sequence>
+      <element name="login" type="xsd:string"/>
+      <element name="newPassword" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="updatePasswordResponse">
+    <complexType>
+     <sequence>
+      <element name="updatePasswordReturn" type="xsd:boolean"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="logout">
+    <complexType>
+     <sequence>
+      <element name="token" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="logoutResponse">
+    <complexType>
+     <sequence>
+      <element name="logoutReturn" type="xsd:boolean"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="getUrlPortal">
+    <complexType>
+     <sequence>
+      <element name="ip" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="getUrlPortalResponse">
+    <complexType>
+     <sequence>
+      <element name="getUrlPortalReturn" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="findSession">
+    <complexType>
+     <sequence>
+      <element name="token" type="xsd:string"/>
+      <element name="ipAddress" type="xsd:string"/>
+     </sequence>
+    </complexType>
+   </element>
+   <element name="findSessionResponse">
+    <complexType>
+     <sequence>
+      <element name="findSessionReturn" type="xsd:boolean"/>
+     </sequence>
+    </complexType>
+   </element>
+  </schema>
+  <schema elementFormDefault="qualified" targetNamespace="http://err.ws.pia.tigo.com.hn" xmlns="http://www.w3.org/2001/XMLSchema">
+   <import namespace="http://xml.apache.org/xml-soap"/>
+   <import namespace="http://dto.pia.tigo.com.hn"/>
+   <import namespace="http://ws.pia.tigo.com.hn"/>
+   <import namespace="http://model.ws.pia.tigo.com.hn"/>
+   <complexType name="InvalidTokenFaultInfo">
+    <sequence>
+     <element name="invalidToken" nillable="true" type="xsd:string"/>
+     <element name="message" nillable="true" type="xsd:string"/>
+     <element name="timeStamp" nillable="true" type="xsd:dateTime"/>
+    </sequence>
+   </complexType>
+   <complexType name="InvalidTokenFaultException">
+    <sequence>
+     <element name="faultInfo" nillable="true" type="tns1:InvalidTokenFaultInfo"/>
+    </sequence>
+   </complexType>
+   <complexType name="InvalidUserFaultInfo">
+    <sequence>
+     <element name="invalidUser" nillable="true" type="xsd:string"/>
+     <element name="message" nillable="true" type="xsd:string"/>
+     <element name="timeStamp" nillable="true" type="xsd:dateTime"/>
+    </sequence>
+   </complexType>
+   <complexType name="InvalidUserFaultException">
+    <sequence>
+     <element name="faultInfo" nillable="true" type="tns1:InvalidUserFaultInfo"/>
+    </sequence>
+   </complexType>
+  </schema>
+  <schema elementFormDefault="qualified" targetNamespace="http://dto.pia.tigo.com.hn" xmlns="http://www.w3.org/2001/XMLSchema">
+   <import namespace="http://xml.apache.org/xml-soap"/>
+   <import namespace="http://err.ws.pia.tigo.com.hn"/>
+   <import namespace="http://ws.pia.tigo.com.hn"/>
+   <import namespace="http://model.ws.pia.tigo.com.hn"/>
+   <complexType name="GenericDTO">
+    <sequence>
+     <element name="created" nillable="true" type="xsd:dateTime"/>
+     <element name="id" nillable="true" type="xsd:int"/>
+     <element name="lastChanged" nillable="true" type="xsd:dateTime"/>
+     <element name="name" nillable="true" type="xsd:string"/>
+     <element name="status" nillable="true" type="xsd:string"/>
+    </sequence>
+   </complexType>
+   <complexType name="User">
+    <complexContent>
+     <extension base="tns2:GenericDTO">
+      <sequence>
+       <element name="administrator" nillable="true" type="xsd:string"/>
+       <element name="email" nillable="true" type="xsd:string"/>
+       <element name="idDoc" nillable="true" type="xsd:string"/>
+       <element name="idPerfil" nillable="true" type="xsd:string"/>
+       <element name="ipAdress" nillable="true" type="xsd:string"/>
+       <element name="login" nillable="true" type="xsd:string"/>
+       <element name="password" nillable="true" type="xsd:string"/>
+       <element name="type" nillable="true" type="xsd:string"/>
+      </sequence>
+     </extension>
+    </complexContent>
+   </complexType>
+  </schema>
+  <schema elementFormDefault="qualified" targetNamespace="http://model.ws.pia.tigo.com.hn" xmlns="http://www.w3.org/2001/XMLSchema">
+   <import namespace="http://xml.apache.org/xml-soap"/>
+   <import namespace="http://err.ws.pia.tigo.com.hn"/>
+   <import namespace="http://dto.pia.tigo.com.hn"/>
+   <import namespace="http://ws.pia.tigo.com.hn"/>
+   <complexType name="AuthenticationToken">
+    <sequence>
+     <element name="expirationDate" nillable="true" type="xsd:dateTime"/>
+     <element name="token" nillable="true" type="xsd:string"/>
+    </sequence>
+   </complexType>
+   <complexType name="LoginResult">
+    <sequence>
+     <element name="authenticationToken" nillable="true" type="tns3:AuthenticationToken"/>
+     <element name="authorizedApplications" nillable="true" type="impl:ArrayOf_xsd_anyType"/>
+     <element name="user" nillable="true" type="tns2:User"/>
+    </sequence>
+   </complexType>
+  </schema>
+  <schema elementFormDefault="qualified" targetNamespace="http://xml.apache.org/xml-soap" xmlns="http://www.w3.org/2001/XMLSchema">
+   <import namespace="http://err.ws.pia.tigo.com.hn"/>
+   <import namespace="http://dto.pia.tigo.com.hn"/>
+   <import namespace="http://ws.pia.tigo.com.hn"/>
+   <import namespace="http://model.ws.pia.tigo.com.hn"/>
+   <complexType name="Vector">
+    <sequence>
+     <element maxOccurs="unbounded" minOccurs="0" name="item" type="xsd:anyType"/>
+    </sequence>
+   </complexType>
+  </schema>
+ </wsdl:types>
+
+   <wsdl:message name="findSessionResponse">
+
+      <wsdl:part element="impl:findSessionResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="InvalidTokenFaultException">
+
+      <wsdl:part element="impl:fault" name="fault">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="validateUserPasswordResponse">
+
+      <wsdl:part element="impl:validateUserPasswordResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="getUrlPortalRequest">
+
+      <wsdl:part element="impl:getUrlPortal" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="loginRequest">
+
+      <wsdl:part element="impl:login" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="updatePasswordRequest">
+
+      <wsdl:part element="impl:updatePassword" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="insertUserDealerRequest">
+
+      <wsdl:part element="impl:insertUserDealer" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="getUrlPortalResponse">
+
+      <wsdl:part element="impl:getUrlPortalResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="logoutResponse">
+
+      <wsdl:part element="impl:logoutResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="getUserDataRequest">
+
+      <wsdl:part element="impl:getUserData" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="InvalidUserFaultException">
+
+      <wsdl:part element="impl:fault1" name="fault">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="insertUserDealerResponse">
+
+      <wsdl:part element="impl:insertUserDealerResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="getUserDataResponse">
+
+      <wsdl:part element="impl:getUserDataResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="logResponse">
+
+      <wsdl:part element="impl:logResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="loginResponse">
+
+      <wsdl:part element="impl:loginResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="validateUserPasswordRequest">
+
+      <wsdl:part element="impl:validateUserPassword" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="updatePasswordResponse">
+
+      <wsdl:part element="impl:updatePasswordResponse" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="logoutRequest">
+
+      <wsdl:part element="impl:logout" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="logRequest">
+
+      <wsdl:part element="impl:log" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:message name="findSessionRequest">
+
+      <wsdl:part element="impl:findSession" name="parameters">
+
+      </wsdl:part>
+
+   </wsdl:message>
+
+   <wsdl:portType name="EnterpriseApplicationFramework">
+
+      <wsdl:operation name="log">
+
+         <wsdl:input message="impl:logRequest" name="logRequest">
+
+       </wsdl:input>
+
+         <wsdl:output message="impl:logResponse" name="logResponse">
+
+       </wsdl:output>
+
+         <wsdl:fault message="impl:InvalidTokenFaultException" name="InvalidTokenFaultException">
+
+       </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="getUserData">
+
+         <wsdl:input message="impl:getUserDataRequest" name="getUserDataRequest">
+
+       </wsdl:input>
+
+         <wsdl:output message="impl:getUserDataResponse" name="getUserDataResponse">
+
+       </wsdl:output>
+
+         <wsdl:fault message="impl:InvalidUserFaultException" name="InvalidUserFaultException">
+
+       </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="login">
+
+         <wsdl:input message="impl:loginRequest" name="loginRequest">
+
+       </wsdl:input>
+
+         <wsdl:output message="impl:loginResponse" name="loginResponse">
+
+       </wsdl:output>
+
+         <wsdl:fault message="impl:InvalidUserFaultException" name="InvalidUserFaultException">
+
+       </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="insertUserDealer">
+
+         <wsdl:input message="impl:insertUserDealerRequest" name="insertUserDealerRequest">
+
+       </wsdl:input>
+
+         <wsdl:output message="impl:insertUserDealerResponse" name="insertUserDealerResponse">
+
+       </wsdl:output>
+
+         <wsdl:fault message="impl:InvalidUserFaultException" name="InvalidUserFaultException">
+
+       </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="validateUserPassword">
+
+         <wsdl:input message="impl:validateUserPasswordRequest" name="validateUserPasswordRequest">
+
+       </wsdl:input>
+
+         <wsdl:output message="impl:validateUserPasswordResponse" name="validateUserPasswordResponse">
+
+       </wsdl:output>
+
+         <wsdl:fault message="impl:InvalidUserFaultException" name="InvalidUserFaultException">
+
+       </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="updatePassword">
+
+         <wsdl:input message="impl:updatePasswordRequest" name="updatePasswordRequest">
+
+       </wsdl:input>
+
+         <wsdl:output message="impl:updatePasswordResponse" name="updatePasswordResponse">
+
+       </wsdl:output>
+
+         <wsdl:fault message="impl:InvalidUserFaultException" name="InvalidUserFaultException">
+
+       </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="logout">
+
+         <wsdl:input message="impl:logoutRequest" name="logoutRequest">
+
+       </wsdl:input>
+
+         <wsdl:output message="impl:logoutResponse" name="logoutResponse">
+
+       </wsdl:output>
+
+         <wsdl:fault message="impl:InvalidTokenFaultException" name="InvalidTokenFaultException">
+
+       </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="getUrlPortal">
+
+         <wsdl:input message="impl:getUrlPortalRequest" name="getUrlPortalRequest">
+
+       </wsdl:input>
+
+         <wsdl:output message="impl:getUrlPortalResponse" name="getUrlPortalResponse">
+
+       </wsdl:output>
+
+         <wsdl:fault message="impl:InvalidUserFaultException" name="InvalidUserFaultException">
+
+       </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="findSession">
+
+         <wsdl:input message="impl:findSessionRequest" name="findSessionRequest">
+
+       </wsdl:input>
+
+         <wsdl:output message="impl:findSessionResponse" name="findSessionResponse">
+
+       </wsdl:output>
+
+         <wsdl:fault message="impl:InvalidTokenFaultException" name="InvalidTokenFaultException">
+
+       </wsdl:fault>
+
+      </wsdl:operation>
+
+   </wsdl:portType>
+
+   <wsdl:binding name="EnterpriseApplicationFrameworkSoapBinding" type="impl:EnterpriseApplicationFramework">
+
+      <wsdlsoap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+
+      <wsdl:operation name="log">
+
+         <wsdlsoap:operation soapAction=""/>
+
+         <wsdl:input name="logRequest">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:input>
+
+         <wsdl:output name="logResponse">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:output>
+
+         <wsdl:fault name="InvalidTokenFaultException">
+
+            <wsdlsoap:fault name="InvalidTokenFaultException" use="literal"/>
+
+         </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="getUserData">
+
+         <wsdlsoap:operation soapAction=""/>
+
+         <wsdl:input name="getUserDataRequest">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:input>
+
+         <wsdl:output name="getUserDataResponse">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:output>
+
+         <wsdl:fault name="InvalidUserFaultException">
+
+            <wsdlsoap:fault name="InvalidUserFaultException" use="literal"/>
+
+         </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="login">
+
+         <wsdlsoap:operation soapAction=""/>
+
+         <wsdl:input name="loginRequest">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:input>
+
+         <wsdl:output name="loginResponse">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:output>
+
+         <wsdl:fault name="InvalidUserFaultException">
+
+            <wsdlsoap:fault name="InvalidUserFaultException" use="literal"/>
+
+         </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="insertUserDealer">
+
+         <wsdlsoap:operation soapAction=""/>
+
+         <wsdl:input name="insertUserDealerRequest">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:input>
+
+         <wsdl:output name="insertUserDealerResponse">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:output>
+
+         <wsdl:fault name="InvalidUserFaultException">
+
+            <wsdlsoap:fault name="InvalidUserFaultException" use="literal"/>
+
+         </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="validateUserPassword">
+
+         <wsdlsoap:operation soapAction=""/>
+
+         <wsdl:input name="validateUserPasswordRequest">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:input>
+
+         <wsdl:output name="validateUserPasswordResponse">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:output>
+
+         <wsdl:fault name="InvalidUserFaultException">
+
+            <wsdlsoap:fault name="InvalidUserFaultException" use="literal"/>
+
+         </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="updatePassword">
+
+         <wsdlsoap:operation soapAction=""/>
+
+         <wsdl:input name="updatePasswordRequest">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:input>
+
+         <wsdl:output name="updatePasswordResponse">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:output>
+
+         <wsdl:fault name="InvalidUserFaultException">
+
+            <wsdlsoap:fault name="InvalidUserFaultException" use="literal"/>
+
+         </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="logout">
+
+         <wsdlsoap:operation soapAction=""/>
+
+         <wsdl:input name="logoutRequest">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:input>
+
+         <wsdl:output name="logoutResponse">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:output>
+
+         <wsdl:fault name="InvalidTokenFaultException">
+
+            <wsdlsoap:fault name="InvalidTokenFaultException" use="literal"/>
+
+         </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="getUrlPortal">
+
+         <wsdlsoap:operation soapAction=""/>
+
+         <wsdl:input name="getUrlPortalRequest">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:input>
+
+         <wsdl:output name="getUrlPortalResponse">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:output>
+
+         <wsdl:fault name="InvalidUserFaultException">
+
+            <wsdlsoap:fault name="InvalidUserFaultException" use="literal"/>
+
+         </wsdl:fault>
+
+      </wsdl:operation>
+
+      <wsdl:operation name="findSession">
+
+         <wsdlsoap:operation soapAction=""/>
+
+         <wsdl:input name="findSessionRequest">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:input>
+
+         <wsdl:output name="findSessionResponse">
+
+            <wsdlsoap:body use="literal"/>
+
+         </wsdl:output>
+
+         <wsdl:fault name="InvalidTokenFaultException">
+
+            <wsdlsoap:fault name="InvalidTokenFaultException" use="literal"/>
+
+         </wsdl:fault>
+
+      </wsdl:operation>
+
+   </wsdl:binding>
+
+   <wsdl:service name="EnterpriseApplicationFrameworkService">
+
+      <wsdl:port binding="impl:EnterpriseApplicationFrameworkSoapBinding" name="EnterpriseApplicationFramework">
+
+         <wsdlsoap:address location="http://localhost:8085/PIA_WS/services/EnterpriseApplicationFramework"/>
+
+      </wsdl:port>
+
+   </wsdl:service>
+
+</wsdl:definitions>

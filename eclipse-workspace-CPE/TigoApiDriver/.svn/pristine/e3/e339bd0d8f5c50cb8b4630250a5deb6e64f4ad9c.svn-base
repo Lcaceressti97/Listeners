@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../.resources/report.css" type="text/css"/><link rel="shortcut icon" href="../.resources/report.gif" type="image/gif"/><title>RulesEngineExecuter.java</title><link rel="stylesheet" href="../.resources/prettify.css" type="text/css"/><script type="text/javascript" src="../.resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../.sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">TigoApiDriver</a> &gt; <a href="index.source.html" class="el_package">hn.com.tigo.josm.tigoapi.rulesengine</a> &gt; <span class="el_source">RulesEngineExecuter.java</span></div><h1>RulesEngineExecuter.java</h1><pre class="source lang-java linenums">package hn.com.tigo.josm.tigoapi.rulesengine;
+
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import hn.com.tigo.josm.common.adapter.dto.ParameterArray;
+import hn.com.tigo.josm.common.adapter.dto.ParameterType;
+import hn.com.tigo.josm.constans.ConstansRuleEngine;
+import hn.com.tigo.josm.persistence.core.ServiceSession;
+import hn.com.tigo.josm.persistence.core.SessionBase;
+import hn.com.tigo.josm.persistence.exception.PersistenceException;
+import hn.com.tigo.josm.tigoapi.dto.DataRow;
+import hn.com.tigo.josm.tigoapi.entities.GenericEntity;
+import hn.com.tigo.josm.tigoapi.entities.NamedParameterStatement;
+import hn.com.tigo.josm.tigoapi.rulesengine.dto.Rule;
+import hn.com.tigo.josm.tigoapi.rulesengine.links.Link;
+import hn.com.tigo.josm.tigoapi.rulesengine.links.LinkFactory;
+import hn.com.tigo.josm.tigoapi.rulesengine.operators.Operator;
+import hn.com.tigo.josm.tigoapi.rulesengine.operators.OperatorFactory;
+
+import org.apache.log4j.Logger;
+
+/**
+ * The class RulesEngineExecuter contains the executes a series of consultations
+ * and compares each result with a specific value, returning one true / false
+ * result in an array of parametersfor TigoApiDriver project.
+ *
+ * @author Peter Galdamez,  Hsabillon &lt;mailto:hsabillon@stefaninicolombia.com/&gt;
+ * @version 1.0.0
+ * @since 27/04/2016
+ */
+public class RulesEngineExecuter {
+	/** Attribute that determine the service session. */
+<span class="fc" id="L37">	private static final transient Logger LOGGER = Logger.getLogger(RulesEngineExecuter.class.getName());</span>
+
+	/** The session base. */
+	private SessionBase sessionBase ;
+
+	/** The _service session. */
+	private ServiceSession serviceSession;
+
+	/**
+	 * Instantiates a new rules engine executer.
+	 *
+	 * @param serviceSession the service session
+	 */
+<span class="fc" id="L50">	public RulesEngineExecuter (final ServiceSession serviceSession){</span>
+<span class="fc" id="L51">		this.serviceSession = serviceSession;</span>
+<span class="fc" id="L52">	} </span>
+
+	/**
+	 * Method responsible to trying to parse a value 
+	 * to double and return a Boolean response.
+	 *
+	 * @param value the value
+	 * @return true, if successful
+	 */
+	public static boolean tryParseDouble(String value){
+		try{
+<span class="fc" id="L63">			Double.parseDouble(value);</span>
+<span class="fc" id="L64">			return true;</span>
+<span class="fc" id="L65">		}catch(NumberFormatException ex){</span>
+<span class="fc" id="L66">			return false;</span>
+		}
+	}
+	
+	/**
+	 * Execute a series of queries and compares its result 
+	 * with a value stored in the database the result of 
+	 * operations will return in a parameterArray.
+	 *
+	 * @param rules the rules
+	 * @param values the values
+	 * @param serviceSession the service session
+	 * @return the parameter array
+	 */
+	public  ParameterArray execute(List&lt;Rule&gt; rules, Map&lt;String, String&gt; values){
+<span class="fc" id="L81">		ParameterArray array = new ParameterArray();</span>
+		
+<span class="fc" id="L83">		boolean actualResult = false;</span>
+<span class="fc" id="L84">        boolean resultvalue = true;</span>
+<span class="fc" id="L85">        int index = 0;</span>
+   
+<span class="pc bpc" id="L87" title="1 of 2 branches missed.">        if(rules == null){</span>
+<span class="nc" id="L88">        	rules = new ArrayList&lt;&gt;();</span>
+        }
+        
+<span class="pc bpc" id="L91" title="1 of 2 branches missed.">        if(values == null){</span>
+<span class="nc" id="L92">        	values = new HashMap&lt;&gt;();</span>
+        }
+        
+<span class="pc bpc" id="L95" title="1 of 2 branches missed.">        if(!rules.isEmpty()){</span>
+<span class="fc" id="L96">        	ParameterType resultado = new ParameterType();</span>
+<span class="fc" id="L97">        	resultado.setName(ConstansRuleEngine.PARAM_TYPE_RESULT);</span>
+<span class="fc" id="L98">        	ParameterType message = new ParameterType();</span>
+<span class="fc" id="L99">        	message.setName(ConstansRuleEngine.PARAM_TYPE_MESSAGE);</span>
+        	
+<span class="fc bfc" id="L101" title="All 2 branches covered.">        	for(Rule rule: rules){</span>
+<span class="fc" id="L102">        		Link link = LinkFactory.getComparator(rule.getLink(), Boolean.class);</span>
+        		Object parameterValue;
+<span class="fc" id="L104">        		Object ruleValue = rule.getConstraintValue();</span>
+<span class="fc" id="L105">        		boolean isDouble = false;</span>
+        		
+<span class="pc bpc" id="L107" title="1 of 2 branches missed.">        		if(tryParseDouble(rule.getConstraintValue())){</span>
+<span class="fc" id="L108">        			ruleValue = Double.parseDouble(rule.getConstraintValue());</span>
+<span class="fc" id="L109">        			isDouble = true;</span>
+        		}
+        		
+<span class="fc" id="L112">        		Operator op = OperatorFactory.getOperator(rule.getOperator(), ruleValue.getClass()); </span>
+<span class="fc" id="L113">        		parameterValue = &quot;&quot;;</span>
+        		try {
+<span class="fc" id="L115">        			HashMap&lt;String, String&gt; result = null;</span>
+        			
+<span class="fc" id="L117">        			result	 = (new RulesEngineExecuter(serviceSession)).executeRuleConstraint(rule, values);</span>
+        		
+<span class="pc bpc" id="L119" title="5 of 7 branches missed.">	        		switch (result.get(ConstansRuleEngine.MAP_RESULT_KEY_RESULT).trim().toUpperCase()) {</span>
+						case ConstansRuleEngine.MAP_RESULT_VALUE_OK:
+<span class="fc" id="L121">							parameterValue = result.get(ConstansRuleEngine.MAP_RESULT_KEY_VALOR);</span>
+<span class="fc" id="L122">							break;</span>
+						case ConstansRuleEngine.MAP_RESULT_VALUE_ERROR:					
+<span class="nc" id="L124">							resultado.setValue(result.get(ConstansRuleEngine.MAP_RESULT_KEY_RESULT));</span>
+<span class="nc" id="L125">							message.setValue(ConstansRuleEngine.MESSAGE_MISSING_PARAM+result.get(ConstansRuleEngine.MAP_RESULT_KEY_VALOR).toUpperCase());</span>
+<span class="nc" id="L126">		        			array.getParameter().add(resultado);</span>
+<span class="nc" id="L127">		            		array.getParameter().add(message);            		</span>
+<span class="nc" id="L128">		            		return array;</span>
+						default:
+<span class="nc" id="L130">							parameterValue = null;</span>
+							break;
+					}	
+            		        			
+<span class="pc" id="L134">				} catch (Exception e) {</span>
+<span class="fc" id="L135">					LOGGER.error(e);</span>
+				}
+        		
+        		
+<span class="pc bpc" id="L139" title="1 of 2 branches missed.">        		if(parameterValue != null){</span>
+<span class="pc bpc" id="L140" title="1 of 4 branches missed.">        			if(tryParseDouble(parameterValue.toString()) &amp;&amp; isDouble){</span>
+<span class="pc bpc" id="L141" title="1 of 2 branches missed.">        				 parameterValue = parameterValue.toString().isEmpty() ? 0 : parameterValue;</span>
+<span class="fc" id="L142">                         parameterValue = Double.parseDouble(parameterValue.toString());</span>
+<span class="fc" id="L143">        			}else{</span>
+<span class="fc" id="L144">        				ruleValue = String.valueOf(ruleValue);</span>
+        			}
+<span class="fc" id="L146">        			actualResult = op.execute(parameterValue, ruleValue);</span>
+        		}
+<span class="fc bfc" id="L148" title="All 2 branches covered.">        		 resultvalue = index &gt; 0 ? link.compare(resultvalue, actualResult) : actualResult;</span>
+<span class="fc" id="L149">                 index++;</span>
+<span class="pc bpc" id="L150" title="1 of 2 branches missed.">                 if(rules.size() &gt;1){</span>
+<span class="pc bpc" id="L151" title="1 of 2 branches missed.">                	 if(resultvalue == false){                		 </span>
+<span class="nc" id="L152">                			resultado.setValue(String.valueOf(resultvalue).toUpperCase());</span>
+<span class="nc" id="L153">                			message.setValue(rule.getErrorMessage());</span>
+<span class="nc" id="L154">                			array.getParameter().add(resultado);</span>
+<span class="nc" id="L155">                    		array.getParameter().add(message);</span>
+<span class="nc" id="L156">                		 return array;</span>
+                	 }
+                 }
+        	}
+<span class="fc" id="L160">            resultado.setValue(String.valueOf(resultvalue).toUpperCase());</span>
+<span class="fc" id="L161"> 			message.setValue(&quot;OK&quot;);</span>
+<span class="fc" id="L162">        	array.getParameter().add(resultado);</span>
+<span class="fc" id="L163">    		array.getParameter().add(message);</span>
+        }
+<span class="fc" id="L165">		return array;</span>
+        
+	}	
+	
+	/**
+	 * Gets the session base.
+	 *
+	 * @param rDatasource the r datasource
+	 * @return the session base
+	 */
+	public void getSessionBase(String rDatasource) {
+		try {
+<span class="fc" id="L177">			sessionBase = this.serviceSession.getSessionDataSource(rDatasource, null);</span>
+<span class="fc" id="L178">		} catch (PersistenceException e) {</span>
+<span class="fc" id="L179">			LOGGER.error(e);</span>
+		}
+
+<span class="fc" id="L182">	}</span>
+
+	/**
+	 * Method responsible for executing each rule with the proper restriction	
+	 * @param rule the rule
+	 * @param values the values
+	 * @return the hash map
+	 */
+	public HashMap&lt;String, String&gt; executeRuleConstraint(Rule rule, Map&lt;String, String&gt; values){
+<span class="fc" id="L191">		String resultado = &quot;&quot;;		</span>
+<span class="fc" id="L192">		HashMap&lt;String, String&gt; result = new HashMap&lt;&gt;();</span>
+		
+		try {
+<span class="fc" id="L195">			NamedParameterStatement query = new NamedParameterStatement(rule.getQueryRule(), values);		</span>
+<span class="fc" id="L196">			Map&lt;String, Object&gt; mapa = query.getIndexMap();</span>
+<span class="fc bfc" id="L197" title="All 2 branches covered.">				for(Object key : mapa.keySet()){		</span>
+<span class="pc bpc" id="L198" title="1 of 2 branches missed.">					if(values.get(key.toString().toUpperCase()) == null){					</span>
+<span class="nc" id="L199">						result.put(ConstansRuleEngine.MAP_RESULT_KEY_RESULT, ConstansRuleEngine.MAP_RESULT_VALUE_ERROR);</span>
+<span class="nc" id="L200">						result.put(ConstansRuleEngine.MAP_RESULT_KEY_VALOR, key.toString().toUpperCase());</span>
+<span class="nc" id="L201">						return result ;</span>
+					}				
+				}
+		
+<span class="pc bpc" id="L205" title="1 of 2 branches missed.">			if (query.isValid()) {</span>
+<span class="fc" id="L206">				String pattern = &quot;^(?i)(select|with).*&quot;;</span>
+<span class="fc" id="L207">				String queryPattern = query.getQuery().trim().toUpperCase();</span>
+<span class="fc" id="L208">				boolean matches = queryPattern.matches(pattern);</span>
+
+<span class="pc bpc" id="L210" title="1 of 2 branches missed.">					if (matches) {</span>
+<span class="fc" id="L211">						LOGGER.info(&quot;Getting Rules Records...&quot;);</span>
+<span class="fc" id="L212">						getSessionBase(rule.getDatasource());</span>
+<span class="fc" id="L213">						GenericEntity genericEntity = new GenericEntity(sessionBase);					</span>
+<span class="fc" id="L214">						List&lt;DataRow&gt; resulSet = genericEntity.executeSelectStatement(query.getQuery(), query.getSortedList().toArray());						</span>
+<span class="pc bpc" id="L215" title="1 of 2 branches missed.">							if(!resulSet.isEmpty()){								</span>
+<span class="fc" id="L216">								resultado =  String.valueOf(resulSet.get(0).getValues().get(rule.getQueryParameter()));</span>
+<span class="fc" id="L217">								LOGGER.info(&quot;Result Records: &quot; +resultado);								</span>
+							}
+<span class="fc" id="L219">							result.put(ConstansRuleEngine.MAP_RESULT_KEY_RESULT, ConstansRuleEngine.MAP_RESULT_VALUE_OK);</span>
+<span class="fc" id="L220">							result.put(ConstansRuleEngine.MAP_RESULT_KEY_VALOR, resultado);						</span>
+					}
+			}
+<span class="fc" id="L223">		} catch (Exception e) {</span>
+<span class="fc" id="L224">			LOGGER.error(e);</span>
+<span class="nc" id="L225">		}finally{</span>
+<span class="pc bpc" id="L226" title="6 of 8 branches missed.">			if (sessionBase != null){</span>
+                try{                	
+<span class="pc" id="L228">                	sessionBase.close();               	</span>
+<span class="pc" id="L229">                }catch(Exception ex){</span>
+<span class="nc" id="L230">                	LOGGER.error(ex);</span>
+                }
+            }            
+<span class="nc" id="L233">		}		</span>
+<span class="fc" id="L234">		return result;		</span>
+	}
+}
+
+	
+	
+
+</pre><div class="footer"><span class="right">Created with <a href="http://www.eclemma.org/jacoco">JaCoCo</a> 0.7.1.201405082137</span></div></body></html>

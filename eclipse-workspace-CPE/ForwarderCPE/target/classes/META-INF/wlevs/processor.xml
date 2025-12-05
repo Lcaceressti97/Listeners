@@ -1,0 +1,462 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wlevs:config xmlns:wlevs="http://www.bea.com/ns/wlevs/config/application">
+	<jms-adapter>
+        <name>cpe-Paquetigos-Bundle</name>
+        <jndi-provider-url>t3://colascpe.tigohn.local:7004</jndi-provider-url>
+        <jndi-factory>weblogic.jndi.WLInitialContextFactory</jndi-factory>
+        <connection-jndi-name>jms/PaquetigosBundleCF</connection-jndi-name>
+        <destination-jndi-name>jms/PaquetigosBundleDQ</destination-jndi-name>
+        <session-transacted>false</session-transacted>
+        <concurrent-consumers>2</concurrent-consumers>
+        <!--<work-manager>wmForwarder</work-manager>-->
+    </jms-adapter>
+    <jms-adapter>
+        <name>cpe-jms-inbound</name>
+        <jndi-provider-url>t3://colascpe.tigohn.local:7004</jndi-provider-url>
+        <jndi-factory>weblogic.jndi.WLInitialContextFactory</jndi-factory>
+        <connection-jndi-name>jms/cpeCF</connection-jndi-name>
+        <destination-jndi-name>jms/cpeDQ</destination-jndi-name>
+        <session-transacted>false</session-transacted>
+        <concurrent-consumers>10</concurrent-consumers>
+        <!--<work-manager>wmForwarder</work-manager>-->
+    </jms-adapter>
+    <jms-adapter>
+        <name>cpeRecycle-jms-inbound</name>
+        <jndi-provider-url>t3://colascpe.tigohn.local:7004</jndi-provider-url>
+        <jndi-factory>weblogic.jndi.WLInitialContextFactory</jndi-factory>
+        <connection-jndi-name>jms/cpeCF</connection-jndi-name>
+        <destination-jndi-name>jms/recycleDQ</destination-jndi-name>
+        <session-transacted>false</session-transacted>
+        <!--<concurrent-consumers>2</concurrent-consumers>-->
+        <work-manager>wmForwarder</work-manager>
+    </jms-adapter>
+    <jms-adapter>
+        <name>cpeRa-jms-outbound</name>
+        <jndi-provider-url>t3://colascpe.tigohn.local:7004</jndi-provider-url>
+        <jndi-factory>weblogic.jndi.WLInitialContextFactory</jndi-factory>
+        <connection-jndi-name>jms/cpeRaCF</connection-jndi-name>
+        <destination-jndi-name>jms/cpeRaDQ</destination-jndi-name>
+        <session-transacted>false</session-transacted>
+        <work-manager>wmForwarder</work-manager>
+    </jms-adapter>
+    <jms-adapter>
+        <name>cpeDWH-jms-outbound</name>
+        <jndi-provider-url>t3://colascpe.tigohn.local:7004</jndi-provider-url>
+        <jndi-factory>weblogic.jndi.WLInitialContextFactory</jndi-factory>
+        <connection-jndi-name>jms/cpeDwhCF</connection-jndi-name>
+        <destination-jndi-name>jms/cpeDwhDQ</destination-jndi-name>
+        <session-transacted>false</session-transacted>
+        <work-manager>wmForwarder</work-manager>
+    </jms-adapter>
+    <jms-adapter>
+        <name>cpePasc-jms-outbound</name>
+        <jndi-provider-url>t3://colascpe.tigohn.local:7004</jndi-provider-url>
+        <jndi-factory>weblogic.jndi.WLInitialContextFactory</jndi-factory>
+        <connection-jndi-name>jms/cpePascCF</connection-jndi-name>
+        <destination-jndi-name>jms/cpePascDQ</destination-jndi-name>
+        <session-transacted>false</session-transacted>
+        <work-manager>wmForwarder</work-manager>
+    </jms-adapter>
+    <jms-adapter>
+        <name>cpePretupsRecharge-jms-outbound</name>
+        <jndi-provider-url>t3://colascpe.tigohn.local:7004</jndi-provider-url>
+        <jndi-factory>weblogic.jndi.WLInitialContextFactory</jndi-factory>
+        <connection-jndi-name>jms/cpePretupsRechargeCF</connection-jndi-name>
+        <destination-jndi-name>jms/cpePretupsRechargeDQ</destination-jndi-name>
+        <session-transacted>false</session-transacted>
+        <work-manager>wmForwarder</work-manager>
+    </jms-adapter>
+    <jms-adapter>
+        <name>cpeAsteriscoDar-jms-outbound</name>
+        <jndi-provider-url>t3://colascpe.tigohn.local:7004</jndi-provider-url>
+        <jndi-factory>weblogic.jndi.WLInitialContextFactory</jndi-factory>
+        <connection-jndi-name>jms/cpeAsteriscoDarCF</connection-jndi-name>
+        <destination-jndi-name>jms/cpeAsteriscoDarDQ</destination-jndi-name>
+        <session-transacted>false</session-transacted>
+        <work-manager>wmForwarder</work-manager>
+    </jms-adapter>
+    <jms-adapter>
+        <name>cpeDeezer-jms-outbound</name>
+        <jndi-provider-url>t3://colascpe.tigohn.local:7004</jndi-provider-url>
+        <jndi-factory>weblogic.jndi.WLInitialContextFactory</jndi-factory>
+        <connection-jndi-name>jms/cpeDeezerCF</connection-jndi-name>
+        <destination-jndi-name>jms/cpeDeezerDQ</destination-jndi-name>
+        <session-transacted>false</session-transacted>
+        <work-manager>wmForwarder</work-manager>
+    </jms-adapter>
+    <jms-adapter>
+        <name>cpePrestamito-jms-outbound</name>
+        <jndi-provider-url>t3://colascpe.tigohn.local:7004</jndi-provider-url>
+        <jndi-factory>weblogic.jndi.WLInitialContextFactory</jndi-factory>
+        <connection-jndi-name>jms/cpePrestamitoCF</connection-jndi-name>
+        <destination-jndi-name>jms/cpePrestamitoDQ</destination-jndi-name>
+        <session-transacted>false</session-transacted>
+        <work-manager>wmForwarder</work-manager>
+    </jms-adapter>
+    <jms-adapter>
+        <name>cpeTigoMoney-jms-outbound</name>
+        <jndi-provider-url>t3://colascpe.tigohn.local:7004</jndi-provider-url>
+        <jndi-factory>weblogic.jndi.WLInitialContextFactory</jndi-factory>
+        <connection-jndi-name>jms/cpeTigoMoneyCF</connection-jndi-name>
+        <destination-jndi-name>jms/cpeTigoMoneyDQ</destination-jndi-name>
+        <session-transacted>false</session-transacted>
+        <work-manager>wmForwarder</work-manager>
+    </jms-adapter>
+    <jms-adapter>
+        <name>cpeMobiquity-jms-outbound</name>
+        <jndi-provider-url>t3://colascpe.tigohn.local:7004</jndi-provider-url>
+        <jndi-factory>weblogic.jndi.WLInitialContextFactory</jndi-factory>
+        <connection-jndi-name>jms/cpeMobiquityCF</connection-jndi-name>
+        <destination-jndi-name>jms/cpeMobiquityDQ</destination-jndi-name>
+        <session-transacted>false</session-transacted>
+        <work-manager>wmForwarder</work-manager>
+    </jms-adapter>
+    <jms-adapter>
+        <name>cpeChangeSIMCard-jms-outbound</name>
+        <jndi-provider-url>t3://colascpe.tigohn.local:7004</jndi-provider-url>
+        <jndi-factory>weblogic.jndi.WLInitialContextFactory</jndi-factory>
+        <connection-jndi-name>jms/cpeChangeSIMCARDCF</connection-jndi-name>
+        <destination-jndi-name>jms/cpeChangeSIMCARDDQ</destination-jndi-name>
+        <session-transacted>false</session-transacted>
+        <work-manager>wmForwarder</work-manager>
+    </jms-adapter>
+      <jms-adapter>
+        <name>cpeWelcomePortin-jms-outbound</name>
+        <jndi-provider-url>t3://colascpe.tigohn.local:7004</jndi-provider-url>
+        <jndi-factory>weblogic.jndi.WLInitialContextFactory</jndi-factory>
+        <connection-jndi-name>jms/cpeWelcomePortinCF</connection-jndi-name>
+        <destination-jndi-name>jms/cpeWelcomePortinDQ</destination-jndi-name>
+        <session-transacted>false</session-transacted>
+        <work-manager>wmForwarder</work-manager>
+    </jms-adapter>
+	 <jms-adapter>
+        <name>cpeRoaming-jms-outbound</name>
+        <jndi-provider-url>t3://colascpe.tigohn.local:7004</jndi-provider-url>
+        <jndi-factory>weblogic.jndi.WLInitialContextFactory</jndi-factory>
+        <connection-jndi-name>jms/roamingCF</connection-jndi-name>
+        <destination-jndi-name>jms/roamingDQ</destination-jndi-name>
+        <session-transacted>false</session-transacted>
+        <work-manager>wmForwarder</work-manager>
+    </jms-adapter>
+	
+	<jms-adapter>
+        <name>cpePromotion-jms-outbound</name>
+        <jndi-provider-url>t3://colascpe.tigohn.local:7004</jndi-provider-url>
+        <jndi-factory>weblogic.jndi.WLInitialContextFactory</jndi-factory>
+        <connection-jndi-name>jms/PromotionCF</connection-jndi-name>
+        <destination-jndi-name>jms/PromotionDQ</destination-jndi-name>
+        <session-transacted>false</session-transacted>
+        <work-manager>wmForwarder</work-manager>
+    </jms-adapter>
+	
+	<jms-adapter>
+        <name>cpeSmarthphone-jms-outbound</name>
+        <jndi-provider-url>t3://colascpe.tigohn.local:7004</jndi-provider-url>
+        <jndi-factory>weblogic.jndi.WLInitialContextFactory</jndi-factory>
+        <connection-jndi-name>jms/SmartphoneWPCF</connection-jndi-name>
+        <destination-jndi-name>jms/SmartphoneWPDQ</destination-jndi-name>
+        <session-transacted>false</session-transacted>
+        <work-manager>wmForwarder</work-manager>
+    </jms-adapter>
+    
+     <jms-adapter>
+        <name>cpeTigoSports-jms-outbound</name>
+        <jndi-provider-url>t3://colascpe.tigohn.local:7004</jndi-provider-url>
+        <jndi-factory>weblogic.jndi.WLInitialContextFactory</jndi-factory>
+        <connection-jndi-name>jms/PromocionPaquetesInternetCF</connection-jndi-name>
+        <destination-jndi-name>jms/PromocionPaquetesInternetDQ</destination-jndi-name>
+        <session-transacted>false</session-transacted>
+        <work-manager>wmForwarder</work-manager>
+    </jms-adapter>
+    
+     <jms-adapter>
+        <name>cpeSuperRecargas-jms-outbound</name>
+        <jndi-provider-url>t3://colascpe.tigohn.local:7004</jndi-provider-url>
+        <jndi-factory>weblogic.jndi.WLInitialContextFactory</jndi-factory>
+        <connection-jndi-name>jms/SuperrecargasCF</connection-jndi-name>
+        <destination-jndi-name>jms/SuperrecargasDQ</destination-jndi-name>
+        <session-transacted>false</session-transacted>
+        <work-manager>wmForwarder</work-manager>
+    </jms-adapter>
+    
+     <jms-adapter>
+        <name>cpeSuperRecargasTmy-jms-outbound</name>
+        <jndi-provider-url>t3://colascpe.tigohn.local:7004</jndi-provider-url>
+        <jndi-factory>weblogic.jndi.WLInitialContextFactory</jndi-factory>
+        <connection-jndi-name>jms/SuperrecargasTmCF</connection-jndi-name>
+        <destination-jndi-name>jms/SuperrecargasTmDQ</destination-jndi-name>
+        <session-transacted>false</session-transacted>
+        <work-manager>wmForwarder</work-manager>
+    </jms-adapter>
+    
+     <jms-adapter>
+        <name>asteriscoDarCPETT-jms-outbound</name>
+        <jndi-provider-url>t3://colascpe.tigohn.local:7004</jndi-provider-url>
+        <jndi-factory>weblogic.jndi.WLInitialContextFactory</jndi-factory>
+        <connection-jndi-name>jms/AsteriscoDarTTCF</connection-jndi-name>
+        <destination-jndi-name>jms/AsteriscoDarTTDQ</destination-jndi-name>
+        <session-transacted>false</session-transacted>
+        <work-manager>wmForwarder</work-manager>
+    </jms-adapter>
+	 <jms-adapter>
+        <name>loyaltyEvents-jms-outbound</name>
+        <jndi-provider-url>t3://colascpe.tigohn.local:7004</jndi-provider-url>
+        <jndi-factory>weblogic.jndi.WLInitialContextFactory</jndi-factory>
+        <connection-jndi-name>jms/LoyaltyEvents_FC</connection-jndi-name>
+        <destination-jndi-name>jms/LoyaltyEvents_Q</destination-jndi-name>
+        <session-transacted>false</session-transacted>
+        <work-manager>wmForwarder</work-manager>
+    </jms-adapter>
+	
+    <processor>
+        <name>cpeEventsProcessor</name>
+        <rules>
+            <query id="AsteriscoDarQuery" active="true"><![CDATA[ 
+ select cpe.eventType, cpe.channelId, cpe.orderType, cpe.productId, cpe.subscriberId, cpe.date, cpe.transactionId, cpe.additionalsParams
+ from cpeJmsChannel [now] as cpe
+ where cpe.eventType = 'ASTERISCO_DAR']]></query>
+ <query id="PaquetigosBundleQuery" active="true"><![CDATA[ 
+ select cpe.eventType, cpe.channelId, cpe.orderType, cpe.productId, cpe.subscriberId, cpe.date, cpe.transactionId, cpe.additionalsParams
+ from cpeJmsChannel [now] as cpe
+ where cpe.eventType = 'PAQUETIGOS_BUNDLE_DATOS']]></query>
+            <query id="TigoNochesQuery" active="true"><![CDATA[ 
+ select cpe.eventType, cpe.channelId, cpe.orderType, cpe.productId, cpe.subscriberId, cpe.date, cpe.transactionId, cpe.additionalsParams
+ from cpeJmsChannel [now] as cpe
+ where cpe.eventType = 'TIGO_NOCHES']]></query>
+            <query id="AmigoTigoQuery" active="true"><![CDATA[ 
+ select cpe.eventType, cpe.channelId, cpe.orderType, cpe.productId, cpe.subscriberId, cpe.date, cpe.transactionId, cpe.additionalsParams
+ from cpeJmsChannel [now] as cpe
+ where cpe.eventType = 'AMIGO_TIGO']]></query>
+            <query id="PretupsRechargeQuery" active="true"><![CDATA[ 
+ select cpe.eventType, cpe.channelId, cpe.orderType, cpe.productId, cpe.subscriberId, cpe.date, cpe.transactionId, cpe.additionalsParams
+ from cpeJmsChannel [now] as cpe
+ where cpe.eventType = 'RECHARGE']]></query>
+            <query id="TripleSaldoQuery" active="true"><![CDATA[ 
+ select cpe.eventType, cpe.channelId, cpe.orderType, cpe.productId, cpe.subscriberId, cpe.date, cpe.transactionId, cpe.additionalsParams
+ from cpeJmsChannel [now] as cpe
+ where cpe.eventType = 'TRIPLE_SALDO']]></query>
+            <query id="DeezerQuery" active="true"><![CDATA[ 
+ select cpe.eventType, cpe.channelId, cpe.orderType, cpe.productId, cpe.subscriberId, cpe.date, cpe.transactionId, cpe.additionalsParams
+ from cpeJmsChannel [now] as cpe
+ where cpe.getAttributeValue('DEEZER') = 'true']]></query>
+            <query id="SuscripcionesInternetQuery" active="true"><![CDATA[ 
+ select cpe.eventType, cpe.channelId, cpe.orderType, cpe.productId, cpe.subscriberId, cpe.date, cpe.transactionId, cpe.additionalsParams
+ from cpeJmsChannel [now] as cpe
+ where cpe.eventType = 'SUSCRIPCIONES_INTERNET']]></query>
+            <query id="CompraCombosQuery" active="true"><![CDATA[ 
+ select cpe.eventType, cpe.channelId, cpe.orderType, cpe.productId, cpe.subscriberId, cpe.date, cpe.transactionId, cpe.additionalsParams
+ from cpeJmsChannel [now] as cpe
+ where cpe.eventType = 'COMPRA_COMBOS']]></query>
+            <query id="CompraPaquetigosQuery" active="true"><![CDATA[ 
+ select cpe.eventType, cpe.channelId, cpe.orderType, cpe.productId, cpe.subscriberId, cpe.date, cpe.transactionId, cpe.additionalsParams
+ from cpeJmsChannel [now] as cpe
+ where cpe.eventType = 'COMPRA_PAQUETIGOS']]></query>
+            <query id="PrestamitoQuery" active="true"><![CDATA[ 
+ select cpe.eventType, cpe.channelId, cpe.orderType, cpe.productId, cpe.subscriberId, cpe.date, cpe.transactionId, cpe.additionalsParams
+ from cpeJmsChannel [now] as cpe
+ where cpe.eventType = 'INSUFICIENT_BALANCE']]></query>
+            <query id="TigoMoneyQuery" active="true"><![CDATA[ 
+ select cpe.eventType, cpe.channelId, cpe.orderType, cpe.productId, cpe.subscriberId, cpe.date, cpe.transactionId, cpe.additionalsParams
+ from cpeJmsChannel [now] as cpe
+ where cpe.eventType in ('ZERO_BALANCE','SUSCRIPCIONES_INTERNET','COMPRA_PAQ_15MIN','COMPRA_PAQ_20MIN','SUSCWHAT_ILIM')]]></query>
+            <query id="DeezerInfoQuery" active="true"><![CDATA[ 
+ select cpe.eventType, cpe.channelId, cpe.orderType, cpe.productId, cpe.subscriberId, cpe.date, cpe.transactionId, cpe.additionalsParams
+ from cpeJmsChannel [now] as cpe
+ where cpe.eventType = 'DEEZER_INFO']]></query>
+            <query id="MobiquityQuery" active="true"><![CDATA[ 
+ select cpe.eventType, cpe.channelId, cpe.orderType, cpe.productId, cpe.subscriberId, cpe.date, cpe.transactionId, cpe.additionalsParams
+ from cpeJmsChannel [now] as cpe
+ where cpe.eventType = 'MFS_RECHARGE']]></query>
+            <query id="PaquetesInternetQuery" active="true"><![CDATA[ 
+ select cpe.eventType, cpe.channelId, cpe.orderType, cpe.productId, cpe.subscriberId, cpe.date, cpe.transactionId, cpe.additionalsParams
+ from cpeJmsChannel [now] as cpe
+ where cpe.eventType = 'PAQUETES_INTERNET']]></query>
+            <query id="BoomerangQuery" active="true"><![CDATA[ 
+ select cpe.eventType, cpe.channelId, cpe.orderType, cpe.productId, cpe.subscriberId, cpe.date, cpe.transactionId, cpe.additionalsParams
+ from cpeJmsChannel [now] as cpe
+ where cpe.eventType = 'BOOMERANG']]></query>
+            <query id="ChangeSIMCardQuery" active="true"><![CDATA[ 
+ select cpe.eventType, cpe.channelId, cpe.orderType, cpe.productId, cpe.subscriberId, cpe.date, cpe.transactionId, cpe.additionalsParams
+ from cpeJmsChannel [now] as cpe
+ where cpe.eventType = 'CHANGE_SIMCARD']]></query>
+            <query id="CombosInternetQuery" active="true"><![CDATA[ 
+ select cpe.eventType, cpe.channelId, cpe.orderType, cpe.productId, cpe.subscriberId, cpe.date, cpe.transactionId, cpe.additionalsParams
+ from cpeJmsChannel [now] as cpe
+ where cpe.eventType = 'COMBOS_INTERNET']]></query>
+             <query id="LimpiezaLineasQuery" active="true"><![CDATA[ 
+ select cpe.eventType, cpe.channelId, cpe.orderType, cpe.productId, cpe.subscriberId, cpe.date, cpe.transactionId, cpe.additionalsParams
+ from cpeJmsChannel [now] as cpe
+ where cpe.eventType = 'LIMPIEZA_LINEAS']]></query>
+            <query id="BitacoraActivacionQuery" active="true"><![CDATA[ 
+ select cpe.eventType, cpe.channelId, cpe.orderType, cpe.productId, cpe.subscriberId, cpe.date, cpe.transactionId, cpe.additionalsParams
+ from cpeJmsChannel [now] as cpe
+ where cpe.eventType = 'BITACORA_ACTIVACION_SIM']]></query>
+ 
+ <query id="ComisionesPaquetigosQuery" active="true"><![CDATA[ 
+ select cpe.eventType, cpe.channelId, cpe.orderType, cpe.productId, cpe.subscriberId, cpe.date, cpe.transactionId, cpe.additionalsParams
+ from cpeJmsChannel [now] as cpe
+ where cpe.eventType = 'COMISIONES_PAQUETIGOS']]></query>
+ 
+ <query id="WelcomePortinQuery" active="true"><![CDATA[ 
+ select cpe.eventType, cpe.channelId, cpe.orderType, cpe.productId, cpe.subscriberId, cpe.date, cpe.transactionId, cpe.additionalsParams
+ from cpeJmsChannel [now] as cpe
+ where cpe.eventType = 'WELCOMEPACK_PORTIN']]></query>
+ 
+  <query id="ReversionesEpinQuery" active="true"><![CDATA[ 
+ select cpe.eventType, cpe.channelId, cpe.orderType, cpe.productId, cpe.subscriberId, cpe.date, cpe.transactionId, cpe.additionalsParams
+ from cpeJmsChannel [now] as cpe
+ where cpe.eventType = 'REVERSIONES_EPIN']]></query>
+ 
+ <query id="RetencionesPortabilidadQuery" active="true"><![CDATA[ 
+ select cpe.eventType, cpe.channelId, cpe.orderType, cpe.productId, cpe.subscriberId, cpe.date, cpe.transactionId, cpe.additionalsParams
+ from cpeJmsChannel [now] as cpe
+ where cpe.eventType = 'RETENCIONES_PORTABILIDAD']]></query>
+   <query id="PackRoamingQuery" active="true"><![CDATA[ 
+ select cpe.eventType, cpe.channelId, cpe.orderType, cpe.productId, cpe.subscriberId, cpe.date, cpe.transactionId, cpe.additionalsParams
+ from cpeJmsChannel [now] as cpe
+ where cpe.eventType = 'PAQUETE_ROAMING']]></query>
+
+ <query id="WPQuery" active="true"><![CDATA[ 
+ select cpe.eventType, cpe.channelId, cpe.orderType, cpe.productId, cpe.subscriberId, cpe.date, cpe.transactionId, cpe.additionalsParams
+ from cpeJmsChannel [now] as cpe
+ where cpe.eventType = 'WELCOME_PACK']]></query>
+ 
+  <query id="PromocionPaquetigos1" active="true"><![CDATA[ 
+ select cpe.eventType, cpe.channelId, cpe.orderType, cpe.productId, cpe.subscriberId, cpe.date, cpe.transactionId, cpe.additionalsParams
+ from cpeJmsChannel [now] as cpe
+ where cpe.eventType in ('COMPRA_PAQ_6MIN','COMPRA_PAQ_15MIN','COMPRA_PAQ_16MIN','COMPRA_PAQ_25MIN','COMPRA_PAQ_30MIN','COMPRA_PAQ_20MIN','COMPRA_PAQ_40MIN','COMPRA_PAQ_60MIN','COMPRA_PAQ_70SMS','COMPRA_PAQ_40SMS')]]></query>
+ 
+ <query id="PromocionPaquetigos2" active="true"><![CDATA[ 
+ select cpe.eventType, cpe.channelId, cpe.orderType, cpe.productId, cpe.subscriberId, cpe.date, cpe.transactionId, cpe.additionalsParams
+ from cpeJmsChannel [now] as cpe
+ where cpe.eventType in ('COMPRA_PAQ_150SMS','COMPRA_PAQ_250SMS','COMPRA_PAQ_ESP','COMPRA_PAQ_MEX','COMPRA_PAQ_CA','COMPRA_PAQ_750SMS','COMPRA_COMBO_35','COMPRA_COMBO_40','COMPRA_COMBO_25','COMPRA_COMBO_12')]]></query>
+ 
+ <query id="PromocionPaquetesInternet1" active="true"><![CDATA[ 
+ select cpe.eventType, cpe.channelId, cpe.orderType, cpe.productId, cpe.subscriberId, cpe.date, cpe.transactionId, cpe.additionalsParams
+ from cpeJmsChannel [now] as cpe
+ where cpe.eventType in ('PAQ_NAV_181','PAQ_NAV_182','PAQ_NAV_183','PAQ_NAV_184','PAQ_NAV_263','PAQ_NAV_179','PAQ_NAV_384','PAQ_NAV_385','PAQ_NAV_386','PAQ_NAV_387','PAQ_NAV_330','PAQ_NAV_180','PAQ_NAV_226','PAQ_NAV_227','PAQ_NAV_228','PAQ_NAV_229','PAQ_NAV_230','PAQ_NAV_231','PAQ_NAV_232','PAQ_NAV_233','PAQ_NAV_234','PAQ_NAV_235','PAQ_NAV_236','PAQ_NAV_237','COMBOS_INTERNET_DUO','COMBOS_INTERNET_CHAT')]]></query>
+ 
+ <query id="PromocionPaquetesInternet2" active="true"><![CDATA[ 
+ select cpe.eventType, cpe.channelId, cpe.orderType, cpe.productId, cpe.subscriberId, cpe.date, cpe.transactionId, cpe.additionalsParams
+ from cpeJmsChannel [now] as cpe
+ where cpe.eventType in ('PAQ_NAV_238','PAQ_NAV_239','PAQ_NAV_240','PAQ_NAV_241','PAQ_NAV_242','PAQ_NAV_243','PAQ_NAV_244','PAQ_NAV_245','PAQ_NAV_246','PAQ_NAV_247','PAQ_NAV_248','PAQ_NAV_250','PAQ_NAV_251','PAQ_NAV_252','PAQ_NAV_253','PAQ_NAV_254','PAQ_NAV_272','PAQ_NAV_347','PAQ_NAV_348','PAQ_NAV_349','PAQ_NAV_350','PAQ_NAV_351','PAQ_NAV_352','PAQ_NAV_373')]]></query>
+ 
+ <query id="PromocionPaquetesInternet3" active="true"><![CDATA[ 
+ select cpe.eventType, cpe.channelId, cpe.orderType, cpe.productId, cpe.subscriberId, cpe.date, cpe.transactionId, cpe.additionalsParams
+ from cpeJmsChannel [now] as cpe
+ where cpe.eventType in ('PAQ_NAV_A_181','PAQ_NAV_A_182','PAQ_NAV_A_183','PAQ_NAV_A_184','PAQ_NAV_A_179','PAQ_NAV_A_384','PAQ_NAV_A_385','PAQ_NAV_A_386','PAQ_NAV_A_387','PAQ_NAV_A_330','PAQ_NAV_A_180','PAQ_NAV_A_226','PAQ_NAV_A_227','PAQ_NAV_A_228','PAQ_NAV_A_229','PAQ_NAV_A_230','PAQ_NAV_A_231','PAQ_NAV_A_232','PAQ_NAV_A_233','PAQ_NAV_A_234','PAQ_NAV_A_235','PAQ_NAV_A_236','PAQ_NAV_A_237','PAQ_NAV_A_238')]]></query>
+ 
+ <query id="PromocionPaquetesInternet4" active="true"><![CDATA[ 
+ select cpe.eventType, cpe.channelId, cpe.orderType, cpe.productId, cpe.subscriberId, cpe.date, cpe.transactionId, cpe.additionalsParams
+ from cpeJmsChannel [now] as cpe
+ where cpe.eventType in ('PAQ_NAV_A_239','PAQ_NAV_A_240','PAQ_NAV_A_241','PAQ_NAV_A_242','PAQ_NAV_A_243','PAQ_NAV_A_244','PAQ_NAV_A_245','PAQ_NAV_A_246','PAQ_NAV_A_247','PAQ_NAV_A_248','PAQ_NAV_A_250','PAQ_NAV_A_251','PAQ_NAV_A_252','PAQ_NAV_A_253','PAQ_NAV_A_254','PAQ_NAV_A_272','PAQ_NAV_A_347','PAQ_NAV_A_348','PAQ_NAV_A_349','PAQ_NAV_A_350','PAQ_NAV_A_351','PAQ_NAV_A_352','PAQ_NAV_A_373')]]></query>
+ 
+ <query id="SmartPhoneQuery" active="true"><![CDATA[ 
+ select cpe.eventType, cpe.channelId, cpe.orderType, cpe.productId, cpe.subscriberId, cpe.date, cpe.transactionId, cpe.additionalsParams
+ from cpeJmsChannel [now] as cpe
+ where cpe.productId in (250,251,347,348,349,350,351,352)]]></query> 
+
+ <query id="AllEventsQuery" active="true"><![CDATA[ 
+ select cpe.eventType, cpe.channelId, cpe.orderType, cpe.productId, cpe.subscriberId, cpe.date, cpe.transactionId, cpe.additionalsParams
+ from cpeJmsChannel [now] as cpe]]></query> 
+ 
+ <query id="SuperRecargasQuery" active="true"><![CDATA[
+ select cpe.eventType, cpe.channelId, cpe.orderType, cpe.productId, cpe.subscriberId, cpe.date, cpe.transactionId, cpe.additionalsParams
+ from cpeJmsChannel [now] as cpe
+ where cpe.eventType like 'SUPERRECARGA_']]></query>
+
+<!-- Notifica eventos Super Recarga a Tag And Trigger -->
+ <query id="SuperRecargasTagAndTriggerQuery" active="true"><![CDATA[
+ select cpe.eventType, cpe.channelId, cpe.orderType, cpe.productId, cpe.subscriberId, cpe.date, cpe.transactionId, cpe.additionalsParams
+ from cpeJmsChannel [now] as cpe
+ where cpe.eventType in ('Combo_Super_Recarga_10USA', 'Combo_Super_Recarga_7USA', 'Combo_Super_Recarga_15USA', 'Combo_Super_Recarga_25USA', 'SP_100_MASMEGAS', 'SP_25_MASMEGAS', 'SP_50_MASMEGAS')
+ or cpe.eventType like 'SR_LENDME']]></query>
+ </rules>
+   </processor>
+	<!--<channel>
+        <name>cpePromotionStream</name>
+        <selector>PromocionPaquetigos1 PromocionPaquetigos2 PromocionPaquetesInternet1 PromocionPaquetesInternet2 PromocionPaquetesInternet3 PromocionPaquetesInternet4</selector>
+    </channel>-->
+	<channel>
+        <name>cpePromotionStream</name>
+        <selector>AllEventsQuery</selector>
+    </channel>
+    <channel>
+        <name>cpeRaStream</name>
+        <selector>WPQuery AsteriscoDarQuery TigoNochesQuery AmigoTigoQuery TripleSaldoQuery SuscripcionesInternetQuery RetencionesPortabilidadQuery
+                  DeezerInfoQuery PaquetesInternetQuery BoomerangQuery CombosInternetQuery BitacoraActivacionQuery ComisionesPaquetigosQuery
+				   PromocionPaquetigos1 PromocionPaquetigos2 PromocionPaquetesInternet1 PromocionPaquetesInternet2 PromocionPaquetesInternet3 PromocionPaquetesInternet4 PaquetigosBundleQuery</selector>
+    </channel>
+    <channel>
+        <name>cpeDwhStream</name>
+        <selector>AllEventsQuery</selector>
+    </channel>
+     <channel>
+        <name>cpeAsteriscoDarStream</name>
+        <selector>AsteriscoDarQuery</selector>
+    </channel>
+    <channel>
+        <name>cpePascStream</name>
+        <selector>AmigoTigoQuery SuscripcionesInternetQuery</selector>
+    </channel>
+    <channel>
+        <name>cpePretupsRechargeStream</name>
+        <selector>PretupsRechargeQuery</selector>
+    </channel>
+    <channel>
+        <name>cpeDeezerStream</name>
+        <selector>DeezerQuery</selector>
+    </channel>
+    <channel>
+        <name>cpePrestamitoStream</name>
+        <selector>PrestamitoQuery</selector>
+    </channel>
+    <channel>
+        <name>cpeTigoMoneyStream</name>
+        <selector>TigoMoneyQuery</selector>
+    </channel>
+    <channel>
+        <name>cpeMobiquityStream</name>
+        <selector>MobiquityQuery</selector>
+    </channel>
+    <channel>
+        <name>cpeChangeSIMCardStream</name>
+        <selector>ChangeSIMCardQuery</selector>
+    </channel>
+     <channel>
+        <name>cpeWelcomePortinStream</name>
+        <selector>WelcomePortinQuery</selector>
+    </channel>
+	<channel>
+        <name>cpeRoamingStream</name>
+        <selector>PackRoamingQuery</selector>
+    </channel>
+	<channel>
+        <name>cpePaquetigosBundleStream</name>
+        <selector>PaquetigosBundleQuery</selector>
+    </channel>
+	<channel>
+        <name>cpeSmartPhoneStream</name>
+        <selector>SmartPhoneQuery</selector>
+    </channel>
+    <channel>
+        <name>cpeTigoSportsStream</name>
+        <selector>PromocionPaquetesInternet1</selector>
+    </channel>
+    <channel>
+        <name>cpeSuperRecargasStream</name>
+        <selector>SuperRecargasQuery</selector>
+    </channel>
+     <channel>
+        <name>cpeSuperRecargasTmyStream</name>
+        <selector>SuperRecargasQuery SuperRecargasTagAndTriggerQuery</selector>
+    </channel>
+	 <channel>
+        <name>asteriscoDarCPEStream</name>
+        <selector>AsteriscoDarQuery</selector>
+    </channel>
+     <channel>
+        <name>loyaltyEventsStream</name>
+        <selector>PaquetigosBundleQuery TigoNochesQuery AmigoTigoQuery TripleSaldoQuery TigoMoneyQuery PaquetesInternetQuery CombosInternetQuery PromocionPaquetigos2 PackRoamingQuery SuperRecargasQuery</selector>
+    </channel>
+</wlevs:config>

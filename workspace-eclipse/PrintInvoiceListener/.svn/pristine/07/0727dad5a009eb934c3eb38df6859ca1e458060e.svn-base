@@ -1,0 +1,75 @@
+/**
+ * 
+ */
+package hn.com.tigo.printInvoice.utils;
+
+import java.net.MalformedURLException;
+import java.net.URL;
+import java.util.Map;
+
+import javax.xml.ws.BindingProvider;
+
+import hn.tigo.resources.emailservice.AttachmentsDTO;
+import hn.tigo.resources.emailservice.EmailService;
+import hn.tigo.resources.emailservice.EmailService_Service;
+import hn.tigo.resources.emailservice.GeneralResponse;
+import hn.tigo.resources.emailservice.SentDTO;
+
+
+
+/**
+ * 
+ * @author Leonardo Vijil
+ * @version 1.0.0
+ *
+ */
+public class EmailServiceProvider {
+	
+	
+	private String endPoint;
+	private final URL url;
+	EmailService_Service webService = null;
+	EmailService webServicePort = null;
+	
+	/**
+	 * 
+	 * @param endPoint
+	 * @throws MalformedURLException
+	 */
+	public EmailServiceProvider(String endPoint) throws Exception
+	{
+		this.endPoint = endPoint;
+		this.url = new URL(endPoint + "?wsdl");
+		webService = new EmailService_Service(this.url);
+		webServicePort = webService.getEmailServicePort();
+		Map <String, Object> ctx= ((BindingProvider)webServicePort).getRequestContext();
+		ctx.put(BindingProvider.ENDPOINT_ADDRESS_PROPERTY, endPoint);
+	}
+	
+	
+	public GeneralResponse sendMessage(final String from, final SentDTO sendTo, final String cc, final String subject, final String body, final AttachmentsDTO attachments) {
+		return webServicePort.sendMessage(from, sendTo, cc, subject, body, attachments);
+	}
+
+	/**
+	 * @return the url
+	 */
+	public URL getUrl() {
+		return url;
+	}
+
+	/**
+	 * @return the endPoint
+	 */
+	public String getEndPoint() {
+		return endPoint;
+	}
+
+	/**
+	 * @param endPoint the endPoint to set
+	 */
+	public void setEndPoint(String endPoint) {
+		this.endPoint = endPoint;
+	}
+	
+}

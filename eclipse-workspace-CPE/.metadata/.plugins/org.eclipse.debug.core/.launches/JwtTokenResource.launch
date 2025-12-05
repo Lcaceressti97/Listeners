@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<launchConfiguration type="oracle.eclipse.tools.jaxrs.application.launchConfigurationType">
+<listAttribute key="org.eclipse.debug.core.MAPPED_RESOURCE_PATHS">
+<listEntry value="/upsell-authentication-api/src/hn/com/tigo/api/upsell/v1/resources/JwtTokenResource.java"/>
+</listAttribute>
+<listAttribute key="org.eclipse.debug.core.MAPPED_RESOURCE_TYPES">
+<listEntry value="1"/>
+</listAttribute>
+<stringAttribute key="org.eclipse.jdt.launching.APPLET_NAME" value=""/>
+<stringAttribute key="org.eclipse.jdt.launching.MAIN_TYPE" value="hn.com.tigo.api.upsell.v1.resources.JwtTokenResource"/>
+<stringAttribute key="org.eclipse.jdt.launching.PROJECT_ATTR" value="upsell-authentication-api"/>
+</launchConfiguration>

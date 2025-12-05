@@ -1,0 +1,367 @@
+package hn.com.tigo.josm.orchestrator.pretups.driver.request;
+
+/**
+ * The class PretupsUSSDRequest contains the request structure for USSD Credit method for PretupsDriver project.
+ *
+ * @author Joseph Cooper <mailto:kcooper@hngsystems.com/>
+ * @version 1.0.0
+ * @since Sep 19, 2016
+ */
+public class PretupsUSSDRequest {
+	/** The type. */
+	private String TYPE;
+
+	/** The extnwcode. */
+	private String EXTNWCODE;
+
+	/** The msisdn. */
+	private String MSISDN;
+
+	/** The extcode. */
+	private String EXTCODE;
+
+	/** The exttxndate. */
+	private String EXTTXNDATE;
+
+	/** The productcode. */
+	private String PRODUCTCODE;
+
+	/** The extrefnum. */
+	private String EXTREFNUM;
+
+	/** The MSISD n2. */
+	private String MSISDN2;
+
+	/** The qty. */
+	private Double QTY;
+
+	/** The trfcategory. */
+	private String TRFCATEGORY;
+
+	/** The refnumber. */
+	private String REFNUMBER;
+
+	/** The paymenttype. */
+	private String PAYMENTTYPE;
+
+	/** The paymentdate. */
+	private String PAYMENTDATE;
+
+	/** The remarks. */
+	private String REMARKS;
+
+	/** The exttxnnumber. */
+	private String EXTTXNNUMBER;
+
+	/** The remarksanable. */
+	private long REMARKSANABLE;
+
+	/** The refnumberenable. */
+	private long REFNUMBERENABLE;
+
+	/**
+	 * Gets the type.
+	 *
+	 * @return the type
+	 */
+	public final String getTYPE() {
+		return TYPE;
+	}
+
+	/**
+	 * Sets the type.
+	 *
+	 * @param tYPE the new type
+	 */
+	public final void setTYPE(String tYPE) {
+		TYPE = tYPE;
+	}
+
+	/**
+	 * Gets the extnwcode.
+	 *
+	 * @return the extnwcode
+	 */
+	public final String getEXTNWCODE() {
+		return EXTNWCODE;
+	}
+
+	/**
+	 * Sets the extnwcode.
+	 *
+	 * @param eXTNWCODE the new extnwcode
+	 */
+	public final void setEXTNWCODE(String eXTNWCODE) {
+		EXTNWCODE = eXTNWCODE;
+	}
+
+	/**
+	 * Gets the msisdn.
+	 *
+	 * @return the msisdn
+	 */
+	public final String getMSISDN() {
+		return MSISDN;
+	}
+
+	/**
+	 * Sets the msisdn.
+	 *
+	 * @param mSISDN the new msisdn
+	 */
+	public final void setMSISDN(String mSISDN) {
+		MSISDN = mSISDN;
+	}
+
+	/**
+	 * Gets the extcode.
+	 *
+	 * @return the extcode
+	 */
+	public final String getEXTCODE() {
+		return EXTCODE;
+	}
+
+	/**
+	 * Sets the extcode.
+	 *
+	 * @param eXTCODE the new extcode
+	 */
+	public final void setEXTCODE(String eXTCODE) {
+		EXTCODE = eXTCODE;
+	}
+
+	/**
+	 * Gets the exttxndate.
+	 *
+	 * @return the exttxndate
+	 */
+	public final String getEXTTXNDATE() {
+		return EXTTXNDATE;
+	}
+
+	/**
+	 * Sets the exttxndate.
+	 *
+	 * @param eXTTXNDATE the new exttxndate
+	 */
+	public final void setEXTTXNDATE(String eXTTXNDATE) {
+		EXTTXNDATE = eXTTXNDATE;
+	}
+
+	/**
+	 * Gets the productcode.
+	 *
+	 * @return the productcode
+	 */
+	public final String getPRODUCTCODE() {
+		return PRODUCTCODE;
+	}
+
+	/**
+	 * Sets the productcode.
+	 *
+	 * @param pRODUCTCODE the new productcode
+	 */
+	public final void setPRODUCTCODE(String pRODUCTCODE) {
+		PRODUCTCODE = pRODUCTCODE;
+	}
+
+	/**
+	 * Gets the extrefnum.
+	 *
+	 * @return the extrefnum
+	 */
+	public final String getEXTREFNUM() {
+		return EXTREFNUM;
+	}
+
+	/**
+	 * Sets the extrefnum.
+	 *
+	 * @param eXTREFNUM the new extrefnum
+	 */
+	public final void setEXTREFNUM(String eXTREFNUM) {
+		EXTREFNUM = eXTREFNUM;
+	}
+
+	/**
+	 * Gets the MSISD n2.
+	 *
+	 * @return the MSISD n2
+	 */
+	public final String getMSISDN2() {
+		return MSISDN2;
+	}
+
+	/**
+	 * Sets the MSISD n2.
+	 *
+	 * @param mSISDN2 the new MSISD n2
+	 */
+	public final void setMSISDN2(String mSISDN2) {
+		MSISDN2 = mSISDN2;
+	}
+
+	/**
+	 * Gets the trfcategory.
+	 *
+	 * @return the trfcategory
+	 */
+	public final String getTRFCATEGORY() {
+		return TRFCATEGORY;
+	}
+
+	/**
+	 * Sets the trfcategory.
+	 *
+	 * @param tRFCATEGORY the new trfcategory
+	 */
+	public final void setTRFCATEGORY(String tRFCATEGORY) {
+		TRFCATEGORY = tRFCATEGORY;
+	}
+
+	/**
+	 * Gets the refnumber.
+	 *
+	 * @return the refnumber
+	 */
+	public final String getREFNUMBER() {
+		return REFNUMBER;
+	}
+
+	/**
+	 * Sets the refnumber.
+	 *
+	 * @param rEFNUMBER the new refnumber
+	 */
+	public final void setREFNUMBER(String rEFNUMBER) {
+		REFNUMBER = rEFNUMBER;
+	}
+
+	/**
+	 * Gets the paymenttype.
+	 *
+	 * @return the paymenttype
+	 */
+	public final String getPAYMENTTYPE() {
+		return PAYMENTTYPE;
+	}
+
+	/**
+	 * Sets the paymenttype.
+	 *
+	 * @param pAYMENTTYPE the new paymenttype
+	 */
+	public final void setPAYMENTTYPE(String pAYMENTTYPE) {
+		PAYMENTTYPE = pAYMENTTYPE;
+	}
+
+	/**
+	 * Gets the paymentdate.
+	 *
+	 * @return the paymentdate
+	 */
+	public final String getPAYMENTDATE() {
+		return PAYMENTDATE;
+	}
+
+	/**
+	 * Sets the paymentdate.
+	 *
+	 * @param pAYMENTDATE the new paymentdate
+	 */
+	public final void setPAYMENTDATE(String pAYMENTDATE) {
+		PAYMENTDATE = pAYMENTDATE;
+	}
+
+	/**
+	 * Gets the remarks.
+	 *
+	 * @return the remarks
+	 */
+	public final String getREMARKS() {
+		return REMARKS;
+	}
+
+	/**
+	 * Sets the remarks.
+	 *
+	 * @param rEMARKS the new remarks
+	 */
+	public final void setREMARKS(String rEMARKS) {
+		REMARKS = rEMARKS;
+	}
+
+	/**
+	 * Gets the exttxnnumber.
+	 *
+	 * @return the exttxnnumber
+	 */
+	public final String getEXTTXNNUMBER() {
+		return EXTTXNNUMBER;
+	}
+
+	/**
+	 * Sets the exttxnnumber.
+	 *
+	 * @param eXTTXNNUMBER the new exttxnnumber
+	 */
+	public final void setEXTTXNNUMBER(String eXTTXNNUMBER) {
+		EXTTXNNUMBER = eXTTXNNUMBER;
+	}
+
+	/**
+	 * Gets the remarksanable.
+	 *
+	 * @return the remarksanable
+	 */
+	public final long getREMARKSANABLE() {
+		return REMARKSANABLE;
+	}
+
+	/**
+	 * Sets the remarksanable.
+	 *
+	 * @param rEMARKSANABLE the new remarksanable
+	 */
+	public final void setREMARKSANABLE(long rEMARKSANABLE) {
+		REMARKSANABLE = rEMARKSANABLE;
+	}
+
+	/**
+	 * Gets the refnumberenable.
+	 *
+	 * @return the refnumberenable
+	 */
+	public final long getREFNUMBERENABLE() {
+		return REFNUMBERENABLE;
+	}
+
+	/**
+	 * Sets the refnumberenable.
+	 *
+	 * @param rEFNUMBERENABLE the new refnumberenable
+	 */
+	public final void setREFNUMBERENABLE(long rEFNUMBERENABLE) {
+		REFNUMBERENABLE = rEFNUMBERENABLE;
+	}
+
+	/**
+	 * Gets the qty.
+	 *
+	 * @return the qty
+	 */
+	public final Double getQTY() {
+		return QTY;
+	}
+
+	/**
+	 * Sets the qty.
+	 *
+	 * @param qTY the new qty
+	 */
+	public final void setQTY(Double qTY) {
+		QTY = qTY;
+	}
+}

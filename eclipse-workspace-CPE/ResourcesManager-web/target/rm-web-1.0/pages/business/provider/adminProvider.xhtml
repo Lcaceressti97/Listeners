@@ -1,0 +1,159 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:rm="http://www.millicom.com/jsf/rm"
+	template="/layout/template.xhtml">
+
+	<ui:define name="body">
+		<rm:form id="formAdminProviders">
+			<ui:define name="contentSection">
+				<rm:sectionFormTable idSection="sectionAdminProviders"
+					idForm="formAdminProviders" managedBean="adminProviderView"
+					header="#{msg.header_panel_adminProvider}"
+					render="tableAdminProviders" table="tableAdminProviders"
+					dataModel="#{adminProviderView.adminProviderImpl.providerList}">
+
+					<p:dataTable rowKey="#{data.id}" rowKeyVar="rkv"
+						id="tableAdminProviders"
+						value="#{adminProviderView.adminProviderImpl.providerList.resultList}"
+						var="data" editable="true" editMode="cell" height="350px"
+						rows="#{adminProviderView.adminProviderImpl.providerList.pageSize + 1}">
+
+						<p:column style="width:16px;text-align:center">
+							<h:selectBooleanCheckbox value="#{data.selected}"
+								rendered="#{!data.isLastTable}">
+								<p:ajax event="change"
+									update=":formAdminProviders:buttonDelete,:formAdminProviders:buttonEdit"
+									ajax="true" />
+							</h:selectBooleanCheckbox>
+						</p:column>
+
+						<p:column headerText="#{msg.label_provider_legalName}">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputLegalName" value="#{data.legalName}" />
+									<p:message id="msgLegalName" for="outputLegalName" />
+								</f:facet>
+								<f:facet name="input">
+									<p:inputText id="inputLegalName" value="#{data.legalName}"
+										readonly="#{!data.isLastTable}">
+										<p:ajax partialSubmit="true" event="blur" />
+									</p:inputText>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+
+						<p:column headerText="#{msg.label_common_name}">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputName" value="#{data.name}" />
+									<p:message id="msgName" for="outputName" />
+								</f:facet>
+								<f:facet name="input">
+									<p:inputText id="inputName" value="#{data.name}"
+										readonly="#{!data.isLastTable}">
+										<p:ajax partialSubmit="true" event="blur" />
+									</p:inputText>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+						<p:column headerText="#{msg.label_provider_contactName}">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputContactName"
+										value="#{data.contactName}" />
+									<p:message id="msgContactName" for="outputContactName" />
+								</f:facet>
+								<f:facet name="input">
+									<p:inputText id="inputContactName" value="#{data.contactName}"
+										readonly="#{!data.isLastTable}">
+										<p:ajax partialSubmit="true" event="blur" />
+									</p:inputText>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+						<p:column headerText="#{msg.label_provider_numberContact1}">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputPhoneNumberContact1"
+										value="#{data.contactPhone1}" />
+									<p:message id="msgContactNumber1"
+										for="outputPhoneNumberContact1" />
+								</f:facet>
+								<f:facet name="input">
+									<p:inputText id="inputPhoneNumberContact1"
+										value="#{data.contactPhone1}" readonly="#{!data.isLastTable}"
+										onkeyup="acceptAlphanumericCharacters(this, event)">
+										<p:ajax partialSubmit="true" event="blur" />
+									</p:inputText>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+
+						<p:column headerText="#{msg.label_provider_contractType}">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText value="#{msg[data.contractType.message]}" />
+								</f:facet>
+								<f:facet name="input">
+									<h:selectOneMenu id="inputContractType"
+										value="#{data.contractType}">
+										<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+										<f:selectItems value="#{handlerEntityValues.MCContractTypes}"
+											var="contractTypeVar" itemValue="#{contractTypeVar}"
+											itemLabel="#{msg[contractTypeVar.message]}" />
+										<f:converter converterId="entityConverter" />
+										<p:ajax partialSubmit="true" event="blur" />
+									</h:selectOneMenu>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+
+						<p:column headerText="#{msg.label_provider_supervisor}">
+							<h:outputText
+								value="#{data.supervisor ? msg.label_common_yes : msg.label_common_no}"
+								rendered="#{!data.isLastTable}" />
+						</p:column>
+
+						<p:column headerText="#{msg.label_common_status}">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputStatus"
+										value="#{msg[data.status.label]}" />
+									<p:message id="msgStatus" for="outputStatus" />
+								</f:facet>
+								<f:facet name="input">
+									<h:outputText id="inputStatus"
+										value="#{msg[data.status.label]}"
+										rendered="#{!data.isLastTable or adminProviderView.adminProviderImpl.providerList.exclusiveInsertionActivaded}" />
+
+									<h:selectOneMenu id="status" value="#{data.status}"
+										rendered="#{data.isLastTable and adminProviderView.adminProviderImpl.providerList.exclusiveInsertionActivaded}">
+										<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+										<f:selectItems value="#{handlerEnumValues.status}"
+											var="status" itemValue="#{status}"
+											itemLabel="#{msg[status.label]}" />
+									</h:selectOneMenu>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+
+						<rm:columnEmpty />
+
+					</p:dataTable>
+				</rm:sectionFormTable>
+
+				<rm:sectionActions render="formAdminProviders,tableAdminProviders"
+					dataModel="#{adminProviderView.adminProviderImpl.providerList}"
+					idForm="formAdminProviders" managedBean="adminProviderView"
+					showButtonSave="false" showButtonBack="false"
+					idBlock="sectionAdminProviders" showButtonImport="true" />
+			</ui:define>
+		</rm:form>
+	</ui:define>
+</ui:composition>

@@ -1,0 +1,6 @@
+Manifest-Version: 1.0
+Built-By: laure
+Class-Path: gson-2.8.5.jar
+Build-Jdk: 1.8.0_321
+Created-By: Maven Integration for Eclipse
+

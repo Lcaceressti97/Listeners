@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Copy element &apos;ScratchCards_SRWritter.java&apos; to &apos;CommonOcep/src/main/java/hn.com.tigo.ne.common.jms&apos;&#x0D;&#x0A;- Original project: &apos;CommonOcep&apos;&#x0D;&#x0A;- Destination element: &apos;CommonOcep/src/main/java/hn.com.tigo.ne.common.jms&apos;&#x0D;&#x0A;- Original element: &apos;hn.com.tigo.ne.common.jms.ScratchCards_SRWritter.java&apos;" description="Copy compilation unit" destination="/src\/main\/java&lt;hn.com.tigo.ne.common.jms" element1="/src\/main\/java&lt;hn.com.tigo.ne.common.jms{ScratchCards_SRWritter.java" files="0" flags="589830" folders="0" id="org.eclipse.jdt.ui.copy" policy="org.eclipse.jdt.ui.copyResources" stamp="1574354138715" units="1" version="1.0"/>
+</session>

@@ -1,0 +1,15 @@
+
+‡squid:S2293r"YReplace the type specification in this constructor call with the diamond operator ("<>").(ù—ãšHÀûRMINORZ
+CODE_SMELL
+osquid:S1193†"@Replace the usage of the "instanceof" operator by a catch block.(É‹áH¿ûRMAJORZ
+CODE_SMELL
+’squid:S1488š"^Immediately return this expression instead of assigning it to the temporary variable "params".(É¤¬¼ıÿÿÿÿH»ûRMINORZ
+CODE_SMELL
+osquid:S1193‡"@Replace the usage of the "instanceof" operator by a catch block.(ÖßÄH¾ûRMAJORZ
+CODE_SMELL
+osquid:S1193†"@Replace the usage of the "instanceof" operator by a catch block.(É‹áH¼ûRMAJORZ
+CODE_SMELL
+ˆsquid:S2293°"YReplace the type specification in this constructor call with the diamond operator ("<>").(ªãĞ”H½ûRMINORZ
+CODE_SMELL
+Ä%squid:RedundantThrowsDeclarationCheckT"wRemove the declaration of thrown exception 'com.bea.wlevs.ede.api.EventRejectedException' which is a runtime exception.(Æ­ü¾úÿÿÿÿHÁûRMINORZ
+CODE_SMELL

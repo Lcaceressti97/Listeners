@@ -1,0 +1,393 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:rm="http://www.millicom.com/jsf/rm"
+	template="/layout/template.xhtml">
+
+	<ui:define name="body">
+
+		<rm:form id="formAdminMaterial">
+
+			<ui:define name="contentSection">
+
+				<p:panel header="#{msg.header_panel_accept_materials}">
+
+					<p:panel style="border:0">
+
+						<h:panelGroup>
+
+							<rm:sectionFormTableNoPager idSection="sectionShipping"
+								managedBean="adminShippingContractorView"
+								header="#{msg.header_panel_accept_materials_shipping}"
+								render="tableShippings" table="tableShippings"
+								idForm="formAdminMaterial"
+								dataModel="#{adminShippingContractorView.adminShippingContractorImpl.shippingProviderList}">
+
+								<p:dataTable rowKey="#{data.id}" rowKeyVar="rkv"
+									id="tableShippings" widgetVar="tableShippings"
+									value="#{adminShippingContractorView.adminShippingContractorImpl.shippingProviderList.resultList}"
+									var="data" height="350px" rows="10" paginator="true"
+									rowsPerPageTemplate="10,50,100" paginatorPosition="bottom"
+									paginatorAlwaysVisible="true"
+									currentPageReportTemplate="#{msg.label_common_page} {currentPage} #{msg.label_common_page_of} {totalPages} - {totalRecords} #{msg.label_common_page_total}"
+									paginatorTemplate="{FirstPageLink} {PreviousPageLink} {RowsPerPageDropdown} {NextPageLink} {LastPageLink} {CurrentPageReport}"
+									sortMode="single">
+
+
+									<p:column headerText="#{msg.label_shippingId}"
+										styleClass="availableColumn" sortBy="#{data.id}"
+										filterBy="#{data.id}" filterMatchMode="contains"
+										filterMaxLength="6" filterStyleClass="filterColumnHeader">
+										<h:outputText id="outputCode" value="#{data.id}"
+											styleClass="textfield" />
+									</p:column>
+
+									<p:column headerText="#{msg.label_comment}"
+										styleClass="dscColumn" sortBy="#{data.comment}"
+										filterBy="#{data.comment}" filterMatchMode="contains"
+										filterMaxLength="20" filterStyleClass="filterColumnHeader">
+										<h:outputText id="outputComment" value="#{data.comment}"
+											styleClass="textfield" />
+									</p:column>
+
+									<p:column headerText="#{msg.label_provider_supervisor}"
+										styleClass="ownerColumn"
+										sortBy="#{data.warehouseSupervisor.name}"
+										filterBy="#{data.warehouseSupervisor.contactName}"
+										filterMatchMode="contains" filterMaxLength="20"
+										filterStyleClass="filterColumnHeader">
+										<h:outputText id="outputSupervisor"
+											value="#{data.warehouseSupervisor.name}"
+											styleClass="textfield" />
+									</p:column>
+
+									<p:column headerText="#{msg.label_dispatch_date}"
+										styleClass="dateShipping" sortBy="#{data.dateShipping.time}"
+										filterFunction="#{adminShippingContractorView.adminShippingContractorImpl.shippingProviderList.filterByDate}"
+										filterBy="#{data.dateShipping}">
+
+										<f:facet name="filter">
+											<h:inputHidden id="inputDateFilterToShipping" />
+										</f:facet>
+										<f:facet name="header">
+											<h:outputText value="#{msg.label_dispatch_date}" />
+											<br />
+											<p:calendar id="fromDateFilter" size="10" maxlength="10"
+												placeholder="#{msg.message_placeholder_common_date_from}"
+												pattern="dd/MM/yyyy" styleClass="filterColumnHeader">
+												<p:ajax event="dateSelect"
+													onstart="$(PrimeFaces.escapeClientId('#{p:component('inputDateFilterToShipping')}'))[0].value = $(PrimeFaces.escapeClientId('#{p:component('fromDateFilter')}_input'))[0].value + '-' + $(PrimeFaces.escapeClientId('#{p:component('toDateFilter')}_input'))[0].value"
+													oncomplete="PF('tableShippings').filter()" />
+												<p:ajax event="change"
+													onstart="$(PrimeFaces.escapeClientId('#{p:component('inputDateFilterToShipping')}'))[0].value = $(PrimeFaces.escapeClientId('#{p:component('fromDateFilter')}_input'))[0].value + '-' + $(PrimeFaces.escapeClientId('#{p:component('toDateFilter')}_input'))[0].value"
+													oncomplete="PF('tableShippings').filter()" />
+											</p:calendar>
+											<p:calendar id="toDateFilter" size="10" maxlength="10"
+												placeholder="#{msg.message_placeholder_common_date_to}"
+												pattern="dd/MM/yyyy">
+												<p:ajax event="dateSelect"
+													onstart="$(PrimeFaces.escapeClientId('#{p:component('inputDateFilterToShipping')}'))[0].value = $(PrimeFaces.escapeClientId('#{p:component('fromDateFilter')}_input'))[0].value + '-' + $(PrimeFaces.escapeClientId('#{p:component('toDateFilter')}_input'))[0].value"
+													oncomplete="PF('tableShippings').filter()"
+													styleClass="filterColumnHeader" />
+												<p:ajax event="change"
+													onstart="$(PrimeFaces.escapeClientId('#{p:component('inputDateFilterToShipping')}'))[0].value = $(PrimeFaces.escapeClientId('#{p:component('fromDateFilter')}_input'))[0].value + '-' + $(PrimeFaces.escapeClientId('#{p:component('toDateFilter')}_input'))[0].value"
+													oncomplete="PF('tableShippings').filter()"
+													styleClass="filterColumnHeader" />
+											</p:calendar>
+											<br />
+										</f:facet>
+										<h:outputText id="outputDate" value="#{data.dateShipping}"
+											styleClass="textfield">
+											<f:convertDateTime pattern="dd/MM/yyyy" />
+										</h:outputText>
+									</p:column>
+
+									<p:column styleClass="optionColumn">
+
+										<p:commandLink value="#{msg.label_dispatch_see_more}"
+											rendered="#{!data.isLastTable}"
+											oncomplete="PF('tableAdminMaterial').clearFilters();"
+											update=":formAdminMaterial:pnlGrSectionMaterial"
+											action="#{adminShippingContractorView.adminShippingContractorImpl.searchMaterialsShipping}">
+											<f:setPropertyActionListener value="#{data}"
+												target="#{adminShippingContractorView.adminShippingContractorImpl.selectedShipping}" />
+										</p:commandLink>
+									</p:column>
+
+
+								</p:dataTable>
+
+								<p:blockUI id="tableBlockUIShipping"
+									widgetVar="tableBlockUIShipping" block="tableShippings"
+									trigger="tableShippings">
+
+									<h:panelGroup>
+										<h:graphicImage value="img/ajax-loader.gif"
+											style="vertical-align: middle;" />
+									</h:panelGroup>
+
+								</p:blockUI>
+
+
+							</rm:sectionFormTableNoPager>
+						</h:panelGroup>
+
+
+						<h:panelGroup style="width:30%;">
+							<p:commandButton id="buttonViewInventory"
+								onstart="showBlockUI();" oncomplete="hideBlockUI();"
+								value="#{msg.label_actionMenu_viewInventory}"
+								title="#{msg.label_actionMenu_viewInventory}"
+								action="/pages/business/viewInventory/viewInventory.xhtml"
+								style="font-weight: normal; margin-right:4px;" immediate="true">
+							</p:commandButton>
+						</h:panelGroup>
+
+					</p:panel>
+
+					<p:panel style="border:0">
+
+						<h:panelGroup id="pnlGrSectionMaterial">
+
+							<h:panelGroup
+								rendered="#{adminShippingContractorView.adminShippingContractorImpl.warehouseMaterialList ne null}">
+
+								<rm:sectionFormTableNoPager idSection="sectionMaterial"
+									managedBean="adminShippingContractorView"
+									header="#{msg.header_panel_accept_materials_details_materials}"
+									render="tableAdminMaterial" table="tableAdminMaterial"
+									idForm="formAdminMaterial"
+									dataModel="#{adminShippingContractorView.adminShippingContractorImpl.warehouseMaterialList}">
+
+									<p:dataTable rowKey="#{data.id}" rowKeyVar="rkv" var="data"
+										height="350px" id="tableAdminMaterial"
+										widgetVar="tableAdminMaterial" rowIndexVar="rowIndex"
+										value="#{adminShippingContractorView.adminShippingContractorImpl.warehouseMaterialList.resultList}"
+										rows="10" emptyMessage="#{msg.label_common_noData}"
+										selection="#{adminShippingContractorView.adminShippingContractorImpl.warehouseMaterialList.listSelected}"
+										paginator="true" rowsPerPageTemplate="10,50,100"
+										rowStyleClass="#{data.invalidAvalaible ? 'invalidRow' : null}"
+										paginatorPosition="bottom" paginatorAlwaysVisible="true"
+										currentPageReportTemplate="#{msg.label_common_page} {currentPage} #{msg.label_common_page_of} {totalPages} - {totalRecords} #{msg.label_common_page_total}"
+										paginatorTemplate="{FirstPageLink} {PreviousPageLink} {RowsPerPageDropdown} {NextPageLink} {LastPageLink} {CurrentPageReport}"
+										sortMode="single">
+
+										<p:ajax event="sort"
+											listener="#{adminShippingContractorView.adminShippingContractorImpl.warehouseMaterialList.onSort}" />
+
+										<p:column styleClass="selectColumn" selectionMode="multiple" />
+
+										<p:column headerText="#{msg.label_material_code}"
+											styleClass="codeColumn" sortBy="#{data.code}"
+											filterBy="#{data.code}" filterMatchMode="contains"
+											filterMaxLength="20" filterStyleClass="filterColumnHeader">
+											<h:outputText id="outputMaterialCode" value="#{data.code}"
+												styleClass="textfield" />
+										</p:column>
+
+										<p:column headerText="#{msg.label_common_name}"
+											styleClass="nameColumn" sortBy="#{data.name}"
+											filterBy="#{data.name}" filterMaxLength="64"
+											filterMatchMode="contains"
+											filterStyleClass="filterColumnHeader">
+											<h:outputText id="outputMaterialName" value="#{data.name}"
+												styleClass="textfield" />
+										</p:column>
+
+										<p:column headerText="#{msg.label_common_description}"
+											styleClass="dscColumn" filterBy="#{data.description}"
+											filterMatchMode="contains" sortBy="#{data.description}"
+											filterStyleClass="filterColumnHeader" filterMaxLength="100">
+											<h:outputText id="outputMaterialDescription"
+												value="#{data.description}" styleClass="textfield" />
+										</p:column>
+
+										<p:column headerText="#{msg.label_common_type}"
+											styleClass="typeColumn" sortBy="#{data.type}"
+											filterBy="#{data.type.label}" filterMatchMode="in"
+											filterStyleClass="filterColumnHeader">
+											<f:facet name="filter">
+
+												<p:selectCheckboxMenu
+													label="#{msg.label_common_noSelection}"
+													onchange="PF('tableAdminMaterial').filter()"
+													value="#{adminShippingContractorView.adminShippingContractorImpl.warehouseMaterialList.selectedItems}"
+													panelStyleClass="checkboxMenuPanelStyle">
+													<f:selectItems
+														value="#{handlerEnumValues.enumMaterialType}" var="cws"
+														itemLabel="#{msg[cws.label]}" itemValue="#{cws.label}" />
+													<p:ajax event="toggleSelect"
+														oncomplete="PF('tableAdminMaterial').filter()" />
+												</p:selectCheckboxMenu>
+											</f:facet>
+
+											<h:outputText id="outputType" value="#{msg[data.type.label]}"
+												styleClass="textfield" />
+										</p:column>
+
+										<p:column headerText="#{msg.label_material_serial}"
+											styleClass="serialColumn" filterBy="#{data.serial}"
+											filterMatchMode="contains"
+											filterStyleClass="filterColumnHeader">
+											<h:outputText id="outputMaterialSerial"
+												value="#{data.serial}" styleClass="textfield" />
+										</p:column>
+
+										<p:column headerText="#{msg.label_material_measure}"
+											styleClass="measureColumn" sortBy="#{data.measure}"
+											filterStyleClass="filterColumnHeader"
+											filterBy="#{data.measure.label}" filterMatchMode="in">
+											<f:facet name="filter">
+												<p:selectCheckboxMenu
+													value="#{adminShippingContractorView.adminShippingContractorImpl.warehouseMaterialList.selectedItems}"
+													label="#{msg.label_common_noSelection}"
+													onchange="PF('tableAdminMaterial').filter()"
+													panelStyleClass="checkboxMenuPanelStyle">
+													<f:selectItems value="#{handlerEnumValues.enumMeasure}"
+														var="cws" itemLabel="#{msg[cws.label]}"
+														itemValue="#{cws.label}" />
+													<p:ajax event="toggleSelect"
+														oncomplete="PF('tableAdminMaterial').filter()" />
+												</p:selectCheckboxMenu>
+											</f:facet>
+											<h:outputText id="outputMaterialMeasure"
+												styleClass="textfield" value="#{msg[data.measure.label]}" />
+										</p:column>
+
+										<p:column headerText="#{msg.label_common_return_status}"
+											filterStyleClass="filterColumnHeader"
+											styleClass="returnStatusColumn" sortBy="#{data.returnStatus}"
+											filterBy="#{data.returnStatusLabelToFilter}"
+											filterMatchMode="in">
+
+											<f:facet name="filter">
+												<p:selectCheckboxMenu
+													label="#{msg.label_common_noSelection}"
+													onchange="PF('tableAdminMaterial').filter()"
+													value="#{adminShippingContractorView.adminShippingContractorImpl.warehouseMaterialList.selectedItems}"
+													panelStyleClass="checkboxMenuPanelStyle">
+													<f:selectItem itemLabel="#{msg.label_common_noStatus}"
+														itemValue="label_common_noStatus" />
+													<f:selectItems
+														value="#{handlerEnumValues.enumMaterialReturnStatus}"
+														var="cws" itemLabel="#{msg[cws.label]}"
+														itemValue="#{cws.label}" />
+													<p:ajax event="toggleSelect"
+														oncomplete="PF('tableAdminMaterial').filter()" />
+												</p:selectCheckboxMenu>
+											</f:facet>
+
+											<h:outputText styleClass="textfield"
+												value="#{msg[data.returnStatus.label]}" />
+										</p:column>
+
+										<p:column headerText="#{msg.label_material_quantity}"
+											id="selectedStatus1" styleClass="availableColumn"
+											sortBy="#{data.selectedStatusToFilter}">
+											<h:outputText id="outputMaterialAvailable"
+												value="#{data.available}" styleClass="number">
+												<f:convertNumber integerOnly="true" groupingUsed="false"
+													type="number" maxFractionDigits="0" minFractionDigits="0" />
+											</h:outputText>
+										</p:column>
+
+
+									</p:dataTable>
+
+
+									<p:blockUI id="tableBlockUI" widgetVar="tableBlockUI"
+										block="tableAdminMaterial" trigger="tableAdminMaterial">
+
+										<h:panelGroup>
+											<h:graphicImage value="img/ajax-loader.gif"
+												style="vertical-align: middle;" />
+										</h:panelGroup>
+
+									</p:blockUI>
+
+								</rm:sectionFormTableNoPager>
+
+								<h:panelGroup style="width:30%;">
+
+									<p:commandButton id="buttonAccept"
+										value="#{msg.label_common_accept}"
+										title="#{msg.label_common_accept}"
+										action="#{adminShippingContractorView.handleEventAccept}"
+										oncomplete="PF('dialogShippingComment').show()"
+										update=":dialogComment"
+										style="font-weight: normal; margin-right:4px;">
+									</p:commandButton>
+
+									<p:commandButton id="buttonRejected"
+										value="#{msg.label_common_reject}"
+										title="#{msg.label_common_reject}"
+										action="#{adminShippingContractorView.handleEventReject}"
+										oncomplete="PF('dialogShippingComment').show()"
+										update=":dialogComment"
+										style="font-weight: normal; margin-right:4px;">
+									</p:commandButton>
+								</h:panelGroup>
+
+							</h:panelGroup>
+						</h:panelGroup>
+					</p:panel>
+				</p:panel>
+			</ui:define>
+		</rm:form>
+
+
+		<p:dialog id="dialogComment" resizable="false"
+			widgetVar="dialogShippingComment"
+			header="#{adminShippingContractorView.isAccept ? msg.header_comment_accept: msg.header_comment_reject}"
+			modal="true" width="550" height="250" style="text-align:center;">
+
+			<p:panel style="margin-bottom:10px;">
+
+				<h:form>
+					<h:panelGrid id="pnlDialogComment" columns="1">
+
+						<ui:decorate template="/layout/edit.xhtml">
+							<ui:define name="label">#{adminShippingContractorView.isAccept ? msg.label_comment : msg.label_comment_reject}</ui:define>
+							<p:inputTextarea id="shippingComment" required="true"
+								value="#{adminShippingContractorView.adminShippingContractorImpl.comment}"
+								onkeyup="acceptAlphanumericCharacters(this, event)"
+								maxlength="4000" cols="55" rows="8">
+								<p:ajax partialSubmit="true" event="blur" />
+								<f:validateLength minimum="1" maximum="4000" />
+							</p:inputTextarea>
+							<ui:param name="idField" value="shippingComment" />
+							<ui:param name="required" value="false" />
+						</ui:decorate>
+
+						<h:panelGroup>
+							<p:commandButton id="sendButton" value="#{msg.label_shipping}"
+								action="#{adminShippingContractorView.handleEvent}"
+								process="@this" immediate="true"
+								oncomplete="PF('dialogShippingComment').hide();" />
+						</h:panelGroup>
+
+					</h:panelGrid>
+
+					<p:blockUI widgetVar="blockUIdialog" trigger="sendButton"
+						block="pnlDialogComment">
+						<h:panelGrid columns="2">
+							<h:graphicImage value="img/ajax-loader.gif"
+								style="vertical-align: middle;" />
+							<h:outputText value="#{msg.message_status_pleaseWait}"
+								style="white-space: nowrap;" />
+						</h:panelGrid>
+					</p:blockUI>
+
+				</h:form>
+
+			</p:panel>
+
+		</p:dialog>
+
+	</ui:define>
+</ui:composition>

@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 编辑使用 XMLSpy v2006 U (http://www.altova.com) 由 any (any) -->
+<!-- 编辑使用 XMLSpy v2006 U (http://www.altova.com) 由 any (any) -->
+<!-- 编辑使用 XMLSpy v2006 U (http://www.altova.com) 由 any (any) -->
+<!-- 编辑使用 XMLSpy v2006 U (http://www.altova.com) 由 any (any) -->
+<!-- edited with XMLSpy v2011 (http://www.altova.com) by TeaM DJiNN (TeaM DJiNN) -->
+<!-- 编辑使用 XMLSpy v2006 U (http://www.altova.com) 由 any (any) -->
+<!-- edited with XML Spy v4.4 U (http://www.xmlspy.com) by Wangzhandong (Huawei) -->
+<!-- 编辑使用 XMLSpy v2006 U (http://www.altova.com) 由 any (any) -->
+<!-- 编辑使用 XMLSpy v2006 U (http://www.altova.com) 由 any (any) -->
+<!-- 编辑使用 XMLSpy v2006 U (http://www.altova.com) 由 any (any) -->
+<!-- 编辑使用 XMLSpy v2006 U (http://www.altova.com) 由 any (any) -->
+<!-- 编辑使用 XMLSpy v2006 U (http://www.altova.com) 由 any (any) -->
+<!-- 编辑使用 XMLSpy v2006 U (http://www.altova.com) 由 any (any) -->
+<xs:schema xmlns:arcommon="http://cbs.huawei.com/ar/wsservice/arcommon" xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" attributeFormDefault="unqualified">
+	<xs:import namespace="http://cbs.huawei.com/ar/wsservice/arcommon" schemaLocation="CBSInterface_AR_Common.xsd"/>
+	<!--query invoice -->
+	<xs:complexType name="QueryInvoiceEnhancedRequest">
+		<xs:sequence>
+			<xs:element name="QueryObj">
+				<xs:complexType>
+					<xs:choice>
+						<xs:element name="CustAccessCode">
+							<xs:annotation>
+								<xs:documentation>Invoices related to all Payment Accounts under Customer</xs:documentation>
+							</xs:annotation>
+							<xs:complexType>
+								<xs:choice>
+									<xs:element name="PrimaryIdentity" type="xs:string"/>
+									<xs:element name="CustomerKey" type="xs:string"/>
+									<xs:element name="CustomerCode" type="xs:string"/>
+								</xs:choice>
+							</xs:complexType>
+						</xs:element>
+						<xs:element name="AcctAccessCode">
+							<xs:complexType>
+								<xs:complexContent>
+									<xs:extension base="arcommon:AcctAccessCode">
+										<xs:sequence>
+											<xs:element name="PayType" type="xs:string" minOccurs="0"/>
+										</xs:sequence>
+									</xs:extension>
+								</xs:complexContent>
+							</xs:complexType>
+						</xs:element>
+					</xs:choice>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="InvoiceHeaderFilter" minOccurs="0">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:choice>
+							<xs:element name="InvoiceNo" type="xs:string">
+								<xs:annotation>
+									<xs:documentation>Invoice Number</xs:documentation>
+								</xs:annotation>
+							</xs:element>
+							<xs:element name="Status" type="xs:string">
+								<xs:annotation>
+									<xs:documentation>Invoice Status</xs:documentation>
+								</xs:annotation>
+							</xs:element>
+							<xs:element name="BillCycleID" type="xs:string"/>
+							<xs:element name="TimePeriod">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="StartTime" type="xs:string"/>
+										<xs:element name="EndTime" type="xs:string"/>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+						</xs:choice>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="RetrieveDetail" type="xs:string" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Invoice Detail required or Not</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="TotalRowNum" type="xs:string"/>
+			<xs:element name="BeginRowNum" type="xs:string"/>
+			<xs:element name="FetchRowNum" type="xs:string"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="QueryInvoiceEnhancedResult">
+		<xs:sequence>
+			<xs:element name="InvoiceInfo" minOccurs="0" maxOccurs="unbounded">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="AcctKey" type="xs:string"/>
+						<xs:element name="CustKey" type="xs:string"/>
+						<xs:element name="SubKey" type="xs:string" minOccurs="0"/>
+						<xs:element name="PrimaryIdentity" type="xs:string" minOccurs="0"/>
+						<xs:element name="NPE" type="xs:string" minOccurs="0"/>
+						<xs:element name="TransType" type="xs:string"/>
+						<xs:element name="EXTTransType" type="xs:string" minOccurs="0">
+							<xs:annotation>
+								<xs:documentation>External Trans Type used to identify Manual Invoice Trans Type</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+						<xs:element name="InvoiceType" type="xs:string" minOccurs="0">
+							<xs:annotation>
+								<xs:documentation>Invoice Type such Regular Bill Run, Hot Bill Run so on</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+						<xs:element name="InvoiceID" type="xs:long"/>
+						<xs:element name="InvoiceNo" type="xs:string"/>
+						<xs:element name="EXTTransID" type="xs:string" minOccurs="0">
+							<xs:annotation>
+								<xs:documentation>External Transaction ID</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+						<xs:element name="BillCycleID" type="xs:string" minOccurs="0"/>
+						<xs:element name="BillCycleBeginTime" type="xs:string" minOccurs="0"/>
+						<xs:element name="BillCycleEndTime" type="xs:string" minOccurs="0"/>
+						<xs:element name="InvoiceAmount" type="xs:long"/>
+						<xs:element name="TAXAmount" type="xs:long">
+							<xs:annotation>
+								<xs:documentation>Invoice TAX Amount</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+						<xs:element name="OpenAmount" type="xs:long"/>
+						<xs:element name="CurrencyID" type="xs:integer"/>
+						<xs:element name="InvoiceDate" type="xs:string"/>
+						<xs:element name="DueDate" type="xs:string"/>
+						<xs:element name="SettleDate" type="xs:string" minOccurs="0"/>
+						<xs:element name="Status" type="xs:string"/>
+						<xs:element name="PrintingCorrelative" type="xs:string" minOccurs="0">
+							<xs:annotation>
+								<xs:documentation>Priting Correlative</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+						<xs:element name="TAXCorrelative" type="xs:string" minOccurs="0">
+							<xs:annotation>
+								<xs:documentation>Tax Correlative</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+						<xs:element name="InvoiceDetail" minOccurs="0" maxOccurs="unbounded">
+							<xs:annotation>
+								<xs:documentation>Based on RetrieveDetail in  Request</xs:documentation>
+							</xs:annotation>
+							<xs:complexType>
+								<xs:sequence>
+									<xs:element name="InvoiceID" type="xs:long"/>
+									<xs:element name="ChargeOwnerType" type="xs:string" minOccurs="0">
+										<xs:annotation>
+											<xs:documentation>Charge Owner Type such as Subscriber, Group, Account, Customer</xs:documentation>
+										</xs:annotation>
+									</xs:element>
+									<xs:element name="ChargeOwnerKey" type="xs:string" minOccurs="0">
+										<xs:annotation>
+											<xs:documentation>Charge Owner Key</xs:documentation>
+										</xs:annotation>
+									</xs:element>
+									<xs:element name="ServiceCategory" type="xs:string"/>
+									<xs:element name="ChargeCode" type="xs:string" minOccurs="0"/>
+									<xs:element name="ChargeAmount" type="xs:long"/>
+									<xs:element name="TAXAmount" type="xs:long">
+										<xs:annotation>
+											<xs:documentation>Tax Amount</xs:documentation>
+										</xs:annotation>
+									</xs:element>
+									<xs:element name="OpenAmount" type="xs:long"/>
+									<xs:element name="CurrencyID" type="xs:integer"/>
+									<xs:element name="OfferingID" type="xs:string" minOccurs="0"/>
+									<xs:element name="Quantity" type="xs:string" minOccurs="0"/>
+									<xs:element name="StartDate" type="xs:string" minOccurs="0"/>
+									<xs:element name="EndDate" type="xs:string" minOccurs="0"/>
+									<xs:element name="Status" type="xs:string"/>
+									<xs:element name="AdditionalProperty" type="arcommon:SimpleProperty" minOccurs="0" maxOccurs="unbounded"/>
+								</xs:sequence>
+							</xs:complexType>
+						</xs:element>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="TotalRowNum" type="xs:long"/>
+		</xs:sequence>
+	</xs:complexType>
+</xs:schema>

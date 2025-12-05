@@ -1,0 +1,342 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../.resources/report.css" type="text/css"/><link rel="shortcut icon" href="../.resources/report.gif" type="image/gif"/><title>Rule.java</title><link rel="stylesheet" href="../.resources/prettify.css" type="text/css"/><script type="text/javascript" src="../.resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../.sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">TigoApiDriver</a> &gt; <a href="index.source.html" class="el_package">hn.com.tigo.josm.tigoapi.rulesengine.dto</a> &gt; <span class="el_source">Rule.java</span></div><h1>Rule.java</h1><pre class="source lang-java linenums">package hn.com.tigo.josm.tigoapi.rulesengine.dto;
+
+import hn.com.tigo.josm.persistence.core.Entity;
+import hn.com.tigo.josm.tigoapi.rulesengine.links.LinkTypes;
+import hn.com.tigo.josm.tigoapi.rulesengine.operators.OperationTypes;
+
+/**
+ * The class Rule contains the values mapped from a record in the table Rule for
+ * TigoApiDriver project.
+ *
+ * @author Peter Galdamez, Hsabillon &lt;mailto:hsabillon@stefaninicolombia.com/&gt;
+ * @version 1.0.0
+ * @since 27/04/2016
+ */
+<span class="fc" id="L15">public class Rule implements Entity {</span>
+
+	/** The id rule. */
+	private long idRule;
+
+	/** The query rule. */
+	private String queryRule;
+
+	/** The description. */
+	private String description;
+
+	/** The type. */
+	private String type;
+
+	/** The operator. */
+	private OperationTypes operator;
+
+	/** The constraint value. */
+	private String constraintValue;
+
+	/** The link. */
+	private LinkTypes link;
+
+	/** The datasource. */
+	private String datasource;
+
+	/** The active. */
+	private int active;
+
+	/** The query parameter. */
+	private String queryParameter;
+
+	/** The timeout. */
+	private int timeout;
+
+	/** The ok message. */
+	private String okMessage;
+
+	/** The error message. */
+	private String errorMessage;
+
+	/**
+	 * Gets the id rule.
+	 *
+	 * @return the id rule
+	 */
+	public long getIdRule() {
+<span class="fc" id="L62">		return idRule;</span>
+	}
+
+	/**
+	 * Sets the id rule.
+	 *
+	 * @param idRule
+	 *            the new id rule
+	 */
+	public void setIdRule(long idRule) {
+<span class="fc" id="L72">		this.idRule = idRule;</span>
+<span class="fc" id="L73">	}</span>
+
+	/**
+	 * Gets the operator.
+	 *
+	 * @return the operator
+	 */
+	public OperationTypes getOperator() {
+<span class="fc" id="L81">		return operator;</span>
+	}
+
+	/**
+	 * Sets the operator.
+	 *
+	 * @param operator
+	 *            the new operator
+	 */
+	public void setOperator(OperationTypes operator) {
+<span class="fc" id="L91">		this.operator = operator;</span>
+<span class="fc" id="L92">	}</span>
+
+	/**
+	 * Sets the operator.
+	 *
+	 * @param operator
+	 *            the new operator
+	 */
+	public void setOperator(String operator) {
+<span class="fc" id="L101">		this.operator = OperationTypes.parse(operator);</span>
+<span class="fc" id="L102">	}</span>
+
+	/**
+	 * Gets the constraint value.
+	 *
+	 * @return the constraint value
+	 */
+	public String getConstraintValue() {
+<span class="fc bfc" id="L110" title="All 2 branches covered.">		if (constraintValue == null) {</span>
+<span class="fc" id="L111">			constraintValue = &quot;&quot;;</span>
+		}
+<span class="fc" id="L113">		return constraintValue;</span>
+	}
+
+	/**
+	 * Sets the constraint value.
+	 *
+	 * @param constraintValue
+	 *            the new constraint value
+	 */
+	public void setConstraintValue(String constraintValue) {
+<span class="fc" id="L123">		this.constraintValue = constraintValue;</span>
+<span class="fc" id="L124">	}</span>
+
+	/**
+	 * Gets the link.
+	 *
+	 * @return the link
+	 */
+	public LinkTypes getLink() {
+<span class="fc" id="L132">		return link;</span>
+	}
+
+	/**
+	 * Sets the link.
+	 *
+	 * @param link
+	 *            the new link
+	 */
+	public void setLink(LinkTypes link) {
+<span class="fc" id="L142">		this.link = link;</span>
+<span class="fc" id="L143">	}</span>
+
+	/**
+	 * Sets the link.
+	 *
+	 * @param link
+	 *            the new link
+	 */
+	public void setLink(String link) {
+<span class="fc" id="L152">		this.link = LinkTypes.parse(link);</span>
+<span class="fc" id="L153">	}</span>
+
+	/**
+	 * Gets the query rule.
+	 *
+	 * @return the query rule
+	 */
+	public String getQueryRule() {
+<span class="fc bfc" id="L161" title="All 2 branches covered.">		if (queryRule == null) {</span>
+<span class="fc" id="L162">			queryRule = &quot;&quot;;</span>
+		}
+<span class="fc" id="L164">		return queryRule;</span>
+	}
+
+	/**
+	 * Sets the query rule.
+	 *
+	 * @param queryRule
+	 *            the new query rule
+	 */
+	public void setQueryRule(String queryRule) {
+<span class="fc" id="L174">		this.queryRule = queryRule;</span>
+<span class="fc" id="L175">	}</span>
+
+	/**
+	 * Gets the type.
+	 *
+	 * @return the type
+	 */
+	public String getType() {
+<span class="pc bpc" id="L183" title="1 of 2 branches missed.">		if (type == null) {</span>
+<span class="fc" id="L184">			type = &quot;&quot;;</span>
+		}
+<span class="fc" id="L186">		return type;</span>
+	}
+
+	/**
+	 * Sets the type.
+	 *
+	 * @param type
+	 *            the new type
+	 */
+	public void setType(String type) {
+<span class="fc" id="L196">		this.type = type;</span>
+<span class="fc" id="L197">	}</span>
+
+	/**
+	 * Gets the datasource.
+	 *
+	 * @return the datasource
+	 */
+	public String getDatasource() {
+<span class="fc bfc" id="L205" title="All 2 branches covered.">		if (datasource == null) {</span>
+<span class="fc" id="L206">			datasource = &quot;&quot;;</span>
+		}
+<span class="fc" id="L208">		return datasource;</span>
+	}
+
+	/**
+	 * Sets the datasource.
+	 *
+	 * @param datasource
+	 *            the new datasource
+	 */
+	public void setDatasource(String datasource) {
+<span class="fc" id="L218">		this.datasource = datasource;</span>
+<span class="fc" id="L219">	}</span>
+
+	/**
+	 * Gets the active.
+	 *
+	 * @return the active
+	 */
+	public int getActive() {
+<span class="fc" id="L227">		return active;</span>
+	}
+
+	/**
+	 * Sets the active.
+	 *
+	 * @param active
+	 *            the new active
+	 */
+	public void setActive(int active) {
+<span class="fc" id="L237">		this.active = active;</span>
+<span class="fc" id="L238">	}</span>
+
+	/**
+	 * Gets the description.
+	 *
+	 * @return the description
+	 */
+	public String getDescription() {
+<span class="pc bpc" id="L246" title="1 of 2 branches missed.">		if (description == null) {</span>
+<span class="fc" id="L247">			description = &quot;&quot;;</span>
+		}
+<span class="fc" id="L249">		return description;</span>
+	}
+
+	/**
+	 * Sets the description.
+	 *
+	 * @param description
+	 *            the new description
+	 */
+	public void setDescription(String description) {
+<span class="fc" id="L259">		this.description = description;</span>
+<span class="fc" id="L260">	}</span>
+
+	/**
+	 * Gets the query parameter.
+	 *
+	 * @return the query parameter
+	 */
+	public String getQueryParameter() {
+<span class="fc bfc" id="L268" title="All 2 branches covered.">		if (queryParameter == null) {</span>
+<span class="fc" id="L269">			queryParameter = &quot;&quot;;</span>
+		}
+<span class="fc" id="L271">		return queryParameter;</span>
+	}
+
+	/**
+	 * Sets the query parameter.
+	 *
+	 * @param queryParameter
+	 *            the new query parameter
+	 */
+	public void setQueryParameter(String queryParameter) {
+<span class="fc" id="L281">		this.queryParameter = queryParameter;</span>
+<span class="fc" id="L282">	}</span>
+
+	/**
+	 * Gets the timeout.
+	 *
+	 * @return the timeout
+	 */
+	public int getTimeout() {
+<span class="fc" id="L290">		return timeout;</span>
+	}
+
+	/**
+	 * Sets the timeout.
+	 *
+	 * @param timeout
+	 *            the new timeout
+	 */
+	public void setTimeout(int timeout) {
+<span class="fc" id="L300">		this.timeout = timeout;</span>
+<span class="fc" id="L301">	}</span>
+
+	/**
+	 * Gets the ok message.
+	 *
+	 * @return the ok message
+	 */
+	public String getOkMessage() {
+<span class="fc" id="L309">		return okMessage;</span>
+	}
+
+	/**
+	 * Sets the ok message.
+	 *
+	 * @param okMessage
+	 *            the new ok message
+	 */
+	public void setOkMessage(String okMessage) {
+<span class="fc" id="L319">		this.okMessage = okMessage;</span>
+<span class="fc" id="L320">	}</span>
+
+	/**
+	 * Gets the error message.
+	 *
+	 * @return the error message
+	 */
+	public String getErrorMessage() {
+<span class="fc" id="L328">		return errorMessage;</span>
+	}
+
+	/**
+	 * Sets the error message.
+	 *
+	 * @param errorMessage
+	 *            the new error message
+	 */
+	public void setErrorMessage(String errorMessage) {
+<span class="fc" id="L338">		this.errorMessage = errorMessage;</span>
+<span class="fc" id="L339">	}</span>
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.eclemma.org/jacoco">JaCoCo</a> 0.7.1.201405082137</span></div></body></html>

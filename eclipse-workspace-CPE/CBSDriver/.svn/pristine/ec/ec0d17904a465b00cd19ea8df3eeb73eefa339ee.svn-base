@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XMLSpy v2007 sp1 (http://www.altova.com) by j00186533 (EMBRACE) -->
+<!-- edited with XML Spy v4.4 U (http://www.xmlspy.com) by Wangzhandong (Huawei) -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:bccommon="http://www.huawei.com/bme/cbsinterface/bccommon" xmlns:bbcommon="http://www.huawei.com/bme/cbsinterface/bbcommon" elementFormDefault="qualified" attributeFormDefault="unqualified">
+	<xs:import namespace="http://www.huawei.com/bme/cbsinterface/bbcommon" schemaLocation="CBSInterface_BB_Common.xsd"/>
+	<xs:complexType name="ExportCDRFileRequest">
+		<xs:sequence>
+			<xs:element name="SubAccessCode" type="bbcommon:SubAccessCode" minOccurs="0"/>
+			<xs:choice>
+				<xs:element name="BillCycleID" type="xs:string"/>
+				<xs:element name="TimePeriod">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="StartTime" type="xs:string"/>
+							<xs:element name="EndTime" type="xs:string" minOccurs="0"/>
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+			</xs:choice>
+			<xs:element name="FlowType" type="xs:string" minOccurs="0"/>
+			<xs:element name="ServiceCategory" type="xs:string" minOccurs="0"/>
+			<xs:element name="ServiceTypeList" minOccurs="0" maxOccurs="unbounded">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ServiceType" type="xs:string"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="ExportCDRFileResult">
+		<xs:sequence>
+			<xs:element name="CDRFileName" type="xs:string"/>
+		</xs:sequence>
+	</xs:complexType>
+</xs:schema>

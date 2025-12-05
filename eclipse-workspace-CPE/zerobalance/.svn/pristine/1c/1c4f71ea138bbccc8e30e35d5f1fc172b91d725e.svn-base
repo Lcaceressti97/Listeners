@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<groupId>hn.com.tigo.josm</groupId>
+	<artifactId>zerobalance</artifactId>
+	<version>1.0.0</version>
+	<packaging>pom</packaging>
+
+	<properties>
+		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+		<url.archiva>192.168.159.49</url.archiva>
+		<url.sonar>192.168.159.48</url.sonar>
+		<source>1.7</source>
+		<target>1.7</target>
+		<openejb.version>4.7.4</openejb.version>
+		<junit.version>4.12</junit.version>
+		<log4j.version>1.2.17</log4j.version>
+		<com.oracle.ojdbc14>10.2.0</com.oracle.ojdbc14>
+		<MonitoringManager>1.0.4</MonitoringManager>
+		<Common-Configuration>2.0.0</Common-Configuration>
+		<Common>2.0.0</Common>
+		<sourceEncoding>UTF-8</sourceEncoding>
+		<surefire.skiptests>false</surefire.skiptests>
+		<runSuite>**/AllTest.class</runSuite>
+	</properties>
+
+	<organization>
+		<name>Tigo Honduras</name>
+		<url>https://tigo.com.hn</url>
+	</organization>
+
+	<developers>
+		<developer>
+			<id>gary.gonzalez</id>
+			<name>Gary Gonzzalez</name>
+			<organization>Tigo Honduras</organization>
+			<organizationUrl>https://tigo.com.hn</organizationUrl>
+			<roles>
+				<role>Developer</role>
+			</roles>
+		</developer>
+	</developers>
+
+	<profiles>
+		<profile>
+			<id>sonar</id>
+			<activation>
+				<activeByDefault>true</activeByDefault>
+			</activation>
+			<properties>
+				<sonar.jdbc.url>jdbc:h2:tcp://${url.sonar}:9092/sonar</sonar.jdbc.url>
+				<sonar.jdbc.username>sonar</sonar.jdbc.username>
+				<sonar.jdbc.password>sonar</sonar.jdbc.password>
+				<sonar.host.url>http://${url.sonar}:9000</sonar.host.url>
+				<sonar.verbose>false</sonar.verbose>
+				<sonar.showProfiling>true</sonar.showProfiling>
+				<sonar.java.codeCoveragePlugin>jacoco</sonar.java.codeCoveragePlugin>
+				<sonar.jacoco.reportPath>target/coverage-reports/jacoco-ut.exec</sonar.jacoco.reportPath>
+				<sonar.exclusions />
+			</properties>
+		</profile>
+	</profiles>
+
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.codehaus.mojo</groupId>
+				<artifactId>sonar-maven-plugin</artifactId>
+				<version>2.6</version>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-javadoc-plugin</artifactId>
+				<version>2.10.4</version>
+				<executions>
+					<execution>
+						<id>aggregate</id>
+						<goals>
+							<goal>aggregate</goal>
+						</goals>
+						<phase>site</phase>
+						<configuration>
+							<excludePackageNames />
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
+		</plugins>
+		<pluginManagement>
+			<plugins>
+				<plugin>
+					<groupId>org.sonarsource.scanner.maven</groupId>
+					<artifactId>sonar-maven-plugin</artifactId>
+					<version>2.6</version>
+				</plugin>
+			</plugins>
+		</pluginManagement>
+	</build>
+
+	<modules>
+		<module>zerobalance-ejb</module>
+		<module>zerobalance-ear</module>
+		<module>zerobalance-driver</module>
+	</modules>
+
+</project>

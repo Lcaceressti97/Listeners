@@ -1,0 +1,354 @@
+package hn.com.tigo.josm.orchestrator.pretups.test;
+
+import java.util.Properties;
+
+import hn.com.tigo.josm.common.adapter.dto.ParameterArray;
+import hn.com.tigo.josm.common.adapter.dto.ParameterType;
+import hn.com.tigo.josm.common.adapter.dto.TaskRequestType;
+import hn.com.tigo.josm.common.adapter.task.Task;
+import hn.com.tigo.josm.common.configuration.dto.ConfigurationType;
+import hn.com.tigo.josm.common.configuration.dto.DriverType;
+import hn.com.tigo.josm.common.configuration.dto.ObjectFactory;
+import hn.com.tigo.josm.common.configuration.dto.PretupsAdapterConfigType;
+import hn.com.tigo.josm.common.configuration.dto.TaskMockDelayListType;
+import hn.com.tigo.josm.common.configuration.dto.TaskMockDelayType;
+import hn.com.tigo.josm.common.exceptions.AdapterException;
+import hn.com.tigo.josm.common.interfaces.producer.InterfaceFactory;
+import hn.com.tigo.josm.orchestrator.adapter.constants.PretupsConstantsAdapter;
+import hn.com.tigo.josm.orchestrator.adapter.pretups.ApplyRechargeTask;
+import hn.com.tigo.josm.orchestrator.adapter.pretups.PretupsAdapter;
+import hn.com.tigo.josm.orchestrator.adapter.pretups.PretupsApplyRechargeMockTask;
+import hn.com.tigo.josm.orchestrator.adapter.pretups.PretupsDirectTransferTask;
+
+import javax.ejb.EJB;
+import javax.ejb.embeddable.EJBContainer;
+import javax.naming.Context;
+import javax.naming.NamingException;
+import javax.xml.bind.JAXBElement;
+
+import org.apache.log4j.Logger;
+import org.junit.AfterClass;
+import org.junit.BeforeClass;
+
+/**
+ * PretupsAdapterTest.
+ *
+ * @author Leonardo Vijil, Joseph Cooper <mailto:kcooper@hngsystems.com/>
+ * @version 1.0.1
+ * @since 06-22-2016
+ */
+public class PretupsAdapterTest {
+	/** The adapter. */
+	@EJB
+	PretupsAdapter adapter;
+
+	/** The Constant LOGGER. */
+	private static final transient Logger LOGGER = Logger.getLogger(PretupsAdapterTest.class.getName());
+
+	/** The Constant MAVEN_VERSION. */
+	private static final String MAVEN_VERSION= "-1.0.0";
+	//private static final String MAVEN_VERSION= "";
+
+	/** Attribute that determine a Constant of MONITORING_MANAGER_JNDI_URL. */
+	private static final String MONITORING_MANAGER_JNDI_URL = "java:global/MonitoringManager" + MAVEN_VERSION +"/"
+			+ "MonitoringManagerExternal!hn.com.tigo.josm.common.interfaces.MonitoringManagerRemote";
+
+	/** Attribute that determine a constant of COMMON CONFIGURATION REMOTE. */
+	private static final String COMMON_CONFIGURATION_JNDI_URL = "java:global/Common-Configuration" + MAVEN_VERSION +"/"
+			+ "ConfigurationJosm!hn.com.tigo.josm.common.interfaces.ConfigurationJosmRemote";
+
+	/** Attribute that determine the ejb container. */
+	private static EJBContainer _ejbContainer;
+
+	/** The _adapter. */
+	private static PretupsAdapter _adapter;
+
+	/** The apply recharge task. */
+	private static Task applyRechargeTask;
+
+	/** The pretups apply recharge mock task. */
+	private static Task pretupsApplyRechargeMockTask;
+
+	/**
+	 * Instantiates a new PretupsAdapterTest adapter test.
+	 */
+
+	public PretupsAdapterTest() {}
+
+	/**
+	 * Before class.
+	 *
+	 * @throws NamingException the naming exception
+	 */
+	@BeforeClass
+	public static void beforeClass() throws NamingException {
+		InterfaceFactory.COMMON_CONFIGURATION_REMOTE = COMMON_CONFIGURATION_JNDI_URL;
+		InterfaceFactory.MONITORING_MANAGER_REMOTE = MONITORING_MANAGER_JNDI_URL;
+		final Properties prop = new Properties();
+		_ejbContainer = EJBContainer.createEJBContainer(prop);
+		final Context context = _ejbContainer.getContext();
+		try {
+			_adapter = (PretupsAdapter) context.lookup("java:global/PretupsAdapter/PretupsAdapter!hn.com.tigo.josm.orchestrator.adapter.pretups.PretupsAdapter");
+			applyRechargeTask = (Task) context.lookup("java:global/PretupsAdapter/ApplyRechargeTask!hn.com.tigo.josm.common.adapter.task.Task");
+			pretupsApplyRechargeMockTask = (Task) context.lookup("java:global/PretupsAdapter/PretupsApplyRechargeMockTask!hn.com.tigo.josm.common.adapter.task.Task");
+		} catch (NamingException e) {
+			LOGGER.error(e.getMessage(), e);
+		}
+	}
+
+	/**
+	 * Tear down after class.
+	 *
+	 * @throws Exception the exception
+	 */
+	@AfterClass
+	public static void tearDownAfterClass() throws Exception {
+		if (_ejbContainer != null) {
+			_ejbContainer.close();
+		}
+	}
+
+	/**
+	 * Execute task.
+	 *
+	 * @throws NamingException the naming exception
+	 */
+	@org.junit.Test
+	public void executeTaskApplyRechargeUSSD() throws NamingException{
+		try {
+			configurationTest(Boolean.FALSE,ApplyRechargeTask.class);
+			applyRechargeTask.executeTask(buildTaskRequestTypeApplyRecharge());
+		} catch (AdapterException e) {
+			LOGGER.error(e.getMessage(), e);
+		}
+	}
+
+	/**
+	 * Execute task.
+	 *
+	 * @throws NamingException the naming exception
+	 */
+	@org.junit.Test
+	public void executeTaskMockApplyRecharge() throws NamingException{
+		try {
+			configurationTest(Boolean.TRUE, PretupsApplyRechargeMockTask.class);
+			pretupsApplyRechargeMockTask.executeTask(buildTaskRequestTypeApplyRecharge());
+		} catch (AdapterException e) {
+			LOGGER.error(e.getMessage(), e);
+		}
+	}
+
+	/**
+	 * Builds a request with test parameters to pretups platform.
+	 *
+	 * @return the task request type
+	 */
+	private TaskRequestType buildTaskRequestTypeApplyRecharge() {
+		final ParameterArray parameterArray = new ParameterArray();
+		ParameterType parameterTypeReq = new ParameterType();
+		parameterTypeReq.setName(PretupsConstantsAdapter.ATTRIBUTE_TYPE);
+		parameterTypeReq.setValue("EXRCTRFREQ");
+		parameterArray.getParameter().add(parameterTypeReq);
+
+		parameterTypeReq = new ParameterType();
+		parameterTypeReq.setName(PretupsConstantsAdapter.ATTRIBUTE_EXTNWCODE);
+		parameterTypeReq.setValue("TH");
+		parameterArray.getParameter().add(parameterTypeReq);
+
+		parameterTypeReq = new ParameterType();
+		parameterTypeReq.setName(PretupsConstantsAdapter.ATTRIBUTE_MSISDN);
+		parameterTypeReq.setValue("94511390");
+		parameterArray.getParameter().add(parameterTypeReq);
+
+		parameterTypeReq = new ParameterType();
+		parameterTypeReq.setName(PretupsConstantsAdapter.ATTRIBUTE_PIN);
+		parameterTypeReq.setValue("");
+		parameterArray.getParameter().add(parameterTypeReq);
+
+		parameterTypeReq = new ParameterType();
+		parameterTypeReq.setName(PretupsConstantsAdapter.ATTRIBUTE_LOGINID);
+		parameterTypeReq.setValue("");
+		parameterArray.getParameter().add(parameterTypeReq);
+
+		parameterTypeReq = new ParameterType();
+		parameterTypeReq.setName(PretupsConstantsAdapter.ATTRIBUTE_PASSWORD);
+		parameterTypeReq.setValue("");
+		parameterArray.getParameter().add(parameterTypeReq);
+
+		parameterTypeReq = new ParameterType();
+		parameterTypeReq.setName(PretupsConstantsAdapter.ATTRIBUTE_EXTCODE);
+		parameterTypeReq.setValue("226357200");
+		parameterArray.getParameter().add(parameterTypeReq);
+
+		parameterTypeReq = new ParameterType();
+		parameterTypeReq.setName(PretupsConstantsAdapter.ATTRIBUTE_EXTREFNUM);
+		parameterTypeReq.setValue("20160823001");
+		parameterArray.getParameter().add(parameterTypeReq);
+
+		parameterTypeReq = new ParameterType();
+		parameterTypeReq.setName(PretupsConstantsAdapter.ATTRIBUTE_MSISDN2);
+		parameterTypeReq.setValue("97425942");
+		parameterArray.getParameter().add(parameterTypeReq);
+
+		parameterTypeReq = new ParameterType();
+		parameterTypeReq.setName(PretupsConstantsAdapter.ATTRIBUTE_AMOUNT);
+		parameterTypeReq.setValue("5");
+		parameterArray.getParameter().add(parameterTypeReq);
+
+		parameterTypeReq = new ParameterType();
+		parameterTypeReq.setName(PretupsConstantsAdapter.ATTRIBUTE_SELECTOR);
+		parameterTypeReq.setValue("1");
+		parameterArray.getParameter().add(parameterTypeReq);
+
+		parameterTypeReq = new ParameterType();
+		parameterTypeReq.setName(PretupsConstantsAdapter.ATTRIBUTE_LANGUAGE1);
+		parameterTypeReq.setValue("");
+		parameterArray.getParameter().add(parameterTypeReq);
+
+		parameterTypeReq = new ParameterType();
+		parameterTypeReq.setName(PretupsConstantsAdapter.ATTRIBUTE_LANGUAGE2);
+		parameterTypeReq.setValue("");
+		parameterArray.getParameter().add(parameterTypeReq);
+
+		final TaskRequestType taskRequestType = new TaskRequestType();
+		taskRequestType.setParameters(parameterArray);
+		return taskRequestType;
+	}
+
+	/**
+	 * Execute task.
+	 */
+	@org.junit.Test
+	public void executeTaskDirectTransfer() throws NamingException{
+		try {
+			configurationTest(Boolean.FALSE, PretupsDirectTransferTask.class);
+			final Task sp = (Task) _ejbContainer.getContext().lookup("java:global/PretupsAdapter/PretupsDirectTransferTask!hn.com.tigo.josm.common.adapter.task.Task");
+			sp.executeTask(buildTaskRequestTypeCompleteDirectTransfer());
+		} catch (AdapterException e) {
+			LOGGER.error(e.getMessage(), e);
+		}
+	}
+
+	/**
+	 * Execute task.
+	 */
+	@org.junit.Test
+	public void executeTaskMockDirectTransfer() throws NamingException{
+		try {
+			configurationTest(Boolean.TRUE, PretupsDirectTransferTask.class);
+			final Task sp = (Task) _ejbContainer.getContext().lookup("java:global/PretupsAdapter/PretupsDirectTransferMockTask!hn.com.tigo.josm.common.adapter.task.Task");
+			sp.executeTask(buildTaskRequestTypeCompleteDirectTransfer());
+		} catch (AdapterException e) {
+			LOGGER.error(e.getMessage(), e);
+		}
+	}
+
+	/**
+	 * Builds a request with test parameters to pretups platform.
+	 */
+	private TaskRequestType buildTaskRequestTypeCompleteDirectTransfer() {
+		final ParameterArray parameterArray = new ParameterArray();
+		ParameterType parameterTypeReq = new ParameterType();
+		parameterTypeReq.setName(PretupsConstantsAdapter.ATTRIBUTE_TYPE);
+		parameterTypeReq.setValue("O2CINTREQ");
+		parameterArray.getParameter().add(parameterTypeReq);
+
+		parameterTypeReq = new ParameterType();
+		parameterTypeReq.setName(PretupsConstantsAdapter.ATTRIBUTE_EXTNWCODE);
+		parameterTypeReq.setValue("TH");
+		parameterArray.getParameter().add(parameterTypeReq);
+
+		parameterTypeReq = new ParameterType();
+		parameterTypeReq.setName(PretupsConstantsAdapter.ATTRIBUTE_MSISDN);
+		parameterTypeReq.setValue("96006102");
+		parameterArray.getParameter().add(parameterTypeReq);
+
+		parameterTypeReq = new ParameterType();
+		parameterTypeReq.setName(PretupsConstantsAdapter.ATTRIBUTE_EXTCODE);
+		parameterTypeReq.setValue("52948065");
+		parameterArray.getParameter().add(parameterTypeReq);
+
+		parameterTypeReq = new ParameterType();
+		parameterTypeReq.setName(PretupsConstantsAdapter.ATTRIBUTE_PRODUCTCODE);
+		parameterTypeReq.setValue("101");
+		parameterArray.getParameter().add(parameterTypeReq);
+
+		parameterTypeReq = new ParameterType();
+		parameterTypeReq.setName(PretupsConstantsAdapter.ATTRIBUTE_QTY);
+		parameterTypeReq.setValue("2.0");
+		parameterArray.getParameter().add(parameterTypeReq);
+
+		parameterTypeReq = new ParameterType();
+		parameterTypeReq.setName(PretupsConstantsAdapter.ATTRIBUTE_TRFCATEGORY);
+		parameterTypeReq.setValue("FOC");
+		parameterArray.getParameter().add(parameterTypeReq);
+
+		parameterTypeReq = new ParameterType();
+		parameterTypeReq.setName(PretupsConstantsAdapter.ATTRIBUTE_REFNUMBER);
+		parameterTypeReq.setValue("C2SCV-R151");
+		parameterArray.getParameter().add(parameterTypeReq);
+
+		parameterTypeReq = new ParameterType();
+		parameterTypeReq.setName(PretupsConstantsAdapter.ATTRIBUTE_PAYMENTTYPE);
+		parameterTypeReq.setValue("CASH");
+		parameterArray.getParameter().add(parameterTypeReq);
+
+		parameterTypeReq = new ParameterType();
+		parameterTypeReq.setName(PretupsConstantsAdapter.ATTRIBUTE_REMARKS);
+		parameterTypeReq.setValue("Reversion");
+		parameterArray.getParameter().add(parameterTypeReq);
+
+		parameterTypeReq = new ParameterType();
+		parameterTypeReq.setName(PretupsConstantsAdapter.ATTRIBUTE_EXTSEQUENCENAME);
+		parameterTypeReq.setValue("SEQ_REV_EPIN");
+		parameterArray.getParameter().add(parameterTypeReq);
+
+		parameterTypeReq = new ParameterType();
+		parameterTypeReq.setName(PretupsConstantsAdapter.ATTRIBUTE_EXTPREFIX);
+		parameterTypeReq.setValue("RE");
+		parameterArray.getParameter().add(parameterTypeReq);
+
+		final TaskRequestType taskRequestType = new TaskRequestType();
+		taskRequestType.setParameters(parameterArray);
+		return taskRequestType;
+	}
+
+	/**
+	 * Method responsible to test GetOperator in fault cases.
+	 *
+	 * @param hasMock the has mock
+	 * @param clase the clase
+	 */
+	private void configurationTest(final Boolean hasMock, final Class<?> clase) {
+		_adapter.getProperties();
+		final ConfigurationType configType = new ConfigurationType();
+		configType.setConfigExpiration(PretupsConstantsAdapter.CONFIG_EXPIRATION);
+		final PretupsAdapterConfigType adapterConfig = new PretupsAdapterConfigType();
+		adapterConfig.setMaxThroughput(PretupsConstantsAdapter.MAX_THROUGHPUT);
+		adapterConfig.setDriverPoolSize(PretupsConstantsAdapter.DRIVER_POOL_SIZE);
+
+		final DriverType driverConfig = new DriverType();
+		driverConfig.setRequestTimeOut(PretupsConstantsAdapter.REQUEST_TIMEOUT_VALUE);
+		driverConfig.setPassword("S5R2012");
+		driverConfig.setUser("SelfServ");
+		driverConfig.setEndPoint("http://192.168.222.58:8888/");
+		adapterConfig.setDriverConfig(driverConfig);
+		adapterConfig.setFields("JOSM_DS");
+		final TaskMockDelayListType mockList = new TaskMockDelayListType();
+		final TaskMockDelayType mockType = new TaskMockDelayType();
+
+		if (hasMock) {
+			mockType.setTaskName(clase.getSimpleName());
+			mockList.getTaskList().add(mockType);
+		} else {
+			mockType.setTaskName("");
+			mockList.getTaskList().add(mockType);
+		}
+		adapterConfig.setTaskMockDelayList(mockList);
+		final ObjectFactory objFac = new ObjectFactory();
+		final JAXBElement<PretupsAdapterConfigType> adc = objFac.createPretupsAdapterConfig(adapterConfig);
+		configType.setAdapterConfig(adc);
+
+		_adapter.setProperties(configType);
+	}
+}

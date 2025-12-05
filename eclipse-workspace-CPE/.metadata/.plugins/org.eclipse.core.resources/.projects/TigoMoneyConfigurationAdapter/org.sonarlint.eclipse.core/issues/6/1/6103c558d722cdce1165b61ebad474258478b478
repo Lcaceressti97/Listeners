@@ -1,0 +1,6 @@
+
+ƒsquid:S00116&"ORename this field "_key" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(äþœ§üÿÿÿÿHªÏRMINORZ
+CODE_SMELL
+…squid:S00116+"QRename this field "_value" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(±ƒšžÿÿÿÿÿH«ÏRMINORZ
+CODE_SMELL
+‰squid:S20687"V'PASSWORD' detected in this expression, review this potentially hard-coded credential.(ïŸ¬ºH¬ÏRBLOCKERZVULNERABILITY

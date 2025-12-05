@@ -1,0 +1,4 @@
+maxTotal=10
+connectTimeout=5000
+socketTimeout=4000
+defaultMaxPerRoute=10

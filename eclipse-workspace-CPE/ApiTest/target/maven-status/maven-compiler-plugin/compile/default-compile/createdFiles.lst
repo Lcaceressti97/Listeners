@@ -1,0 +1,4 @@
+api\RestApplication.class
+api\HelloWorldRest.class
+services\UserService.class
+domains\User.class

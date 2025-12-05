@@ -1,0 +1,159 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:rm="http://www.millicom.com/jsf/rm">
+
+	<p:dialog id="dialogConfigureRow" resizable="false" height="500" width="750" modal="true"
+		header="#{msg.header_panel_configureRows} - #{configureRowView.configureRowImpl.fileConfiguration.name}" widgetVar="configureRow">
+		
+		<rm:form id="formConfigureRows">
+			<ui:define name="contentSection">
+				<rm:sectionFormTable idSection="sectionConfigureRows"
+					idForm="formConfigureRows" managedBean="configureRowView"
+					header="#{msg.header_panel_configureRows}" render="tableConfigureRows"
+					table="tableConfigureRows"
+					dataModel="#{configureRowView.configureRowImpl.rowConfigurationList}">
+
+					<p:dataTable rowKey="#{data.id}" rowKeyVar="rkv"
+						id="tableConfigureRows" rowStyleClass="table"
+						value="#{configureRowView.configureRowImpl.rowConfigurationList.resultList}" var="data"
+						editable="true" editMode="cell" height="350px"
+						rows="#{configureRowView.configureRowImpl.rowConfigurationList.pageSize + 1}">
+
+						<p:column style="width:16px;text-align:center">
+							<h:selectBooleanCheckbox value="#{data.selected}"
+								rendered="#{!data.isLastTable}">
+								<p:ajax event="change" update=":formConfigureRows:buttonDelete"
+									ajax="true" />
+							</h:selectBooleanCheckbox>
+						</p:column>
+
+						<p:column headerText="#{msg.label_common_name}">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputName" value="#{data.name}" />
+									<p:message id="msgname" for="outputName" />
+								</f:facet>
+								<f:facet name="input">
+									<p:inputText id="inputName" value="#{data.name}"
+										style="width:50%">
+										<p:ajax partialSubmit="true" event="blur" />
+									</p:inputText>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+						
+						<p:column headerText="#{msg.label_rowConfig_mappedFileClass}">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputMappedFileClass"
+										value="#{data.mappedFileClass.name}" />
+									<p:message id="msgMappedFileClass" for="outputMappedFileClass" />
+								</f:facet>
+								<f:facet name="input">
+									<h:selectOneMenu id="mappedFileClass"
+										value="#{data.mappedFileClass}">
+										<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+										<f:selectItems value="#{handlerEntityValues.mappedFileClass}"
+											var="mappedFileClass" itemValue="#{mappedFileClass}"
+											itemLabel="#{mappedFileClass.name}" />
+										<f:converter converterId="entityConverter" />
+										<p:ajax partialSubmit="true" event="blur" />
+									</h:selectOneMenu>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+
+						<p:column headerText="#{msg.label_rowConfig_startRowNumber}">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputStartRowNumber" value="#{data.startRowNumber}" />
+									<p:message id="msgStartRowNumber" for="outputStartRowNumber" />
+								</f:facet>
+								<f:facet name="input">
+									<p:inputText id="inputStartRowNumber" value="#{data.startRowNumber}"
+										style="width:50%" onkeyup="formatearNumeroSinPunto(this, event)">
+										<p:ajax partialSubmit="true" event="blur" />
+									</p:inputText>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+						
+						<p:column headerText="#{msg.label_rowConfig_finalRowNumber}">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputFinalRowNumber" value="#{data.finalRowNumber}" />
+									<p:message id="msgFinalRowNumber" for="outputFinalRowNumber" />
+								</f:facet>
+								<f:facet name="input">
+									<p:inputText id="inputFinalRowNumber" value="#{data.finalRowNumber}"
+										style="width:50%" onkeyup="formatearNumeroSinPunto(this, event)">
+										<p:ajax partialSubmit="true" event="blur" />
+									</p:inputText>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+												
+						<p:column headerText="#{msg.label_rowConfig_characterSeparator}">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputCharacterSeparator" value="#{data.characterSeparator}" />
+									<p:message id="msgCharacterSeparator" for="outputCharacterSeparator" />
+								</f:facet>
+								<f:facet name="input">
+									<p:inputText id="inputCharacterSeparator" value="#{data.characterSeparator}"
+										style="width:50%" rendered="#{configureRowView.configureRowImpl.fileConfiguration.fileFormat == handlerEnumValues.fileFormat[0] or 
+											configureRowView.configureRowImpl.fileConfiguration.fileFormat == handlerEnumValues.fileFormat[2]}">
+										<p:ajax partialSubmit="true" event="blur" />
+									</p:inputText>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+						
+						<p:column headerText="#{msg.label_rowConfig_sheetNumber}">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputSheetNumber" value="#{data.sheetNumber}" />
+									<p:message id="msgSheetNumber" for="outputSheetNumber" />
+								</f:facet>
+								<f:facet name="input">
+									<p:inputText id="inputSheetNumber" value="#{data.sheetNumber}"
+										style="width:50%" onkeyup="formatearNumeroSinPunto(this, event)"
+										rendered="#{configureRowView.configureRowImpl.fileConfiguration.fileFormat == handlerEnumValues.fileFormat[1]}">
+										<p:ajax partialSubmit="true" event="blur" />
+									</p:inputText>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+						
+						<p:column styleClass="actions">
+							<p:commandLink id="linkField"
+								value="#{msg.label_link_fields}"
+								oncomplete="PF('configureField').show();"
+								rendered="#{!data.isLastTable}"
+								actionListener="#{configureFieldView.initFieldsFile}"
+								update=":dialogConfigureField">
+								<f:attribute name="rowConfig" value="#{data}" />
+								<p:ajax event="click" partialSubmit="true" />
+							</p:commandLink>
+						</p:column>
+						
+						<rm:columnEmpty />
+
+					</p:dataTable>
+				</rm:sectionFormTable>
+
+				<rm:sectionActions render="formConfigureRows,tableConfigureRows"
+					dataModel="#{configureRowView.configureRowImpl.rowConfigurationList}"
+					idForm="formConfigureRows" managedBean="configureRowView"
+					showButtonCreate="false" showButtonEdit="false"
+					showButtonBack="false" idBlock="sectionConfigureRows"/>
+			</ui:define>
+		</rm:form>			
+	</p:dialog>	
+</ui:composition>

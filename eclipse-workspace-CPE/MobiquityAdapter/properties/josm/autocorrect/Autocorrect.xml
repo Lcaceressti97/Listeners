@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tns:ResponseJOSM
+	xmlns:p="http://www.tigo.com.hn/configuration/HssAdapterConfig/V1"
+	xmlns:tns="http://www.tigo.com.hn/ResponseJOSM" 
+	xmlns:tns1="http://tigo.com.hn/autoCorrect/V1"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.tigo.com.hn/ResponseJOSM ResponseJOSM.xsd ">
+	<tns:Configurations>
+		<tns:AutoCorrectType>
+			<tns1:delayCacheDictionary>180000</tns1:delayCacheDictionary>
+		</tns:AutoCorrectType>
+	</tns:Configurations>
+	<tns:status>
+		<tns:status>tns:status</tns:status>
+		<tns:code>tns:code</tns:code>
+	</tns:status>
+</tns:ResponseJOSM>

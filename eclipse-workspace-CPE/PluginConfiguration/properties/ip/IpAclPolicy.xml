@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tns:pluginConfigurationResponse
+	configurationType="" xmlns:tns="http://tigo.com.hn/pluginconfiguration/V1"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://tigo.com.hn/pluginconfiguration/V1 PluginConfiguration.xsd ">
+
+	<tns:ipAclPolicy instanceId="PRODUCCION_2"
+		xmlns:tns="http://www.tigo.com.hn/policy/ipAcl/V1" xmlns:tns1="http://tigo.com.hn/pluginconfiguration/V1"
+		xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+		xsi:schemaLocation="http://www.tigo.com.hn/policy/ipAcl/V1 IpAclPolicy.xsd ">
+		<tns:ipAcl>
+			<tns:ip>192.168.174.37</tns:ip>
+			<tns:ip>127.0.0.1</tns:ip>
+		</tns:ipAcl>
+	</tns:ipAclPolicy>
+
+	<tns:ipAclPolicy instanceId="PRODUCCION_1"
+		xmlns:tns="http://www.tigo.com.hn/policy/ipAcl/V1" xmlns:tns1="http://tigo.com.hn/pluginconfiguration/V1"
+		xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+		xsi:schemaLocation="http://www.tigo.com.hn/policy/ipAcl/V1 IpAclPolicy.xsd ">
+		<tns:ipAcl>
+			<tns:ip>192.168.174.37</tns:ip>
+			<tns:ip>127.0.0.1</tns:ip>
+		</tns:ipAcl>
+	</tns:ipAclPolicy>
+
+	<tns:ipAclPolicy instanceId="TIGO"
+		xmlns:tns="http://www.tigo.com.hn/policy/ipAcl/V1" xmlns:tns1="http://tigo.com.hn/pluginconfiguration/V1"
+		xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+		xsi:schemaLocation="http://www.tigo.com.hn/policy/ipAcl/V1 IpAclPolicy.xsd ">
+		<tns:ipAcl>
+			<tns:ip>192.168.174.37</tns:ip>
+			<tns:ip>127.0.0.1</tns:ip>
+		</tns:ipAcl>
+	</tns:ipAclPolicy>
+
+	<tns:ipAclPolicy instanceId="TEST"
+		xmlns:tns="http://www.tigo.com.hn/policy/ipAcl/V1" xmlns:tns1="http://tigo.com.hn/pluginconfiguration/V1"
+		xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+		xsi:schemaLocation="http://www.tigo.com.hn/policy/ipAcl/V1 IpAclPolicy.xsd ">
+		<tns:ipAcl>
+			<tns:ip>192.168.174.37</tns:ip>
+			<tns:ip>127.0.0.1</tns:ip>
+		</tns:ipAcl>
+	</tns:ipAclPolicy>
+
+</tns:pluginConfigurationResponse>
+
+

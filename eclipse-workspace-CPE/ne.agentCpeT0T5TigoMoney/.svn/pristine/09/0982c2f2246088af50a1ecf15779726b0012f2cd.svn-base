@@ -1,0 +1,5 @@
+eclipse.preferences.version=1
+extraProperties=sonar.jacoco.reportPath\=target/coverage-reports/jacoco-ut.exec\r\nsonar.host.url\=http\://192.168.159.48\:9000\r\nsonar.showProfiling\=true\r\nsonar.jdbc.password\=sonar\r\nsonar.jdbc.url\=jdbc\:h2\:tcp\://192.168.159.48\:9092/sonar;DB_CLOSE_ON_EXIT\=FALSE\r\nsonar.exclusions\=/src/main/java/com/hn/tigo/facturacion/lazy/*\r\nsonar.verbose\=false\r\nsonar.java.codeCoveragePlugin\=jacoco\r\nsonar.jdbc.username\=sonar
+projectKey=hn.com.tigo.ne\:AgentCPET0T5TigoMoney
+serverUrl=http\://localhost\:9000
+version=2

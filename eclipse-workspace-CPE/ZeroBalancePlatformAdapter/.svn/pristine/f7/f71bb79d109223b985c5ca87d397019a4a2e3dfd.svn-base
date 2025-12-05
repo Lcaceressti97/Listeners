@@ -1,0 +1,66 @@
+package hn.com.tigo.josm.orchestrator.adapter.zerobalance;
+
+import static org.junit.Assert.*;
+
+import org.junit.Test;
+
+import hn.com.tigo.josm.common.adapter.dto.ParameterArray;
+import hn.com.tigo.josm.common.adapter.dto.ParameterType;
+import hn.com.tigo.josm.common.adapter.dto.TaskRequestType;
+import hn.com.tigo.josm.common.adapter.dto.TaskResponseType;
+import hn.com.tigo.josm.common.exceptions.AdapterException;
+
+public class CancelLoanTaskTest extends AbstractTest {
+
+	public CancelLoanTaskTest() throws Exception {
+		super("java:global/ZeroBalancePlatformAdapter/ZeroBalancePlatformCancelLoanTask!hn.com.tigo.josm.common.adapter.task.Task");
+	}
+
+	@Test
+	public void successTest() {
+		try {
+			TaskResponseType response = task.executeTask(createRequestCancelLoan("5251", "99569702", "15263"));
+			assertEquals(0, response.getResponseCode());
+		} catch (AdapterException e) {
+			fail(e.getMessage());
+		}
+	}
+
+	@Test
+	public void noMSISDNTest() {
+		try {
+			task.executeTask(createRequestCancelLoan("5251", null, "15263"));
+			fail("Test failed, must catch exception.");
+		} catch (AdapterException e) {
+			assertEquals(202, e.getErrorCode());
+		}
+	}
+
+	private TaskRequestType createRequestCancelLoan(final String idLoan, final String msisdn,
+			final String idTransaction) {
+		final ParameterArray params = new ParameterArray();
+		final TaskRequestType request = new TaskRequestType();
+		request.setTransactionId("123");
+
+		ParameterType param = new ParameterType();
+		param.setName("ID_PRESTAMO");
+		param.setValue(idLoan);
+		params.getParameter().add(param);
+
+		if (msisdn != null) {
+			param = new ParameterType();
+			param.setName("MSISDN");
+			param.setValue(msisdn);
+			params.getParameter().add(param);
+		}
+
+		param = new ParameterType();
+		param.setName("ID_TRANSACTION");
+		param.setValue(idTransaction);
+		params.getParameter().add(param);
+
+		request.setParameters(params);
+		return request;
+	}
+
+}

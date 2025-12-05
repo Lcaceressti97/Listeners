@@ -1,0 +1,156 @@
+package hn.com.tigo.josm.orchestrator.adapter.ms.task;
+
+import java.util.Random;
+
+import javax.ejb.EJB;
+import javax.ejb.Stateless;
+import javax.jws.WebService;
+
+import hn.com.tigo.josm.common.adapter.AbstractAdapter;
+import hn.com.tigo.josm.common.adapter.AdapterValidationType;
+import hn.com.tigo.josm.common.adapter.dto.TaskRequestType;
+import hn.com.tigo.josm.common.adapter.dto.TaskResponseType;
+import hn.com.tigo.josm.common.adapter.task.AbstractTask;
+import hn.com.tigo.josm.common.adapter.task.Task;
+import hn.com.tigo.josm.common.exceptions.AdapterException;
+import hn.com.tigo.josm.orchestrator.adapter.ms.MasterStatusAdapter;
+import hn.com.tigo.josm.orchestrator.adapter.ms.util.MasterStatusUtil;
+import hn.com.tigo.josm.orchestrator.ms.driver.cassandra.ConnectionFactory;
+import hn.com.tigo.josm.orchestrator.ms.driver.constants.MasterStatusConstants;
+import hn.com.tigo.josm.orchestrator.ms.driver.core.Driver;
+import hn.com.tigo.josm.orchestrator.ms.driver.entities.SubscriberProfileEntity;
+import hn.com.tigo.josm.orchestrator.ms.driver.operations.CreateSubscriberProfileOperation;
+
+@WebService
+@Stateless(mappedName = "InsertSubscriberProfileMSTask")
+public class InsertSubscriberProfileMSTask extends AbstractTask<CreateSubscriberProfileOperation, Driver>
+		implements Task, Runnable {
+
+	/** Attribute that determine adapter. */
+	@EJB
+	private MasterStatusAdapter adapter;
+
+	/*
+	 * (non-Javadoc)
+	 * 
+	 * @see hn.com.tigo.josm.common.adapter.task.AbstractTask#getSingletonAdapter()
+	 */
+	@Override
+	protected AbstractAdapter<Driver> getSingletonAdapter() {
+		return adapter;
+	}
+
+	/*
+	 * (non-Javadoc)
+	 * 
+	 * @see
+	 * hn.com.tigo.josm.common.adapter.task.AbstractTask#executeDriverTask(java.lang
+	 * .Object)
+	 */
+	@Override
+	protected TaskResponseType executeDriverTask(Driver driver) throws AdapterException {
+		return driver.execute(request);
+	}
+
+	/*
+	 * (non-Javadoc)
+	 * 
+	 * @see
+	 * hn.com.tigo.josm.common.adapter.task.AbstractTask#createRequest(hn.com.tigo.
+	 * josm.common.adapter.dto.TaskRequestType)
+	 */
+	@Override
+	protected CreateSubscriberProfileOperation createRequest(TaskRequestType taskType) throws AdapterException {
+
+		final String b = MasterStatusAdapter.getParameterValue(MasterStatusConstants.NUMBER, taskType);
+
+		Thread insert = new Thread(new InsertSubscriberProfileMSTask());
+		insert.start();
+		return insertionSubscriberProfile(0);
+	}
+
+	public static String Letter() {
+
+		int num1 = 65;
+		int num2 = 68;
+
+		int numAleatorio = (int) Math.floor(Math.random() * (num2 - num1) + num1);
+
+		String letra = String.valueOf((char) numAleatorio);
+		return letra;
+	}
+
+	protected CreateSubscriberProfileOperation insertionSubscriberProfile(int numero) throws AdapterException {
+		final SubscriberProfileEntity entity = new SubscriberProfileEntity(ConnectionFactory.getConnectionManager());
+
+		String subscriber = String.valueOf(numero);
+		printParameterValue(MasterStatusConstants.SUBSCRIBER, subscriber);
+		validateParameter(MasterStatusConstants.SUBSCRIBER, subscriber, AdapterValidationType.NUMERIC, true);
+		MasterStatusUtil.validateLong(subscriber);
+		entity.setSubscriberNumber(Long.parseLong(subscriber));
+
+		final String profileType = Letter();
+		printParameterValue(MasterStatusConstants.PROFILE_TYPE, profileType);
+		validateParameter(MasterStatusConstants.PROFILE_TYPE, profileType, AdapterValidationType.ALFANUMERIC, true);
+		entity.setProfileType(profileType);
+
+		final String profile = Letter();
+		printParameterValue(MasterStatusConstants.PROFILE, profile);
+		validateParameter(MasterStatusConstants.PROFILE, profile, AdapterValidationType.ALFANUMERIC, true);
+		entity.setProfile(profile);
+
+		final String attribute = Letter();
+		printParameterValue(MasterStatusConstants.ATTRIBUTE, attribute);
+		validateParameter(MasterStatusConstants.ATTRIBUTE, attribute, AdapterValidationType.ALFANUMERIC, true);
+		entity.setAttribute(attribute);
+
+		final String value = Letter();
+		printParameterValue(MasterStatusConstants.VALUE, value);
+		validateParameter(MasterStatusConstants.VALUE, value, AdapterValidationType.ALFANUMERIC, true);
+		entity.setValue(value);
+
+		final String comments = Letter();
+		printParameterValue(MasterStatusConstants.COMMENTS, comments);
+		validateParameter(MasterStatusConstants.COMMENTS, comments, AdapterValidationType.ALFANUMERIC, true);
+		entity.setComments(comments);
+
+		entity.setTransactionId(Letter());
+
+		return new CreateSubscriberProfileOperation(entity);
+	}
+
+	public static void Insert(long numero, String letra) throws AdapterException {
+
+		final SubscriberProfileEntity entity = new SubscriberProfileEntity(ConnectionFactory.getConnectionManager());
+		entity.setAttribute(letra);
+		entity.setComments(letra);
+		entity.setProfile(letra);
+		entity.setProfileType(letra);
+		entity.setSubscriberNumber(numero);
+		entity.setTransactionId(letra);
+		entity.setValue(letra);
+
+		final Driver driver = new Driver();
+		driver.execute(new CreateSubscriberProfileOperation(entity));
+
+	}
+
+	@Override
+	public void run() {
+
+		int n = 1000;
+		int[] resultado = new int[n];
+
+		for (int i = 0; i < n; i++) {
+			resultado[i] = i + 1;
+		}
+
+		for (int i = 0; i < n; i++) {
+			try {
+				Insert(resultado[i], Letter());
+			} catch (AdapterException e) {
+				e.printStackTrace();
+			}
+		}
+	}
+}

@@ -1,0 +1,37 @@
+package hn.com.tigo.josm.orchestrator.driver.constants;
+
+public class CancelLoanRecoveryRequest {
+
+	private String MSISDN;
+	private String ID_RECOVERY;
+	private String ID_TRASACTION;
+	
+	public String getMSISDN() {
+		return MSISDN;
+	}
+	
+	public void setMSISDN(String mSISDN) {
+		MSISDN = mSISDN;
+	}
+	
+	public String getID_RECOVERY() {
+		return ID_RECOVERY;
+	}
+	
+	public void setID_RECOVERY(String iD_RECOVERY) {
+		ID_RECOVERY = iD_RECOVERY;
+	
+	}
+
+	public final String getID_TRASACTION() {
+		return ID_TRASACTION;
+	}
+
+	public final void setID_TRASACTION(String iD_TRASACTION) {
+		ID_TRASACTION = iD_TRASACTION;
+	}
+
+
+
+	
+}

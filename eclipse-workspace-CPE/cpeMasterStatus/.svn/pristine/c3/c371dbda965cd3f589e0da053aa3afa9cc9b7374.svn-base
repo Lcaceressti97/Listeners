@@ -1,0 +1,118 @@
+package hn.com.tigo.josm.orchestrator.adapter.pool;
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
+
+import org.apache.log4j.Logger;
+
+/**
+ * Connect.
+ *
+ * @author Yuny Rene Rodriguez Perez <mailto: yrperez@stefanini.com />
+ * @version 
+ * @see 
+ * @since 07-27-2018 08:11:01 AM 2018
+ */
+public class Connect {
+
+	/** The Constant LOGGER. */
+	private static final transient Logger LOGGER = Logger.getLogger(WorkerProfileThread.class);
+	
+	/** Attribute that determine connection. */
+	private Connection connection;
+	
+	/** Attribute that determine url. */
+	private String url = "jdbc:oracle:thin:@//192.168.128.133:1521/cbsdb.celtel.net";
+	
+	/** Attribute that determine user. */
+	private String user = "CBS_DEV";
+	
+	/** Attribute that determine password. */
+	private String password = "Todavia2015";
+
+	/**
+	 * Instantiates a new connect.
+	 */
+	public Connect() {
+		establishConnection();
+	}
+
+	/**
+	 * Gets the conexion.
+	 *
+	 * @return the conexion
+	 */
+	public Connection getConnection() {
+		return this.connection;
+	}
+
+	/**
+	 * establishConnection.
+	 */
+	public void establishConnection() {
+		try {
+			Class.forName("oracle.jdbc.driver.OracleDriver");
+			connection = DriverManager.getConnection(url, user, password);
+
+		} catch (ClassNotFoundException e) {
+			e.printStackTrace();
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+
+	}
+
+	/**
+	 * Gets the connection repor.
+	 *
+	 * @return the connection repor
+	 * @throws Exception the exception
+	 */
+	public Connection getConnectionRepor() throws Exception {
+		Class.forName("oracle.jdbc.driver.OracleDriver");
+		connection = DriverManager.getConnection(url, user, password);
+		return connection;
+	}
+
+	/**
+	 * closeConnection.
+	 */
+	public void closeConnection() {
+		try {
+
+			connection.close();
+		} catch (SQLException e) {
+
+			e.printStackTrace();
+		}
+	}
+
+	/**
+	 * Test.
+	 *
+	 * @param subscriber the subscriber
+	 */
+	public void test(String[] subscriber) {
+
+		int b = 0;
+		try {
+			Statement instruccion = connection.createStatement();
+			ResultSet resultado = instruccion.executeQuery("select subscriber from DUMP_MS_HOME where STATUS = 1");
+
+			while (resultado.next()) {
+				Subscriber as = new Subscriber(resultado.getString("subscriber"));
+				LOGGER.info(b);
+				subscriber[b] = as.toString();
+				b++;
+			}
+
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+	}
+	
+	
+}

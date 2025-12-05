@@ -1,0 +1,5 @@
+1553117432042	Extract method 'insertCassandra'
+1553125196891	Delete elements
+1553273378857	Rename type 'ScratchCards_SRBean'
+1553273531457	Rename type 'ScratchCards_SRConstants'
+1553273544847	Rename type 'ScratchCards_SRTools'

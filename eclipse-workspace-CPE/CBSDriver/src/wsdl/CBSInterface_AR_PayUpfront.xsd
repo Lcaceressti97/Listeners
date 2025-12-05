@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 编辑使用 XMLSpy v2006 U (http://www.altova.com) 由 any (any) -->
+<!-- 编辑使用 XMLSpy v2006 U (http://www.altova.com) 由 any (any) -->
+<!-- 编辑使用 XMLSpy v2006 U (http://www.altova.com) 由 any (any) -->
+<!-- 编辑使用 XMLSpy v2006 U (http://www.altova.com) 由 any (any) -->
+<!-- 编辑使用 XMLSpy v2006 U (http://www.altova.com) 由 any (any) -->
+<!-- 编辑使用 XMLSpy v2006 U (http://www.altova.com) 由 any (any) -->
+<!-- 编辑使用 XMLSpy v2006 U (http://www.altova.com) 由 any (any) -->
+<!-- 编辑使用 XMLSpy v2006 U (http://www.altova.com) 由 any (any) -->
+<!-- 编辑使用 XMLSpy v2006 U (http://www.altova.com) 由 any (any) -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:arcommon="http://cbs.huawei.com/ar/wsservice/arcommon" elementFormDefault="qualified" attributeFormDefault="unqualified">
+	<xs:import namespace="http://cbs.huawei.com/ar/wsservice/arcommon" schemaLocation="CBSInterface_AR_Common.xsd"/>
+	<!--Query balance -->
+	<xs:complexType name="PayUpfrontRequest">
+		<xs:sequence>
+			<xs:element name="PayUpfrontSerialNo" type="xs:string" minOccurs="0"/>
+			<xs:element name="AcctAccessCode">
+				<xs:complexType>
+					<xs:complexContent>
+						<xs:extension base="arcommon:AcctAccessCode">
+							<xs:sequence>
+								<xs:element name="PayType" type="xs:string" minOccurs="0"/>
+							</xs:sequence>
+						</xs:extension>
+					</xs:complexContent>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="TransType" type="xs:string"/>
+			<xs:element name="PayUpfrontInfo" maxOccurs="unbounded">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ChargeCode" type="xs:string"/>
+						<xs:element name="ChargeAmt" type="xs:long"/>
+						<xs:element name="CurrencyId" type="xs:integer" minOccurs="0"/>
+						<xs:element name="AdditionalProperty" type="arcommon:SimpleProperty" minOccurs="0" maxOccurs="unbounded"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="PayUpfrontReason" type="xs:string" minOccurs="0"/>
+			<xs:element name="DueDate" type="xs:string" minOccurs="0"/>
+			<xs:element name="AdditionalProperty" type="arcommon:SimpleProperty" minOccurs="0" maxOccurs="unbounded">
+				<xs:annotation>
+					<xs:documentation>It is reserved for future extension</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="PayUpfrontResult">
+		<xs:sequence>
+			<xs:element name="PayUpfrontSerialNo" type="xs:string"/>
+			<xs:element name="AcctKey" type="xs:string"/>
+			<xs:element name="DueDate" type="xs:string"/>
+			<xs:element name="FeeDetailInfo" minOccurs="0" maxOccurs="unbounded">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ChargeCode" type="xs:string"/>
+						<xs:element name="ChargeAmount" type="xs:long"/>
+						<xs:element name="TaxAmount" type="xs:long"/>
+						<xs:element name="CurrencyId" type="xs:integer"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="InvoiceNo" type="xs:string"/>
+			<xs:element name="PrintingCorrelatives" type="xs:string"/>
+			<xs:element name="TaxCorrelatives" type="xs:string"/>
+			<xs:element name="AdditionalProperty" type="arcommon:SimpleProperty" minOccurs="0" maxOccurs="unbounded">
+				<xs:annotation>
+					<xs:documentation>It is reserved for future extension</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+</xs:schema>

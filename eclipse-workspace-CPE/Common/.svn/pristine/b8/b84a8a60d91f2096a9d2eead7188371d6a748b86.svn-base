@@ -1,0 +1,75 @@
+package hn.com.tigo.josm.common.adapter;
+
+import java.io.Serializable;
+
+import hn.com.tigo.josm.common.exceptions.AdapterException;
+
+/**
+ * The class DriverReference contains the <Usage of this class> for Common
+ * project.
+ *
+ * @author
+ * @version 1.0.0
+ * @param <S>
+ *            the generic type
+ * @since Sep 1, 2017
+ */
+public class DriverReference<S, C> implements Serializable {
+
+	/** The Constant serialVersionUID. */
+	private static final long serialVersionUID = 3489774581940645580L;
+
+	/** The driver. */
+	private S _driver;
+
+	/** The adapter. */
+	private AbstractAdapter<S, C> _adapter;
+
+	/** The version. */
+	private long _version;
+
+	/**
+	 * Instantiates a new driver reference.
+	 *
+	 * @param adapter
+	 *            the adapter
+	 * @param version
+	 *            the version
+	 */
+	public DriverReference(final AbstractAdapter<S, C> adapter, final long version) {
+		this._adapter = adapter;
+		this._version = version;
+	}
+
+	/**
+	 * Gets the driver.
+	 *
+	 * @return the driver
+	 * @throws AdapterException
+	 *             the adapter exception
+	 */
+	public S getDriver() throws AdapterException {
+		if (_driver == null) {
+			_driver = _adapter.createDriver();
+		}
+
+		return _driver;
+	}
+
+	/**
+	 * Clear driver.
+	 */
+	public void clearDriver() {
+		_driver = null;
+	}
+
+	/**
+	 * Gets the version.
+	 *
+	 * @return the version
+	 */
+	public long getVersion() {
+		return _version;
+	}
+
+}

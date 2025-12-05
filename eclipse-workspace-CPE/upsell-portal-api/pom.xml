@@ -1,0 +1,85 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+	<modelVersion>4.0.0</modelVersion>
+	<groupId>hn.com.tigo.api.upsell</groupId>
+	<artifactId>upsell-portal-api</artifactId>
+	<version>0.0.1-SNAPSHOT</version>
+	<packaging>pom</packaging>
+	<name>Upsell Portal API</name>
+
+	<properties>
+		<!-- Version soportada por WL 12c en jdk 1.7 -->
+		<java.version.source>1.7</java.version.source>
+		<!-- Version soportada por WL 12c en jdk 1.7 -->
+		<java.version.target>1.7</java.version.target>
+		<!-- Version soportada por WL 12c en jdk 1.7 -->
+		<jersey.rs.version>2.5.1</jersey.rs.version>
+		<!-- Version de util de tigo -->
+		<tigo.util.version>0.0.1-SNAPSHOT</tigo.util.version>
+	</properties>
+
+	<dependencyManagement>
+		<dependencies>
+			<!-- Libreria con utilitarios para RESTFull -->
+			<dependency>
+				<groupId>hn.com.tigo.util</groupId>
+				<artifactId>tigo-jersey2-util</artifactId>
+				<version>${tigo.util.version}</version>
+			</dependency>
+			<!-- Libreria con utilitarios para JPA -->
+			<dependency>
+				<groupId>hn.com.tigo.util</groupId>
+				<artifactId>tigo-jpa-util</artifactId>
+				<version>${tigo.util.version}</version>
+			</dependency>
+		</dependencies>
+	</dependencyManagement>
+
+	<dependencies>
+		<dependency>
+			<groupId>javax</groupId>
+			<artifactId>javaee-api</artifactId>
+			<version>7.0</version>
+			<scope>provided</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.apache.logging.log4j</groupId>
+			<artifactId>log4j-api</artifactId>
+			<version>2.6.1</version>
+		</dependency>
+		<dependency>
+			<groupId>org.apache.logging.log4j</groupId>
+			<artifactId>log4j-core</artifactId>
+			<version>2.6.1</version>
+		</dependency>
+		<dependency>
+			<groupId>org.apache.commons</groupId>
+			<artifactId>commons-lang3</artifactId>
+			<version>3.8.1</version>
+		</dependency>
+	</dependencies>
+
+	<repositories>
+		<repository>
+			<id>central</id>
+			<name>Maven Plugin Repository</name>
+			<url>http://repo1.maven.org/maven2</url>
+			<layout>default</layout>
+			<snapshots>
+				<enabled>false</enabled>
+			</snapshots>
+			<releases>
+				<updatePolicy>never</updatePolicy>
+			</releases>
+		</repository>
+	</repositories>
+
+
+	<modules>
+		<module>upsell-category-api-web</module>
+
+		<module>upsell-authentication-api</module>
+	</modules>
+</project>

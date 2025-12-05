@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../.resources/report.css" type="text/css"/><link rel="shortcut icon" href="../.resources/report.gif" type="image/gif"/><title>DataBaseAbstractDriver.java</title><link rel="stylesheet" href="../.resources/prettify.css" type="text/css"/><script type="text/javascript" src="../.resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../.sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">TigoApiDriver</a> &gt; <a href="index.source.html" class="el_package">hn.com.tigo.josm.abstractsdriver</a> &gt; <span class="el_source">DataBaseAbstractDriver.java</span></div><h1>DataBaseAbstractDriver.java</h1><pre class="source lang-java linenums">package hn.com.tigo.josm.abstractsdriver;
+
+import org.apache.log4j.Logger;
+
+import hn.com.tigo.josm.common.adapter.dto.ParameterArray;
+import hn.com.tigo.josm.common.adapter.dto.TaskResponseType;
+import hn.com.tigo.josm.common.exceptions.AdapterException;
+import hn.com.tigo.josm.persistence.core.ServiceSession;
+import hn.com.tigo.josm.persistence.core.SessionBase;
+
+
+/**
+ * The Class AbstractDriver.
+ * 
+ * @author ana.sorto
+ * @version 1.0.0
+ * @param &lt;T&gt; the generic type
+ * @since 2/10/2018
+ */
+<span class="fc" id="L20">public abstract class DataBaseAbstractDriver {</span>
+
+	/** Attribute that determine the Constant LOGGER. */
+<span class="fc" id="L23">	protected static final Logger LOGGER = Logger.getLogger(DataBaseAbstractDriver.class);</span>
+
+	/**
+	 * The database connection instance
+	 */
+	protected SessionBase sessionBase;
+
+	/** The service session. */
+	protected ServiceSession serviceSession;
+
+
+	/**
+	 * Method responsible to build the response for the service.
+	 *
+	 * @param responseCode the response code
+	 * @param responseDescription the response description
+	 * @param param the param
+	 * @return the task response type
+	 */
+	public TaskResponseType createResponse(final int responseCode,	final String responseDescription, final ParameterArray param) {
+<span class="fc" id="L43">		final TaskResponseType response = new TaskResponseType();</span>
+<span class="fc" id="L44">		response.setResponseCode(responseCode);</span>
+<span class="fc" id="L45">		response.setResponseDescription(responseDescription);</span>
+<span class="fc" id="L46">		response.setParameters(param);</span>
+<span class="fc" id="L47">		return response;</span>
+	}
+	
+	/**
+	 * Sets the session base.
+	 *
+	 * @param sessionBase the new session base
+	 * @throws AdapterException the adapter exception
+	 */
+	public void setSessionBase(final SessionBase sessionBase) throws AdapterException {
+<span class="fc" id="L57">		this.sessionBase = sessionBase;</span>
+<span class="fc" id="L58">	}</span>
+
+	/**
+	 * Sets the service sssesion.
+	 *
+	 * @param serviceSession the new service sssesion
+	 * @throws AdapterException the adapter exception
+	 */
+	public void setServiceSssesion(final ServiceSession serviceSession) throws AdapterException {
+<span class="fc" id="L67">		this.serviceSession = serviceSession;</span>
+<span class="fc" id="L68">	}</span>
+
+	/**
+	 * Execute database operations in concrete classes.
+	 *
+	 * @return an instance of {@link TaskResponseType}
+	 * @throws AdapterException the adapter exception
+	 */
+	public abstract TaskResponseType execute() throws AdapterException;
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.eclemma.org/jacoco">JaCoCo</a> 0.7.1.201405082137</span></div></body></html>

@@ -1,0 +1,70 @@
+package hn.com.tigo.josm.orchestrator.adapter.zerobalance.driver.constants;
+
+/**
+ * Enum Attribute. 
+ * This class provides an enum with the atributes type, action and method; for each operation. 
+ *
+ * @author María de Lourdes Chaparro Candiani
+ * @version 1.0.0
+ * @since 28/05/2018
+ */
+public enum Attribute {
+	
+	CHECK_DEFAULT("CheckDefault", "query", "normal"),
+	
+	GET_ACTIVE_LOAN_BY_CLIENT("GetActiveLoansbyClient","query","normal"),
+	
+	GET_PAID_LOAN_BY_CLIENT("GetPaidLoansbyClient","query","normal"),
+	
+	GET_PAID_LOAN_DETAILS_BY_CLIENT("GetPaidLoansDetailsbyClient","query","normal"),
+	
+	GET_SCORING("GetScoring","query","normal"),
+	
+	GET_TOTAL_DEBT("GetTotalDebt","query","normal"),
+	
+	REGISTER_LOAN("RegisterLoan","transaction","param_string"),
+	
+	REGISTER_LOAN_RECOVERY("RegisterLoanRecovery","transaction","param_string"),
+	
+	GET_FAMILIES("GetFamilies","query","normal"),
+	
+	RECYCLE_SUBSCRIBER("RecycleSubscriber","transaction","normal"),
+	
+	CHANGE_NUMBER("ChangeNumber","transaction","normal"),
+	
+	CANCEL_LOAN("CancelLoan", "transaction", "normal"),
+	
+	CANCEL_LOAN_RECOVERY("CancelLoanRecovery", "transaction", "normal"),
+	
+	GET_ACTIVE_LOAN_DETAILS_BY_CLIENT("GetActiveLoansDetailsbyClient","query","normal"),
+	
+	REGISTER_DEFAULT_SCORING("RegisterDefaultScoring","transaction", "normal"),
+	
+	CHANGE_STATUS("ChangeStatus","transaction", "normal");
+	
+	
+	String type;
+	
+	String action;
+	
+	String method;
+
+	private Attribute(final String type, final String action, final String method) {
+		this.type = type;
+		this.action = action;
+		this.method = method;
+	}
+
+	public String getType() {
+		return type;
+	}
+
+	public String getAction() {
+		return action;
+	}
+
+	public String getMethod() {
+		return method;
+	}
+
+}

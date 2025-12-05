@@ -1,0 +1,9 @@
+
+]squid:S2065"0Remove the "transient" modifier from this field.(œþþvHÚ¿RMINORZ
+CODE_SMELL
+Osquid:S1170"!Make this final field static too.(§±É¢HÛ¿RMINORZ
+CODE_SMELL
+Tsquid:S3010&"&Remove this assignment of "container".(‹â²ëHÜ¿RMAJORZ
+CODE_SMELL
+Psquid:S3010'"#Remove this assignment of "driver".(îøÇ4HÝ¿RMAJORZ
+CODE_SMELL

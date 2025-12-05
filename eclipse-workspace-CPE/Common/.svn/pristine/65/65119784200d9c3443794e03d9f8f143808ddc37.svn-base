@@ -1,0 +1,18 @@
+package hn.com.tigo.josm.common.adapter;
+
+/**
+ * The interface AbstractAdapterMXBean contains the <Usage of this class> for
+ * Common project.
+ *
+ * @author 
+ * @version 1.0.0
+ * @since Sep 1, 2017
+ */
+public interface AbstractAdapterMXBean {
+
+	/**
+	 * Reset configuration.
+	 */
+	public void resetConfiguration();
+
+}

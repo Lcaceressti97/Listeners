@@ -1,0 +1,5 @@
+
+·squid:S1186"€Add a nested comment explaining why this method is empty, throw an UnsupportedOperationException or complete the implementation.(¿áÿðûÿÿÿÿHµŠRCRITICALZ
+CODE_SMELL
+˜"squid:ClassVariableVisibilityCheck"PMake name a static final constant or non-public and provide accessors if needed.( þÍ¾H¶ŠRMINORZVULNERABILITY
+™"squid:ClassVariableVisibilityCheck"QMake value a static final constant or non-public and provide accessors if needed.(çªÆàH·ŠRMINORZVULNERABILITY

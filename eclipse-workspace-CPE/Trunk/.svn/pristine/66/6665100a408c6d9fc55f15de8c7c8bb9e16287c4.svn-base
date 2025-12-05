@@ -1,0 +1,48 @@
+package hn.com.tigo.cpe.siebel.adapter.test;
+
+import java.util.UUID;
+
+import javax.ejb.embeddable.EJBContainer;
+import javax.xml.bind.JAXBContext;
+import javax.xml.bind.JAXBException;
+
+import org.apache.log4j.Logger;
+
+import hn.com.tigo.cpe.siebel.adapter.test.EjbContainerContextAdapter;
+import hn.com.tigo.josm.common.adapter.task.Task;
+import hn.com.tigo.josm.common.cache.ObjectFactoryCache;
+import hn.com.tigo.josm.orchestrator.adapter.siebel.SiebelAdapter;
+
+public class SiebelAbstractTest {
+	
+	protected static ObjectFactoryCache objectFactoryCache = ObjectFactoryCache.getInstance();
+
+	protected static final Logger LOGGER = Logger.getLogger(SiebelAbstractTest.class);
+
+	protected static EJBContainer container;
+
+	protected Task task;
+
+	protected SiebelAdapter ckgAdapter;
+
+	protected static final String transactionId = UUID.randomUUID().toString();
+	
+	public static JAXBContext context;
+	
+	static {
+		try {
+			context = objectFactoryCache.getJaxbContext(
+					"com.tigo.bpel.process.siebel.activation.schema.v1");
+		} catch (JAXBException e) {
+			LOGGER.error(e.getMessage());
+			throw new IllegalArgumentException(e);
+		}
+	}
+	
+	public SiebelAbstractTest(final String jndi) throws Exception {
+		container = EjbContainerContextAdapter.INSTANCE.getContainer();
+		task = (Task) container.getContext().lookup(jndi);
+	}
+	
+
+}

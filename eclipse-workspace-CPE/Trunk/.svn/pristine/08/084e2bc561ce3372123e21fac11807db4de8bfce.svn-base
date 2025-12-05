@@ -1,0 +1,45 @@
+package hn.com.tigo.cpe.siebel.driver.operation.test;
+
+public interface ParameterTest {
+
+	String endpoint = "http://192.168.185.49:8003/NotificationServices/updateStatusNotification";
+
+	String suscriber = "9999999";
+	
+	String currentStatus = "R";
+
+	String previousStatus = "R";
+
+	String annex = "24402096";
+	
+	String activationType = "PREPAGO";
+	
+	String platform = "CBS";
+	
+	String asset = "6000287163";
+	
+	String simcardId = "8950402502373792768";
+	
+	String msisdn = "50430041140";
+	
+	String billing = "6006161843";
+	
+	String docType = "CEDULADEIDENTIDADPERSONAL";
+	
+	String docCountry = "HONDURAS";
+	
+	String clientType = "PERSONANATURAL";
+	
+	String lastName = "DEARCO";
+	
+	String firstName = "JUANA";
+	
+	String typeClient = "ID";
+	
+	String valueClient = "1014885288";
+	
+	String transactionId = "1014885288";
+	
+	String endpointCA = "http://192.168.128.211:8003/siebel/activation/asset/v1";
+
+}

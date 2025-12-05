@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?><project-modules id="moduleCoreId" project-version="1.5.0">
+    <wb-module deploy-name="MonitoringManagerEAR">
+        <wb-resource deploy-path="/" source-path="/target/m2e-wtp/ear-resources"/>
+        <wb-resource deploy-path="/" source-path="/EarContent" tag="defaultRootSource"/>
+        <dependent-module archiveName="MonitoringManager.jar" deploy-path="/" handle="module:/resource/MonitoringManager/MonitoringManager">
+            <dependency-type>uses</dependency-type>
+        </dependent-module>
+        <dependent-module archiveName="Common-1.0.0.jar" deploy-path="/lib" handle="module:/classpath/var/M2_REPO/hn/com/tigo/josm/Common/1.0.0/Common-1.0.0.jar">
+            <dependency-type>uses</dependency-type>
+        </dependent-module>
+        <dependent-module archiveName="Common-xsd-1.0.0.jar" deploy-path="/lib" handle="module:/resource/Common-xsd/Common-xsd">
+            <dependency-type>uses</dependency-type>
+        </dependent-module>
+    </wb-module>
+</project-modules>

@@ -1,0 +1,88 @@
+package hn.com.tigo.josm.orchestrator.adapter.notify;
+
+import java.io.IOException;
+
+import javax.ejb.EJB;
+import javax.ejb.Stateless;
+import javax.jws.WebService;
+
+import org.apache.log4j.Logger;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.tigo.resource.sendemail.v1.schema.SendEmailType;
+
+import hn.com.tigo.josm.common.adapter.AbstractAdapter;
+import hn.com.tigo.josm.common.adapter.AdapterValidationType;
+import hn.com.tigo.josm.common.adapter.dto.TaskRequestType;
+import hn.com.tigo.josm.common.adapter.dto.TaskResponseType;
+import hn.com.tigo.josm.common.adapter.task.AbstractTask;
+import hn.com.tigo.josm.common.adapter.task.Task;
+import hn.com.tigo.josm.common.cache.ObjectFactoryCache;
+import hn.com.tigo.josm.common.exceptions.AdapterException;
+import hn.com.tigo.josm.common.exceptions.enumerators.AdapterErrorCode;
+import hn.com.tigo.josm.orchestrator.adapter.driver.EmailNotifyOperation;
+import hn.com.tigo.josm.orchestrator.adapter.driver.NotifyDriver;
+import hn.com.tigo.notifyadapter.utils.NotifyAdapterConstants;
+
+/**
+ * NotifyEmailTask.
+ *
+ * @author Gary Gonzalez Zepeda <mailto:ggzepeda@stefanini.com />
+ * @version 
+ * @see 
+ * @since 30/05/2018 05:54:11 PM 2018
+ */
+@WebService
+@Stateless(mappedName = "NotifyEmailTask")
+public class NotifyEmailTask extends AbstractTask<EmailNotifyOperation, NotifyDriver> implements Task {
+
+	/** The Constant LOGGER. */
+	private static final transient Logger LOGGER = Logger.getLogger(NotifyEmailTask.class);
+
+	/** The object factory cache. */
+	private static ObjectFactoryCache objectFactoryCache = ObjectFactoryCache.getInstance();
+
+	/** The notify adapter. */
+	@EJB
+	private NotifyAdapter notifyAdapter;
+
+	/* (non-Javadoc)
+	 * @see hn.com.tigo.josm.common.adapter.task.AbstractTask#getSingletonAdapter()
+	 */
+	@Override
+	protected AbstractAdapter<NotifyDriver> getSingletonAdapter() {
+		return notifyAdapter;
+	}
+
+	/* (non-Javadoc)
+	 * @see hn.com.tigo.josm.common.adapter.task.AbstractTask#executeDriverTask(java.lang.Object)
+	 */
+	@Override
+	protected TaskResponseType executeDriverTask(NotifyDriver driver) throws AdapterException {
+		return driver.execute(request);
+	}
+
+	/* (non-Javadoc)
+	 * @see hn.com.tigo.josm.common.adapter.task.AbstractTask#createRequest(hn.com.tigo.josm.common.adapter.dto.TaskRequestType)
+	 */
+	@Override
+	protected EmailNotifyOperation createRequest(TaskRequestType taskType) throws AdapterException {
+
+		final String json = NotifyAdapter.getParameterValue(NotifyAdapterConstants.JSON, taskType);
+		printParameterValue(NotifyAdapterConstants.JSON, json);
+		validateParameter(NotifyAdapterConstants.JSON, json, AdapterValidationType.ALFANUMERIC_ALL, true);
+
+		SendEmailType sendEmailType = null;
+		try {
+			final ObjectMapper mapper = objectFactoryCache.getObjectMapper();
+			sendEmailType = mapper.readValue(json, SendEmailType.class);
+		} catch (IOException e) {
+			LOGGER.error(e);
+			final String message = e.getMessage().substring(0, e.getMessage().indexOf("("));
+			throw new AdapterException(AdapterErrorCode.PARAMETERS_ERROR, message);
+		}
+
+		return new EmailNotifyOperation(sendEmailType);
+	}
+
+}

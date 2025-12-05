@@ -1,0 +1,291 @@
+package hn.com.tigo.josm.orchestrator.adapter.tigomoney.test;
+
+import hn.com.tigo.josm.common.adapter.dto.ParameterArray;
+import hn.com.tigo.josm.common.adapter.dto.ParameterType;
+import hn.com.tigo.josm.common.adapter.dto.TaskRequestType;
+import hn.com.tigo.josm.common.adapter.task.Task;
+import hn.com.tigo.josm.common.configuration.dto.ConfigurationType;
+import hn.com.tigo.josm.common.configuration.dto.DriverType;
+import hn.com.tigo.josm.common.configuration.dto.ObjectFactory;
+import hn.com.tigo.josm.common.configuration.dto.TaskMockDelayListType;
+import hn.com.tigo.josm.common.configuration.dto.TaskMockDelayType;
+import hn.com.tigo.josm.common.configuration.dto.BasicAdapterConfigType;
+import hn.com.tigo.josm.common.exceptions.AdapterException;
+import hn.com.tigo.josm.common.interfaces.producer.InterfaceFactory;
+import hn.com.tigo.josm.common.locator.ServiceLocator;
+import hn.com.tigo.josm.orchestrator.adapter.tigomoney.TigoMoneyConfigurationAdapter;
+import hn.com.tigo.josm.orchestrator.adapter.tigomoney.TigoMoneyQueryMockTask;
+
+import java.util.Properties;
+
+import javax.ejb.EJB;
+import javax.ejb.embeddable.EJBContainer;
+import javax.naming.Context;
+import javax.naming.NamingException;
+import javax.xml.bind.JAXBElement;
+
+import org.apache.log4j.Logger;
+import org.junit.AfterClass;
+import org.junit.BeforeClass;
+
+/**
+ * The Class TigoMoneyConfigurationTest.
+ * @author Carlos Bejarano
+ * @version
+ */
+public class TigoMoneyConfigurationTest {
+
+	/** Attribute that determine _brokerRemote. */
+	@EJB
+	private static Task _TigoMoneyTask;
+
+	/** Attribute that determine ejbContainer. */
+	private static EJBContainer _ejbContainer;
+
+	/** Attribute that determine the ejb context. */
+	private static Context _context;
+
+	/** The Constant MAVEN_VERSION. */
+	private static final String MAVEN_VERSION= "-1.0.0";
+	//private static final String MAVEN_VERSION= "";
+
+	/** Attribute that determine a Constant of MONITORING_MANAGER_JNDI_URL. */
+	private static final String MONITORING_MANAGER_JNDI_URL = "java:global/MonitoringManager" + MAVEN_VERSION +"/"
+			+ "MonitoringManagerExternal!hn.com.tigo.josm.common.interfaces.MonitoringManagerRemote";
+
+	/** Attribute that determine a constant of COMMON CONFIGURATION REMOTE. */
+	private static final String COMMON_CONFIGURATION_REMOTE = "java:global/Common-Configuration" + MAVEN_VERSION +"/"
+			+ "ConfigurationJosm!hn.com.tigo.josm.common.interfaces.ConfigurationJosmRemote";
+
+	/** Attribute that determine log. */
+	private static final Logger LOGGER = Logger.getLogger(TigoMoneyConfigurationTest.class);
+
+	/** Attribute that determine ATTRIBUTE_TRANSACTIONID. */
+	private static final String ATTRIBUTE_TRANSACTIONID = "PRUEBAS";
+
+	/** Attribute that determine ATTRIBUTE_MSISDN. */
+	private static final String ATTRIBUTE_MSISDN = "MSISDN";
+
+	/** Attribute that determine ATTRIBUTE_KEYWORD. */
+	private static final String ATTRIBUTE_KEYWORD = "KEYWORD";
+
+	/** Attribute that determine ATTRIBUTE_PRODUCTID. */
+	private static final String ATTRIBUTE_PRODUCTID = "PRODUCTID";
+
+	/** Attribute that determine ATTRIBUTE_PARAM1. */
+	private static final String ATTRIBUTE_PARAM1 = "PARAM1";
+
+	/** Attribute that determine the _adapter field. */
+	private static TigoMoneyConfigurationAdapter _adapter;
+
+	/** Attribute that determine the _tigoMTaskQuery. */
+	private static Task _tigoMTaskQuery;
+
+	/** Attribute that determine the _tigoMTaskQueryMock. */
+	private static Task _tigoMTaskQueryMock;
+
+	/** The Constant CONFIG_EXPIRATION. */
+	private static final int CONFIG_EXPIRATION  = 10000;
+
+	/** The Constant MAX_THROUGHPUT. */
+	private static final int MAX_THROUGHPUT  = 90;
+
+	/** The Constant DRIVER_POOLSIZE. */
+	private static final int DRIVER_POOLSIZE  = 30;
+
+	/** The Constant REQUEST_TIMEOUT. */
+	private static final int REQUEST_TIMEOUT  = 10000;
+
+	/** The Constant CONECT_TIMEOUT. */
+	private static final int CONECT_TIMEOUT  = 30000;
+
+	private static boolean doTest;
+
+	/**
+	 * Method to add the parameters of the container and get the ejb context
+	 * thereof.
+	 *
+	 * @throws NamingException the naming exception
+	 */
+	@BeforeClass
+	public static void beforeClass() throws NamingException {
+		try{
+			doTest = false;
+			ServiceLocator.setContextFactory("org.apache.openejb.client.LocalInitialContextFactory");
+
+			InterfaceFactory.MONITORING_MANAGER_REMOTE = MONITORING_MANAGER_JNDI_URL;
+			InterfaceFactory.COMMON_CONFIGURATION_REMOTE = COMMON_CONFIGURATION_REMOTE;
+
+			final Properties prop = factoryDatabaseProperties();
+			_ejbContainer = EJBContainer.createEJBContainer(prop);
+			_context = _ejbContainer.getContext();
+			_adapter = (TigoMoneyConfigurationAdapter) _context.
+					lookup("java:global/TigoMoneyConfigurationAdapter/TigoMoneyConfigurationAdapter!hn.com.tigo.josm.orchestrator.adapter.tigomoney.TigoMoneyConfigurationAdapter");
+			_tigoMTaskQuery = (Task) _ejbContainer.getContext().lookup("java:global/TigoMoneyConfigurationAdapter/TigoMoneyQueryTask!hn.com.tigo.josm.common.adapter.task.Task");
+			_tigoMTaskQueryMock = (Task) _ejbContainer.getContext().lookup("java:global/TigoMoneyConfigurationAdapter/TigoMoneyQueryMockTask!hn.com.tigo.josm.common.adapter.task.Task");
+			doTest = true;
+		}catch(Exception ex){
+			doTest = false;
+			LOGGER.error(ex.getMessage(), ex);
+		}
+	}
+
+	/**
+	 * Instantiates a new TigoMoneyConfigurationTest.
+	 */
+	public TigoMoneyConfigurationTest() {
+	}
+
+	/**
+	 * Execute mock task.
+	 */
+	@org.junit.Test
+	public void executeTaskMock() {
+		try {
+			if(doTest){
+				configurationTest(Boolean.TRUE);
+				final TaskRequestType taskType = buildTaskRequest(Boolean.TRUE, Boolean.TRUE, Boolean.TRUE, Boolean.TRUE);
+				_tigoMTaskQueryMock.executeTask(taskType);
+			}
+		} catch (AdapterException e) {
+			LOGGER.error(e.getMessage(), e);
+		}
+	}
+
+	/**
+	 * Execute task basic info.
+	 */
+	@org.junit.Test
+	public void executeTaskNoMock() {
+		try {
+			if(doTest){
+				configurationTest(Boolean.FALSE);
+				final TaskRequestType taskType = buildTaskRequest(Boolean.TRUE, Boolean.TRUE, Boolean.TRUE, Boolean.TRUE);
+				_tigoMTaskQuery.executeTask(taskType);
+			}
+		} catch (AdapterException e) {
+			LOGGER.error(e.getMessage(), e);
+		}
+	}
+
+
+	/**
+	 * @param hasMsisdn the MSISDN attribute
+	 * @param hasKeyword the KEYWORD attribute
+	 * @param hasProductId the PRODUCTID attribute
+	 * @param hasParam the PARAM1 attribute
+	 * @return
+	 */
+	private TaskRequestType buildTaskRequest(final boolean hasMsisdn,
+			final boolean hasKeyword, final boolean hasProductId, final boolean hasParam) {
+
+		final ParameterType parameterMsisdn = new ParameterType();
+		parameterMsisdn.setName(ATTRIBUTE_MSISDN);
+		parameterMsisdn.setValue("99999999");
+
+		final ParameterType parameterKeyword = new ParameterType();
+		parameterKeyword.setName(ATTRIBUTE_KEYWORD);
+		parameterKeyword.setValue("CONSULTA");
+
+		final ParameterType parameterProductId = new ParameterType();
+		parameterProductId.setName(ATTRIBUTE_PRODUCTID);
+		parameterProductId.setValue("1");
+
+		final ParameterType parameterParam1 = new ParameterType();
+		parameterParam1.setName(ATTRIBUTE_PARAM1);
+		parameterParam1.setValue("12346789");
+
+		final ParameterArray array = new ParameterArray();
+		if (hasMsisdn) {
+			array.getParameter().add(parameterMsisdn);
+		}
+		if (hasKeyword) {
+			array.getParameter().add(parameterKeyword);
+		}
+		if (hasProductId) {
+			array.getParameter().add(parameterProductId);
+		}
+		if (hasParam) {
+			array.getParameter().add(parameterParam1);
+		}
+		final TaskRequestType request = new TaskRequestType();
+		request.setTransactionId(ATTRIBUTE_TRANSACTIONID);
+		request.setParameters(array);
+		return request;
+	}
+
+	/**
+	 * set configurations parameter to adapter.
+	 */
+
+	private void configurationTest(final Boolean hasMock) {
+		_adapter.getProperties();
+		final ConfigurationType configType = new ConfigurationType();
+		configType.setConfigExpiration(CONFIG_EXPIRATION);
+		final BasicAdapterConfigType adapterConfig = new BasicAdapterConfigType();
+		adapterConfig.setMaxThroughput(MAX_THROUGHPUT);
+		adapterConfig.setDriverPoolSize(DRIVER_POOLSIZE);
+
+		final DriverType driverType = new DriverType();
+		driverType.setRequestTimeOut(REQUEST_TIMEOUT);
+		driverType.setConectTimeOut(CONECT_TIMEOUT);
+		driverType.setEndPoint("");
+		driverType.setPassword("");
+		driverType.setUser("");
+
+		adapterConfig.setDriverConfig(driverType);
+		final TaskMockDelayListType mockList = new TaskMockDelayListType();
+		final TaskMockDelayType mockType = new TaskMockDelayType();
+
+		if (hasMock) {
+			mockType.setTaskName(TigoMoneyQueryMockTask.class.getSimpleName());
+			mockList.getTaskList().add(mockType);
+		}else{
+			mockType.setTaskName("");
+			mockList.getTaskList().add(mockType);
+		}
+		adapterConfig.setTaskMockDelayList(mockList);
+
+		final ObjectFactory objFac = new ObjectFactory();
+		final JAXBElement<BasicAdapterConfigType> adc = objFac.createBasicAdapterConfig(adapterConfig);
+		configType.setAdapterConfig(adc);
+		_adapter.setProperties(configType);
+	}
+
+	/**
+	 * Method that allows operations after
+	 *  the class has finished executing any
+	 * operation.
+	 */
+	@AfterClass
+	public static void afterClass() {
+		if (_ejbContainer != null) {
+			_ejbContainer.close();
+		}
+	}
+
+	/**
+	 * Method that set database properties.
+	 */
+	private static Properties factoryDatabaseProperties() {
+		final Properties prop = new Properties();
+		/*prop.put(EnumTestTigoMoneyConfigurationAdapter.JOSM_JPA.getKey(),
+				EnumTestTigoMoneyConfigurationAdapter.JOSM_JPA.getValue());
+		prop.put(EnumTestTigoMoneyConfigurationAdapter.JOSM_JPA_JDBC_DRIVER.getKey(),
+				EnumTestTigoMoneyConfigurationAdapter.JOSM_JPA_JDBC_DRIVER.getValue());
+		prop.put(EnumTestTigoMoneyConfigurationAdapter.JOSM_JPA_JDBC_URL.getKey(),
+				EnumTestTigoMoneyConfigurationAdapter.JOSM_JPA_JDBC_URL.getValue());
+		prop.put(EnumTestTigoMoneyConfigurationAdapter.JOSM_JPA_USER_NAME.getKey(),
+				EnumTestTigoMoneyConfigurationAdapter.JOSM_JPA_USER_NAME.getValue());
+		prop.put(EnumTestTigoMoneyConfigurationAdapter.JOSM_JPA_PASSWORD.getKey(),
+				EnumTestTigoMoneyConfigurationAdapter.JOSM_JPA_PASSWORD.getValue());
+		prop.put(EnumTestTigoMoneyConfigurationAdapter.JOSM_JPA_JTA_MANAGED.getKey(),
+				EnumTestTigoMoneyConfigurationAdapter.JOSM_JPA_JTA_MANAGED.getValue());
+		prop.put(EnumTestTigoMoneyConfigurationAdapter.P_JOSM_JPA_JNDINAME.getKey(),
+				EnumTestTigoMoneyConfigurationAdapter.P_JOSM_JPA_JNDINAME.getValue());*/
+		prop.put("openejb.localcopy", "false");
+		prop.put("openejb.embedded.remotable", "true");
+		prop.put("java.naming.factory.initial", "org.apache.openejb.client.LocalInitialContextFactory");
+		return prop;
+	}
+}

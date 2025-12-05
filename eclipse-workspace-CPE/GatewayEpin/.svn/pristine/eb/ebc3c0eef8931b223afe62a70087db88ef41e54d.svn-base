@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:osgi="http://www.springframework.org/schema/osgi" xmlns:wlevs="http://www.bea.com/ns/wlevs/spring"
+       xmlns:jdbc="http://www.oracle.com/ns/ocep/jdbc" xmlns:hadoop="http://www.oracle.com/ns/oep/hadoop"
+       xmlns:nosqldb="http://www.oracle.com/ns/oep/nosqldb"
+       xsi:schemaLocation="   http://www.springframework.org/schema/beans   http://www.springframework.org/schema/beans/spring-beans.xsd   http://www.springframework.org/schema/osgi   http://www.springframework.org/schema/osgi/spring-osgi.xsd   http://www.bea.com/ns/wlevs/spring   http://www.bea.com/ns/wlevs/spring/ocep-epn.xsd   http://www.oracle.com/ns/ocep/jdbc   http://www.oracle.com/ns/ocep/jdbc/ocep-jdbc.xsd   http://www.oracle.com/ns/oep/hadoop   http://www.oracle.com/ns/oep/hadoop/oep-hadoop.xsd   http://www.oracle.com/ns/oep/nosqldb   http://www.oracle.com/ns/oep/nosqldb/oep-nosqldb.xsd">
+    <wlevs:event-type-repository>
+        <wlevs:event-type type-name="CBSEvent">
+            <wlevs:class>hn.com.tigo.ne.event.CBSEvent</wlevs:class>
+        </wlevs:event-type>
+    </wlevs:event-type-repository>
+    <bean id="JSONCBSJmsMessageConverter" class="hn.com.tigo.ne.common.converter.json.JSONCBSJmsMessageConverter"/>
+    <!-- SERVICE REST -->
+    <osgi:reference id="httpServiceRef" interface="org.osgi.service.http.HttpService"></osgi:reference>
+    <!-- Bean declaration with properties for the RESTful service root context and OSGi HTTP service. -->
+    <wlevs:event-bean id="rest-epin-inbound" class="hn.com.tigo.ne.inbound.restEpin">
+        <wlevs:instance-property name="rootContext" value="/epinEvent"></wlevs:instance-property>
+        <wlevs:instance-property name="httpService" ref="httpServiceRef"></wlevs:instance-property>
+   </wlevs:event-bean>
+   
+    <wlevs:channel id="epinChannelIN" event-type="EpinEvent">
+        <wlevs:listener ref="epindq-jms-outbound-adapter"/>
+        <wlevs:source ref="rest-epin-inbound"/>
+    </wlevs:channel>
+    
+    <wlevs:adapter id="epindq-jms-outbound-adapter" provider="jms-outbound">
+        <wlevs:instance-property name="converterBean" ref="JSONCBSJmsMessageConverter"/>
+    </wlevs:adapter>
+</beans>

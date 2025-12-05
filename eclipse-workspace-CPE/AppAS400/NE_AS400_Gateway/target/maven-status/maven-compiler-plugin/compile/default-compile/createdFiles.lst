@@ -1,0 +1,6 @@
+hn\com\tigo\ne\rest\As400RestImpl.class
+hn\com\tigo\ne\rest\As400AbstractRest.class
+hn\com\tigo\ne\bean\AmsysGateway.class
+hn\com\tigo\ne\response\GatewayResponseDetail.class
+hn\com\tigo\ne\rest\As400RestApplication.class
+hn\com\tigo\ne\response\GatewayResponse.class

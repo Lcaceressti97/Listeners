@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../.resources/report.css" type="text/css"/><link rel="shortcut icon" href="../.resources/report.gif" type="image/gif"/><title>RulesExecuterOperation.java</title><link rel="stylesheet" href="../.resources/prettify.css" type="text/css"/><script type="text/javascript" src="../.resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../.sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">TigoApiDriver</a> &gt; <a href="index.source.html" class="el_package">hn.com.tigo.josm.tigoapi.operations</a> &gt; <span class="el_source">RulesExecuterOperation.java</span></div><h1>RulesExecuterOperation.java</h1><pre class="source lang-java linenums">package hn.com.tigo.josm.tigoapi.operations;
+
+import hn.com.tigo.josm.abstractsdriver.DataBaseAbstractDriver;
+import hn.com.tigo.josm.common.adapter.dto.ParameterArray;
+import hn.com.tigo.josm.common.adapter.dto.ParameterType;
+import hn.com.tigo.josm.common.adapter.dto.TaskResponseType;
+import hn.com.tigo.josm.common.exceptions.AdapterException;
+import hn.com.tigo.josm.constans.ConstansRuleEngine;
+import hn.com.tigo.josm.tigoapi.rulesengine.GetRules;
+import hn.com.tigo.josm.tigoapi.rulesengine.RuleExecuterRequest;
+import hn.com.tigo.josm.tigoapi.rulesengine.RulesEngineExecuter;
+import hn.com.tigo.josm.tigoapi.rulesengine.dto.Rule;
+
+import java.util.HashMap;
+import java.util.List;
+
+import org.apache.log4j.Logger;
+
+/**
+ * The class RulesExecuterOperation contains the method execute
+ * to tag and trigger service.
+ *
+ * @author ana.sorto
+ * @version 1.0.0
+ * @since 12/10/2018
+ */
+public class RulesExecuterOperation extends DataBaseAbstractDriver{
+
+	/** Attribute that determine the LOGGER. */
+<span class="fc" id="L30">	private static final Logger LOGGER = Logger.getLogger(RulesExecuterOperation.class.getName());</span>
+
+	/** The request. */
+	private RuleExecuterRequest request;
+
+	/** The response code. */
+	private int responseCode;
+
+	/**
+	 * Instantiates a new tag and trigger request.
+	 *
+	 * @param request the request
+	 * @throws AdapterException the adapter exception
+	 */
+<span class="fc" id="L44">	public RulesExecuterOperation(final RuleExecuterRequest request) throws AdapterException {</span>
+<span class="fc" id="L45">		this.request = request;</span>
+<span class="fc" id="L46">	}</span>
+
+	/**
+	 * Execute database operations in concrete classes.
+	 *
+	 * @throws AdapterException the adapter exception
+	 */
+	public TaskResponseType execute() throws AdapterException {
+<span class="fc" id="L54">		TaskResponseType response = null;</span>
+<span class="fc" id="L55">		StringBuilder componentId = new StringBuilder();</span>
+<span class="fc" id="L56">		ParameterArray array = null;</span>
+		try {
+<span class="fc" id="L58">			List&lt;Rule&gt; listRuleMapping = GetRules.getListRules(request,sessionBase);</span>
+<span class="fc bfc" id="L59" title="All 2 branches covered.">			if (!listRuleMapping.isEmpty()) {</span>
+<span class="fc" id="L60">				responseCode = 0;</span>
+<span class="fc" id="L61">				array = rulesEngine(request, listRuleMapping);</span>
+<span class="fc" id="L62">				componentId=getComponentId(array, listRuleMapping);</span>
+<span class="fc" id="L63">			} else {</span>
+<span class="fc" id="L64">				componentId.append(ConstansRuleEngine.RESPONSE_LIST_RULE_NOT_EXECUTE);</span>
+			}
+<span class="fc" id="L66">		} catch (Exception e) {</span>
+<span class="fc" id="L67">			componentId.append(ConstansRuleEngine.RESPONSE_ERROR_GENERAL);</span>
+<span class="fc" id="L68">			LOGGER.error(e.getMessage(), e);</span>
+		}
+<span class="fc" id="L70">		response = createResponse(responseCode, componentId.toString(), array);</span>
+<span class="fc" id="L71">		return response;</span>
+	}
+
+	/**
+	 * Gets the component id from list of rules.
+	 *
+	 * @param array the array
+	 * @param listRuleMapping the list rule mapping
+	 * @return the component id
+	 */
+	private StringBuilder getComponentId(ParameterArray array, List&lt;Rule&gt; listRuleMapping) {
+<span class="fc" id="L82">		StringBuilder componentId= new StringBuilder();</span>
+<span class="fc" id="L83">		componentId.append(ConstansRuleEngine.RESPONSE_RULE_AMOUNT_EXECUTED.toUpperCase()).append(listRuleMapping.size()).append(&quot;)&quot;);</span>
+<span class="fc bfc" id="L84" title="All 2 branches covered.">		for (ParameterType p : array.getParameter()) {</span>
+<span class="pc bpc" id="L85" title="1 of 2 branches missed.">			if (ConstansRuleEngine.PARAM_TYPE_ERROR.equals(p.getValue())) {</span>
+<span class="nc" id="L86">				componentId.delete(0, componentId.length());</span>
+<span class="nc" id="L87">				componentId.append(ConstansRuleEngine.PARAM_TYPE_ERROR);</span>
+<span class="nc" id="L88">				responseCode = 1;</span>
+<span class="nc" id="L89">				break;</span>
+			}
+		}
+<span class="fc" id="L92">		return componentId;</span>
+	}
+
+
+	/**
+	 * Rules engine.
+	 *
+	 * @param request the request
+	 * @param listRules the list rules
+	 * @return the parameter array
+	 */
+	public ParameterArray rulesEngine(RuleExecuterRequest request,List&lt;Rule&gt; listRules) {
+<span class="fc" id="L104">		ParameterArray array = null;</span>
+<span class="fc" id="L105">		HashMap&lt;String, String&gt; adapterValues = new HashMap&lt;&gt;();</span>
+<span class="fc" id="L106">		adapterValues.put(ConstansRuleEngine.ATTRIBUTE_PROJECT_ID,request.getProjectId());</span>
+<span class="fc" id="L107">		adapterValues.put(ConstansRuleEngine.ATTRIBUTE_COMPONENT_ID,request.getComponentId());</span>
+<span class="fc" id="L108">		adapterValues.put(ConstansRuleEngine.ATTRIBUTE_CONFIG_ID,request.getComponentId());</span>
+<span class="fc bfc" id="L109" title="All 2 branches covered.">		for (ParameterType requestParam : request.getParameters().getParameter()) {</span>
+<span class="fc bfc" id="L110" title="All 2 branches covered.">			if (!(adapterValues.containsKey(requestParam.getName()))) {</span>
+<span class="fc" id="L111">				adapterValues.put(requestParam.getName(),requestParam.getValue());</span>
+			}
+		}
+<span class="fc" id="L114">		RulesEngineExecuter ruleExecuter= new RulesEngineExecuter(serviceSession);</span>
+<span class="fc" id="L115">		array = ruleExecuter.execute(listRules, adapterValues);</span>
+<span class="fc" id="L116">		return array;</span>
+	}
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.eclemma.org/jacoco">JaCoCo</a> 0.7.1.201405082137</span></div></body></html>

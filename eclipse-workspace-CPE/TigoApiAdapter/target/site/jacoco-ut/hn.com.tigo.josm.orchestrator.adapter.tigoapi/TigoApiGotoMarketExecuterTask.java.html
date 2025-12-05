@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../.resources/report.css" type="text/css"/><link rel="shortcut icon" href="../.resources/report.gif" type="image/gif"/><title>TigoApiGotoMarketExecuterTask.java</title><link rel="stylesheet" href="../.resources/prettify.css" type="text/css"/><script type="text/javascript" src="../.resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../.sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">TigoApiAdapter</a> &gt; <a href="index.source.html" class="el_package">hn.com.tigo.josm.orchestrator.adapter.tigoapi</a> &gt; <span class="el_source">TigoApiGotoMarketExecuterTask.java</span></div><h1>TigoApiGotoMarketExecuterTask.java</h1><pre class="source lang-java linenums">package hn.com.tigo.josm.orchestrator.adapter.tigoapi;
+
+import hn.com.tigo.josm.common.adapter.AbstractAdapter;
+import hn.com.tigo.josm.common.adapter.AdapterValidationType;
+import hn.com.tigo.josm.common.adapter.dto.TaskRequestType;
+import hn.com.tigo.josm.common.adapter.dto.TaskResponseType;
+import hn.com.tigo.josm.common.adapter.task.AbstractTask;
+import hn.com.tigo.josm.common.adapter.task.Task;
+import hn.com.tigo.josm.common.exceptions.AdapterException;
+import hn.com.tigo.josm.tigoapi.core.TigoApiDriver;
+import hn.com.tigo.josm.tigoapi.constants.TigoApiAdapterConstants;
+import hn.com.tigo.josm.tigoapi.operations.GotoMarketOperation;
+
+import javax.ejb.EJB;
+import javax.ejb.Stateless;
+import javax.jws.WebService;
+
+import _17._159._168._192.AdditionalParameter;
+import _17._159._168._192.Consultar;
+import _17._159._168._192.ParameterType;
+
+/**
+ * The class TigoApiGotoMarketExecuterTask is used to retrieve information of go to market for TigoApiAdapter project.
+ *
+ * @author Joseph Cooper &lt;mailto:kcooper@hngsystems.com/&gt;, update ana.sorto
+ * @version 1.0.0
+ * @since 6-jun-2016
+ */
+@WebService()
+@Stateless(mappedName = &quot;TigoApiGotoMarketExecuterTask&quot;)
+public class TigoApiGotoMarketExecuterTask extends AbstractTask&lt;GotoMarketOperation, TigoApiDriver&gt; implements Task {
+
+	/**
+	 * Inject TigoApiAdapter EJB.
+	 */
+	@EJB
+	private TigoApiAdapter adapter;
+
+	/**
+	 * Instantiates a new TigoApi executes go to market Task.
+	 */
+	public TigoApiGotoMarketExecuterTask() {
+<span class="fc" id="L43">		super();</span>
+<span class="fc" id="L44">	}</span>
+
+	/**
+	 * Method responsible to create the request for execute the query on go to market.
+	 * @param arg0 the arg0 is an object with a set of parameters with pair values.
+	 * @return the Driver request with the data.
+	 * @throws AdapterException exception controlled
+	 */
+	@Override
+	protected GotoMarketOperation createRequest(TaskRequestType arg0) throws AdapterException {
+<span class="fc" id="L54">		final String subscriberId = TigoApiAdapter.getParameterValue(TigoApiAdapterConstants.ATTRIBUTE_SUBSCRIBER_ID, arg0);</span>
+<span class="fc" id="L55">		printParameterValue(TigoApiAdapterConstants.ATTRIBUTE_SUBSCRIBER_ID, subscriberId);</span>
+<span class="fc" id="L56">		validateParameter(TigoApiAdapterConstants.ATTRIBUTE_SUBSCRIBER_ID, subscriberId, AdapterValidationType.ALFANUMERIC_EXTENDED, true);</span>
+
+<span class="fc" id="L58">		final String channelId = TigoApiAdapter.getParameterValue(TigoApiAdapterConstants.ATTRIBUTE_CHANNEL_ID, arg0);</span>
+<span class="fc" id="L59">		printParameterValue(TigoApiAdapterConstants.ATTRIBUTE_CHANNEL_ID, channelId);</span>
+<span class="fc" id="L60">		validateParameter(TigoApiAdapterConstants.ATTRIBUTE_CHANNEL_ID, channelId, AdapterValidationType.ALFANUMERIC_EXTENDED, true);</span>
+
+<span class="fc" id="L62">		final String externalTransaction = TigoApiAdapter.getParameterValue(TigoApiAdapterConstants.ATTRIBUTE_EXTERNAL_TRANSACTION, arg0);</span>
+<span class="fc" id="L63">		printParameterValue(TigoApiAdapterConstants.ATTRIBUTE_EXTERNAL_TRANSACTION, externalTransaction);</span>
+<span class="fc" id="L64">		validateParameter(TigoApiAdapterConstants.ATTRIBUTE_EXTERNAL_TRANSACTION, externalTransaction, AdapterValidationType.ALFANUMERIC_EXTENDED, true);</span>
+
+<span class="fc" id="L66">		final String productId = TigoApiAdapter.getParameterValue(TigoApiAdapterConstants.ATTRIBUTE_PRODUCTID, arg0);</span>
+<span class="fc" id="L67">		printParameterValue(TigoApiAdapterConstants.ATTRIBUTE_PRODUCTID, productId);</span>
+<span class="fc" id="L68">		validateParameter(TigoApiAdapterConstants.ATTRIBUTE_PRODUCTID, productId, AdapterValidationType.ALFANUMERIC_EXTENDED, true);</span>
+
+<span class="fc" id="L70">		final String paramValues = TigoApiAdapter.getParameterValue(TigoApiAdapterConstants.ATTRIBUTE_PARAM_VALUES, arg0);</span>
+<span class="fc" id="L71">		printParameterValue(TigoApiAdapterConstants.ATTRIBUTE_PARAM_VALUES, paramValues);</span>
+<span class="fc" id="L72">		validateParameter(TigoApiAdapterConstants.ATTRIBUTE_PARAM_VALUES, paramValues, AdapterValidationType.ALFANUMERIC_EXTENDED, false);</span>
+
+<span class="fc" id="L74">		final Consultar request = new Consultar();</span>
+<span class="fc" id="L75">		request.setChannelID(channelId);</span>
+<span class="fc" id="L76">		request.setExternalTransactionId(externalTransaction);</span>
+<span class="fc" id="L77">		request.setProduct(productId);</span>
+
+<span class="pc bpc" id="L79" title="1 of 2 branches missed.">		if(paramValues != null){</span>
+<span class="fc" id="L80">			final AdditionalParameter parameters = new AdditionalParameter();</span>
+			ParameterType parameter;
+<span class="fc" id="L82">			String[] values = paramValues.split(TigoApiAdapterConstants.SEPARATOR_COMMA);</span>
+<span class="fc" id="L83">			int index=1;</span>
+<span class="fc bfc" id="L84" title="All 2 branches covered.">			for (String value : values) {</span>
+<span class="fc" id="L85">				parameter = new ParameterType();</span>
+<span class="fc" id="L86">				parameter.setParameterName(String.format(TigoApiAdapterConstants.ATTRIBUTE_PARAM_NAME, String.valueOf(index)));</span>
+<span class="fc" id="L87">				parameter.setParameterValue(value);</span>
+<span class="fc" id="L88">				parameters.getParameterType().add(parameter);</span>
+<span class="fc" id="L89">				index++;</span>
+			}
+<span class="fc" id="L91">			request.setAdditionalParameters(parameters);</span>
+		}
+<span class="fc" id="L93">		request.setSubscriberID(subscriberId);</span>
+<span class="fc" id="L94">		return new GotoMarketOperation(request);</span>
+	}
+
+	/**
+	 * Method main responsible to execute TigoApiGotoMarketExecuter task.
+	 * @param driver the driver
+	 * @return taskResponse is a object response with Code and Description attributes.
+	 * @throws AdapterException the adapter exception
+	 */
+	@Override
+	protected TaskResponseType executeDriverTask(final TigoApiDriver driver) throws AdapterException  {
+<span class="fc" id="L105">		return driver.executeDriver(request);</span>
+	}
+
+	/**
+	 * Method responsible for obtaining singleton instance that manages the adapter.
+	 * @return the singleton adapter
+	 */
+	@Override
+	protected AbstractAdapter&lt;TigoApiDriver&gt; getSingletonAdapter() {
+<span class="fc" id="L114">		return adapter;</span>
+	}
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.eclemma.org/jacoco">JaCoCo</a> 0.7.1.201405082137</span></div></body></html>

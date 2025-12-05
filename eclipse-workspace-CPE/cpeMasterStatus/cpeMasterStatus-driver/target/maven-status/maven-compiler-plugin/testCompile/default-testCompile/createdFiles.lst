@@ -1,0 +1,13 @@
+hn\com\tigo\josm\orchestrator\driver\ms\test\CreateSubscriberProfielOperationTest.class
+hn\com\tigo\josm\orchestrator\driver\ms\test\DriverTest.class
+hn\com\tigo\josm\orchestrator\driver\ms\test\CreateSubscriberOperationTest.class
+hn\com\tigo\josm\orchestrator\driver\ms\test\GetSubscriberOperationTest.class
+hn\com\tigo\josm\orchestrator\driver\ms\test\AbstractTest.class
+hn\com\tigo\josm\orchestrator\driver\ms\test\ChangeNumberOperationTest.class
+hn\com\tigo\josm\orchestrator\driver\ms\test\EjbContainerContext.class
+hn\com\tigo\josm\orchestrator\driver\ms\test\AllTests.class
+hn\com\tigo\josm\orchestrator\driver\ms\test\GetSubscriberProfilesTest.class
+hn\com\tigo\josm\orchestrator\driver\ms\test\GetAtributesByProfileTest.class
+hn\com\tigo\josm\orchestrator\driver\ms\test\GetAttributeOperationTest.class
+hn\com\tigo\josm\orchestrator\driver\ms\test\GetAttributesValuesOperationTest.class
+hn\com\tigo\josm\orchestrator\driver\ms\test\ChangeStateOperationTest.class

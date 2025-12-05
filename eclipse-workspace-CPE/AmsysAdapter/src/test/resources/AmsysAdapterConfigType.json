@@ -1,0 +1,30 @@
+{
+	"configExpiration": 604800000,
+	"maxThroughput": 500,
+	"driverPoolSize": 50,
+	"driverConfig": {
+		"timeout": 50000,
+		"connections": {
+			"ActivationsServices": {
+				"parameters": {
+					"user": "mdwUser",
+					"endpoint": "http://192.168.161.61:8003/platform/activationsServices/getInactiveNumberByMSISDN/v1",
+					"pass": "Tigo2016!"
+				}
+			},
+			"AmsysLowProcess": {
+				"parameters": {
+					"user": "mdwUser",
+					"endpoint": "http://192.168.161.61:8003/enterprise/amsysLowProcess/lowProcessService/v1",
+					"pass": "Tigo2016!"
+				}
+			},
+			"Schema": {
+				"parameters": {
+					"withSchema": "false"
+				}
+			}
+		}
+	},
+	"mockTaskDelay": []
+}

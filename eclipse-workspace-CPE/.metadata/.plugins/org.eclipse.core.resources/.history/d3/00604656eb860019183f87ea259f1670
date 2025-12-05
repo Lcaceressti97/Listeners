@@ -1,0 +1,13 @@
+package hn.com.tigo.cpe.siebel.driver.operation;
+
+import hn.com.tigo.cpe.siebel.driver.core.AbstractDriver;
+import hn.com.tigo.josm.common.exceptions.AdapterException;
+
+public class GetPersonalInformation extends AbstractDriver<Object>{
+
+	public GetPersonalInformation() throws AdapterException {
+		super();
+		
+	}
+
+}

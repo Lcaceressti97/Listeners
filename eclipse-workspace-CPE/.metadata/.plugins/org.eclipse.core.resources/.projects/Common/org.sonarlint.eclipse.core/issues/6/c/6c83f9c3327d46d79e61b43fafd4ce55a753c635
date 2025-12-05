@@ -1,0 +1,31 @@
+
+‰squid:S00116*"ZRename this field "_connectTimeOut" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(±ğÎ›Hš€RMINORZ
+CODE_SMELL
+…squid:S00116-"WRename this field "_readTimeOut" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(‹à¦"H›€RMINORZ
+CODE_SMELL
+gsquid:S4719m"9Replace charset name argument with StandardCharsets.UTF_8(€¯»ÊH¡€RMINORZ
+CODE_SMELL
+wsquid:S1192T"FDefine a constant instead of duplicating this literal "UTF-8" 3 times.(—÷Ğ’H—€RCRITICALZ
+CODE_SMELL
+xsquid:S1858T"J"request" is already a string, there's no need to call "toString()" on it.(—÷Ğ’H €RMINORZ
+CODE_SMELL
+“squid:S1149”"_Replace the synchronized class "StringBuffer" by an unsynchronized one such as "StringBuilder".(Œ”²ûşÿÿÿÿH€RMAJORZ
+CODE_SMELL
+†squid:S2737¥"WAdd logic to this catch clause or eliminate it and rethrow the exception automatically.(ö™ûH£€RMINORZ
+CODE_SMELL
+msquid:S4719"9Replace charset name argument with StandardCharsets.UTF_8(÷ÁçùıÿÿÿÿH¤€RMINORZ
+CODE_SMELL
+Nsquid:S1700$" Rename field "httpURLConnection"(î¨õH˜€RMAJORZ
+CODE_SMELL
+’squid:S1149P"_Replace the synchronized class "StringBuffer" by an unsynchronized one such as "StringBuilder".(Œ”²ûşÿÿÿÿHœ€RMAJORZ
+CODE_SMELL
+`squid:S2093S"*Change this "try" to a try-with-resources.(¡»¢üùÿÿÿÿH¢€RCRITICALZ
+CODE_SMELL
+asquid:S2093—"*Change this "try" to a try-with-resources.(¡»¢üùÿÿÿÿH¥€RCRITICALZ
+CODE_SMELL
+gsquid:S4719T"9Replace charset name argument with StandardCharsets.UTF_8(—÷Ğ’HŸ€RMINORZ
+CODE_SMELL
+ƒsquid:S00116'"ORename this field "_url" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ì‚¸şÿÿÿÿH™€RMINORZ
+CODE_SMELL
+Œsquid:S22930"YReplace the type specification in this constructor call with the diamond operator ("<>").(é®İ’ùÿÿÿÿH€RMINORZ
+CODE_SMELL

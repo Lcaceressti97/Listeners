@@ -1,0 +1,4 @@
+
+csquid:S2065"0Remove the "transient" modifier from this field.(å«ù¬ûÿÿÿÿHƒÍRMINORZ
+CODE_SMELL
+rsquid:S21424"FEither re-interrupt this method or rethrow the "InterruptedException".(è®ã¶øÿÿÿÿH„ÍRMAJORZBUG

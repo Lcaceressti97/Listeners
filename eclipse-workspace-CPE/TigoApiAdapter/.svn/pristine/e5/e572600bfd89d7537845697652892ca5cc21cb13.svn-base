@@ -1,0 +1,510 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE log4j:configuration SYSTEM "http://logging.apache.org/log4j/1.2/apidocs/org/apache/log4j/xml/doc-files/log4j.dtd">
+<log4j:configuration xmlns:log4j="http://jakarta.apache.org/log4j/">
+	<appender name="consoleApender" class="org.apache.log4j.ConsoleAppender">
+		<layout class="org.apache.log4j.PatternLayout">
+			<param name="ConversionPattern" value="[Level: %p] [%t] %d{yyyy MMM dd HH:mm:ss,SSS} (%C:%L) - %m%n" />
+		</layout>
+
+	</appender>
+	<appender name="fileApender" class="org.apache.log4j.RollingFileAppender">
+		<param name="File" value="./JosmLogs/Josm.log" />
+		<param name="Threshold" value="DEBUG" />
+
+		<param name="immediateFlush" value="true" />
+		<param name="append" value="true" />
+		<param name="maxFileSize" value="10MB" />
+		<param name="maxBackupIndex" value="2" />
+		<layout class="org.apache.log4j.PatternLayout">
+			<param name="ConversionPattern" value="[Level: %p] [%t] %d{yyyy MMM dd HH:mm:ss,SSS} (%C:%L) - %m%n" />
+		</layout>
+	</appender>
+	<appender name="HssfileApender" class="org.apache.log4j.RollingFileAppender">
+		<param name="File" value="./JosmLogs/HssAdapter.log" />
+		<param name="Threshold" value="DEBUG" />
+
+		<param name="immediateFlush" value="true" />
+		<param name="append" value="true" />
+		<param name="maxFileSize" value="10MB" />
+		<param name="maxBackupIndex" value="2" />
+		<layout class="org.apache.log4j.PatternLayout">
+			<param name="ConversionPattern" value="[Level: %p] [%t] %d{yyyy MMM dd HH:mm:ss,SSS} (%C:%L) - %m%n" />
+		</layout>
+	</appender>
+	<appender name="CBSfileApender" class="org.apache.log4j.RollingFileAppender">
+		<param name="File" value="./JosmLogs/CBSAdapter.log" />
+		<param name="Threshold" value="DEBUG" />
+
+		<param name="immediateFlush" value="true" />
+		<param name="append" value="true" />
+		<param name="maxFileSize" value="10MB" />
+		<param name="maxBackupIndex" value="2" />
+		<layout class="org.apache.log4j.PatternLayout">
+			<param name="ConversionPattern" value="[Level: %p] [%t] %d{yyyy MMM dd HH:mm:ss,SSS} (%C:%L) - %m%n" />
+		</layout>
+	</appender>
+	<appender name="BDOfileApender" class="org.apache.log4j.RollingFileAppender">
+		<param name="File" value="./JosmLogs/BDOAdapter.log" />
+		<param name="Threshold" value="DEBUG" />
+
+		<param name="immediateFlush" value="true" />
+		<param name="append" value="true" />
+		<param name="maxFileSize" value="10MB" />
+		<param name="maxBackupIndex" value="2" />
+		<layout class="org.apache.log4j.PatternLayout">
+			<param name="ConversionPattern" value="[Level: %p] [%t] %d{yyyy MMM dd HH:mm:ss,SSS} (%C:%L) - %m%n" />
+		</layout>
+	</appender>
+	<appender name="CCWSfileApender" class="org.apache.log4j.RollingFileAppender">
+		<param name="File" value="./JosmLogs/CCWSAdapter.log" />
+		<param name="Threshold" value="DEBUG" />
+
+		<param name="immediateFlush" value="true" />
+		<param name="append" value="true" />
+		<param name="maxFileSize" value="10MB" />
+		<param name="maxBackupIndex" value="2" />
+		<layout class="org.apache.log4j.PatternLayout">
+			<param name="ConversionPattern" value="[Level: %p] [%t] %d{yyyy MMM dd HH:mm:ss,SSS} (%C:%L) - %m%n" />
+		</layout>
+	</appender>
+	<appender name="KannelAdapterfileApender" class="org.apache.log4j.RollingFileAppender">
+		<param name="File" value="./JosmLogs/KannelAdapter.log" />
+		<param name="Threshold" value="DEBUG" />
+
+		<param name="immediateFlush" value="true" />
+		<param name="append" value="true" />
+		<param name="maxFileSize" value="10MB" />
+		<param name="maxBackupIndex" value="2" />
+		<layout class="org.apache.log4j.PatternLayout">
+			<param name="ConversionPattern" value="[Level: %p] [%t] %d{yyyy MMM dd HH:mm:ss,SSS} (%C:%L) - %m%n" />
+		</layout>
+	</appender>
+	<appender name="ComissionAdapterfileApender" class="org.apache.log4j.RollingFileAppender">
+		<param name="File" value="./JosmLogs/ComissionAdapter.log" />
+		<param name="Threshold" value="DEBUG" />
+
+		<param name="immediateFlush" value="true" />
+		<param name="append" value="true" />
+		<param name="maxFileSize" value="10MB" />
+		<param name="maxBackupIndex" value="2" />
+		<layout class="org.apache.log4j.PatternLayout">
+			<param name="ConversionPattern" value="[Level: %p] [%t] %d{yyyy MMM dd HH:mm:ss,SSS} (%C:%L) - %m%n" />
+		</layout>
+	</appender>
+	<appender name="AS400AdapterfileApender" class="org.apache.log4j.RollingFileAppender">
+		<param name="File" value="./JosmLogs/AS400Adapter.log" />
+		<param name="Threshold" value="DEBUG" />
+
+		<param name="immediateFlush" value="true" />
+		<param name="append" value="true" />
+		<param name="maxFileSize" value="10MB" />
+		<param name="maxBackupIndex" value="2" />
+		<layout class="org.apache.log4j.PatternLayout">
+			<param name="ConversionPattern" value="[Level: %p] [%t] %d{yyyy MMM dd HH:mm:ss,SSS} (%C:%L) - %m%n" />
+		</layout>
+	</appender>
+	<appender name="PlatformMappingAdapterfileApender" class="org.apache.log4j.RollingFileAppender">
+		<param name="File" value="./JosmLogs/PlatformMappingAdapter.log" />
+		<param name="Threshold" value="DEBUG" />
+
+		<param name="immediateFlush" value="true" />
+		<param name="append" value="true" />
+		<param name="maxFileSize" value="10MB" />
+		<param name="maxBackupIndex" value="2" />
+		<layout class="org.apache.log4j.PatternLayout">
+			<param name="ConversionPattern" value="[Level: %p] [%t] %d{yyyy MMM dd HH:mm:ss,SSS} (%C:%L) - %m%n" />
+		</layout>
+	</appender>
+	<appender name="DmsAdapterfileApender" class="org.apache.log4j.RollingFileAppender">
+		<param name="File" value="./JosmLogs/DmsAdapter.log" />
+		<param name="Threshold" value="DEBUG" />
+
+		<param name="immediateFlush" value="true" />
+		<param name="append" value="true" />
+		<param name="maxFileSize" value="10MB" />
+		<param name="maxBackupIndex" value="2" />
+		<layout class="org.apache.log4j.PatternLayout">
+			<param name="ConversionPattern" value="[Level: %p] [%t] %d{yyyy MMM dd HH:mm:ss,SSS} (%C:%L) - %m%n" />
+		</layout>
+	</appender>
+	<appender name="SprAdapterfileApender" class="org.apache.log4j.RollingFileAppender">
+		<param name="File" value="./JosmLogs/SprAdapter.log" />
+		<param name="Threshold" value="DEBUG" />
+
+		<param name="immediateFlush" value="true" />
+		<param name="append" value="true" />
+		<param name="maxFileSize" value="10MB" />
+		<param name="maxBackupIndex" value="2" />
+		<layout class="org.apache.log4j.PatternLayout">
+			<param name="ConversionPattern" value="[Level: %p] [%t] %d{yyyy MMM dd HH:mm:ss,SSS} (%C:%L) - %m%n" />
+		</layout>
+	</appender>
+	<appender name="NotifyAdapterfileApender" class="org.apache.log4j.RollingFileAppender">
+		<param name="File" value="./JosmLogs/NotifyAdapter.log" />
+		<param name="Threshold" value="DEBUG" />
+
+		<param name="immediateFlush" value="true" />
+		<param name="append" value="true" />
+		<param name="maxFileSize" value="10MB" />
+		<param name="maxBackupIndex" value="2" />
+		<layout class="org.apache.log4j.PatternLayout">
+			<param name="ConversionPattern" value="[Level: %p] [%t] %d{yyyy MMM dd HH:mm:ss,SSS} (%C:%L) - %m%n" />
+		</layout>
+	</appender>
+	<appender name="MasterStatusApender" class="org.apache.log4j.RollingFileAppender">
+		<param name="File" value="./JosmLogs/MasterStatus.log" />
+		<param name="Threshold" value="DEBUG" />
+
+		<param name="immediateFlush" value="true" />
+		<param name="append" value="true" />
+		<param name="maxFileSize" value="10MB" />
+		<param name="maxBackupIndex" value="2" />
+		<layout class="org.apache.log4j.PatternLayout">
+			<param name="ConversionPattern" value="[Level: %p] [%t] %d{yyyy MMM dd HH:mm:ss,SSS} (%C:%L) - %m%n" />
+		</layout>
+	</appender>
+	<appender name="MasterStatusAdapterApender" class="org.apache.log4j.RollingFileAppender">
+		<param name="File" value="./JosmLogs/MasterStatusAdapter.log" />
+		<param name="Threshold" value="DEBUG" />
+
+		<param name="immediateFlush" value="true" />
+		<param name="append" value="true" />
+		<param name="maxFileSize" value="10MB" />
+		<param name="maxBackupIndex" value="2" />
+		<layout class="org.apache.log4j.PatternLayout">
+			<param name="ConversionPattern" value="[Level: %p] [%t] %d{yyyy MMM dd HH:mm:ss,SSS} (%C:%L) - %m%n" />
+		</layout>
+	</appender>
+	<appender name="PersistenceApender" class="org.apache.log4j.RollingFileAppender">
+		<param name="File" value="./JosmLogs/Persistence.log" />
+		<param name="Threshold" value="DEBUG" />
+
+		<param name="immediateFlush" value="true" />
+		<param name="append" value="true" />
+		<param name="maxFileSize" value="10MB" />
+		<param name="maxBackupIndex" value="2" />
+		<layout class="org.apache.log4j.PatternLayout">
+			<param name="ConversionPattern" value="[Level: %p] [%t] %d{yyyy MMM dd HH:mm:ss,SSS} (%C:%L) - %m%n" />
+		</layout>
+	</appender>
+	
+	<appender name="DeezerAdapterFileAppender" class="org.apache.log4j.RollingFileAppender">
+		<param name="File" value="./JosmLogs/DeezerAdapter.log" />
+		<param name="Threshold" value="DEBUG" />
+
+		<param name="immediateFlush" value="true" />
+		<param name="append" value="true" />
+		<param name="maxFileSize" value="10MB" />
+		<param name="maxBackupIndex" value="2" />
+		<layout class="org.apache.log4j.PatternLayout">
+			<param name="ConversionPattern" value="[Level: %p] [%t] %d{yyyy MMM dd HH:mm:ss,SSS} (%C:%L) - %m%n" />
+		</layout>
+	</appender>
+	
+	
+	<appender name="ExchangeAdapterFileAppender" class="org.apache.log4j.RollingFileAppender">
+		<param name="File" value="./JosmLogs/ExchangeAdapter.log" />
+		<param name="Threshold" value="DEBUG" />
+
+		<param name="immediateFlush" value="true" />
+		<param name="append" value="true" />
+		<param name="maxFileSize" value="10MB" />
+		<param name="maxBackupIndex" value="2" />
+		<layout class="org.apache.log4j.PatternLayout">
+			<param name="ConversionPattern" value="[Level: %p] [%t] %d{yyyy MMM dd HH:mm:ss,SSS} (%C:%L) - %m%n" />
+		</layout>
+	</appender>
+	
+	<appender name="SubscriberLocationAdapterFileAppender" class="org.apache.log4j.RollingFileAppender">
+		<param name="File" value="./JosmLogs/SubscriberLocationAdapter.log" />
+		<param name="Threshold" value="DEBUG" />
+
+		<param name="immediateFlush" value="true" />
+		<param name="append" value="true" />
+		<param name="maxFileSize" value="10MB" />
+		<param name="maxBackupIndex" value="2" />
+		<layout class="org.apache.log4j.PatternLayout">
+			<param name="ConversionPattern" value="[Level: %p] [%t] %d{yyyy MMM dd HH:mm:ss,SSS} (%C:%L) - %m%n" />
+		</layout>
+	</appender>
+	
+	<appender name="PrestamitoAdapterFileAppender" class="org.apache.log4j.RollingFileAppender">
+		<param name="File" value="./JosmLogs/PrestamitoAdapter.log" />
+		<param name="Threshold" value="DEBUG" />
+
+		<param name="immediateFlush" value="true" />
+		<param name="append" value="true" />
+		<param name="maxFileSize" value="10MB" />
+		<param name="maxBackupIndex" value="2" />
+		<layout class="org.apache.log4j.PatternLayout">
+			<param name="ConversionPattern" value="[Level: %p] [%t] %d{yyyy MMM dd HH:mm:ss,SSS} (%C:%L) - %m%n" />
+		</layout>
+	</appender>
+	
+	<appender name="TigoMoneyAppender" class="org.apache.log4j.RollingFileAppender">
+		<param name="File" value="./JosmLogs/TigoMoneyAdapter.log" />
+		<param name="Threshold" value="DEBUG" />
+
+		<param name="immediateFlush" value="true" />
+		<param name="append" value="true" />
+		<param name="maxFileSize" value="10MB" />
+		<param name="maxBackupIndex" value="2" />
+		<layout class="org.apache.log4j.PatternLayout">
+			<param name="ConversionPattern" value="[Level: %p] [%t] %d{yyyy MMM dd HH:mm:ss,SSS} (%C:%L) - %m%n" />
+		</layout>
+	</appender>
+	
+	<appender name="BPMNFileAppender" class="org.apache.log4j.RollingFileAppender">
+		<param name="File" value="./JosmLogs/BPMMN.log" />
+		<param name="Threshold" value="INFO" />
+		<param name="immediateFlush" value="true" />
+		<param name="append" value="true" />
+		<param name="maxFileSize" value="10MB" />
+		<param name="maxBackupIndex" value="2" />
+		<layout class="org.apache.log4j.PatternLayout">
+			<param name="conversionPattern" value="[Level: %p] %d{yyyy MMM dd HH:mm:ss,SSS} (%C:%L) - %m%n" />
+		</layout>
+	</appender>
+
+	<appender name="TigoApiFileAppender" class="org.apache.log4j.RollingFileAppender">
+		<param name="File" value="./JosmLogs/TigoApiAdapter.log" />
+		<param name="Threshold" value="INFO" />
+		<param name="immediateFlush" value="true" />
+		<param name="append" value="true" />
+		<param name="maxFileSize" value="10MB" />
+		<param name="maxBackupIndex" value="2" />
+		<layout class="org.apache.log4j.PatternLayout">
+			<param name="conversionPattern" value="[Level: %p] %d{yyyy MMM dd HH:mm:ss,SSS} (%C:%L) - %m%n" />
+		</layout>
+	</appender>
+	
+	<appender name="MobiquityFileAppender" class="org.apache.log4j.RollingFileAppender">
+		<param name="File" value="./JosmLogs/MobiquityAdapter.log" />
+		<param name="Threshold" value="INFO" />
+		<param name="immediateFlush" value="true" />
+		<param name="append" value="true" />
+		<param name="maxFileSize" value="10MB" />
+		<param name="maxBackupIndex" value="2" />
+		<layout class="org.apache.log4j.PatternLayout">
+			<param name="conversionPattern" value="[Level: %p] %d{yyyy MMM dd HH:mm:ss,SSS} (%C:%L) - %m%n" />
+		</layout>
+	</appender>
+	
+	<appender name="ScheduleApender" class="org.apache.log4j.RollingFileAppender">
+		<param name="File" value="./JosmLogs/Schedule.log" />
+		<param name="Threshold" value="DEBUG" />
+		<param name="immediateFlush" value="true" />
+		<param name="append" value="true" />
+		<param name="maxFileSize" value="10MB" />
+		<param name="maxBackupIndex" value="2" />
+		<layout class="org.apache.log4j.PatternLayout">
+			<param name="conversionPattern" value="[Level: %p] [%t] %d{yyyy MMM dd HH:mm:ss,SSS} (%C:%L) - %m%n" />
+		</layout>
+	</appender>
+
+
+
+	<appender name="DroolsRuleEngineApender" class="org.apache.log4j.RollingFileAppender">
+		<param name="File" value="./JosmLogs/DroolsRuleEngine.log" />
+		<param name="Threshold" value="ERROR" />
+		<param name="immediateFlush" value="true" />
+		<param name="append" value="true" />
+		<param name="maxFileSize" value="10MB" />
+		<param name="maxBackupIndex" value="2" />
+		<layout class="org.apache.log4j.PatternLayout">
+			<param name="conversionPattern" value="[Level: %p] [%t] %d{yyyy MMM dd HH:mm:ss,SSS} (%C:%L) - %m%n" />
+		</layout>
+	</appender>
+	
+	<appender name="MonitoringManagerAppender" class="org.apache.log4j.RollingFileAppender">
+		<param name="File" value="./JosmLogs/MonitoringManager.log" />
+		<param name="Threshold" value="DEBUG" />
+		<param name="immediateFlush" value="true" />
+		<param name="append" value="true" />
+		<param name="maxFileSize" value="10MB" />
+		<param name="maxBackupIndex" value="2" />
+		<layout class="org.apache.log4j.PatternLayout">
+			<param name="conversionPattern" value="[Level: %p] %d{yyyy MMM dd HH:mm:ss,SSS} (%C:%L) - %m%n" />
+		</layout>
+	</appender>
+
+	
+	<logger name="hn.com.tigo.josm.monitor.jmx">
+		<level value="info" />
+		<appender-ref ref="MonitoringManagerAppender"/>
+	</logger>
+
+	<logger name="hn.com.tigo.schedule">
+		<level value="info" />
+		<appender-ref ref="ScheduleApender"/>
+	</logger>
+	<logger name="hn.com.tigo.josm.common">
+		<level value="info" />
+		<appender-ref ref="fileApender"/>
+	</logger>
+	<logger name="hn.com.tigo.josm.broker">
+		<level value="info" />
+		<appender-ref ref="fileApender"/>
+	</logger>
+	<logger name="hn.com.tigo.josm.gateway">
+		<level value="info" />
+		<appender-ref ref="fileApender"/>
+	</logger>
+	<logger name="hn.com.tigo.josm.dataServices">
+		<level value="info" />
+		<appender-ref ref="fileApender"/>
+	</logger>
+	<logger name="hn.com.tigo.josm.proxy.configuration">
+		<level value="info" />
+		<appender-ref ref="fileApender"/>
+	</logger>
+	<logger name="hn.com.tigo.josm.policy">
+		<level value="info" />
+		<appender-ref ref="fileApender"/>
+	</logger>
+	<logger name="hn.com.tigo.josm.plugin">
+		<level value="info" />
+		<appender-ref ref="fileApender"/>
+	</logger>
+	<logger name="hn.com.tigo.josm.orchestrator.adapter.hss">
+		<level value="info" />
+		<appender-ref ref="HssfileApender"/>
+	</logger>
+	<logger name="hn.com.tigo.josm.orchestrator.adapter.cbs">
+		<level value="info" />
+		<appender-ref ref="CBSfileApender"/>
+	</logger>
+	<logger name="hn.com.tigo.josm.orchestrator.adapter.bdo">
+		<level value="info" />
+		<appender-ref ref="BDOfileApender"/>
+	</logger>
+	<logger name="hn.com.tigo.josm.orchestrator.adapter.ccws">
+		<level value="info" />
+		<appender-ref ref="CCWSfileApender"/>
+	</logger>
+	<logger name="hn.com.tigo.josm.ccwsdriver">
+		<level value="info" />
+		<appender-ref ref="CCWSfileApender"/>
+	</logger>
+	<logger name="hn.com.tigo.josm.orchestrator.adapter.kannel">
+		<level value="info" />
+		<appender-ref ref="KannelAdapterfileApender"/>
+	</logger>
+	<logger name="hn.com.tigo.josm.orchestrator.adapter.comission">
+		<level value="info" />
+		<appender-ref ref="ComissionAdapterfileApender"/>
+	</logger>
+	<logger name="hn.com.tigo.josm.orchestrator.adapter.as400">
+		<level value="info" />
+		<appender-ref ref="AS400AdapterfileApender"/>
+	</logger>
+	<logger name="hn.com.tigo.josm.orchestrator.adapter.platform">
+		<level value="info" />
+		<appender-ref ref="PlatformMappingAdapterfileApender"/>
+	</logger>
+	<logger name="hn.com.tigo.josm.orchestrator.adapter.dms">
+		<level value="info" />
+		<appender-ref ref="DmsAdapterfileApender"/>
+	</logger>
+	<logger name="hn.com.tigo.josm.orchestrator.adapter.spr">
+		<level value="info" />
+		<appender-ref ref="SprAdapterfileApender"/>
+	</logger>
+	<logger name="hn.com.tigo.josm.orchestrator.adapter.notify">
+		<level value="info" />
+		<appender-ref ref="NotifyAdapterfileApender"/>
+	</logger>
+	<logger name="hn.com.tigo.josm.kannel.rest">
+		<level value="info" />
+		<appender-ref ref="fileApender"/>
+	</logger>
+	<logger name="hn.com.tigo.josm.kannel.util">
+		<level value="info" />
+		<appender-ref ref="fileApender"/>
+	</logger>
+	<logger name="hn.com.tigo.josm.kannel.autocorrect">
+		<level value="info" />
+		<appender-ref ref="fileApender"/>
+	</logger>
+	<logger name="hn.com.tigo.josm.gateway.autocorrect">
+		<level value="info" />
+		<appender-ref ref="fileApender"/>
+	</logger>
+	<logger name="hn.com.tigo.josm.orchestrator">
+		<level value="info" />
+		<appender-ref ref="fileApender"/>
+	</logger>
+	<logger name="hn.com.tigo.josm.proxy.ussd">
+		<level value="info" />
+		<appender-ref ref="fileApender"/>
+	</logger>
+	<logger name="hn.com.tigo.josm.session">
+		<level value="info" />
+		<appender-ref ref="fileApender"/>
+	</logger>
+	<logger name="hn.com.tigo.josm.platform">
+		<level value="info" />
+		<appender-ref ref="fileApender"/>
+	</logger>
+	<logger name="hn.com.tigo.josm.proxy">
+		<level value="info" />
+		<appender-ref ref="fileApender"/>
+	</logger>
+	<logger name="hn.com.tigo.josm.masterstatus">
+		<level value="info" />
+		<appender-ref ref="MasterStatusApender"/>
+	</logger>
+	<logger name="hn.com.tigo.josm.orchestrator.adapter.masterstatus">
+		<level value="info" />
+		<appender-ref ref="MasterStatusAdapterApender"/>
+	</logger>
+	<logger name="hn.com.tigo.josm.persistence">
+		<level value="info" />
+		<appender-ref ref="PersistenceApender"/>
+	</logger>
+	<logger name="hn.com.tigo.josm.orchestrator.adapter.deezer">
+		<level value="info" />
+		<appender-ref ref="DeezerAdapterFileAppender"/>
+	</logger>
+	<logger name="hn.com.tigo.josm.orchestrator.adapter.exchange">
+		<level value="info" />
+		<appender-ref ref="ExchangeAdapterFileAppender"/>
+	</logger>
+	<logger name="hn.com.tigo.josm.orchestrator.adapter.subscriber.location">
+		<level value="info" />
+		<appender-ref ref="SubscriberLocationAdapterFileAppender"/>
+	</logger>
+		<logger name="hn.com.tigo.josm.orchestrator.adapter.prestamito">
+		<level value="info" />
+		<appender-ref ref="PrestamitoAdapterFileAppender"/>
+	</logger>
+	<logger name="hn.com.tigo.josm.orchestrator.adapter.tigomoney">
+		<level value="info" />
+		<appender-ref ref="TigoMoneyAppender"/>
+	</logger>
+	<logger name="hn.com.tigo.josm.bpmn">
+		<level value="info" />
+		<appender-ref ref="BPMNFileAppender"/>
+	</logger>
+	<logger name="hn.com.tigo.josm">
+		<level value="info" />
+		<appender-ref ref="TigoApiFileAppender"/>
+	</logger>
+	<logger name="hn.com.tigo.josm.orchestrator.adapter.mobiquity">
+		<level value="info" />
+		<appender-ref ref="MobiquityFileAppender"/>
+	</logger>
+
+	<logger name="org.drools">
+		<level value="error" />
+		<appender-ref ref="DroolsRuleEngineApender"/>
+	</logger>
+
+
+	
+	
+	<root>
+		<level value="info" />
+		<appender-ref ref="consoleApender"/>
+	</root>
+</log4j:configuration>

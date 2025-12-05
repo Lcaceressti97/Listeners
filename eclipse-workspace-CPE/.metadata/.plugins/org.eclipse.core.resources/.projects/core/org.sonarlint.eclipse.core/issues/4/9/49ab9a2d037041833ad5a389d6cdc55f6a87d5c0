@@ -1,0 +1,7 @@
+
+squid:S00116"ZRename this field "_httpProperties" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ãêæÅøÿÿÿÿHûíRMINORZ
+CODE_SMELL
+Šsquid:S1450"WRemove the "consumer" field and declare it as a local variable in the relevant methods.(çÌ·úÿÿÿÿHúíRMINORZ
+CODE_SMELL
+lsquid:S26969"6Make the enclosing method "static" or remove this set.(§ş¥ôşÿÿÿÿHüíRCRITICALZ
+CODE_SMELL

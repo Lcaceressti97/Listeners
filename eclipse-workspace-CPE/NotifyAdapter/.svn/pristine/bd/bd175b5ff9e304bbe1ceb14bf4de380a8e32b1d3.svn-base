@@ -1,0 +1,79 @@
+package hn.com.tigo.josm.orchestrator.adapter.driver;
+
+import java.nio.charset.StandardCharsets;
+
+import org.json.JSONObject;
+
+import com.tigo.resource.sendemail.v1.schema.SendEmailType;
+
+import hn.com.tigo.josm.common.adapter.dto.ParameterArray;
+import hn.com.tigo.josm.common.adapter.dto.TaskResponseType;
+import hn.com.tigo.josm.common.exceptions.AdapterException;
+import hn.com.tigo.josm.common.exceptions.HttpClientException;
+import hn.com.tigo.josm.common.exceptions.enumerators.AdapterErrorCode;
+import hn.com.tigo.notifyadapter.utils.NotifyAdapterConstants;
+
+/**
+ * EmailNotifyOperation.
+ *
+ * @author Gary Gonzalez Zepeda <mailto:ggzepeda@stefanini.com />
+ * @version
+ * @see
+ * @since 30/05/2018 11:12:55 AM 2018
+ */
+public class EmailNotifyOperation extends AbstractDriver<SendEmailType> {
+
+	/** Attribute that determine request. */
+	private final SendEmailType request;
+
+	/**
+	 * Instantiates a new email notify operation.
+	 *
+	 * @param request
+	 *            the request
+	 */
+	public EmailNotifyOperation(final SendEmailType request) {
+		this.request = request;
+	}
+	
+	/* (non-Javadoc)
+	 * @see hn.com.tigo.josm.orchestrator.adapter.driver.AbstractDriver#execute()
+	 */
+	@Override
+	public TaskResponseType execute() throws AdapterException {
+
+		TaskResponseType response = null;
+		try {			
+			String requestStr = createHttpRequest(this.request, SendEmailType.class,
+					"http://www.tigo.com/resource/sendEmail/v1/schema", "SendEmail");
+			requestStr = this.replaceHeader(requestStr);
+			final String result = httpConnector.invoke(requestStr, StandardCharsets.UTF_8);
+			final JSONObject jsonResponse = getJsonResponse(result);
+			final JSONObject generalResponse = jsonResponse.getJSONObject("gen:GeneralResponse");
+			final ParameterArray arrayParam = new ParameterArray();
+			arrayParam.getParameter().add(buildNewParameter("JSON_RESPONSE", generalResponse.toString()));
+			response = createResponse(AdapterErrorCode.OK.getError(), AdapterErrorCode.OK.getMessage(), arrayParam);
+		} catch (HttpClientException e) {
+			LOGGER.error(e.getMessage());
+			throw new AdapterException(AdapterErrorCode.PLATFORM_ERROR, e.getMessage());
+		}
+		this.validateResponse(response);
+		return response;
+	}
+	
+	/* (non-Javadoc)
+	 * @see hn.com.tigo.josm.orchestrator.adapter.driver.AbstractDriver#replaceHeader(java.lang.String)
+	 */
+	@Override
+	protected String replaceHeader(String requestJax) {
+		String requestHeader = null;
+		requestHeader = requestJax.replace("<env:Header/>",
+				"<env:Header><wsse:Security xmlns:wsse=\"http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd\" xmlns:wsu=\"http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd\" env:mustUnderstand=\"1\"><wsse:UsernameToken wsu:Id=\"UsernameToken-59ED5278C6E0EB25EA14540097661342\"><wsse:Username><USERNAME></wsse:Username><wsse:Password Type=\"http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordText\"><PASSW0RD></wsse:Password></wsse:UsernameToken></wsse:Security></env:Header>");
+		requestHeader = requestHeader.replace("<USERNAME>", this.connections.get(NotifyAdapterConstants.EMAIL)
+				.getParameters().get(NotifyAdapterConstants.USER));
+		requestHeader = requestHeader.replace("<PASSW0RD>", this.connections.get(NotifyAdapterConstants.EMAIL)
+				.getParameters().get(NotifyAdapterConstants.PASS));
+		return requestHeader;
+	}
+
+}

@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../.resources/report.css" type="text/css"/><link rel="shortcut icon" href="../.resources/report.gif" type="image/gif"/><title>RuleExecuterRequest.java</title><link rel="stylesheet" href="../.resources/prettify.css" type="text/css"/><script type="text/javascript" src="../.resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../.sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">TigoApiDriver</a> &gt; <a href="index.source.html" class="el_package">hn.com.tigo.josm.tigoapi.rulesengine</a> &gt; <span class="el_source">RuleExecuterRequest.java</span></div><h1>RuleExecuterRequest.java</h1><pre class="source lang-java linenums">package hn.com.tigo.josm.tigoapi.rulesengine;
+
+import hn.com.tigo.josm.common.adapter.dto.ParameterArray;
+
+/**
+ * The class RuleExecuterRequest is used to store the request for TigoApiDriver project.
+ *
+ * @author Hsabillon &lt;mailto:hsabillon@stefaninicolombia.com/&gt;
+ * @version 1.0.0
+ * @since 29/2016
+ */
+<span class="fc" id="L12">public class RuleExecuterRequest {</span>
+
+	/** The proyect id. */
+	private String projectId;
+
+	/** The component id. */
+	private String componentId;
+
+	/** The Type. */
+	private String type;
+
+	/** The rule id. */
+	private String ruleId;
+
+	/**  The msisdn client. */
+	private String msisdn;
+
+	/** The product id. */
+	private String productId;
+
+	/** The number id client. */
+	private String idNumber;
+
+	/**  Aditional parameter in request. */
+	private ParameterArray parameters;
+
+	/**
+	 * Gets the proyect id.
+	 *
+	 * @return the proyect id
+	 */
+	public String getProjectId() {
+<span class="fc" id="L44">		return projectId;</span>
+	}
+	
+	/**
+	 * Sets the proyect id.
+	 *
+	 * @param projectId the new project id
+	 */
+	public void setProjectId(String projectId) {
+<span class="fc" id="L53">		this.projectId = projectId;</span>
+<span class="fc" id="L54">	}</span>
+	
+	/**
+	 * Gets the component id.
+	 *
+	 * @return the component id
+	 */
+	public String getComponentId() {
+<span class="fc" id="L62">		return componentId;</span>
+	}
+	
+	/**
+	 * Sets the component id.
+	 *
+	 * @param componentId the new component id
+	 */
+	public void setComponentId(String componentId) {
+<span class="fc" id="L71">		this.componentId = componentId;</span>
+<span class="fc" id="L72">	}</span>
+	
+	/**
+	 * Gets the type.
+	 *
+	 * @return the type
+	 */
+	public String getType() {
+<span class="fc" id="L80">		return type;</span>
+	}
+	
+	/**
+	 * Sets the type.
+	 *
+	 * @param type the new type
+	 */
+	public void setType(String type) {
+<span class="fc" id="L89">		this.type = type;</span>
+<span class="fc" id="L90">	}</span>
+	
+	/**
+	 * Gets the rule id.
+	 *
+	 * @return the rule id
+	 */
+	public String getRuleId() {
+<span class="fc" id="L98">		return ruleId;</span>
+	}
+	
+	/**
+	 * Sets the rule id.
+	 *
+	 * @param ruleId the new rule id
+	 */
+	public void setRuleId(String ruleId) {
+<span class="fc" id="L107">		this.ruleId = ruleId;</span>
+<span class="fc" id="L108">	}</span>
+
+	/**
+	 * Gets the msisdn.
+	 *
+	 * @return the msisdn
+	 */
+	public String getMsisdn() {
+<span class="fc" id="L116">		return msisdn;</span>
+	}
+
+	/**
+	 * Sets the msisdn.
+	 *
+	 * @param msisdn the new msisdn
+	 */
+	public void setMsisdn(String msisdn) {
+<span class="fc" id="L125">		this.msisdn = msisdn;</span>
+<span class="fc" id="L126">	}</span>
+
+	/**
+	 * Gets the product id.
+	 *
+	 * @return the product id
+	 */
+	public String getProductId() {
+<span class="fc" id="L134">		return productId;</span>
+	}
+
+	/**
+	 * Sets the product id.
+	 *
+	 * @param productId the new product id
+	 */
+	public void setProductId(String productId) {
+<span class="fc" id="L143">		this.productId = productId;</span>
+<span class="fc" id="L144">	}</span>
+
+	/**
+	 * Gets the id number.
+	 *
+	 * @return the id number
+	 */
+	public String getIdNumber() {
+<span class="fc" id="L152">		return idNumber;</span>
+	}
+
+	/**
+	 * Sets the id number.
+	 *
+	 * @param idNumber the new id number
+	 */
+	public void setIdNumber(String idNumber) {
+<span class="fc" id="L161">		this.idNumber = idNumber;</span>
+<span class="fc" id="L162">	}</span>
+
+	/**
+	 * Gets the parameters.
+	 *
+	 * @return the parameters
+	 */
+	public ParameterArray getParameters() {
+<span class="fc" id="L170">		return parameters;</span>
+	}
+
+	/**
+	 * Sets the parameters.
+	 *
+	 * @param parameters the new parameters
+	 */
+	public void setParameters(ParameterArray parameters) {
+<span class="fc" id="L179">		this.parameters = parameters;</span>
+<span class="fc" id="L180">	}</span>
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.eclemma.org/jacoco">JaCoCo</a> 0.7.1.201405082137</span></div></body></html>

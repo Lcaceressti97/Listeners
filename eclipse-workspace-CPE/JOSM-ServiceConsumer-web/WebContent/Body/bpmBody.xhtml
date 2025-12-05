@@ -1,0 +1,230 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:p="http://primefaces.org/ui">
+
+<h:head>
+	<h:outputStylesheet name="/css/principal-style.css" />
+	<f:facet name="first">
+		<title>BPMN</title>
+		<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+		<meta http-equiv="pragma" content="no-cache" />
+		<meta http-equiv="cache-control" content="no-cache" />
+		<meta http-equiv="expires" content="0" />
+		<meta content='text/html; charset=UTF-8' http-equiv="Content-Type" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<style type="text/css" media="screen">
+			#editor {
+				position: absolute;
+				top: 0;
+				right: 0;
+				bottom: 0;
+				left: 0;
+				width: 100%;
+				height: 100%;
+			}
+		</style>
+		<h:outputScript library="js" name="ace.js" />
+		<h:outputScript library="js" name="theme-eclipse.js" />
+		<h:outputScript library="js" name="mode-xml.js" />
+		<h:outputScript library="js" name="worker-xml.js" />
+	</f:facet>	
+</h:head>
+
+<h:inputHidden id="_staticProductFamilyIdBpmBean"
+	value="#{bpmBean.setStaticProductFamilyObject(isStaticProductFamiliy,staticProductFamily)}" />
+
+<p:commandButton id="_showPMPanelGridBpm" icon="#{txt['icons.plus']}"
+	process="@this" update="#{parentForm}:_dataBPMPanel"
+	actionListener="#{bpmBean.showPanel()}"
+	rendered="#{bpmBean.staticProductFamily}" />
+
+<p:commandButton id="_editor" icon="#{txt['icons.pencil']}"
+	process="@this" action="#{bpmBean.openEditorInBlank}"
+	disabled="#{not bpmBean.authorizations.contains(txt['authorization.edit'])}"
+	update="formJosm:_growlJOSM" />
+<p:tooltip id="_editorTooltip" for="_editor"
+	value="#{txt['tooltip.Editor']}" trackMouse="true" />
+
+<p:outputPanel id="_dataBPMPanel">
+	<h:panelGroup id="_dataBpmPanelGroup">
+		<h:panelGrid id="_dataProductBpmnVersion" styleClass="panelGrid"
+			rendered="#{bpmBean.showPMPanel}" columns="2">
+			
+			<h:outputText value="#{txt['generic.orderType']}"
+				style="float: left;" rendered="#{bpmBean.getIsEditable()}"/>
+			<h:outputText id="_bpmnOrderTypeValue" 
+				value="#{bpmBean.orderType}" style ="font-weight: bold;"
+				rendered="#{bpmBean.getIsEditable()}"/>
+
+			<h:outputText value="#{txt['bpm.State']}" style="float: left;" />
+			<p:inputSwitch id="_bpmnStatusItem" value="#{bpmBean.switchState}"
+				onLabel="True" offLabel="False" />
+
+			<p:commandButton styleClass="panelButton"
+				actionListener="#{bpmBean.insertProductBpmnVersion()}"
+				process="@this,_bpmnOrderTypeValue,_bpmnStatusItem,_dataProductBpmnVersion,_dtBPM"
+				update="
+                                 formJosm:_growlJOSM
+                                 #{parentForm}:_bpmnOrderTypeValue
+                                 #{parentForm}:_dataProductBpmnVersion
+                                 #{parentForm}:_dtBPM
+                                 #{parentForm}:_bpmnStatusItem"
+				oncomplete="PF('_bpmStateFilter').select($('.ui-radiobutton-box').first());
+                                 PF('_bpmOTFilter').selectValue('');
+                                 PF('_bpmTableWidget').clearFilters();"
+				id="_saveMessages" icon="#{txt['icons.save']}"
+				disabled="#{not bpmBean.authorizations.contains(txt['authorization.create'])}"
+				rendered="#{bpmBean.getIsEditable()}"
+				validateClient="true" />
+			<p:commandButton styleClass="panelButton"
+				actionListener="#{bpmBean.refreshBpmBean()}" process="@this"
+				id="_refresh" icon="#{txt['icons.refresh']}"
+				oncomplete="PF('_bpmStateFilter').select($('.ui-radiobutton-box').first());
+                                 PF('_bpmOTFilter').selectValue('');
+                                 PF('_bpmTableWidget').clearFilters();"
+				update="formJosm:_growlJOSM                                 
+                                 #{parentForm}:_bpmnOrderTypeValue
+                                 #{parentForm}:_dataProductBpmnVersion
+                                 #{parentForm}:_dtBPM
+                                 #{parentForm}:_bpmnStatusItem"
+				disabled="#{not bpmBean.authorizations.contains(txt['authorization.clear'])}" />
+			<p:tooltip id="_saveMessagesTooltip" for="_saveMessages"
+				value="#{txt['tooltip.save']}" trackMouse="true" />
+			<p:tooltip id="_refreshTooltip" for="_refresh"
+				value="#{txt['tooltip.refresh']}" trackMouse="true" />
+
+		</h:panelGrid>
+	</h:panelGroup>
+</p:outputPanel>
+
+<p:dataTable id="_dtBPM" value="#{bpmBean.bvdList}" var="dt"
+	emptyMessage="#{txt['emptyTbl']}" rows="5" paginator="true"
+	filteredValue="#{bpmBean.bvdListFiltered}" widgetVar="_bpmTableWidget"
+	paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+	rowsPerPageTemplate="5,10,15" paginatorPosition="bottom"
+	filterDelay="1000" style="float:left">
+	<f:facet name="header">
+		<h:outputLabel value="#{txt['bpm.Title']}" />
+	</f:facet>
+	<p:column filterBy="#{dt.idProductFamily}" filterMatchMode="exact"
+		headerText="#{txt['generic.idProductFamily']}"
+		styleClass="columnStyle" sortBy="#{dt.idProductFamily}"
+		resizable="false">
+		<h:outputText value="#{dt.idProductFamily}" />
+	</p:column>
+
+	<p:column headerText="#{txt['generic.nameProductFamily']}"
+		filterBy="#{dt.nameProductFamily}" filterMatchMode="contains"
+		styleClass="columnStyle" sortBy="#{dt.nameProductFamily}"
+		resizable="false">
+		<h:outputText value="#{dt.nameProductFamily}" />
+	</p:column>
+	<p:column filterBy="#{dt.bpmVersionNumber}" filterMatchMode="exact"
+		sortBy="#{dt.bpmVersionNumber}" resizable="false"
+		headerText="#{txt['bpm.Version']}" styleClass="columnStyle">
+		<p:outputLabel value="#{dt.bpmVersionNumber}" />
+	</p:column>
+	<p:column filterBy="#{dt.nameBpmVersion}" filterMatchMode="contains"
+		sortBy="#{dt.nameBpmVersion}" resizable="false"
+		headerText="#{txt['bpm.Name']}" styleClass="columnStyle">
+		<p:outputLabel value="#{dt.nameBpmVersion}" />
+	</p:column>
+	<p:column filterBy="#{dt.orderType}" filterMatchMode="exact"
+		sortBy="#{dt.orderType}" resizable="false"
+		headerText="#{txt['generic.orderType']}" styleClass="columnStyle">
+		<f:facet name="filter">
+			<p:selectOneMenu onchange="PF('_bpmTableWidget').filter()"
+				widgetVar="_bpmOTFilter">
+				<f:selectItem itemLabel="#{txt['generic.EmptySelection']}"
+					itemValue="#{null}" noSelectionOption="true" />
+				<f:selectItems value="#{bpmBean.orderTypeMap}" />
+			</p:selectOneMenu>
+		</f:facet>
+		<p:outputLabel value="#{dt.orderType}" />
+	</p:column>
+	<p:column filterBy="#{dt.bpmState}" filterMatchMode="exact"
+		sortBy="#{dt.bpmState}" resizable="false"
+		headerText="#{txt['bpm.State']}" styleClass="columnStyle">
+		<f:facet name="filter">
+			<p:selectOneButton onchange="PF('_bpmTableWidget').filter()"
+				widgetVar="_bpmStateFilter">
+				<f:selectItem itemLabel="All" itemValue="" />
+				<f:selectItem itemLabel="True" itemValue="1" />
+				<f:selectItem itemLabel="False" itemValue="0" />
+			</p:selectOneButton>
+		</f:facet>
+		<p:outputLabel value="#{dt.bpmState =='0'?false:true}" />
+	</p:column>
+	<p:column headerText="#{txt['bpm.Source']}" styleClass="columnStyle">
+		<p:commandButton
+			style="text-align: center;padding-top: 3px;padding-bottom: 3px;"
+			update="#{parentForm}:_xmlDetail" oncomplete="PF('xmlDialog').show()"
+			icon="#{txt['icons.xml']}" process="@this"
+			actionListener="#{bpmBean.getXml(dt)}" id="_xmlSource">
+			<f:setPropertyActionListener value="#{dt}"
+				target="#{bpmBean.bpmVersionDetail}" />
+		</p:commandButton>
+		<p:tooltip id="_xmlSourceTooltip" for="_xmlSource"
+			value="#{txt['tooltip.XML']}" trackMouse="true" />
+	</p:column>
+	<p:column headerText="#{txt['generic.Edit']}" styleClass="columnStyle">
+		<p:splitButton value="#{txt['generic.Edit']}"
+			icon="#{txt['icons.pencil']}"
+			actionListener="#{bpmBean.updateProductBpmnVersion(dt)}"
+			process="@this"
+			update="
+                           #{parentForm}:_dataBPMPanel                                      
+                           #{parentForm}:_dataProductBpmnVersion                           
+                           "
+			id="_editProductBpmVersion"
+			disabled="#{not bpmBean.authorizations.contains(txt['authorization.edit'])}">
+			<p:menuitem value="#{txt['generic.Edit.Editor']}"
+				actionListener="#{bpmBean.openEditor(dt)}" process="@this"
+				icon="#{txt['icons.pencil']}"
+				disabled="#{not bpmBean.authorizations.contains(txt['authorization.edit'])}"
+				update="formJosm:_growlJOSM">
+			</p:menuitem>
+		</p:splitButton>
+	</p:column>
+	<p:column headerText="#{txt['bpmn.compiler']}" styleClass="columnStyle">
+		<p:commandButton id="_compileAction"
+			style="text-align: center;padding-top: 3px;padding-bottom: 3px;"
+			process="@this" actionListener="#{bpmBean.compile(dt)}"
+			icon="#{txt['icon.execute']}"
+			disabled="#{not bpmBean.authorizations.contains(txt['authorization.execute'])}"
+			rendered="#{dt.bpmState.compareTo('0') != 0}"
+			update="formJosm:_growlJOSM">
+		</p:commandButton>
+		<p:tooltip id="_compileTooltip" for="_compileAction"
+			value="#{txt['tooltip.compile']}" trackMouse="true" />
+		<p:outputLabel value="Esta acción se ejecuta para los BPMN activos"
+			rendered="#{dt.bpmState.compareTo('0') == 0}" />
+	</p:column>
+</p:dataTable>
+
+<p:dialog header="XML" widgetVar="xmlDialog" modal="true"
+	draggable="false" showEffect="fade" hideEffect="fade" resizable="false">
+	<p:outputPanel id="_xmlDetail" style="width:600px; height:400px;">
+		<h:panelGrid columns="1"
+			rendered="#{not empty bpmBean.bpmVersionDetail}"
+			columnClasses="label,value">
+			<div id="editor">#{bpmBean.xmlBpmVersion}</div>
+			<script>
+                    var editor = ace.edit("editor");
+                    editor.$blockScrolling = Infinity;
+                    editor.getSession().setMode("ace/mode/xml");
+                    editor.setTheme("ace/theme/eclipse");
+                    editor.getSession().setTabSize(2);
+                    editor.getSession().setUseWrapMode(true);
+                    editor.setReadOnly(true);
+                </script>
+		</h:panelGrid>
+	</p:outputPanel>
+</p:dialog>
+</html>
+

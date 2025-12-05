@@ -1,0 +1,15 @@
+package hn.com.tigo.josm.orchestrator.driver.constants;
+
+public class GetPaidLoansRequest {
+
+	private String MSISDN;
+	
+	public String getMSISDN() {
+		return MSISDN;
+	}
+	public void setMSISDN(String mSISDN) {
+		MSISDN = mSISDN;
+	}
+
+	
+}

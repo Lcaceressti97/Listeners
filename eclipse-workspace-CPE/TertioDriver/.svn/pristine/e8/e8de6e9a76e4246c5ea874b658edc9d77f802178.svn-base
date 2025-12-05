@@ -1,0 +1,129 @@
+package hn.com.tigo.josm.orchestrator.adapter.tertio.driver.entity;
+
+import java.io.Serializable;
+
+/**
+ * This class is a entityDTO for object ServiceRequest.
+ *
+ * @author Yuny Rene Rodriguez Perez <mailto: yrperez@stefanini.com />
+ * @version 1.0.0
+ * @see 
+ * @since 05-23-2019 06:03:13 PM 2019
+ */
+public class ServiceRequest implements Serializable {
+
+	/** Attribute that determine a Constant of serialVersionUID. */
+	private static final long serialVersionUID = 1L;
+
+	/** Attribute that determine ServiceOrderType. */
+	private String ServiceOrderType;
+	
+	/** Attribute that determine TransactionId. */
+	private String TransactionId;
+	
+	/** Attribute that determine ApplicationKeys. */
+	private ApplicationKeys ApplicationKeys;
+	
+	/** Attribute that determine Priority. */
+	private String Priority;
+	
+	/** Attribute that determine SOData. */
+	private SOData SOData;
+
+	/**
+	 * Instantiates a new service request.
+	 */
+	public ServiceRequest() {
+	}
+
+	/**
+	 * Gets the service order type.
+	 *
+	 * @return the service order type
+	 */
+	public String getServiceOrderType() {
+		return ServiceOrderType;
+	}
+
+	/**
+	 * Sets the service order type.
+	 *
+	 * @param serviceOrderType the new service order type
+	 */
+	public void setServiceOrderType(String serviceOrderType) {
+		this.ServiceOrderType = serviceOrderType;
+	}
+
+	/**
+	 * Gets the transaction id.
+	 *
+	 * @return the transaction id
+	 */
+	public String getTransactionId() {
+		return TransactionId;
+	}
+
+	/**
+	 * Sets the transaction id.
+	 *
+	 * @param transactionId the new transaction id
+	 */
+	public void setTransactionId(String transactionId) {
+		this.TransactionId = transactionId;
+	}
+
+	/**
+	 * Gets the application keys.
+	 *
+	 * @return the application keys
+	 */
+	public ApplicationKeys getApplicationKeys() {
+		return ApplicationKeys;
+	}
+
+	/**
+	 * Sets the application keys.
+	 *
+	 * @param applicationKeys the new application keys
+	 */
+	public void setApplicationKeys(ApplicationKeys applicationKeys) {
+		ApplicationKeys = applicationKeys;
+	}
+
+	/**
+	 * Gets the priority.
+	 *
+	 * @return the priority
+	 */
+	public String getPriority() {
+		return Priority;
+	}
+
+	/**
+	 * Sets the priority.
+	 *
+	 * @param priority the new priority
+	 */
+	public void setPriority(String priority) {
+		Priority = priority;
+	}
+
+	/**
+	 * Gets the s O data.
+	 *
+	 * @return the s O data
+	 */
+	public SOData getsOData() {
+		return SOData;
+	}
+
+	/**
+	 * Sets the s O data.
+	 *
+	 * @param sOData the new s O data
+	 */
+	public void setsOData(SOData sOData) {
+		this.SOData = sOData;
+	}
+
+}

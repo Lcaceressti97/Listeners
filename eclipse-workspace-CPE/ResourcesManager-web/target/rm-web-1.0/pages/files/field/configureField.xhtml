@@ -1,0 +1,200 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:rm="http://www.millicom.com/jsf/rm">
+
+	<p:dialog id="dialogConfigureField" resizable="false" height="500" width="800" modal="true"
+		header="#{msg.header_panel_configureFields} - #{configureFieldView.configureFieldImpl.rowConfiguration.name}" widgetVar="configureField">
+		
+		<rm:form id="formConfigureFields">
+			<ui:define name="contentSection">
+				<rm:sectionFormTable idSection="sectionConfigureFields"
+					idForm="formConfigureFields" managedBean="configureFieldView"
+					header="#{msg.header_panel_configureFields}" render="tableConfigureFields"
+					table="tableConfigureFields"
+					dataModel="#{configureFieldView.configureFieldImpl.fieldConfigurationList}">
+
+					<p:dataTable rowKey="#{data.id}" rowKeyVar="rkv"
+						id="tableConfigureFields" rowStyleClass="table"
+						value="#{configureFieldView.configureFieldImpl.fieldConfigurationList.resultList}" var="data"
+						editable="true" editMode="cell" height="350px"
+						rows="#{configureFieldView.configureFieldImpl.fieldConfigurationList.pageSize + 1}">
+
+						<p:column style="width:16px;text-align:center">
+							<h:selectBooleanCheckbox value="#{data.selected}"
+								rendered="#{!data.isLastTable}">
+								<p:ajax event="change" update=":formConfigureFields:buttonDelete"
+									ajax="true" />
+							</h:selectBooleanCheckbox>
+						</p:column>
+
+						<p:column headerText="#{msg.label_common_name}">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputName" value="#{data.name}" />
+									<p:message id="msgname" for="outputName" />
+								</f:facet>
+								<f:facet name="input">
+									<p:inputText id="inputName" value="#{data.name}"
+										style="width:50%">
+										<p:ajax partialSubmit="true" event="blur" />
+									</p:inputText>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+
+						<p:column headerText="#{msg.label_fieldConfig_mappedAttribute}">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputMappedAttribute" value="#{data.mappedAttribute}" />
+									<p:message id="msgMappedAttribute" for="outputMappedAttribute" />
+								</f:facet>
+								<f:facet name="input">
+									<h:selectOneMenu id="mappedAttribute" value="#{data.mappedAttribute}">
+										<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+										<f:selectItems
+											value="#{configureFieldView.configureFieldImpl.mappedAttributeList}"
+											var="mappedAttribute" itemValue="#{mappedAttribute}"
+											itemLabel="#{mappedAttribute}" />
+										<p:ajax partialSubmit="true" event="blur" />
+									</h:selectOneMenu>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+						
+						<p:column headerText="#{msg.label_fieldConfig_dataType}">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputDataType"
+										value="#{msg[data.dataType.label]}" />
+									<p:message id="msgDataType" for="outputDataType" />
+								</f:facet>
+								<f:facet name="input">
+									<h:selectOneMenu id="dataType"
+										value="#{data.dataType}">
+										<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+										<f:selectItems value="#{handlerEnumValues.dataType}"
+											var="dataType" itemValue="#{dataType}"
+											itemLabel="#{msg[dataType.label]}" />
+										<p:ajax partialSubmit="true" event="blur" />
+										<p:ajax partialSubmit="true" event="change" update="tableConfigureFields" />
+									</h:selectOneMenu>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+						
+						<p:column headerText="#{msg.label_fieldConfig_is_required}">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputIsRequired" value="#{data.isRequired}" />
+									<p:message id="msgIsRequired" for="outputIsRequired" />
+								</f:facet>
+								<f:facet name="input">
+									<h:selectOneMenu id="isRequired" value="#{data.isRequired}">
+										<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+										<f:selectItem itemLabel="#{msg.label_common_yes}" itemValue="true"/>
+										<f:selectItem itemLabel="#{msg.label_common_no}" itemValue="false"/>	
+										<p:ajax partialSubmit="true" event="blur" />									
+									</h:selectOneMenu>															
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+						
+						<p:column headerText="#{msg.label_fieldConfig_minimumSize}">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputMinimumSize" value="#{data.minimumSize}" />
+									<p:message id="msgMinimumSize" for="outputMinimumSize" />
+								</f:facet>
+								<f:facet name="input">
+									<p:inputText id="inputMinimumSize" value="#{data.minimumSize}"
+										style="width:50%" onkeyup="formatearNumeroSinPunto(this, event)"
+										rendered="#{data.dataType == handlerEnumValues.dataType[0]}">
+										<p:ajax partialSubmit="true" event="blur" />
+									</p:inputText>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+						
+						<p:column headerText="#{msg.label_fieldConfig_maximumSize}">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputMaximumSize" value="#{data.maximumSize}" />
+									<p:message id="msgMaximumSize" for="outputMaximumSize" />
+								</f:facet>
+								<f:facet name="input">
+									<p:inputText id="inputMaximumSize" value="#{data.maximumSize}"
+										style="width:50%" onkeyup="formatearNumeroSinPunto(this, event)"
+										rendered="#{data.dataType == handlerEnumValues.dataType[0]}">
+										<p:ajax partialSubmit="true" event="blur" />
+									</p:inputText>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+						
+						<p:column headerText="#{msg.label_fieldConfig_maximumIntegers}">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputMaximumIntegers" value="#{data.maximumIntegers}" />
+									<p:message id="msgMaximumIntegers" for="outputMaximumIntegers" />
+								</f:facet>
+								<f:facet name="input">
+									<p:inputText id="inputMaximumIntegers" value="#{data.maximumIntegers}"
+										style="width:50%" onkeyup="formatearNumeroSinPunto(this, event)"
+										rendered="#{data.dataType == handlerEnumValues.dataType[7] or data.dataType == handlerEnumValues.dataType[6]}">
+										<p:ajax partialSubmit="true" event="blur" />
+									</p:inputText>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+						
+						<p:column headerText="#{msg.label_fieldConfig_maximumDecimals}">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputMaximumDecimals" value="#{data.maximumDecimals}" />
+									<p:message id="msgMaximumDecimals" for="outputMaximumDecimals" />
+								</f:facet>
+								<f:facet name="input">
+									<p:inputText id="inputMaximumDecimals" value="#{data.maximumDecimals}"
+										style="width:50%" onkeyup="formatearNumeroSinPunto(this, event)"
+										rendered="#{data.dataType == handlerEnumValues.dataType[7]}">
+										<p:ajax partialSubmit="true" event="blur" />
+									</p:inputText>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+						
+						<p:column headerText="#{msg.label_fieldConfig_processingOrder}">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputProcessingOrder" value="#{data.processingOrder}" />
+									<p:message id="msgProcessingOrder" for="outputProcessingOrder" />
+								</f:facet>
+								<f:facet name="input">
+									<p:inputText id="inputProcessingOrder" value="#{data.processingOrder}"
+										style="width:50%" onkeyup="formatearNumeroSinPunto(this, event)">
+										<p:ajax partialSubmit="true" event="blur" />
+									</p:inputText>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+
+						<rm:columnEmpty />
+
+					</p:dataTable>
+				</rm:sectionFormTable>
+
+				<rm:sectionActions render="formConfigureFields,tableConfigureFields"
+					dataModel="#{configureFieldView.configureFieldImpl.fieldConfigurationList}"
+					idForm="formConfigureFields" managedBean="configureFieldView"
+					showButtonCreate="false" showButtonEdit="false"
+					showButtonBack="false" idBlock="sectionConfigureFields"/>
+			</ui:define>
+		</rm:form>		
+	</p:dialog>
+</ui:composition>

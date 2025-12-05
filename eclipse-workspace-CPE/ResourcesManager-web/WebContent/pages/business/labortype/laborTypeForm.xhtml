@@ -1,0 +1,96 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:rm="http://www.millicom.com/jsf/rm"
+	template="/layout/template.xhtml">
+
+	<ui:define name="body">
+		<rm:form id="formLaborTypeActions">
+			<ui:define name="contentSection">
+				<rm:sectionForm idSection="sectionLaborTypeForm"
+					idForm="formLaborTypeActions" managedBean="adminLaborTypeView"
+					header="#{msg[adminLaborTypeView.actionForward.label]} #{msg.header_panel_laborType}">
+
+					<h:panelGrid columns="2">
+
+						<ui:decorate template="/layout/edit.xhtml">
+							<ui:define name="label">#{msg.label_common_name}</ui:define>
+							<p:inputText id="name"
+								value="#{adminLaborTypeView.adminLaborTypeImpl.laborType.name}"
+								onkeyup="acceptAlphanumericCharactersSinTilde(this, event)">
+								<p:ajax partialSubmit="true" event="blur" />
+								<f:validateLength minimum="1" maximum="40" />
+							</p:inputText>
+							<ui:param name="idField" value="name" />
+							<ui:param name="required" value="true" />
+						</ui:decorate>
+
+						<ui:decorate template="/layout/display.xhtml">
+							<ui:define name="label">#{msg.label_common_code}</ui:define>
+							<h:outputText id="code"
+								value="#{adminLaborTypeView.adminLaborTypeImpl.laborType.code}" />
+							<ui:param name="idField" value="code" />
+						</ui:decorate>
+
+						<ui:decorate template="/layout/edit.xhtml">
+							<ui:define name="label">#{msg.label_common_description}</ui:define>
+							<p:inputTextarea id="description" maxlength="128"
+								value="#{adminLaborTypeView.adminLaborTypeImpl.laborType.description}"
+								onkeyup="acceptAlphanumericCharactersSinTilde(this, event)">
+								<p:ajax partialSubmit="true" event="blur" />
+								<f:validateLength minimum="1" maximum="128" />
+							</p:inputTextarea>
+							<ui:param name="idField" value="description" />
+							<ui:param name="required" value="true" />
+						</ui:decorate>
+
+						<ui:decorate template="/layout/edit.xhtml">
+							<ui:define name="label">#{msg.label_common_price}</ui:define>
+							<p:inputText id="price" styleClass="decimal"
+								value="#{adminLaborTypeView.adminLaborTypeImpl.laborType.price}">
+								<f:convertNumber type="number" groupingUsed="false"
+									maxFractionDigits="2" maxIntegerDigits="10" />
+								<f:validateDoubleRange minimum="0.01" />
+							</p:inputText>
+							<ui:param name="idField" value="price" />
+							<ui:param name="required" value="true" />
+						</ui:decorate>
+
+						<h:panelGrid columns="1">
+							<h:outputText value="#{msg.label_field_labor_type_providers}" />
+							<p:pickList id="pickListProviders"
+								value="#{adminLaborTypeView.adminLaborTypeImpl.providerDualList}"
+								var="provider" itemLabel="#{provider.contactName}"
+								itemValue="#{provider}" filter="true" filterMatchMode="contains">
+								<f:converter converterId="entityConverter" />
+							</p:pickList>
+						</h:panelGrid>
+
+						<h:panelGrid columns="1">
+							<h:outputText value="#{msg.label_field_labor_type_category_type}" />
+							<p:pickList id="pickListCategoryType"
+								value="#{adminLaborTypeView.adminLaborTypeImpl.taskTypeCategoryDualList}"
+								var="category" itemLabel="#{category.name}"
+								itemValue="#{category}" filter="true" filterMatchMode="contains">
+								<f:converter converterId="entityConverter" />
+							</p:pickList>
+						</h:panelGrid>
+
+					</h:panelGrid>
+				</rm:sectionForm>
+
+				<rm:sectionActions render="formLaborTypeActions"
+					idForm="formLaborTypeActions" managedBean="adminLaborTypeView"
+					showButtonCreate="false" showButtonEdit="false"
+					showButtonClear="false" showButtonDelete="false"
+					showButtonSearch="false" idBlock="sectionLaborTypeForm" />
+
+			</ui:define>
+		</rm:form>
+	</ui:define>
+</ui:composition>

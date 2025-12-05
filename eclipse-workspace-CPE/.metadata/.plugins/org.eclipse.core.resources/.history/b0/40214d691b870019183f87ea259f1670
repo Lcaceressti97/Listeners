@@ -1,0 +1,67 @@
+package hn.com.tigo.cpe.siebel.driver.operation;
+
+import java.nio.charset.StandardCharsets;
+
+import org.apache.log4j.Logger;
+import org.json.JSONObject;
+
+import hn.com.tigo.cpe.siebel.driver.common.SiebelDriverConstants;
+import hn.com.tigo.cpe.siebel.driver.common.SiebelResponse;
+import hn.com.tigo.cpe.siebel.driver.core.AbstractDriver;
+import hn.com.tigo.josm.common.adapter.dto.ParameterArray;
+import hn.com.tigo.josm.common.adapter.dto.TaskResponseType;
+import hn.com.tigo.josm.common.exceptions.AdapterException;
+import hn.com.tigo.josm.common.exceptions.HttpClientException;
+import hn.com.tigo.josm.common.exceptions.enumerators.AdapterErrorCode;
+
+public class GetSimcardInfo extends AbstractDriver<Object> {
+
+	private static final Logger LOGGER = Logger.getLogger(GetSimcardInfo.class);
+
+	private String externalApplicationID;
+	private String externalTransactionID;
+	private String simCard;
+
+	public GetSimcardInfo(final String externalApplicationID, final String externalTransactionID, final String simCard)
+			throws AdapterException {
+		super();
+		this.externalApplicationID = externalApplicationID;
+		this.externalTransactionID = externalTransactionID;
+		this.simCard = simCard;
+	}
+
+	@Override
+	public TaskResponseType execute() throws AdapterException {
+
+		final TaskResponseType responseType = new TaskResponseType();
+		String result = null;
+		final String requestStr = this.generateRequest();
+		try {
+			result = this.httpConnector.invoke(requestStr, StandardCharsets.UTF_8);
+			LOGGER.info(result);
+		} catch (HttpClientException e) {
+			LOGGER.error(e.getMessage());
+			throw new AdapterException(AdapterErrorCode.COMMUNICATION_ERROR, e.getMessage());
+		}
+		ParameterArray parameterArray = new ParameterArray();
+		final JSONObject jsonObject = super.getJsonResponse(result);
+		if (jsonObject != null && jsonObject.has(SiebelDriverConstants.GENERAL_RESPONSE)) {
+			final JSONObject generalResponse = jsonObject.getJSONObject(SiebelDriverConstants.GENERAL_RESPONSE);
+
+			parameterArray = addParameter(generalResponse, parameterArray, SiebelDriverConstants.DETAILS,
+					getChain(result, SiebelDriverConstants.DETAILS_START_TAG, SiebelDriverConstants.DETAILS_END_TAG));
+		}
+		responseType.setResponseCode(SiebelResponse.SUCCES.getCode());
+		responseType.setResponseDescription(SiebelResponse.SUCCES.getMessage());
+		responseType.setParameters(parameterArray);
+		return validateResponse(responseType);
+
+	}
+
+	private String generateRequest() {
+		final StringBuilder xmlCommand = new StringBuilder(SiebelDriverConstants.GSCI_HEADER);
+		xmlCommand.append(SiebelDriverConstants.GSCI_BODY);
+		return String.format(xmlCommand.toString(), this.externalApplicationID, this.externalTransactionID,
+				this.simCard);
+	}
+}

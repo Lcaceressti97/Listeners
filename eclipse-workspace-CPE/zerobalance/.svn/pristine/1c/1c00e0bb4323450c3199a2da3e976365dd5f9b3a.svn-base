@@ -1,0 +1,9 @@
+{
+  "status": "OK",
+  "response": {
+    "isDefault": "TRUE",
+    "debtAge": 376,
+    "debtDate": "2015-02-26 01:38:00.0",
+    "debtAmount": 30.0
+  }
+}

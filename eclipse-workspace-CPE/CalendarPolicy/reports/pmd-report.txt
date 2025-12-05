@@ -1,0 +1,46 @@
+ejbModule/hn/com/tigo/josm/policy/calendar/CalendarCache.java:25:	Only variables that are final should contain underscores (except for underscores in standard prefix/suffix), '_calendarCache' is not final.
+ejbModule/hn/com/tigo/josm/policy/calendar/CalendarCache.java:28:	Found non-transient, non-static member. Please mark as transient or provide accessors.
+ejbModule/hn/com/tigo/josm/policy/calendar/CalendarCache.java:28:	Only variables that are final should contain underscores (except for underscores in standard prefix/suffix), '_cache' is not final.
+ejbModule/hn/com/tigo/josm/policy/calendar/CalendarCache.java:28:	Private field '_cache' could be made final; it is only initialized in the declaration or constructor.
+ejbModule/hn/com/tigo/josm/policy/calendar/CalendarCache.java:44:	Use block level rather than method level synchronization
+ejbModule/hn/com/tigo/josm/policy/calendar/CalendarPolicyImpl.java:39:	Each class should declare at least one constructor
+ejbModule/hn/com/tigo/josm/policy/calendar/CalendarPolicyImpl.java:39:	The class 'CalendarPolicyImpl' has a Cyclomatic Complexity of 21 (Highest = 20).
+ejbModule/hn/com/tigo/josm/policy/calendar/CalendarPolicyImpl.java:58:	Found 'UR'-anomaly for variable 'interval' (lines '51'-'92').
+ejbModule/hn/com/tigo/josm/policy/calendar/CalendarPolicyImpl.java:58:	The method 'validate' has a Cyclomatic Complexity of 20.
+ejbModule/hn/com/tigo/josm/policy/calendar/CalendarPolicyImpl.java:58:	publicMethodCommentRequirement Required
+ejbModule/hn/com/tigo/josm/policy/calendar/CalendarPolicyImpl.java:60:	Potential violation of Law of Demeter (method chain calls)
+ejbModule/hn/com/tigo/josm/policy/calendar/CalendarPolicyImpl.java:61:	Found 'DU'-anomaly for variable 'currentHour' (lines '54'-'104').
+ejbModule/hn/com/tigo/josm/policy/calendar/CalendarPolicyImpl.java:61:	When instantiating a SimpleDateFormat object, specify a Locale
+ejbModule/hn/com/tigo/josm/policy/calendar/CalendarPolicyImpl.java:65:	Potential violation of Law of Demeter (method chain calls)
+ejbModule/hn/com/tigo/josm/policy/calendar/CalendarPolicyImpl.java:65:	Potential violation of Law of Demeter (object not created locally)
+ejbModule/hn/com/tigo/josm/policy/calendar/CalendarPolicyImpl.java:71:	Potential violation of Law of Demeter (object not created locally)
+ejbModule/hn/com/tigo/josm/policy/calendar/CalendarPolicyImpl.java:73:	Potential violation of Law of Demeter (object not created locally)
+ejbModule/hn/com/tigo/josm/policy/calendar/CalendarPolicyImpl.java:75:	Potential violation of Law of Demeter (method chain calls)
+ejbModule/hn/com/tigo/josm/policy/calendar/CalendarPolicyImpl.java:75:	Potential violation of Law of Demeter (object not created locally)
+ejbModule/hn/com/tigo/josm/policy/calendar/CalendarPolicyImpl.java:77:	Potential violation of Law of Demeter (method chain calls)
+ejbModule/hn/com/tigo/josm/policy/calendar/CalendarPolicyImpl.java:77:	Potential violation of Law of Demeter (object not created locally)
+ejbModule/hn/com/tigo/josm/policy/calendar/CalendarPolicyImpl.java:80:	Avoid printStackTrace(); use a logger call instead.
+ejbModule/hn/com/tigo/josm/policy/calendar/CalendarPolicyImpl.java:80:	Potential violation of Law of Demeter (object not created locally)
+ejbModule/hn/com/tigo/josm/policy/calendar/CalendarPolicyImpl.java:82:	Avoid printStackTrace(); use a logger call instead.
+ejbModule/hn/com/tigo/josm/policy/calendar/CalendarPolicyImpl.java:82:	Potential violation of Law of Demeter (object not created locally)
+ejbModule/hn/com/tigo/josm/policy/calendar/CalendarPolicyImpl.java:84:	Avoid printStackTrace(); use a logger call instead.
+ejbModule/hn/com/tigo/josm/policy/calendar/CalendarPolicyImpl.java:84:	Potential violation of Law of Demeter (object not created locally)
+ejbModule/hn/com/tigo/josm/policy/calendar/CalendarPolicyImpl.java:89:	Potential violation of Law of Demeter (object not created locally)
+ejbModule/hn/com/tigo/josm/policy/calendar/CalendarPolicyImpl.java:90:	Potential violation of Law of Demeter (method chain calls)
+ejbModule/hn/com/tigo/josm/policy/calendar/CalendarPolicyImpl.java:90:	Potential violation of Law of Demeter (method chain calls)
+ejbModule/hn/com/tigo/josm/policy/calendar/CalendarPolicyImpl.java:90:	Potential violation of Law of Demeter (object not created locally)
+ejbModule/hn/com/tigo/josm/policy/calendar/CalendarPolicyImpl.java:91:	Potential violation of Law of Demeter (method chain calls)
+ejbModule/hn/com/tigo/josm/policy/calendar/CalendarPolicyImpl.java:91:	Potential violation of Law of Demeter (method chain calls)
+ejbModule/hn/com/tigo/josm/policy/calendar/CalendarPolicyImpl.java:91:	Potential violation of Law of Demeter (object not created locally)
+ejbModule/hn/com/tigo/josm/policy/calendar/CalendarPolicyImpl.java:96:	Useless parentheses.
+ejbModule/hn/com/tigo/josm/policy/calendar/CalendarPolicyImpl.java:98:	Local variable 'interval' could be declared final
+ejbModule/hn/com/tigo/josm/policy/calendar/CalendarPolicyImpl.java:98:	Potential violation of Law of Demeter (object not created locally)
+ejbModule/hn/com/tigo/josm/policy/calendar/CalendarPolicyImpl.java:99:	Potential violation of Law of Demeter (method chain calls)
+ejbModule/hn/com/tigo/josm/policy/calendar/CalendarPolicyImpl.java:99:	Potential violation of Law of Demeter (method chain calls)
+ejbModule/hn/com/tigo/josm/policy/calendar/CalendarPolicyImpl.java:99:	Useless parentheses.
+ejbModule/hn/com/tigo/josm/policy/calendar/CalendarPolicyImpl.java:100:	Potential violation of Law of Demeter (method chain calls)
+ejbModule/hn/com/tigo/josm/policy/calendar/CalendarPolicyImpl.java:100:	Potential violation of Law of Demeter (method chain calls)
+ejbModule/hn/com/tigo/josm/policy/calendar/CalendarPolicyImpl.java:100:	Useless parentheses.
+ejbModule/hn/com/tigo/josm/policy/calendar/CalendarPolicyImpl.java:102:	Useless parentheses.
+ejbModule/hn/com/tigo/josm/policy/calendar/CalendarPolicyImpl.java:103:	Useless parentheses.
+ejbModule/hn/com/tigo/josm/policy/calendar/CalendarPolicyImpl.java:104:	A method should have only one exit point, and that should be the last statement in the method

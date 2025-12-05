@@ -1,0 +1,16 @@
+
+²squid:S1186"€Add a nested comment explaining why this method is empty, throw an UnsupportedOperationException or complete the implementation.(®‘ÊÌH£ˆRCRITICALZ
+CODE_SMELL
+ƒsquid:S00116	"TRename this field "OrderType" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(–ÌžÌH¤ˆRMINORZ
+CODE_SMELL
+‡squid:S00116
+"XRename this field "TransactionId" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(šˆû¶H¥ˆRMINORZ
+CODE_SMELL
+ˆsquid:S00116"YRename this field "SequenceNumber" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ùï•âH¦ˆRMINORZ
+CODE_SMELL
+Žsquid:S00116"_Rename this field "ApplicationKeyValues" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ŸÊ”ãH§ˆRMINORZ
+CODE_SMELL
+“squid:S00116"_Rename this field "ServiceChangeRequest" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(‹¬…ÀýÿÿÿÿH¨ˆRMINORZ
+CODE_SMELL
+‡squid:S00116"XRename this field "ActionRequest" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(™ÆòÒH©ˆRMINORZ
+CODE_SMELL

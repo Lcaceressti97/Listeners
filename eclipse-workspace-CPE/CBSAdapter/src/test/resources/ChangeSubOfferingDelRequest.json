@@ -1,0 +1,15 @@
+{
+	"SubAccessCode": {
+		"PrimaryIdentity": "33654452"
+	},
+	"SupplementaryOffering": {
+		"DelOffering": [
+			{
+				"OfferingKey": {
+					"OfferingID": 1348786196,
+					"PurchaseSeq": "CPECBS-tesd11"
+				}
+			}
+		]
+	}
+}

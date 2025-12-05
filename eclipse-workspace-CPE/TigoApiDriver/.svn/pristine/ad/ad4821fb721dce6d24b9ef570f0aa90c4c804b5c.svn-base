@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../.resources/report.css" type="text/css"/><link rel="shortcut icon" href="../.resources/report.gif" type="image/gif"/><title>TigoApiDriver.java</title><link rel="stylesheet" href="../.resources/prettify.css" type="text/css"/><script type="text/javascript" src="../.resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../.sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">TigoApiDriver</a> &gt; <a href="index.source.html" class="el_package">hn.com.tigo.josm.tigoapi.core</a> &gt; <span class="el_source">TigoApiDriver.java</span></div><h1>TigoApiDriver.java</h1><pre class="source lang-java linenums">package hn.com.tigo.josm.tigoapi.core;
+
+import hn.com.tigo.josm.abstractsdriver.DataBaseAbstractDriver;
+import hn.com.tigo.josm.abstractsdriver.ExistsOnTheFlyAbstractDriver;
+import hn.com.tigo.josm.abstractsdriver.GetUserDetailsAbstractDriver;
+import hn.com.tigo.josm.abstractsdriver.GotoMarketExecuterAbstractDriver;
+import hn.com.tigo.josm.abstractsdriver.TTAbstractDriver;
+import hn.com.tigo.josm.common.adapter.config.AdapterConfig;
+import hn.com.tigo.josm.common.adapter.config.ConnectionConfig;
+import hn.com.tigo.josm.common.adapter.dto.TaskResponseType;
+import hn.com.tigo.josm.common.exceptions.AdapterException;
+import hn.com.tigo.josm.common.exceptions.enumerators.AdapterErrorCode;
+import hn.com.tigo.josm.constans.ConstansGetUserDetails;
+import hn.com.tigo.josm.constans.ConstansOnTheFlyBalance;
+import hn.com.tigo.josm.constans.ConstansRuleEngine;
+import hn.com.tigo.josm.constans.ConstansTagAndTrigger;
+import hn.com.tigo.josm.constans.ConstantsGotoMarket;
+import hn.com.tigo.josm.constans.TigoApiDriverConstants;
+import hn.com.tigo.josm.http.HttpConnector;
+import hn.com.tigo.josm.persistence.core.ServiceSession;
+import hn.com.tigo.josm.persistence.core.SessionBase;
+import hn.com.tigo.josm.persistence.exception.PersistenceException;
+
+import java.util.HashMap;
+import java.util.Map;
+
+import org.apache.log4j.Logger;
+
+
+/**
+ * The class TigoApiDriver class contains the methods to call different services and perform database queries
+ * 
+ * @author ana.sorto
+ * @version 1.0.0
+ * @since 13/10/2018
+ */
+public class TigoApiDriver {
+
+	/** Attribute that determine the LOGGER. */
+<span class="fc" id="L40">	private static final Logger LOGGER = Logger.getLogger(TigoApiDriver.class.getName());</span>
+
+	/** The endpoint consulta. */
+	private String endpointConsulta;
+
+	/** The endpoint TagAndTrigger */
+	private String endpointTagAndTrigger;
+
+	/** The endpoint get user detail. */
+	private String endpointGetUserDetail;
+
+	/** The endpoint has on fly. */
+	private String endpointHasOnFly;
+
+	/** The http connector. */
+	private HttpConnector httpConnector;
+
+	/** The properties. */
+	private Map&lt;String, String&gt; properties;
+
+	/** The service session. */
+	private ServiceSession serviceSession;
+
+
+	/**
+	 * Instantiates a new GotoMarket driver and generate the id.
+	 * @param serviceSession 
+	 */
+<span class="fc" id="L68">	public TigoApiDriver(final AdapterConfig config, final ServiceSession serviceSession) {</span>
+<span class="fc" id="L69">		String url=TigoApiDriverConstants.URL;</span>
+<span class="fc" id="L70">		endpointTagAndTrigger = ((String) ((ConnectionConfig) config.getDriverConfig().getConnections().get(ConstansTagAndTrigger.TAG_TRIGGER_CONF)).getParameters().get(url));</span>
+<span class="fc" id="L71">		endpointHasOnFly=((String) ((ConnectionConfig) config.getDriverConfig().getConnections().get(ConstansOnTheFlyBalance.ON_FLY_BALANCE_CONF)).getParameters().get(url));</span>
+<span class="fc" id="L72">		endpointConsulta=((String) ((ConnectionConfig) config.getDriverConfig().getConnections().get(ConstantsGotoMarket.GOTO_MARKET_CONF)).getParameters().get(url));</span>
+<span class="fc" id="L73">		endpointGetUserDetail=((String) ((ConnectionConfig) config.getDriverConfig().getConnections().get(ConstansGetUserDetails.GET_USER_DETAIL_CONF)).getParameters().get(url));</span>
+<span class="fc" id="L74">		properties = new HashMap&lt;String, String&gt;();</span>
+<span class="fc" id="L75">		properties.put(&quot;Content-Type&quot;, &quot;text/xml&quot;);</span>
+<span class="fc" id="L76">		this.serviceSession=serviceSession;</span>
+<span class="fc" id="L77">	}</span>
+
+	/**
+	 * Execute driver to call TagAndTrigger Service.
+	 *
+	 * @param abstractDriver the abstract driver
+	 * @return the task response type
+	 * @throws AdapterException the adapter exception
+	 */
+	public TaskResponseType executeDriver(TTAbstractDriver&lt;?&gt; abstractDriver)throws AdapterException {
+<span class="fc" id="L87">		httpConnector = new HttpConnector(ConstansTagAndTrigger.STATIC_URL ,endpointTagAndTrigger, properties);</span>
+<span class="fc" id="L88">		abstractDriver.setHttpConnector(httpConnector);</span>
+<span class="fc" id="L89">		return abstractDriver.execute();</span>
+	}
+
+	/**
+	 * Execute driver to connect to the database and make queries.
+	 *
+	 * @param abstractDriver the abstract driver
+	 * @return the task response type
+	 * @throws AdapterException the adapter exception
+	 */
+	public TaskResponseType executeDriver(final DataBaseAbstractDriver abstractDriver)throws AdapterException {
+		SessionBase sessionBase;
+		try {
+<span class="fc" id="L102">			sessionBase = serviceSession.getSessionBase(ConstansRuleEngine.PARTITION_FILE);</span>
+<span class="fc" id="L103">			abstractDriver.setSessionBase(sessionBase);</span>
+<span class="fc" id="L104">			abstractDriver.setServiceSssesion(serviceSession);</span>
+<span class="pc" id="L105">		} catch (PersistenceException e) {</span>
+<span class="nc" id="L106">			LOGGER.error(e.getMessage(), e);</span>
+<span class="nc" id="L107">			throw new AdapterException(AdapterErrorCode.SESSION_ERROR);</span>
+		}
+<span class="fc" id="L109">		final TaskResponseType response = abstractDriver.execute();</span>
+<span class="pc bpc" id="L110" title="1 of 2 branches missed.">		if (response.getResponseCode() != 0) {</span>
+<span class="nc" id="L111">			LOGGER.error(response.getResponseDescription());</span>
+<span class="nc" id="L112">			throw new AdapterException(AdapterErrorCode.PLATFORM_ERROR, response.getResponseDescription(),</span>
+<span class="nc" id="L113">					String.valueOf(response.getResponseCode()), null);</span>
+		}
+<span class="fc" id="L115">		return response ;</span>
+	}
+
+	/**
+	 * Execute driver to call GetOnTheFlyBalance Service.
+	 *
+	 * @param abstractDriver the abstract driver
+	 * @return the task response type
+	 * @throws AdapterException the adapter exception
+	 */
+	public TaskResponseType executeDriver(ExistsOnTheFlyAbstractDriver&lt;?&gt; abstractDriver)throws AdapterException {
+<span class="fc" id="L126">		httpConnector = new HttpConnector(ConstansOnTheFlyBalance.STATIC_URL, endpointHasOnFly, properties);</span>
+<span class="fc" id="L127">		abstractDriver.setHttpConnector(httpConnector);</span>
+<span class="fc" id="L128">		return abstractDriver.execute();</span>
+	}
+
+	/**
+	 * Execute driver to call GotoMarketExecuter Service.
+	 *
+	 * @param abstractDriver the abstract driver
+	 * @return the task response type
+	 * @throws AdapterException the adapter exception
+	 */
+	public TaskResponseType executeDriver(GotoMarketExecuterAbstractDriver&lt;?&gt; abstractDriver)throws AdapterException {
+<span class="fc" id="L139">		httpConnector = new HttpConnector(ConstansOnTheFlyBalance.STATIC_URL, endpointConsulta, properties);</span>
+<span class="fc" id="L140">		abstractDriver.setHttpConnector(httpConnector);</span>
+<span class="fc" id="L141">		return abstractDriver.execute();</span>
+	}
+
+	/**
+	 * Execute driver  to call GetUserDetails Service.
+	 *
+	 * @param abstractDriver the abstract driver
+	 * @return the task response type
+	 * @throws AdapterException the adapter exception
+	 */
+	public TaskResponseType executeDriver(GetUserDetailsAbstractDriver&lt;?&gt; abstractDriver)throws AdapterException {
+<span class="fc" id="L152">		httpConnector = new HttpConnector(ConstansOnTheFlyBalance.STATIC_URL, endpointGetUserDetail, properties);</span>
+<span class="fc" id="L153">		abstractDriver.setHttpConnector(httpConnector);</span>
+<span class="fc" id="L154">		return abstractDriver.execute();</span>
+	}
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.eclemma.org/jacoco">JaCoCo</a> 0.7.1.201405082137</span></div></body></html>

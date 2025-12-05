@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../.resources/report.css" type="text/css"/><link rel="shortcut icon" href="../.resources/report.gif" type="image/gif"/><title>LoanProductRest.java</title><link rel="stylesheet" href="../.resources/prettify.css" type="text/css"/><script type="text/javascript" src="../.resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../.sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">cpe-api-gateway</a> &gt; <a href="index.source.html" class="el_package">hn.com.tigo.josm.gateway.services.rest</a> &gt; <span class="el_source">LoanProductRest.java</span></div><h1>LoanProductRest.java</h1><pre class="source lang-java linenums">/**
+ * LoanProductRest.java
+ * GatewayRest
+ * Copyright (c) Tigo Honduras.
+ */
+package hn.com.tigo.josm.gateway.services.rest;
+
+import hn.com.tigo.josm.common.order.EnumOrderType;
+
+import javax.servlet.http.HttpServletRequest;
+import javax.ws.rs.Consumes;
+import javax.ws.rs.POST;
+import javax.ws.rs.Path;
+import javax.ws.rs.Produces;
+import javax.ws.rs.core.Context;
+import javax.ws.rs.core.MediaType;
+
+/**
+ * LoanProductRest. This rest service class, accessible as /loanproduct,
+ * publishes the execute method that validates a json request using a regex
+ * expression and, if the validation is fulfilled, it passes a loanproduct order
+ * through gateway's executeOrder method.
+ * 
+ * @author Harold Castillo &lt;mailto:hjobando@stefanini.com /&gt;
+ * @version 1.0.0
+ * @since 10/10/2014 10:38:59 2014
+ */
+@Path(&quot;/loanproduct&quot;)
+public class LoanProductRest extends AbstractOrderRest {
+
+	/**
+	 * Instantiates a new loan product rest.
+	 */
+	public LoanProductRest() {
+<span class="fc" id="L35">		super();</span>
+<span class="fc" id="L36">	}</span>
+
+	/*
+	 * (non-Javadoc)
+	 * 
+	 * @see
+	 * hn.com.tigo.josm.gatewayservices.rest.AbstractOrderRest#execute(java.lang
+	 * .String)
+	 */
+	@POST
+	@Consumes(MediaType.APPLICATION_JSON)
+	@Produces(MediaType.APPLICATION_JSON)
+	@Override
+	public String execute(@Context final HttpServletRequest request, final String gSonProduct) {
+
+<span class="fc" id="L51">		_gSonProduct = gSonProduct;</span>
+<span class="fc" id="L52">		_request = request;</span>
+<span class="fc" id="L53">		return executeGateway(EnumOrderType.LOAN);</span>
+
+	}
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.eclemma.org/jacoco">JaCoCo</a> 0.7.1.201405082137</span></div></body></html>

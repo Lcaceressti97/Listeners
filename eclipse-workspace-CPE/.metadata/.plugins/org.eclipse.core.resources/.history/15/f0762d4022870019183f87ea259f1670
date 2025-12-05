@@ -1,0 +1,87 @@
+package hn.com.tigo.cpe.siebel.driver.common;
+
+/**
+ * The class SiebelDriverConstants, it's used for establish the constants of driver.
+ *
+ * @author David Diaz
+ * @since 11/05/2018 2:37 P.M.
+ * @version 1.0
+ */
+public final class SiebelDriverConstants {
+	
+	/** Constant to define the key to get the code of a response */
+	public final static String CODE = "CODE";
+
+	/** Constant to define the key to get the status of a response */
+	public final static String  STATUS = "STATUS";
+
+	/** Constant to define the key to get the message of a response */
+	public final static String  MESSAGE = "MESSAGE";
+
+	/** Constant to define the response uti */
+	public final static String  UTI = "UTI";
+
+	/** Constant to define the ubication of xml to request */
+	public final static String REQUEST = "Request.xml";
+
+	/** Constant to define the object root of response */
+	public final static String ROOT_RESPONSE = "soap:Envelope";
+
+	/** Constant to define the object root of response body */
+	public final static String ROOT_RESPONSE_BODY = "soap:Body";
+
+	/** Constant to define the object root of response result data */
+	public final static String ROOT_RESULT_DATA = "v11:ResultData";
+
+	/** Constant to define the object root of response of status */
+	public final static String ROOT_STATUS = "Status";
+
+	/** Constant to define the object root of response of message */
+	public final static String ROOT_MESSAGE = "Message";
+
+	/** Constant to define the object root of response uti */
+	public final static String ROOT_UTI = "UTI";
+
+	/** Constant to define the object root of response code */
+	public final static String ROOT_CODE = "Code";
+
+	/** Constant to define the object root of response content */
+	public final static String ROOT_CONTENT = "content";
+	
+	public final static String GSCI_HEADER = "<soap:Envelope xmlns:soap=\"http://www.w3.org/2003/05/soap-envelope\" xmlns:sch=\"http://tigo.hn/platform/CRM_VASS/v2/schema\" xmlns:sch1=\"http://tigo.com/commons/basicRequest/v1/schema\" xmlns:sch2=\"http://tigo.com/enterprise/resources/parameters/simple/v1/schema\"><soap:Header/>";
+
+	public final static String GSCI_BODY = "<soap:Body><sch:ConsultarDatosSimCardRequest> <sch1:basicRequest> <externalApplicationID>%s</externalApplicationID><externalTransactionID>%s</externalTransactionID></sch1:basicRequest><simcard>%s</simcard></sch:ConsultarDatosSimCardRequest> </soap:Body></soap:Envelope>";
+
+	public static final String GENERAL_RESPONSE = "gen:GeneralResponse";
+
+    public static final String DETAILS_START_TAG = "<details>";
+    
+    public static final String DETAILS_END_TAG = "</details>";
+
+	public static final String DETAILS = "DETAILS";
+	
+	public final static String GPI_HEADER ="<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:ser=\"http://servicios.tigo.com.hn/\"><soapenv:Header/>";
+	
+	public final static String GPI_BODY ="<soapenv:Body><ser:recuperacion><!--Optional:--><idapp>%s</idapp><!--Optional:--><identidad>%s</identidad></ser:recuperacion></soapenv:Body></soapenv:Envelope>";
+	
+	public static final String GENERAL_RESPONSE_GPI = "v3:GeneralResponse";
+	
+	public static final String GENERAL_RESPONSE_GPI_ENDTAG = "/v3:GeneralResponse";
+
+	public static final String CODE_START_TAG = "";
+
+	public static final String CODE_END_TAG = "";
+
+	public static final String INFORMATION = "INFORMATION";
+
+	public static final String RETURN_START_TAG = "<return>";
+
+	public static final String RETURN_END_TAG = "</return>";
+	
+	
+
+	private SiebelDriverConstants() {
+
+	}
+
+}

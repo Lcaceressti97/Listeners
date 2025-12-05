@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 编辑使用 XMLSpy v2006 U (http://www.altova.com) 由 any (any) -->
+<xs:schema xmlns:bbcommon="http://www.huawei.com/bme/cbsinterface/bbcommon" xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" attributeFormDefault="unqualified">
+	<xs:import namespace="http://www.huawei.com/bme/cbsinterface/bbcommon" schemaLocation="CBSInterface_BB_Common.xsd"/>
+	<!--Query Postpaid bundles History-->
+	<xs:complexType name="QueryPostpaidBundlesHistoryRequest">
+		<xs:sequence>
+			<xs:element name="QueryObj">
+				<xs:complexType>
+					<xs:choice>
+						<xs:element name="CustAccessCode" type="bbcommon:CustAccessCode"/>
+						<xs:element name="SubAccessCode" type="bbcommon:SubAccessCode"/>
+						<xs:element name="SubGroupAccessCode" type="bbcommon:SubGroupAccessCode"/>
+					</xs:choice>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="BillCycleID" type="xs:string"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="QueryPostpaidBundlesHistoryResult">
+		<xs:sequence>
+			<xs:element name="PostpaidBundlesItem" minOccurs="0" maxOccurs="unbounded">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="OfferingID" type="xs:integer" nillable="true"/>
+						<xs:element name="FreeUnitType" type="xs:string"/>
+						<xs:element name="FreeUnitTypeName" type="xs:string"/>
+						<xs:element name="MeasureUnit" type="xs:string"/>
+						<xs:element name="MeasureUnitName" type="xs:string"/>
+						<xs:element name="InitialAmount" type="xs:long"/>
+						<xs:element name="CurrentAmount" type="xs:long"/>
+						<xs:element name="CarriedOverFlag" type="xs:string"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+</xs:schema>

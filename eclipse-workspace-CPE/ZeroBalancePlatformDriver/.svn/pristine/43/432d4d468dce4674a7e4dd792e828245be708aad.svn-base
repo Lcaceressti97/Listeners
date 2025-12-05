@@ -1,0 +1,675 @@
+package hn.com.tigo.josm.orchestrator.adapter.zbp;
+
+import hn.com.tigo.josm.common.adapter.dto.ParameterArray;
+import hn.com.tigo.josm.common.adapter.dto.ParameterType;
+import hn.com.tigo.josm.orchestrator.driver.constants.ConstantsDriver;
+
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.util.ArrayList;
+
+import org.apache.log4j.Logger;
+import org.json.simple.JSONArray;
+import org.json.simple.JSONObject;
+import org.json.simple.parser.JSONParser;
+import org.json.simple.parser.ParseException;
+/**
+ * 
+ * @author Leonardo Vijil
+ * @version 1.0
+ * @since 11/05/2016
+ */
+public class GenericResponse {
+	/** The Constant LOGGER. */
+	private static final transient Logger LOGGER = Logger.getLogger(GenericResponse.class);
+	
+	private static String NO_LOANS_MESSAGE = null;
+	
+	/**
+	 * Parses the JSON Response for all services and prepares the paramarray
+	 * output for the adapter
+	 * 
+	 * @param type
+	 *            the action type
+	 * @param br
+	 *            BufferedReader of the inputstream from the rest response
+	 * @return ParseResult class that includes 3 parameters.
+	 */
+	public static ParseResult parseJson(String type, BufferedReader br) {
+		ParseResult pr = new ParseResult();
+		ParameterArray arrayParam = new ParameterArray();
+		JSONParser parser = new JSONParser();
+		JSONArray array = new JSONArray();
+		JSONObject obj;
+		String json = "";
+		try {
+			json = ReadStringIn(br);
+			obj = (JSONObject) parser.parse(json);
+			if (obj.containsKey(ConstantsDriver.RESPONSE_STATUS)) {
+				if (obj.get(ConstantsDriver.RESPONSE_STATUS).equals(ConstantsDriver.RESPONSE_OK)) {
+					if (obj.containsKey(ConstantsDriver.RESPONSE_CODE)) {
+						switch (obj.get(ConstantsDriver.RESPONSE_CODE).toString()) {
+						case "0": {
+							if (obj.containsKey(ConstantsDriver.RESPONSE)) {
+								obj = (JSONObject) parser.parse(obj.get(ConstantsDriver.RESPONSE).toString());
+								switch (type) {
+								case ConstantsDriver.TYPE_GETSCORING: {
+									if (obj.containsKey(ConstantsDriver.PARAM_GLOBALSCORING)) {
+										arrayParam = buildParameterArray(arrayParam, ConstantsDriver.NAME_GLOBAL, obj.get(ConstantsDriver.PARAM_GLOBALSCORING).toString());
+										if (obj.containsKey(ConstantsDriver.PARAM_FAMILYSCORING)) {
+											array = (JSONArray) obj.get(ConstantsDriver.PARAM_FAMILYSCORING);
+											String familia = "";
+											for (Object fam : array) {
+												JSONObject internalObj = (JSONObject) fam;
+												if (internalObj.containsKey(ConstantsDriver.PARAM_FAMILYID) && internalObj.containsKey(ConstantsDriver.PARAM_SCORING)) {
+													familia = ConstantsDriver.NAME_FAMILY + internalObj.get(ConstantsDriver.PARAM_FAMILYID).toString();
+													arrayParam = buildParameterArray(arrayParam, familia, internalObj.get(ConstantsDriver.PARAM_SCORING).toString());
+												} else {
+													pr = RaiseNullElementException(ConstantsDriver.PARAM_FAMILYID + " || " + ConstantsDriver.PARAM_SCORING, type);
+												}
+											}
+										}
+										pr.setArrayParam(arrayParam);
+										pr.setSuccess_result(true);
+									} else {
+										pr = RaiseNullElementException(ConstantsDriver.PARAM_GLOBALSCORING, type);
+									}
+								}
+									break;
+								case ConstantsDriver.TYPE_GETTOTALDEBT: {
+									if (obj.containsKey(ConstantsDriver.PARAM_GLOBALDEBT)) {
+										arrayParam = buildParameterArray(arrayParam, ConstantsDriver.NAME_GLOBAL, obj.get(ConstantsDriver.PARAM_GLOBALDEBT).toString());
+										if (obj.containsKey(ConstantsDriver.PARAM_FAMILYDEBT)) {
+											array = (JSONArray) obj.get(ConstantsDriver.PARAM_FAMILYDEBT);
+											String familia = "";
+											for (Object fam : array) {
+												JSONObject internalObj = (JSONObject) fam;
+												if (internalObj.containsKey(ConstantsDriver.PARAM_FAMILYID) && internalObj.containsKey(ConstantsDriver.PARAM_ACCDEBT)) {
+													familia = ConstantsDriver.NAME_FAMILY + internalObj.get(ConstantsDriver.PARAM_FAMILYID).toString();
+													arrayParam = buildParameterArray(arrayParam, familia, internalObj.get(ConstantsDriver.PARAM_ACCDEBT).toString());
+												} else {
+													pr = RaiseNullElementException(ConstantsDriver.PARAM_FAMILYID + " || " + ConstantsDriver.PARAM_ACCDEBT, type);
+												}
+											}
+										}
+										pr.setArrayParam(arrayParam);
+										pr.setSuccess_result(true);
+									} else {
+										pr = RaiseNullElementException(ConstantsDriver.PARAM_GLOBALDEBT, type);
+									}
+								}
+									break;
+								case ConstantsDriver.TYPE_GETACTIVELOANBYCLIENT: {
+									if (obj.containsKey(ConstantsDriver.PARAM_LOANS)) {
+										array = (JSONArray) obj.get(ConstantsDriver.PARAM_LOANS);
+										ArrayList<String> list_01 = new ArrayList<String>();
+										ArrayList<String> list_02 = new ArrayList<String>();
+										ArrayList<String> list_03 = new ArrayList<String>();
+										ArrayList<String> list_04 = new ArrayList<String>();
+										ArrayList<String> list_05 = new ArrayList<String>();
+										ArrayList<String> list_06 = new ArrayList<String>();
+										ArrayList<String> list_07 = new ArrayList<String>();
+										ArrayList<String> list_08 = new ArrayList<String>();
+										//ArrayList<String> list_09 = new ArrayList<String>();
+										for (Object loan : array) {
+											JSONObject internalObj = (JSONObject) loan;
+											if (internalObj.containsKey(ConstantsDriver.PARAM_IDLOAN) && internalObj.containsKey(ConstantsDriver.PARAM_DUEAMOUNT) && internalObj.containsKey(ConstantsDriver.PARAM_LOANDATE) && internalObj.containsKey(ConstantsDriver.PARAM_PRODUCTID) && internalObj.containsKey(ConstantsDriver.PARAM_LOANAMOUNT)
+													&& internalObj.containsKey(ConstantsDriver.PARAM_LOANCOMISSION) && internalObj.containsKey(ConstantsDriver.PARAM_IDOLDLOAN) && internalObj.containsKey(ConstantsDriver.PARAM_FAMILYID)) {// && internalObj.containsKey(ConstantsDriver.PARAM_SCORINGTYPE)) {
+												list_01.add(internalObj.get(ConstantsDriver.PARAM_IDLOAN).toString());
+												list_02.add(internalObj.get(ConstantsDriver.PARAM_DUEAMOUNT).toString());
+												list_03.add(internalObj.get(ConstantsDriver.PARAM_LOANDATE).toString());
+												list_04.add(internalObj.get(ConstantsDriver.PARAM_PRODUCTID).toString());
+												list_05.add(internalObj.get(ConstantsDriver.PARAM_LOANAMOUNT).toString());
+												list_06.add(internalObj.get(ConstantsDriver.PARAM_LOANCOMISSION).toString());
+												list_07.add(internalObj.get(ConstantsDriver.PARAM_FAMILYID).toString());
+												list_08.add(internalObj.get(ConstantsDriver.PARAM_IDOLDLOAN).toString());
+												//list_09.add(internalObj.get(ConstantsDriver.PARAM_SCORINGTYPE).toString());
+											} else {
+												pr = RaiseNullElementException(ConstantsDriver.PARAM_IDLOAN + " || " + ConstantsDriver.PARAM_DUEAMOUNT + " || " + ConstantsDriver.PARAM_LOANDATE + " || "+ ConstantsDriver.PARAM_PRODUCTID + " || " + ConstantsDriver.PARAM_LOANAMOUNT + " || " + ConstantsDriver.PARAM_LOANCOMISSION + " || " + ConstantsDriver.PARAM_FAMILYID + " || " + ConstantsDriver.PARAM_IDOLDLOAN, type);// + " || " + ConstantsDriver.PARAM_SCORINGTYPE, type);
+											}
+										}
+										arrayParam = buildParameterArray(arrayParam, "INTERNAL_CODE", "0");
+										arrayParam = buildComplexParameterArray(arrayParam, "ID_PRESTAMO", list_01);
+										arrayParam = buildComplexParameterArray(arrayParam, "SALDO", list_02);
+										arrayParam = buildComplexParameterArray(arrayParam, "FECHA", list_03);
+										arrayParam = buildComplexParameterArray(arrayParam, "PRODUCTO", list_04);
+										arrayParam = buildComplexParameterArray(arrayParam, "MONTO", list_05);
+										arrayParam = buildComplexParameterArray(arrayParam, "COMISION", list_06);
+										arrayParam = buildComplexParameterArray(arrayParam, "FAMILIA", list_07);
+										arrayParam = buildComplexParameterArray(arrayParam, "ID_PRESTAMO_OLD", list_08);
+										//arrayParam = buildComplexParameterArray(arrayParam, "SCORING_TYPE", list_09);
+										pr.setArrayParam(arrayParam);
+										pr.setSuccess_result(true);
+									} else {
+										pr = RaiseNullElementException(ConstantsDriver.PARAM_LOANS, type);
+									}
+								}
+									break;
+								case ConstantsDriver.TYPE_GETACTIVELOANDETAILSBYCLIENT: {
+									if (obj.containsKey(ConstantsDriver.PARAM_LOANS)) {
+										JSONArray array2 = new JSONArray();
+										array = (JSONArray) obj.get(ConstantsDriver.PARAM_LOANS);
+										ArrayList<String> list_01 = new ArrayList<String>();
+										ArrayList<String> list_02 = new ArrayList<String>();
+										ArrayList<String> list_03 = new ArrayList<String>();
+										ArrayList<String> list_04 = new ArrayList<String>();
+										ArrayList<String> list_05 = new ArrayList<String>();
+										for (Object loan : array) {
+											JSONObject internalObj = (JSONObject) loan;
+											if (internalObj.containsKey(ConstantsDriver.PARAM_IDLOAN) && internalObj.containsKey(ConstantsDriver.PARAM_RECOVERIES)) {
+												array2 = (JSONArray) internalObj.get(ConstantsDriver.PARAM_RECOVERIES);
+												for (Object recovery : array2) {
+													JSONObject internalObj2 = (JSONObject) recovery;
+													if (internalObj2.containsKey(ConstantsDriver.PARAM_RECOVERYID) && internalObj2.containsKey(ConstantsDriver.PARAM_RECOVERYDATE) && internalObj2.containsKey(ConstantsDriver.PARAM_RECOVERYTYPE) && internalObj2.containsKey(ConstantsDriver.PARAM_RECOVERYAMOUNT)) {
+													list_01.add(internalObj.get(ConstantsDriver.PARAM_IDLOAN).toString());
+													list_02.add(internalObj2.get(ConstantsDriver.PARAM_RECOVERYID).toString());
+													list_03.add(internalObj2.get(ConstantsDriver.PARAM_RECOVERYDATE).toString());
+													list_04.add(internalObj2.get(ConstantsDriver.PARAM_RECOVERYTYPE).toString());
+													list_05.add(internalObj2.get(ConstantsDriver.PARAM_RECOVERYAMOUNT).toString());
+													} else {
+														pr = RaiseNullElementException(ConstantsDriver.PARAM_RECOVERYID + " || " + ConstantsDriver.PARAM_RECOVERYDATE + " || " + ConstantsDriver.PARAM_RECOVERYTYPE + " || " + ConstantsDriver.PARAM_RECOVERYAMOUNT, type);
+													}
+												}
+												} else {
+												pr = RaiseNullElementException(ConstantsDriver.PARAM_IDLOAN +" || " + ConstantsDriver.PARAM_RECOVERIES, type);
+											}
+										}
+										arrayParam = buildComplexParameterArray(arrayParam, ConstantsDriver.NAME_IDLOAN, list_01);
+										arrayParam = buildComplexParameterArray(arrayParam, ConstantsDriver.NAME_IDRECOVERY, list_02);
+										arrayParam = buildComplexParameterArray(arrayParam, ConstantsDriver.NAME_DATE_RECOVERY, list_03);
+										arrayParam = buildComplexParameterArray(arrayParam, ConstantsDriver.NAME_TYPERECOVERY, list_04);
+										arrayParam = buildComplexParameterArray(arrayParam, ConstantsDriver.NAME_AMOUNTRECOVERY, list_05);
+										pr.setArrayParam(arrayParam);
+										pr.setSuccess_result(true);
+									} else {
+										pr = RaiseNullElementException(ConstantsDriver.PARAM_LOANS, type);
+									}
+								}
+									break;
+								case ConstantsDriver.TYPE_GETPAIDLOANBYCLIENT: {
+									if (obj.containsKey(ConstantsDriver.PARAM_LOANS)) {
+										array = (JSONArray) obj.get(ConstantsDriver.PARAM_LOANS);
+										ArrayList<String> list_01 = new ArrayList<String>();
+										ArrayList<String> list_02 = new ArrayList<String>();
+										ArrayList<String> list_03 = new ArrayList<String>();
+										ArrayList<String> list_04 = new ArrayList<String>();
+										ArrayList<String> list_05 = new ArrayList<String>();
+										ArrayList<String> list_06 = new ArrayList<String>();
+										ArrayList<String> list_07 = new ArrayList<String>();
+										ArrayList<String> list_08 = new ArrayList<String>();
+										for (Object loan : array) {
+											JSONObject internalObj = (JSONObject) loan;
+											if (internalObj.containsKey(ConstantsDriver.PARAM_IDLOAN) && internalObj.containsKey(ConstantsDriver.PARAM_DUEAMOUNT) && internalObj.containsKey(ConstantsDriver.PARAM_LOANDATE) && internalObj.containsKey(ConstantsDriver.PARAM_PRODUCTID) && internalObj.containsKey(ConstantsDriver.PARAM_LOANAMOUNT)
+													&& internalObj.containsKey(ConstantsDriver.PARAM_LOANCOMISSION) && internalObj.containsKey(ConstantsDriver.PARAM_IDOLDLOAN) && internalObj.containsKey(ConstantsDriver.PARAM_FAMILYID)) {
+												list_01.add(internalObj.get(ConstantsDriver.PARAM_IDLOAN).toString());
+												list_02.add(internalObj.get(ConstantsDriver.PARAM_DUEAMOUNT).toString());
+												list_03.add(internalObj.get(ConstantsDriver.PARAM_LOANDATE).toString());
+												list_04.add(internalObj.get(ConstantsDriver.PARAM_PRODUCTID).toString());
+												list_05.add(internalObj.get(ConstantsDriver.PARAM_LOANAMOUNT).toString());
+												list_06.add(internalObj.get(ConstantsDriver.PARAM_LOANCOMISSION).toString());
+												list_07.add(internalObj.get(ConstantsDriver.PARAM_FAMILYID).toString());
+												list_08.add(internalObj.get(ConstantsDriver.PARAM_IDOLDLOAN).toString());
+											} else {
+												pr = RaiseNullElementException(ConstantsDriver.PARAM_IDLOAN + " || " + ConstantsDriver.PARAM_DUEAMOUNT + " || " + ConstantsDriver.PARAM_LOANDATE + " || " + ConstantsDriver.PARAM_PRODUCTID + " || " + ConstantsDriver.PARAM_LOANAMOUNT + " || " + ConstantsDriver.PARAM_LOANCOMISSION + " || " + ConstantsDriver.PARAM_FAMILYID + " || " + ConstantsDriver.PARAM_IDOLDLOAN, type);
+											}
+										}
+										arrayParam = buildParameterArray(arrayParam, "INTERNAL_CODE", "0");
+										arrayParam = buildComplexParameterArray(arrayParam, "ID_PRESTAMO", list_01);
+										arrayParam = buildComplexParameterArray(arrayParam, "SALDO", list_02);
+										arrayParam = buildComplexParameterArray(arrayParam, "FECHA", list_03);
+										arrayParam = buildComplexParameterArray(arrayParam, "PRODUCTO", list_04);
+										arrayParam = buildComplexParameterArray(arrayParam, "MONTO", list_05);
+										arrayParam = buildComplexParameterArray(arrayParam, "COMISION", list_06);
+										arrayParam = buildComplexParameterArray(arrayParam, "FAMILIA", list_07);
+										arrayParam = buildComplexParameterArray(arrayParam, "ID_PRESTAMO_OLD", list_08);
+										pr.setArrayParam(arrayParam);
+										pr.setSuccess_result(true);
+									} else {
+										pr = RaiseNullElementException(ConstantsDriver.PARAM_LOANS, type);
+									}
+								}
+									break;
+								case ConstantsDriver.TYPE_GETPAIDLOANDETAILSBYCLIENT: {
+									if (obj.containsKey(ConstantsDriver.PARAM_LOANS)) {
+										JSONArray array2 = new JSONArray();
+										array = (JSONArray) obj.get(ConstantsDriver.PARAM_LOANS);
+										ArrayList<String> list_01 = new ArrayList<String>();
+										ArrayList<String> list_02 = new ArrayList<String>();
+										ArrayList<String> list_03 = new ArrayList<String>();
+										ArrayList<String> list_04 = new ArrayList<String>();
+										ArrayList<String> list_05 = new ArrayList<String>();
+										for (Object loan : array) {
+											JSONObject internalObj = (JSONObject) loan;
+											if (internalObj.containsKey(ConstantsDriver.PARAM_IDLOAN) && internalObj.containsKey(ConstantsDriver.PARAM_RECOVERIES)) {
+												array2 = (JSONArray) internalObj.get(ConstantsDriver.PARAM_RECOVERIES);
+												for (Object recovery : array2) {
+													JSONObject internalObj2 = (JSONObject) recovery;
+													if (internalObj2.containsKey(ConstantsDriver.PARAM_RECOVERYID) && internalObj2.containsKey(ConstantsDriver.PARAM_RECOVERYDATE) && internalObj2.containsKey(ConstantsDriver.PARAM_RECOVERYTYPE) && internalObj2.containsKey(ConstantsDriver.PARAM_RECOVERYAMOUNT)) {
+														list_01.add(internalObj.get(ConstantsDriver.PARAM_IDLOAN).toString());
+														list_02.add(internalObj2.get(ConstantsDriver.PARAM_RECOVERYID).toString());
+														list_03.add(internalObj2.get(ConstantsDriver.PARAM_RECOVERYDATE).toString());
+														list_04.add(internalObj2.get(ConstantsDriver.PARAM_RECOVERYTYPE).toString());
+														list_05.add(internalObj2.get(ConstantsDriver.PARAM_RECOVERYAMOUNT).toString());
+													} else {
+														pr = RaiseNullElementException(ConstantsDriver.PARAM_RECOVERYID + " || " + ConstantsDriver.PARAM_RECOVERYDATE + " || " + ConstantsDriver.PARAM_RECOVERYTYPE + " || " + ConstantsDriver.PARAM_RECOVERYAMOUNT, type);
+													}
+												}
+												} else {
+													pr = RaiseNullElementException(ConstantsDriver.PARAM_IDLOAN +" || " + ConstantsDriver.PARAM_RECOVERIES, type);
+											}
+										}
+										arrayParam = buildComplexParameterArray(arrayParam, ConstantsDriver.NAME_IDLOAN, list_01);
+										arrayParam = buildComplexParameterArray(arrayParam, ConstantsDriver.NAME_IDRECOVERY, list_02);
+										arrayParam = buildComplexParameterArray(arrayParam, ConstantsDriver.NAME_DATE_RECOVERY, list_03);
+										arrayParam = buildComplexParameterArray(arrayParam, ConstantsDriver.NAME_TYPERECOVERY, list_04);
+										arrayParam = buildComplexParameterArray(arrayParam, ConstantsDriver.NAME_AMOUNTRECOVERY, list_05);
+										pr.setArrayParam(arrayParam);
+										pr.setSuccess_result(true);
+									} else {
+										pr = RaiseNullElementException(ConstantsDriver.PARAM_LOANS, type);
+									}
+								}
+									break;
+								case ConstantsDriver.TYPE_REGISTERLOAN: {
+									if (obj.containsKey(ConstantsDriver.PARAM_LOANID)) {
+										arrayParam = buildParameterArray(arrayParam, ConstantsDriver.NAME_IDPRESTAMO, obj.get(ConstantsDriver.PARAM_LOANID).toString());
+										pr.setArrayParam(arrayParam);
+										pr.setSuccess_result(true);
+									} else {
+										pr = RaiseNullElementException(ConstantsDriver.PARAM_LOANID, type);
+									}
+								}
+									break;
+								case ConstantsDriver.TYPE_REGISTERLOANRECOVERY: {
+									if (obj.containsKey(ConstantsDriver.PARAM_RECOVERYID)) {
+										String element = obj.get(ConstantsDriver.PARAM_RECOVERYID).toString();
+										if (element != "0" && element != null) {
+											arrayParam = buildParameterArray(arrayParam, ConstantsDriver.NAME_VALUE, ConstantsDriver.NAME_VALUE_TRUE);
+											arrayParam = buildParameterArray(arrayParam, ConstantsDriver.NAME_IDRECOVERY, obj.get(ConstantsDriver.PARAM_RECOVERYID).toString());
+										} else {
+											arrayParam = buildParameterArray(arrayParam, ConstantsDriver.NAME_VALUE, ConstantsDriver.NAME_VALUE_FALSE);
+										}
+										pr.setArrayParam(arrayParam);
+										pr.setSuccess_result(true);
+
+									} else {
+										pr = RaiseNullElementException(ConstantsDriver.PARAM_RECOVERYID, type);
+									}
+								}
+									break;
+								case ConstantsDriver.TYPE_CANCELLOAN: {
+									if (obj.containsKey(ConstantsDriver.PARAM_LOANCANCELLED)) {
+										if (obj.get(ConstantsDriver.PARAM_LOANCANCELLED).toString().equals(ConstantsDriver.ATTRIBUTE_SUCCESS)) {
+											arrayParam = buildParameterArray(arrayParam, ConstantsDriver.NAME_VALUE, ConstantsDriver.NAME_VALUE_TRUE);
+											pr.setArrayParam(arrayParam);
+											pr.setSuccess_result(true);
+										} else {
+											pr.setSuccess_result(false);
+											pr.setMessage(obj.get(ConstantsDriver.PARAM_LOANCANCELLED).toString());
+											pr.setCode(ConstantsDriver.CODE_ERROR_TYPE);
+										}
+									} else {
+										pr = RaiseNullElementException(ConstantsDriver.PARAM_LOANCANCELLED, type);
+									}
+								}
+									break;
+								case ConstantsDriver.TYPE_CANCELLOANRECOVERY: {
+									if (obj.containsKey(ConstantsDriver.PARAM_LOANCANCELLEDRECOVERY)) {
+										if (obj.get(ConstantsDriver.PARAM_LOANCANCELLEDRECOVERY).toString().equals(ConstantsDriver.ATTRIBUTE_SUCCESS)) {
+											arrayParam = buildParameterArray(arrayParam, ConstantsDriver.NAME_VALUE, ConstantsDriver.NAME_VALUE_TRUE);
+											pr.setArrayParam(arrayParam);
+											pr.setSuccess_result(true);
+										} else {
+											pr.setSuccess_result(false);
+											pr.setMessage(obj.get(ConstantsDriver.PARAM_LOANCANCELLEDRECOVERY).toString());
+											pr.setCode(ConstantsDriver.CODE_ERROR_TYPE);
+										}
+									} else {
+										pr = RaiseNullElementException(ConstantsDriver.PARAM_LOANCANCELLEDRECOVERY, type);
+									}
+								}
+									break;
+								case ConstantsDriver.TYPE_CHECKDEFAULT: {
+									if (obj.containsKey(ConstantsDriver.PARAM_ISDEFAULT) && obj.containsKey(ConstantsDriver.PARAM_DEBTAGE) && obj.containsKey(ConstantsDriver.PARAM_DEBTDATE)) {
+										arrayParam = buildParameterArray(arrayParam, ConstantsDriver.NAME_VALUE, obj.get(ConstantsDriver.PARAM_ISDEFAULT).toString());
+										arrayParam = buildParameterArray(arrayParam, ConstantsDriver.NAME_DEBT_AGE, obj.get(ConstantsDriver.PARAM_DEBTAGE).toString());
+										arrayParam = buildParameterArray(arrayParam, ConstantsDriver.NAME_DEBT_DATE, obj.get(ConstantsDriver.PARAM_DEBTDATE).toString());
+										arrayParam = buildParameterArray(arrayParam, ConstantsDriver.NAME_DEBT_AMOUNT, obj.get(ConstantsDriver.PARAM_DEBTAMOUNT).toString());
+										pr.setArrayParam(arrayParam);
+										pr.setSuccess_result(true);
+									} else {
+										pr = RaiseNullElementException(ConstantsDriver.PARAM_ISDEFAULT + " || " + ConstantsDriver.PARAM_DEBTAGE + " || " + ConstantsDriver.PARAM_DEBTDATE, type);
+									}
+								}
+								break;
+//									if (obj.containsKey(ConstantsDriver.PARAM_CHECKDEFAULTS)) {
+//										array = (JSONArray) obj.get(ConstantsDriver.PARAM_CHECKDEFAULTS);
+//										ArrayList<String> list_01 = new ArrayList<String>();
+//										ArrayList<String> list_02 = new ArrayList<String>();
+//										ArrayList<String> list_03 = new ArrayList<String>();
+//										ArrayList<String> list_04 = new ArrayList<String>();
+//										ArrayList<String> list_05 = new ArrayList<String>();
+//										ArrayList<String> list_06 = new ArrayList<String>();
+//										for (Object checks : array) {
+//											JSONObject internalObj = (JSONObject) checks;
+//											if (internalObj.containsKey(ConstantsDriver.PARAM_FAMILYID) && internalObj.containsKey(ConstantsDriver.PARAM_FAMILYNAME) && internalObj.containsKey(ConstantsDriver.PARAM_ISDEFAULT) && internalObj.containsKey(ConstantsDriver.PARAM_DEBTAGE) && internalObj.containsKey(ConstantsDriver.PARAM_DEBTDATE)) {
+//												list_01.add(internalObj.get(ConstantsDriver.PARAM_FAMILYID).toString());
+//												list_02.add(internalObj.get(ConstantsDriver.PARAM_FAMILYNAME).toString());
+//												list_03.add(internalObj.get(ConstantsDriver.PARAM_ISDEFAULT).toString());
+//												list_04.add(internalObj.get(ConstantsDriver.PARAM_DEBTAGE).toString());
+//												list_05.add(internalObj.get(ConstantsDriver.PARAM_DEBTDATE).toString());
+//												list_06.add(internalObj.get(ConstantsDriver.PARAM_DEBTAMOUNT).toString());
+//											} else {
+//												pr = RaiseNullElementException(ConstantsDriver.PARAM_ISDEFAULT + " || " + ConstantsDriver.PARAM_DEBTAGE + " || " + ConstantsDriver.PARAM_DEBTDATE, type);
+//											}
+//										}
+//										arrayParam = buildComplexParameterArray(arrayParam, ConstantsDriver.NAME_FAMILYID, list_01);
+//										arrayParam = buildComplexParameterArray(arrayParam, ConstantsDriver.NAME_FAMILYNAME, list_02);
+//										arrayParam = buildComplexParameterArray(arrayParam, ConstantsDriver.NAME_VALUE, list_03);
+//										arrayParam = buildComplexParameterArray(arrayParam, ConstantsDriver.NAME_DEBT_AGE, list_04);
+//										arrayParam = buildComplexParameterArray(arrayParam, ConstantsDriver.NAME_DEBT_DATE, list_05);
+//										arrayParam = buildComplexParameterArray(arrayParam, ConstantsDriver.NAME_DEBT_AMOUNT, list_06);
+//										pr.setArrayParam(arrayParam);
+//										pr.setSuccess_result(true);
+//									}else{
+//										pr = RaiseNullElementException(ConstantsDriver.PARAM_CHECKDEFAULTS, type);
+//									}
+//								}
+//									break;
+								case ConstantsDriver.TYPE_GETFAMILIES: {
+									if (obj.containsKey(ConstantsDriver.PARAM_FAMILIES)) {
+										array = (JSONArray) obj.get(ConstantsDriver.PARAM_FAMILIES);
+										ArrayList<String> list_01 = new ArrayList<String>();
+										ArrayList<String> list_02 = new ArrayList<String>();
+										ArrayList<String> list_03 = new ArrayList<String>();
+										ArrayList<String> list_04 = new ArrayList<String>();
+										ArrayList<String> list_05 = new ArrayList<String>();
+										for (Object fam : array) {
+											JSONObject internalObj = (JSONObject) fam;
+											if (internalObj.containsKey(ConstantsDriver.PARAM_FAMILYID) && internalObj.containsKey(ConstantsDriver.PARAM_FAMILYNAME) && internalObj.containsKey(ConstantsDriver.PARAM_FAMILYDESCRIPTION) && internalObj.containsKey(ConstantsDriver.PARAM_FAMILYTYPE)
+													&& internalObj.containsKey(ConstantsDriver.PARAM_FAMILYCATEGORY)) {
+												list_01.add(internalObj.get(ConstantsDriver.PARAM_FAMILYID).toString());
+												list_02.add(internalObj.get(ConstantsDriver.PARAM_FAMILYNAME).toString());
+												list_03.add(internalObj.get(ConstantsDriver.PARAM_FAMILYDESCRIPTION).toString());
+												list_04.add(internalObj.get(ConstantsDriver.PARAM_FAMILYTYPE).toString());
+												list_05.add(internalObj.get(ConstantsDriver.PARAM_FAMILYCATEGORY).toString());
+											} else {
+												pr = RaiseNullElementException(ConstantsDriver.PARAM_FAMILYID + " || " + ConstantsDriver.PARAM_FAMILYNAME + " || " + ConstantsDriver.PARAM_FAMILYDESCRIPTION + " || " + ConstantsDriver.PARAM_FAMILYTYPE + " || " + ConstantsDriver.PARAM_FAMILYCATEGORY, type);
+											}
+										}
+										arrayParam = buildComplexParameterArray(arrayParam, ConstantsDriver.NAME_FAMILYID, list_01);
+										arrayParam = buildComplexParameterArray(arrayParam, ConstantsDriver.NAME_FAMILYNAME, list_02);
+										arrayParam = buildComplexParameterArray(arrayParam, ConstantsDriver.NAME_FAMILYDESCRIPTION, list_03);
+										arrayParam = buildComplexParameterArray(arrayParam, ConstantsDriver.NAME_FAMILYTYPE, list_04);
+										arrayParam = buildComplexParameterArray(arrayParam, ConstantsDriver.NAME_FAMILYCATEGORY, list_05);
+										pr.setArrayParam(arrayParam);
+										pr.setSuccess_result(true);
+									} else {
+										pr = RaiseNullElementException(ConstantsDriver.PARAM_FAMILIES, type);
+									}
+								}
+									break;
+								case ConstantsDriver.TYPE_RECYCLESUBSCRIBER: {
+									if (obj.containsKey(ConstantsDriver.PARAM_LOANSCANCELLED)) {
+										if (obj.get(ConstantsDriver.PARAM_LOANSCANCELLED).toString().equals(ConstantsDriver.ATTRIBUTE_FAILURE)) {
+											arrayParam = buildParameterArray(arrayParam, ConstantsDriver.NAME_VALUE, ConstantsDriver.NAME_VALUE_FALSE);
+											pr.setMessage(obj.get(ConstantsDriver.PARAM_LOANSCANCELLED).toString());
+											pr.setArrayParam(arrayParam);
+											pr.setSuccess_result(true);
+											pr.setCode(String.valueOf(ConstantsDriver.CODE_SUCCESS));
+											pr.setArrayParam(arrayParam);
+										} else {
+											if (obj.containsKey(ConstantsDriver.PARAM_NUMBERODLOANCANCELLED)) {
+												arrayParam = buildParameterArray(arrayParam, ConstantsDriver.NAME_VALUE, ConstantsDriver.NAME_VALUE_TRUE);
+												arrayParam = buildParameterArray(arrayParam, ConstantsDriver.NAME_CANCELADOS, obj.get(ConstantsDriver.PARAM_NUMBERODLOANCANCELLED).toString());
+												pr.setSuccess_result(true);
+												pr.setCode(String.valueOf(ConstantsDriver.CODE_SUCCESS));
+												pr.setArrayParam(arrayParam);
+											} else {
+												pr = RaiseNullElementException(ConstantsDriver.PARAM_NUMBERODLOANCANCELLED, type);
+											}
+										}
+										
+									} else {
+										pr = RaiseNullElementException(ConstantsDriver.PARAM_LOANSCANCELLED, type);
+									}
+								}
+									break;
+								case ConstantsDriver.TYPE_CHANGE_NUMBER: {
+									if (obj.containsKey(ConstantsDriver.PARAM_LOANSUPDATE)) {
+										if (obj.get(ConstantsDriver.PARAM_LOANSUPDATE).toString().equals(ConstantsDriver.ATTRIBUTE_FAILURE)) {
+											arrayParam = buildParameterArray(arrayParam, ConstantsDriver.NAME_VALUE, ConstantsDriver.NAME_VALUE_FALSE);
+											pr.setMessage(obj.get(ConstantsDriver.PARAM_LOANSUPDATE).toString());
+											pr.setArrayParam(arrayParam);
+											pr.setSuccess_result(true);
+											pr.setCode(String.valueOf(ConstantsDriver.CODE_SUCCESS));
+											pr.setArrayParam(arrayParam);
+										} else {
+											if (obj.containsKey(ConstantsDriver.PARAM_NUMBERODLOANUPDATE)) {
+												arrayParam = buildParameterArray(arrayParam, ConstantsDriver.NAME_VALUE, ConstantsDriver.NAME_VALUE_TRUE);
+												arrayParam = buildParameterArray(arrayParam, ConstantsDriver.NAME_ACTUALIZADOS, obj.get(ConstantsDriver.PARAM_NUMBERODLOANUPDATE).toString());
+												pr.setSuccess_result(true);
+												pr.setCode(String.valueOf(ConstantsDriver.CODE_SUCCESS));
+												pr.setArrayParam(arrayParam);
+											} else {
+												pr = RaiseNullElementException(ConstantsDriver.PARAM_NUMBERODLOANUPDATE, type);
+											}
+										}
+										
+									} else {
+										pr = RaiseNullElementException(ConstantsDriver.PARAM_LOANSUPDATE, type);
+									}
+								}
+									break;
+								}
+							} else {
+								if(type.equals(ConstantsDriver.TYPE_GETSCORING)){
+									if("0".equals(obj.get(ConstantsDriver.RESPONSE_CODE).toString())){
+										pr.setSuccess_result(true);
+										pr.setMessage(obj.get(ConstantsDriver.RESPONSE_MESSAGE).toString());
+										pr.setCode(obj.get(ConstantsDriver.RESPONSE_CODE).toString());
+									}else{
+										pr = RaiseNullElementException(ConstantsDriver.RESPONSE, type);
+									}
+								}else if(type.equals(ConstantsDriver.TYPE_GETTOTALDEBT)){
+									if("0".equals(obj.get(ConstantsDriver.RESPONSE_CODE).toString())){
+										pr.setSuccess_result(true);
+										pr.setMessage(obj.get(ConstantsDriver.RESPONSE_MESSAGE).toString());
+										pr.setCode(obj.get(ConstantsDriver.RESPONSE_CODE).toString());
+									}else{
+										pr = RaiseNullElementException(ConstantsDriver.RESPONSE, type);
+									}
+								}else if(type.equals(ConstantsDriver.TYPE_REGISTERDEFAULTSCORING)){
+									if("0".equals(obj.get(ConstantsDriver.RESPONSE_CODE).toString())){
+										pr.setSuccess_result(true);
+										pr.setMessage(obj.get(ConstantsDriver.RESPONSE_MESSAGE).toString());
+										pr.setCode(obj.get(ConstantsDriver.RESPONSE_CODE).toString());
+									}else{
+										pr = RaiseNullElementException(ConstantsDriver.RESPONSE, type);
+									}
+								}else{
+									pr = RaiseNullElementException(ConstantsDriver.RESPONSE, type);
+								}
+							}
+						}
+							break;
+						case "1": {
+							pr.setSuccess_result(false);
+							String msg = obj.get(ConstantsDriver.RESPONSE_MESSAGE).toString();
+							String controlled_msg = getNOLOANSMSG();
+							if(msg.equals(controlled_msg)){
+								pr.setCode(ConstantsDriver.CODE_ERROR_TYPE);
+							}
+							else{
+								pr.setCode(obj.get(ConstantsDriver.RESPONSE_CODE).toString());
+							}
+							pr.setMessage(msg);
+						}
+							break;
+						default: {
+							pr.setSuccess_result(false);
+							pr.setMessage(obj.get(ConstantsDriver.RESPONSE_STATUS).toString());
+							pr.setCode(obj.get(ConstantsDriver.RESPONSE_CODE).toString());
+						}
+							break;
+						}
+					} else {
+						pr = RaiseNullElementException(ConstantsDriver.RESPONSE_CODE, type);
+					}
+				} else {
+					pr = RaiseUnsuccessfulEvent(obj, parser, type);
+				}
+			} else {
+				pr = RaiseNullElementException(ConstantsDriver.RESPONSE_STATUS, type);
+			}
+		} catch (ParseException e) {
+			pr.setArrayParam(arrayParam);
+			pr.setSuccess_result(false);
+			pr.setMessage(ConstantsDriver.MSG_JSON_INVALID + e.toString() + ConstantsDriver.MSG_ERROR_MORE + json);
+					pr.setCode(ConstantsDriver.CODE_ERROR_TYPE);
+			LOGGER.error(pr.getCode() + pr.getMessage());
+        } catch (IOException e) {
+        	pr.setArrayParam(arrayParam);
+			pr.setSuccess_result(false);
+			pr.setMessage(e.toString() + ConstantsDriver.MSG_ERROR_MORE + json);
+					pr.setCode(ConstantsDriver.CODE_ERROR_TYPE);
+			LOGGER.error(pr.getCode() + pr.getMessage());
+		}
+		return pr;
+	}
+	
+	/**
+	 * Reads the inputstream received in the rest response line by line and
+	 * prepares string for parse
+	 * 
+	 * @param buffIn
+	 *            the BufferedReader
+	 * @return ParseResult class that includes 3 parameters.
+	 */
+	private static String ReadStringIn(BufferedReader buffIn) throws IOException {
+		StringBuilder b = new StringBuilder();
+		try {
+			String line = null;
+			while ((line = buffIn.readLine()) != null) {
+				b.append(line);
+			}
+		} catch (Exception e) {
+			LOGGER.error(e.toString());
+		}
+		return b.toString();
+	}
+	
+	/**
+	 * Builds the parameter array with objects separated by "," type
+	 * ParameterType.
+	 * 
+	 * @param name
+	 *            the name
+	 * @param value
+	 *            the value
+	 * @return the parameter array
+	 */
+	private static ParameterArray buildComplexParameterArray(final ParameterArray arrayParam, final String name, final ArrayList<String> values) {
+		final ParameterType type = new ParameterType();
+		String final_value = "";
+		try {
+			for (int i = 0; i < values.size(); i++) {
+				if (i + 1 == values.size()) {
+					final_value += values.get(i).toString();
+				} else {
+					final_value += values.get(i).toString() + ",";
+				}
+			}
+			type.setName(name);
+			type.setValue(final_value);
+
+			arrayParam.getParameter().add(type);
+		} catch (Exception e) {
+			LOGGER.error(e.toString());
+		}
+		return arrayParam;
+	}
+	
+	/**
+	 * Prepares a ParseResult class for a service that returned an error
+	 * response
+	 * 
+	 * @param obj
+	 *            JSON object
+	 * @param parser
+	 *            JSON parser
+	 * @param type
+	 *            type value representing the service being called
+	 * @return ParseResult class that includes 3 parameters.
+	 */
+	private static ParseResult RaiseUnsuccessfulEvent(JSONObject obj, JSONParser parser, String type) {
+		ParseResult pr = new ParseResult();
+		try {
+			pr.setSuccess_result(false);
+			if (obj.get(ConstantsDriver.RESPONSE_STATUS).equals(ConstantsDriver.ATTRIBUTE_ERROR)) {
+				if (obj.containsKey(ConstantsDriver.RESPONSE_ERROR)) {
+					obj = (JSONObject) parser.parse(obj.get(ConstantsDriver.RESPONSE_ERROR).toString());
+					if (obj.containsKey(ConstantsDriver.PARAM_CODE) && obj.containsKey(ConstantsDriver.PARAM_DESCRIPTION)) {
+						pr.setCode(obj.get(ConstantsDriver.PARAM_CODE).toString());
+						pr.setMessage(obj.get(ConstantsDriver.PARAM_CODE).toString() + ":" + obj.get(ConstantsDriver.PARAM_DESCRIPTION).toString());
+					} else {
+						pr = RaiseNullElementException(ConstantsDriver.RESPONSE_CODE_DESCRIPTION, type);
+					}
+				} else {
+					pr = RaiseNullElementException(ConstantsDriver.RESPONSE_ERROR, type);
+				}
+			} else {
+				pr.setMessage(obj.get(ConstantsDriver.RESPONSE_STATUS).toString());
+				pr.setCode(ConstantsDriver.CODE_ERROR_TYPE);
+			}
+		} catch (ParseException e) {
+			pr.setMessage(e.toString());
+			pr.setCode(ConstantsDriver.CODE_ERROR_TYPE);
+			LOGGER.error(pr.getCode() + pr.getMessage());
+		}
+		return pr;
+	}
+	
+	/**
+	 * Prepares a ParseResult class for response. Grabs a method and element
+	 * from a failed JSON Object.
+	 * 
+	 * @param element
+	 *            JSON element
+	 * @param method
+	 *            the method that failed
+	 * @return ParseResult class that includes 3 parameters.
+	 */
+	private static ParseResult RaiseNullElementException(String element, String method) {
+		ParseResult pr = new ParseResult();
+		pr.setSuccess_result(false);
+		pr.setMessage(ConstantsDriver.MSG_ERROR_REST_1 + method + ConstantsDriver.MSG_ERROR_REST_2 + element + ConstantsDriver.MSG_ERROR_REST_3);
+		pr.setCode(ConstantsDriver.CODE_ERROR_TYPE);
+		return pr;
+	}
+	
+	/**
+	 * Builds the parameter array type ParameterType.
+	 * 
+	 * @param name
+	 *            the name
+	 * @param value
+	 *            the value
+	 * @return the parameter array
+	 */
+	private static ParameterArray buildParameterArray(final ParameterArray arrayParam, final String name, final String value) {
+		final ParameterType type = new ParameterType();
+		type.setName(name);
+		type.setValue(value);
+		arrayParam.getParameter().add(type);
+		return arrayParam;
+	}
+	
+	public static void setNOLOANSMSG(String nlm) {
+		NO_LOANS_MESSAGE = nlm;
+	}
+
+	public static String getNOLOANSMSG() {
+		return NO_LOANS_MESSAGE;
+	}
+}

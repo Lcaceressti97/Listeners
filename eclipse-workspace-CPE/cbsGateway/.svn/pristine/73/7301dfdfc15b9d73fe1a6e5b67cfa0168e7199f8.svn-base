@@ -1,0 +1,360 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<jdevws:WebService xmlns:jdevws="http://xmlns.oracle.com/jdeveloper/10130/webservice">
+   <list n="CHILD_NODES">
+      <url path="NotifyBulkLoadResult.java"/>
+      <url path="ActiveSubscriberIn.java"/>
+      <url path="ChangeSubscriberStatusResult.java"/>
+      <url path="../../../../crm/bss/basetype/OfferingKey.java"/>
+      <url path="CreditLimitNotify.java"/>
+      <url path="CreditLimitNotifyRequest.java"/>
+      <url path="BulkLoadResultIn.java"/>
+      <url path="CreditLimitSubscriberNotifyResult.java"/>
+      <url path="NotifyBulkLoadRequest.java"/>
+      <url path="../../../../crm/bss/basetype/ObjectFactory.java"/>
+      <url path="ActiveSubscriberResult.java"/>
+      <url path="CreditLimitNotifyResult.java"/>
+      <url path="ChangeSubscriberStatusIn.java"/>
+      <url path="CreditLimitSubscriberNotify.java"/>
+      <url path="ChangeOfferingStatusResult.java"/>
+      <url path="../../../../crm/bss/basetype/Param.java"/>
+      <url path="ConsumptionLimitNotify.java"/>
+      <url path="../../../../crm/bss/basetype/ResponseHeader.java"/>
+      <url path="CreditLimitSubscriberNotifyRequest.java"/>
+      <url path="TagTriggerRequest.java"/>
+      <url path="ObjectFactory.java"/>
+      <url path="ActiveSubscriberRequest.java"/>
+      <url path="ChangeOfferingStatusIn.java"/>
+      <url path="ConsumptionLimitNotifyResult.java"/>
+      <url path="../../../../crm/bss/basetype/RequestHeader.java"/>
+      <url path="package-info.java"/>
+      <url path="ConsumptionLimitNotifyRequest.java"/>
+      <url path="TagTriggerResult.java"/>
+      <url path="../../../../crm/bss/basetype/package-info.java"/>
+      <url path="ChangeOfferingStatusRequest.java"/>
+      <url path="../../../../crm/bss/basetype/OfferingInfo.java"/>
+      <url path="ChangeSubscriberStatusRequest.java"/>
+      <url path="CRMForBSSPortTypeImpl.java"/>
+   </list>
+   <hash n="DATA_MODEL">
+      <value n="ATTACHMENT_ENCODING" v="MIME"/>
+      <list n="BD_">
+         <hash>
+            <value n="BD_DEFAULT_DOCUMENT_WRAPPED" v="false"/>
+            <value n="BOUND_PORT_TYPE" v="{http://oss.huawei.com/webservice/bss/services}CRMForBSSPortType"/>
+            <value n="DEFAULT_NAME" v="false"/>
+            <value n="MODEL_CLASS" v="oracle.jdeveloper.webservices.model.SOAPBinding"/>
+            <value n="NAME" v="{http://oss.huawei.com/webservice/bss/services}CRMForBSSSOAP11Binding"/>
+            <list n="OP_BINDINGS">
+               <hash>
+                  <value n="BD_RESPONSE_PART" v="part1"/>
+                  <value n="BD_SOAP_ACTION" v="ChangeSubscriberStatus"/>
+                  <value n="BD_WSDL_RETURN_NAME" v="ChangeSubscriberStatusResult"/>
+                  <value n="BD_WSDL_RETURN_TNS" v="USE_OWNER_TNS"/>
+                  <value n="BOUND_OPERATION" v="com.huawei.oss.webservice.bss.services.ChangeSubscriberStatusResult.ChangeSubscriberStatus.com.huawei.oss.webservice.bss.services.ChangeSubscriberStatusRequest"/>
+                  <value n="MODEL_CLASS" v="oracle.jdeveloper.webservices.model.SOAPOperationBinding"/>
+                  <hash n="PROPERTY_GROUPS"/>
+               </hash>
+               <hash>
+                  <value n="BD_RESPONSE_PART" v="part1"/>
+                  <value n="BD_SOAP_ACTION" v="ActiveSubscriber"/>
+                  <value n="BD_WSDL_RETURN_NAME" v="ActiveSubscriberResult"/>
+                  <value n="BD_WSDL_RETURN_TNS" v="USE_OWNER_TNS"/>
+                  <value n="BOUND_OPERATION" v="com.huawei.oss.webservice.bss.services.ActiveSubscriberResult.ActiveSubscriber.com.huawei.oss.webservice.bss.services.ActiveSubscriberRequest"/>
+                  <value n="MODEL_CLASS" v="oracle.jdeveloper.webservices.model.SOAPOperationBinding"/>
+                  <hash n="PROPERTY_GROUPS"/>
+               </hash>
+               <hash>
+                  <value n="BD_RESPONSE_PART" v="part1"/>
+                  <value n="BD_SOAP_ACTION" v="ChargeOfferingStatus"/>
+                  <value n="BD_WSDL_RETURN_NAME" v="ChangeOfferingStatusResult"/>
+                  <value n="BD_WSDL_RETURN_TNS" v="USE_OWNER_TNS"/>
+                  <value n="BOUND_OPERATION" v="com.huawei.oss.webservice.bss.services.ChangeOfferingStatusResult.ChangeOfferingStatus.com.huawei.oss.webservice.bss.services.ChangeOfferingStatusRequest"/>
+                  <value n="MODEL_CLASS" v="oracle.jdeveloper.webservices.model.SOAPOperationBinding"/>
+                  <hash n="PROPERTY_GROUPS"/>
+               </hash>
+               <hash>
+                  <value n="BD_RESPONSE_PART" v="part1"/>
+                  <value n="BD_SOAP_ACTION" v="urn:#NotifyBulkLoadResult"/>
+                  <value n="BD_WSDL_RETURN_NAME" v="NotifyBulkLoadResult"/>
+                  <value n="BD_WSDL_RETURN_TNS" v="USE_OWNER_TNS"/>
+                  <value n="BOUND_OPERATION" v="com.huawei.oss.webservice.bss.services.NotifyBulkLoadResult.NotifyBulkLoadResult.com.huawei.oss.webservice.bss.services.NotifyBulkLoadRequest"/>
+                  <value n="MODEL_CLASS" v="oracle.jdeveloper.webservices.model.SOAPOperationBinding"/>
+                  <hash n="PROPERTY_GROUPS"/>
+               </hash>
+               <hash>
+                  <value n="BD_RESPONSE_PART" v="part1"/>
+                  <value n="BD_SOAP_ACTION" v="ConsumptionLimitNotify"/>
+                  <value n="BD_WSDL_RETURN_NAME" v="ConsumptionLimitNotifyResult"/>
+                  <value n="BD_WSDL_RETURN_TNS" v="USE_OWNER_TNS"/>
+                  <value n="BOUND_OPERATION" v="com.huawei.oss.webservice.bss.services.ConsumptionLimitNotifyResult.ConsumptionLimitNotify.com.huawei.oss.webservice.bss.services.ConsumptionLimitNotifyRequest"/>
+                  <value n="MODEL_CLASS" v="oracle.jdeveloper.webservices.model.SOAPOperationBinding"/>
+                  <hash n="PROPERTY_GROUPS"/>
+               </hash>
+               <hash>
+                  <value n="BD_RESPONSE_PART" v="part1"/>
+                  <value n="BD_SOAP_ACTION" v="CreditLimitNotify"/>
+                  <value n="BD_WSDL_RETURN_NAME" v="CreditLimitNotifyResult"/>
+                  <value n="BD_WSDL_RETURN_TNS" v="USE_OWNER_TNS"/>
+                  <value n="BOUND_OPERATION" v="com.huawei.oss.webservice.bss.services.CreditLimitNotifyResult.CreditLimitNotify.com.huawei.oss.webservice.bss.services.CreditLimitNotifyRequest"/>
+                  <value n="MODEL_CLASS" v="oracle.jdeveloper.webservices.model.SOAPOperationBinding"/>
+                  <hash n="PROPERTY_GROUPS"/>
+               </hash>
+               <hash>
+                  <value n="BD_RESPONSE_PART" v="part1"/>
+                  <value n="BD_SOAP_ACTION" v="CreditLimitSubscriberNotify"/>
+                  <value n="BD_WSDL_RETURN_NAME" v="CreditLimitSubscriberNotifyResult"/>
+                  <value n="BD_WSDL_RETURN_TNS" v="USE_OWNER_TNS"/>
+                  <value n="BOUND_OPERATION" v="com.huawei.oss.webservice.bss.services.CreditLimitSubscriberNotifyResult.CreditLimitSubscriberNotify.com.huawei.oss.webservice.bss.services.CreditLimitSubscriberNotifyRequest"/>
+                  <value n="MODEL_CLASS" v="oracle.jdeveloper.webservices.model.SOAPOperationBinding"/>
+                  <hash n="PROPERTY_GROUPS"/>
+               </hash>
+               <hash>
+                  <value n="BD_RESPONSE_PART" v="part1"/>
+                  <value n="BD_SOAP_ACTION" v="TagTrigger"/>
+                  <value n="BD_WSDL_RETURN_NAME" v="TagTriggerResult"/>
+                  <value n="BD_WSDL_RETURN_TNS" v="USE_OWNER_TNS"/>
+                  <value n="BOUND_OPERATION" v="com.huawei.oss.webservice.bss.services.TagTriggerResult.TagTrigger.com.huawei.oss.webservice.bss.services.TagTriggerRequest"/>
+                  <value n="MODEL_CLASS" v="oracle.jdeveloper.webservices.model.SOAPOperationBinding"/>
+                  <hash n="PROPERTY_GROUPS"/>
+               </hash>
+            </list>
+            <hash n="PROPERTY_GROUPS"/>
+         </hash>
+      </list>
+      <list n="BINDING_FILES"/>
+      <value n="GENERATION_OPTION" v="ANNOTATIONS_WSDL"/>
+      <value n="GUID" v="b83e332a-014f-1000-809e-a9fee92ce03d"/>
+      <value n="LAST_GENERATION_BOTTOM_UP" v="false"/>
+      <list n="LOCAL_FILES"/>
+      <value n="MODEL_CLASS" v="oracle.jdeveloper.webservices.model.java.JavaWebService"/>
+      <list n="PO_">
+         <hash>
+            <value n="DEFAULT_NAME" v="false"/>
+            <value n="MODEL_CLASS" v="oracle.jdeveloper.webservices.model.SOAPPort"/>
+            <value n="NAME" v="CRMForBSSSOAP11port_http"/>
+            <value n="PORT_BINDING_NAME" v="{http://oss.huawei.com/webservice/bss/services}CRMForBSSSOAP11Binding"/>
+            <list n="PORT_OPS">
+               <hash>
+                  <value n="EXPOSED_BD_OPERATION" v="com.huawei.oss.webservice.bss.services.ChangeSubscriberStatusResult.changeSubscriberStatus.com.huawei.oss.webservice.bss.services.ChangeSubscriberStatusRequest"/>
+                  <value n="MODEL_CLASS" v="oracle.jdeveloper.webservices.model.PortOperation"/>
+                  <hash n="PROPERTY_GROUPS"/>
+               </hash>
+               <hash>
+                  <value n="EXPOSED_BD_OPERATION" v="com.huawei.oss.webservice.bss.services.ActiveSubscriberResult.activeSubscriber.com.huawei.oss.webservice.bss.services.ActiveSubscriberRequest"/>
+                  <value n="MODEL_CLASS" v="oracle.jdeveloper.webservices.model.PortOperation"/>
+                  <hash n="PROPERTY_GROUPS"/>
+               </hash>
+               <hash>
+                  <value n="EXPOSED_BD_OPERATION" v="com.huawei.oss.webservice.bss.services.ChangeOfferingStatusResult.changeOfferingStatus.com.huawei.oss.webservice.bss.services.ChangeOfferingStatusRequest"/>
+                  <value n="MODEL_CLASS" v="oracle.jdeveloper.webservices.model.PortOperation"/>
+                  <hash n="PROPERTY_GROUPS"/>
+               </hash>
+               <hash>
+                  <value n="EXPOSED_BD_OPERATION" v="com.huawei.oss.webservice.bss.services.NotifyBulkLoadResult.notifyBulkLoadResult.com.huawei.oss.webservice.bss.services.NotifyBulkLoadRequest"/>
+                  <value n="MODEL_CLASS" v="oracle.jdeveloper.webservices.model.PortOperation"/>
+                  <hash n="PROPERTY_GROUPS"/>
+               </hash>
+               <hash>
+                  <value n="EXPOSED_BD_OPERATION" v="com.huawei.oss.webservice.bss.services.ConsumptionLimitNotifyResult.consumptionLimitNotify.com.huawei.oss.webservice.bss.services.ConsumptionLimitNotifyRequest"/>
+                  <value n="MODEL_CLASS" v="oracle.jdeveloper.webservices.model.PortOperation"/>
+                  <hash n="PROPERTY_GROUPS"/>
+               </hash>
+               <hash>
+                  <value n="EXPOSED_BD_OPERATION" v="com.huawei.oss.webservice.bss.services.CreditLimitNotifyResult.creditLimitNotify.com.huawei.oss.webservice.bss.services.CreditLimitNotifyRequest"/>
+                  <value n="MODEL_CLASS" v="oracle.jdeveloper.webservices.model.PortOperation"/>
+                  <hash n="PROPERTY_GROUPS"/>
+               </hash>
+               <hash>
+                  <value n="EXPOSED_BD_OPERATION" v="com.huawei.oss.webservice.bss.services.CreditLimitSubscriberNotifyResult.creditLimitSubscriberNotify.com.huawei.oss.webservice.bss.services.CreditLimitSubscriberNotifyRequest"/>
+                  <value n="MODEL_CLASS" v="oracle.jdeveloper.webservices.model.PortOperation"/>
+                  <hash n="PROPERTY_GROUPS"/>
+               </hash>
+               <hash>
+                  <value n="EXPOSED_BD_OPERATION" v="com.huawei.oss.webservice.bss.services.TagTriggerResult.tagTrigger.com.huawei.oss.webservice.bss.services.TagTriggerRequest"/>
+                  <value n="MODEL_CLASS" v="oracle.jdeveloper.webservices.model.PortOperation"/>
+                  <hash n="PROPERTY_GROUPS"/>
+               </hash>
+            </list>
+            <hash n="PROPERTY_GROUPS"/>
+            <url n="URL" protocol="http" host="oss.huawei.com" path="/webservice/cbs/services/CRMForCBS.wsdl"/>
+         </hash>
+      </list>
+      <hash n="PROPERTY_GROUPS">
+         <hash n="WSDL_TO_JAVA_PROPERTIES">
+            <value n="MODEL_CLASS" v="oracle.jdeveloper.webservices.model.java.WSDLToJavaProperties"/>
+         </hash>
+      </hash>
+      <list n="PT_">
+         <hash>
+            <value n="AUTO_SERVICE_INTERFACE"/>
+            <value n="DEFAULT_NAME" v="false"/>
+            <value n="MODEL_CLASS" v="oracle.jdeveloper.webservices.model.java.JavaPortType"/>
+            <value n="NAME" v="{http://oss.huawei.com/webservice/bss/services}CRMForBSSPortType"/>
+            <list n="OP_">
+               <hash>
+                  <value n="MODEL_CLASS" v="oracle.jdeveloper.webservices.model.java.JavaOperation"/>
+                  <value n="OP_JAVA_NAME" v="changeSubscriberStatus"/>
+                  <list n="OP_JAVA_PARAMETERS">
+                     <hash>
+                        <value n="MODEL_CLASS" v="oracle.jdeveloper.webservices.model.java.JavaParameter"/>
+                        <value n="NAME" v="part1"/>
+                        <value n="PA_MODE" v="0"/>
+                        <value n="PA_WSDL_NAME" v="ChangeSubscriberStatusRequest"/>
+                        <value n="PA_WSDL_PART_NAME" v="part1"/>
+                        <value n="TARGET_NAMESPACE" v="USE_OWNER_TNS"/>
+                        <value n="TYPE" v="com.huawei.oss.webservice.bss.services.ChangeSubscriberStatusRequest"/>
+                     </hash>
+                  </list>
+                  <value n="OP_JAVA_RETURN_TYPE" v="com.huawei.oss.webservice.bss.services.ChangeSubscriberStatusResult"/>
+                  <value n="OP_NAME" v="ChangeSubscriberStatus"/>
+                  <hash n="PROPERTY_GROUPS"/>
+               </hash>
+               <hash>
+                  <value n="MODEL_CLASS" v="oracle.jdeveloper.webservices.model.java.JavaOperation"/>
+                  <value n="OP_JAVA_NAME" v="activeSubscriber"/>
+                  <list n="OP_JAVA_PARAMETERS">
+                     <hash>
+                        <value n="MODEL_CLASS" v="oracle.jdeveloper.webservices.model.java.JavaParameter"/>
+                        <value n="NAME" v="part1"/>
+                        <value n="PA_MODE" v="0"/>
+                        <value n="PA_WSDL_NAME" v="ActiveSubscriberRequest"/>
+                        <value n="PA_WSDL_PART_NAME" v="part1"/>
+                        <value n="TARGET_NAMESPACE" v="USE_OWNER_TNS"/>
+                        <value n="TYPE" v="com.huawei.oss.webservice.bss.services.ActiveSubscriberRequest"/>
+                     </hash>
+                  </list>
+                  <value n="OP_JAVA_RETURN_TYPE" v="com.huawei.oss.webservice.bss.services.ActiveSubscriberResult"/>
+                  <value n="OP_NAME" v="ActiveSubscriber"/>
+                  <hash n="PROPERTY_GROUPS"/>
+               </hash>
+               <hash>
+                  <value n="MODEL_CLASS" v="oracle.jdeveloper.webservices.model.java.JavaOperation"/>
+                  <value n="OP_JAVA_NAME" v="changeOfferingStatus"/>
+                  <list n="OP_JAVA_PARAMETERS">
+                     <hash>
+                        <value n="MODEL_CLASS" v="oracle.jdeveloper.webservices.model.java.JavaParameter"/>
+                        <value n="NAME" v="part1"/>
+                        <value n="PA_MODE" v="0"/>
+                        <value n="PA_WSDL_NAME" v="ChangeOfferingStatusRequest"/>
+                        <value n="PA_WSDL_PART_NAME" v="part1"/>
+                        <value n="TARGET_NAMESPACE" v="USE_OWNER_TNS"/>
+                        <value n="TYPE" v="com.huawei.oss.webservice.bss.services.ChangeOfferingStatusRequest"/>
+                     </hash>
+                  </list>
+                  <value n="OP_JAVA_RETURN_TYPE" v="com.huawei.oss.webservice.bss.services.ChangeOfferingStatusResult"/>
+                  <value n="OP_NAME" v="ChangeOfferingStatus"/>
+                  <hash n="PROPERTY_GROUPS"/>
+               </hash>
+               <hash>
+                  <value n="MODEL_CLASS" v="oracle.jdeveloper.webservices.model.java.JavaOperation"/>
+                  <value n="OP_JAVA_NAME" v="notifyBulkLoadResult"/>
+                  <list n="OP_JAVA_PARAMETERS">
+                     <hash>
+                        <value n="MODEL_CLASS" v="oracle.jdeveloper.webservices.model.java.JavaParameter"/>
+                        <value n="NAME" v="part1"/>
+                        <value n="PA_MODE" v="0"/>
+                        <value n="PA_WSDL_NAME" v="NotifyBulkLoadRequest"/>
+                        <value n="PA_WSDL_PART_NAME" v="part1"/>
+                        <value n="TARGET_NAMESPACE" v="USE_OWNER_TNS"/>
+                        <value n="TYPE" v="com.huawei.oss.webservice.bss.services.NotifyBulkLoadRequest"/>
+                     </hash>
+                  </list>
+                  <value n="OP_JAVA_RETURN_TYPE" v="com.huawei.oss.webservice.bss.services.NotifyBulkLoadResult"/>
+                  <value n="OP_NAME" v="NotifyBulkLoadResult"/>
+                  <hash n="PROPERTY_GROUPS"/>
+               </hash>
+               <hash>
+                  <value n="MODEL_CLASS" v="oracle.jdeveloper.webservices.model.java.JavaOperation"/>
+                  <value n="OP_JAVA_NAME" v="consumptionLimitNotify"/>
+                  <list n="OP_JAVA_PARAMETERS">
+                     <hash>
+                        <value n="MODEL_CLASS" v="oracle.jdeveloper.webservices.model.java.JavaParameter"/>
+                        <value n="NAME" v="part1"/>
+                        <value n="PA_MODE" v="0"/>
+                        <value n="PA_WSDL_NAME" v="ConsumptionLimitNotifyRequest"/>
+                        <value n="PA_WSDL_PART_NAME" v="part1"/>
+                        <value n="TARGET_NAMESPACE" v="USE_OWNER_TNS"/>
+                        <value n="TYPE" v="com.huawei.oss.webservice.bss.services.ConsumptionLimitNotifyRequest"/>
+                     </hash>
+                  </list>
+                  <value n="OP_JAVA_RETURN_TYPE" v="com.huawei.oss.webservice.bss.services.ConsumptionLimitNotifyResult"/>
+                  <value n="OP_NAME" v="ConsumptionLimitNotify"/>
+                  <hash n="PROPERTY_GROUPS"/>
+               </hash>
+               <hash>
+                  <value n="MODEL_CLASS" v="oracle.jdeveloper.webservices.model.java.JavaOperation"/>
+                  <value n="OP_JAVA_NAME" v="creditLimitNotify"/>
+                  <list n="OP_JAVA_PARAMETERS">
+                     <hash>
+                        <value n="MODEL_CLASS" v="oracle.jdeveloper.webservices.model.java.JavaParameter"/>
+                        <value n="NAME" v="part1"/>
+                        <value n="PA_MODE" v="0"/>
+                        <value n="PA_WSDL_NAME" v="CreditLimitNotifyRequest"/>
+                        <value n="PA_WSDL_PART_NAME" v="part1"/>
+                        <value n="TARGET_NAMESPACE" v="USE_OWNER_TNS"/>
+                        <value n="TYPE" v="com.huawei.oss.webservice.bss.services.CreditLimitNotifyRequest"/>
+                     </hash>
+                  </list>
+                  <value n="OP_JAVA_RETURN_TYPE" v="com.huawei.oss.webservice.bss.services.CreditLimitNotifyResult"/>
+                  <value n="OP_NAME" v="CreditLimitNotify"/>
+                  <hash n="PROPERTY_GROUPS"/>
+               </hash>
+               <hash>
+                  <value n="MODEL_CLASS" v="oracle.jdeveloper.webservices.model.java.JavaOperation"/>
+                  <value n="OP_JAVA_NAME" v="creditLimitSubscriberNotify"/>
+                  <list n="OP_JAVA_PARAMETERS">
+                     <hash>
+                        <value n="MODEL_CLASS" v="oracle.jdeveloper.webservices.model.java.JavaParameter"/>
+                        <value n="NAME" v="part1"/>
+                        <value n="PA_MODE" v="0"/>
+                        <value n="PA_WSDL_NAME" v="CreditLimitSubscriberNotifyRequest"/>
+                        <value n="PA_WSDL_PART_NAME" v="part1"/>
+                        <value n="TARGET_NAMESPACE" v="USE_OWNER_TNS"/>
+                        <value n="TYPE" v="com.huawei.oss.webservice.bss.services.CreditLimitSubscriberNotifyRequest"/>
+                     </hash>
+                  </list>
+                  <value n="OP_JAVA_RETURN_TYPE" v="com.huawei.oss.webservice.bss.services.CreditLimitSubscriberNotifyResult"/>
+                  <value n="OP_NAME" v="CreditLimitSubscriberNotify"/>
+                  <hash n="PROPERTY_GROUPS"/>
+               </hash>
+               <hash>
+                  <value n="MODEL_CLASS" v="oracle.jdeveloper.webservices.model.java.JavaOperation"/>
+                  <value n="OP_JAVA_NAME" v="tagTrigger"/>
+                  <list n="OP_JAVA_PARAMETERS">
+                     <hash>
+                        <value n="MODEL_CLASS" v="oracle.jdeveloper.webservices.model.java.JavaParameter"/>
+                        <value n="NAME" v="part1"/>
+                        <value n="PA_MODE" v="0"/>
+                        <value n="PA_WSDL_NAME" v="TagTriggerRequest"/>
+                        <value n="PA_WSDL_PART_NAME" v="part1"/>
+                        <value n="TARGET_NAMESPACE" v="USE_OWNER_TNS"/>
+                        <value n="TYPE" v="com.huawei.oss.webservice.bss.services.TagTriggerRequest"/>
+                     </hash>
+                  </list>
+                  <value n="OP_JAVA_RETURN_TYPE" v="com.huawei.oss.webservice.bss.services.TagTriggerResult"/>
+                  <value n="OP_NAME" v="TagTrigger"/>
+                  <hash n="PROPERTY_GROUPS"/>
+               </hash>
+            </list>
+            <hash n="PROPERTY_GROUPS"/>
+            <value n="PT_CLASS" v="com.huawei.oss.webservice.bss.services.CRMForBSSPortTypeImpl"/>
+            <value n="PT_TOP_DOWN_GENERATED_SEI_NAME" v="com.huawei.oss.webservice.bss.services.CRMForBSSPortType"/>
+         </hash>
+      </list>
+      <value n="SERVICE_ASYNC" v="false"/>
+      <url n="TARGET_PROJECT" path="../../../../../../../NE_GatewayCRMCBS.jpr"/>
+      <value n="TOPDOWN_GENERATION_OPTION" v="JAVA"/>
+      <list n="WS_DEPENDENT_VALUE_TYPES"/>
+      <value n="WS_ORIG_GEN_DIRECTION" v="TOP_DOWN"/>
+      <url n="WS_REFERENCE_WSDL" protocol="file" path="/META-INF/CRMForBSS.wsdl"/>
+      <value n="WS_TARGET_NAMESPACE" v="http://oss.huawei.com/webservice/bss/services"/>
+      <value n="WS_URI" v="CRMForBSS"/>
+      <url n="WS_WSDL_FILE" path="../../../../../../../public_html/WEB-INF/wsdl/CRMForBSS.wsdl"/>
+      <value n="WS_WSDL_LOC_ON_SEI" v="false"/>
+      <value n="WS_WSDL_LOC_VALUE" v="/META-INF/CRMForBSS.wsdl"/>
+      <list n="WSDL_DEPENDENT_FILES">
+         <url path="../../../../../../../public_html/WEB-INF/wsdl/CRMForBSSService.xsd"/>
+         <url path="../../../../../../../public_html/WEB-INF/wsdl/CRMForBSSBaseType.xsd"/>
+      </list>
+   </hash>
+</jdevws:WebService>

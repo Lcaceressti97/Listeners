@@ -1,0 +1,21 @@
+
+Åsquid:CommentedOutCodeLineõ"<This block of commented-out lines of code should be removed.(∏∏Å‚8¥˜∏çî.HßèRMAJORZ
+CODE_SMELL
+èsquid:S3776P"RRefactor this method to reduce its Cognitive Complexity from 17 to the 15 allowed.(∆≠¸æ˙ˇˇˇˇ8º€ò√ë.H®èRCRITICALZ
+CODE_SMELL
+ásquid:S1192]"ODefine a constant instead of duplicating this literal "transactionId" 13 times.(©ƒﬂ8º€ò√ë.H©èRCRITICALZ
+CODE_SMELL
+ƒ%squid:RedundantThrowsDeclarationCheckP"wRemove the declaration of thrown exception 'com.bea.wlevs.ede.api.EventRejectedException' which is a runtime exception.(∆≠¸æ˙ˇˇˇˇH™èRMINORZ
+CODE_SMELL
+osquid:S1193°"@Replace the usage of the "instanceof" operator by a catch block.(…ãê·H´èRMAJORZ
+CODE_SMELL
+èsquid:S2293ä"YReplace the type specification in this constructor call with the diamond operator ("<>").(˘ó„ö8 ÷Ø√ë.H¨èRMINORZ
+CODE_SMELL
+osquid:S1193°"@Replace the usage of the "instanceof" operator by a catch block.(…ãê·H≠èRMAJORZ
+CODE_SMELL
+osquid:S1193¢"@Replace the usage of the "instanceof" operator by a catch block.(÷ûﬂƒHÆèRMAJORZ
+CODE_SMELL
+Äsquid:CommentedOutCodeLine\"<This block of commented-out lines of code should be removed.(ª Œ 8˝„›∂û.HØèRMAJORZ
+CODE_SMELL
+Üsquid:CommentedOutCodeLine¨"<This block of commented-out lines of code should be removed.(π∑ù‘˚ˇˇˇˇ8¥˜∏çî.H∞èRMAJORZ
+CODE_SMELL

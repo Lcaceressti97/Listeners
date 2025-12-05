@@ -1,0 +1,130 @@
+package hn.com.tigo.josm.orchestrator.adapter.ms.task;
+
+import javax.ejb.EJB;
+import javax.ejb.Stateless;
+import javax.jws.WebService;
+
+import hn.com.tigo.josm.common.adapter.AbstractAdapter;
+import hn.com.tigo.josm.common.adapter.AdapterValidationType;
+import hn.com.tigo.josm.common.adapter.dto.TaskRequestType;
+import hn.com.tigo.josm.common.adapter.dto.TaskResponseType;
+import hn.com.tigo.josm.common.adapter.task.AbstractTask;
+import hn.com.tigo.josm.common.adapter.task.Task;
+import hn.com.tigo.josm.common.exceptions.AdapterException;
+import hn.com.tigo.josm.common.exceptions.enumerators.AdapterErrorCode;
+import hn.com.tigo.josm.orchestrator.adapter.ms.CpeMasterStatusAdapter;
+import hn.com.tigo.josm.orchestrator.adapter.pool.MasterProfileThread;
+import hn.com.tigo.josm.orchestrator.adapter.pool.ProfileRConfig;
+import hn.com.tigo.josm.orchestrator.ms.driver.cassandra.ConnectionFactory;
+import hn.com.tigo.josm.orchestrator.ms.driver.constants.EnumMasterStatusResponse;
+import hn.com.tigo.josm.orchestrator.ms.driver.constants.MasterStatusConstants;
+import hn.com.tigo.josm.orchestrator.ms.driver.core.Driver;
+import hn.com.tigo.josm.orchestrator.ms.driver.entities.SubscriberEntity;
+import hn.com.tigo.josm.orchestrator.ms.driver.operations.CreateSubscriberOperation;
+import hn.com.tigo.josm.orchestrator.ms.driver.utils.MasterStatusUtilities;
+
+/**
+ *This class provides a web service that performs an insertion of subscribers by integrating profiles per subscriber,
+ * and obtains input parameters: initial range and final range..
+ *
+ * @author Gary Gonzalez Zepeda <mailto:ggzepeda@stefanini.com />
+ * @author Yuny Rene Rodriguez Perez <mailto: yrperez@stefanini.com />
+ * @version 1.0.0
+ * @see
+ * @since 06-22-2018 03:40:57 PM 2018
+ */
+
+@WebService
+@Stateless(mappedName = "InsertSubscriberMSTask")
+public class InsertSubscriberMSTask extends AbstractTask<CreateSubscriberOperation, Driver> implements Task {
+
+	/** Attribute that determine adapter. */
+	@EJB
+	private CpeMasterStatusAdapter adapter;
+
+	/* (non-Javadoc)
+	 * @see hn.com.tigo.josm.common.adapter.task.AbstractTask#getSingletonAdapter()
+	 */
+	@Override
+	protected AbstractAdapter<Driver> getSingletonAdapter() {
+		return adapter;
+	}
+
+	/* (non-Javadoc)
+	 * @see hn.com.tigo.josm.common.adapter.task.AbstractTask#executeDriverTask(java.lang.Object)
+	 */
+	@Override
+	protected TaskResponseType executeDriverTask(Driver driver) throws AdapterException {
+		return driver.execute(request);
+	}
+
+	/* (non-Javadoc)
+	 * @see hn.com.tigo.josm.common.adapter.task.AbstractTask#createRequest(hn.com.tigo.josm.common.adapter.dto.TaskRequestType)
+	 */
+	@Override
+	protected CreateSubscriberOperation createRequest(TaskRequestType taskType) throws AdapterException {
+
+		final String initialRange = CpeMasterStatusAdapter.getParameterValue(MasterStatusConstants.INITIAL_RANGE,
+				taskType);
+		final String finalRange = CpeMasterStatusAdapter.getParameterValue(MasterStatusConstants.FINAL_RANGE, taskType);
+		int initRange = Integer.parseInt(initialRange);
+		int finRange = Integer.parseInt(finalRange);
+
+		if (finRange < initRange) {
+			throw new AdapterException(AdapterErrorCode.PARAMETERS_ERROR,
+					EnumMasterStatusResponse.RANGE_ERROR.getMessage(),
+					EnumMasterStatusResponse.RANGE_ERROR.getMessageDetail(), null);
+		}
+
+		ProfileRConfig request = new ProfileRConfig(initRange, finRange);
+
+		MasterProfileThread master = new MasterProfileThread(request);
+		master.start();
+
+		return insertionSubscriber(finRange + 1);
+	}
+
+	/**
+	 * Subscriber type.
+	 *
+	 * @return the string
+	 */
+	private String subscriberType() {
+
+		int num1 = 65;
+		int num2 = 68;
+
+		int letterRandom = (int) Math.floor(Math.random() * (num2 - num1) + num1);
+
+		String letter = String.valueOf((char) letterRandom);
+		return letter;
+
+	}
+
+	/**
+	 * Insertion subscriber.
+	 *
+	 * @param number
+	 *            the number
+	 * @return the creates the subscriber operation insert
+	 * @throws AdapterException
+	 *             the adapter exception
+	 */
+	protected CreateSubscriberOperation insertionSubscriber(int number) throws AdapterException {
+
+		final SubscriberEntity entity = new SubscriberEntity(ConnectionFactory.getConnectionManager());
+		String subscriber = String.valueOf(number);
+		printParameterValue(MasterStatusConstants.SUBSCRIBER, subscriber);
+		validateParameter(MasterStatusConstants.SUBSCRIBER, subscriber, AdapterValidationType.NUMERIC, true);
+		MasterStatusUtilities.validateLong(subscriber);
+		entity.setSubscriberNumber(Long.parseLong(subscriber));
+
+		final String type = subscriberType();
+		printParameterValue(MasterStatusConstants.SUBSCRIBER_TYPE, type);
+		validateParameter(MasterStatusConstants.SUBSCRIBER_TYPE, type, AdapterValidationType.ALFANUMERIC, true);
+		entity.setType(type);
+
+		return new CreateSubscriberOperation(entity);
+	}
+
+}

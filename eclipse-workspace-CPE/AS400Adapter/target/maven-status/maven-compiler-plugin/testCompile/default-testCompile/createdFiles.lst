@@ -1,0 +1,14 @@
+hn\com\tigo\josm\orchestrator\adapter\as400\test\AS400ExecuteProgramTaskTest.class
+hn\com\tigo\josm\orchestrator\adapter\as400\test\AS400AdapterSubscriberInfoTest.class
+hn\com\tigo\josm\orchestrator\adapter\as400\test\AS400QueueMockTaskTest.class
+hn\com\tigo\josm\orchestrator\adapter\as400\test\AllTests.class
+hn\com\tigo\josm\orchestrator\adapter\as400\test\AS400IndexedQueueTaskTest.class
+hn\com\tigo\josm\orchestrator\adapter\as400\test\AS400GetDepositMockTaskTest.class
+hn\com\tigo\josm\orchestrator\adapter\as400\test\AS400QueueTaskTest.class
+hn\com\tigo\josm\orchestrator\adapter\as400\test\AS400ExecuteProgramMockTaskTest.class
+hn\com\tigo\josm\orchestrator\adapter\as400\test\EjbContainerContext.class
+hn\com\tigo\josm\orchestrator\adapter\as400\test\AS400GetSubscriberBasicInfoMockTaskTest.class
+hn\com\tigo\josm\orchestrator\adapter\as400\test\AbstractAdapterTest.class
+hn\com\tigo\josm\orchestrator\adapter\as400\test\AS400IndexedQueueMockTaskTest.class
+hn\com\tigo\josm\orchestrator\adapter\as400\test\AS400AdapterConfigTest.class
+hn\com\tigo\josm\orchestrator\adapter\as400\test\AS400GetDepositTaskTest.class

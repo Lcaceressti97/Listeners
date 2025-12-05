@@ -1,0 +1,120 @@
+<?xml version="1.0" ?><wsdl:definitions name="reexecuteOutgoingMessagesWS" targetNamespace="http://service.reExecute.ws.rm.millicom.com/" xmlns:ns1="http://schemas.xmlsoap.org/soap/http" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tns="http://service.reExecute.ws.rm.millicom.com/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <wsdl:types>
+<xs:schema elementFormDefault="unqualified" targetNamespace="http://service.reExecute.ws.rm.millicom.com/" version="1.0" xmlns:tns="http://service.reExecute.ws.rm.millicom.com/" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+<xs:element name="searchMesssages" type="tns:searchMesssages"></xs:element>
+<xs:element name="searchMesssagesResponse" type="tns:searchMesssagesResponse"></xs:element>
+<xs:element name="updateMessageStatus" type="tns:updateMessageStatus"></xs:element>
+<xs:element name="updateMessageStatusResponse" type="tns:updateMessageStatusResponse"></xs:element>
+<xs:complexType name="updateMessageStatus">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ReExecuteOMRequest" type="tns:reExecuteOMRequest"></xs:element>
+    </xs:sequence>
+  </xs:complexType>
+<xs:complexType name="reExecuteOMRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="finalDate" type="xs:dateTime"></xs:element>
+      <xs:element minOccurs="0" name="initialDate" type="xs:dateTime"></xs:element>
+      <xs:element maxOccurs="unbounded" minOccurs="0" name="messageListKey" nillable="true" type="xs:int"></xs:element>
+      <xs:element minOccurs="0" name="operation" type="xs:string"></xs:element>
+      <xs:element minOccurs="0" name="status" type="xs:int"></xs:element>
+      <xs:element minOccurs="0" name="timezoneCode" type="xs:string"></xs:element>
+    </xs:sequence>
+  </xs:complexType>
+<xs:complexType name="updateMessageStatusResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="return" type="tns:reExecuteOMResponse"></xs:element>
+    </xs:sequence>
+  </xs:complexType>
+<xs:complexType name="reExecuteOMResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="code" type="xs:string"></xs:element>
+      <xs:element minOccurs="0" name="errorMessage" type="xs:string"></xs:element>
+      <xs:element maxOccurs="unbounded" minOccurs="0" name="outgoingMessageList" nillable="true" type="tns:wOutgoingMessagesDTO"></xs:element>
+      <xs:element minOccurs="0" name="reponseMessage" type="xs:string"></xs:element>
+    </xs:sequence>
+  </xs:complexType>
+<xs:complexType name="wOutgoingMessagesDTO">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="body" type="xs:string"></xs:element>
+      <xs:element minOccurs="0" name="createdBy" type="xs:string"></xs:element>
+      <xs:element minOccurs="0" name="creatingProcess" type="xs:int"></xs:element>
+      <xs:element minOccurs="0" name="messageStatus" type="xs:int"></xs:element>
+      <xs:element minOccurs="0" name="modifiedBy" type="xs:string"></xs:element>
+      <xs:element minOccurs="0" name="modifyingProcess" type="xs:int"></xs:element>
+      <xs:element minOccurs="0" name="sessionID" type="xs:int"></xs:element>
+      <xs:element minOccurs="0" name="timeCreated" type="xs:dateTime"></xs:element>
+      <xs:element minOccurs="0" name="timeModified" type="xs:dateTime"></xs:element>
+      <xs:element minOccurs="0" name="transactionID" type="xs:int"></xs:element>
+      <xs:element minOccurs="0" name="wKey" type="xs:int"></xs:element>
+      <xs:element minOccurs="0" name="wRevision" type="xs:int"></xs:element>
+    </xs:sequence>
+  </xs:complexType>
+<xs:complexType name="searchMesssages">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ReExecuteOMRequest" type="tns:reExecuteOMRequest"></xs:element>
+    </xs:sequence>
+  </xs:complexType>
+<xs:complexType name="searchMesssagesResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="return" type="tns:reExecuteOMResponse"></xs:element>
+    </xs:sequence>
+  </xs:complexType>
+</xs:schema>
+  </wsdl:types>
+  <wsdl:message name="searchMesssagesResponse">
+    <wsdl:part element="tns:searchMesssagesResponse" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="updateMessageStatus">
+    <wsdl:part element="tns:updateMessageStatus" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="searchMesssages">
+    <wsdl:part element="tns:searchMesssages" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="updateMessageStatusResponse">
+    <wsdl:part element="tns:updateMessageStatusResponse" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="ReexecuteOutgoingMessagesWS">
+    <wsdl:operation name="updateMessageStatus">
+      <wsdl:input message="tns:updateMessageStatus" name="updateMessageStatus">
+    </wsdl:input>
+      <wsdl:output message="tns:updateMessageStatusResponse" name="updateMessageStatusResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="searchMesssages">
+      <wsdl:input message="tns:searchMesssages" name="searchMesssages">
+    </wsdl:input>
+      <wsdl:output message="tns:searchMesssagesResponse" name="searchMesssagesResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="reexecuteOutgoingMessagesWSSoapBinding" type="tns:ReexecuteOutgoingMessagesWS">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"></soap:binding>
+    <wsdl:operation name="updateMessageStatus">
+      <soap:operation soapAction="" style="document"></soap:operation>
+      <wsdl:input name="updateMessageStatus">
+        <soap:body use="literal"></soap:body>
+      </wsdl:input>
+      <wsdl:output name="updateMessageStatusResponse">
+        <soap:body use="literal"></soap:body>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="searchMesssages">
+      <soap:operation soapAction="" style="document"></soap:operation>
+      <wsdl:input name="searchMesssages">
+        <soap:body use="literal"></soap:body>
+      </wsdl:input>
+      <wsdl:output name="searchMesssagesResponse">
+        <soap:body use="literal"></soap:body>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="reexecuteOutgoingMessagesWS">
+    <wsdl:port binding="tns:reexecuteOutgoingMessagesWSSoapBinding" name="ReexecuteOutgoingMessagesWSPort">
+      <soap:address location="http://localhost:8180/rm-ws-reexecute-1.0/reexecuteOutgoingMessagesWS/ReexecuteOutgoingMessagesWS"></soap:address>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

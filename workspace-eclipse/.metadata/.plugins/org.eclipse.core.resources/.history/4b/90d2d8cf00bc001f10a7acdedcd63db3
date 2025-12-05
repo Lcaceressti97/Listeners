@@ -1,0 +1,229 @@
+package hn.com.tigo.ebs.listener;
+
+import java.util.List;
+import java.util.UUID;
+import java.util.concurrent.ArrayBlockingQueue;
+import java.util.concurrent.BlockingQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
+import hn.com.tigo.ebs.dto.EbsProvisioningDTO;
+import hn.com.tigo.ebs.exception.CoreErrors;
+import hn.com.tigo.ebs.exception.CoreException;
+import hn.com.tigo.ebs.manager.ProvisioningManager;
+import hn.com.tigo.ebs.service.uvcheader.OperatorInfo;
+import hn.com.tigo.ebs.service.uvcheader.RequestHeader;
+import hn.com.tigo.ebs.service.uvcheader.RequestHeader.TimeFormat;
+import hn.com.tigo.ebs.service.uvcheader.ResultHeader;
+import hn.com.tigo.ebs.service.uvcheader.SecurityInfo;
+import hn.com.tigo.ebs.service.uvcservices.ModifyVoucherActbyRangeRequest;
+import hn.com.tigo.ebs.service.uvcservices.ModifyVoucherActbyRangeRequestMsg;
+import hn.com.tigo.ebs.service.uvcservices.ModifyVoucherActbyRangeResultMsg;
+import hn.com.tigo.ebs.utils.CbsServiceProvider;
+import hn.com.tigo.ebs.utils.ConstansListener;
+import hn.com.tigo.josm.persistence.core.ServiceSessionEJB;
+import hn.com.tigo.josm.persistence.core.ServiceSessionEJBLocal;
+
+/**
+ * ProvisioningListenerThread
+ * 
+ * @author Laurent G. Caceres
+ * @version 1.0.0
+ * @since 13/12/2024
+ */
+public class ProvisioningListenerThread extends Thread {
+
+	/**
+	 * This attribute will store an instance of log4j for ProvisioningListenerThread
+	 * class.
+	 */
+	private static final Logger LOGGER = LogManager.getLogger(ProvisioningListenerThread.class);
+
+	/**
+	 * The executor service, allows the execution of a thread pool.
+	 */
+	private ThreadPoolExecutor executorService;
+
+	/** The working queue. */
+	private BlockingQueue<Runnable> workingQueue;
+
+	/** The state. */
+	private States state;
+
+	private int thread;
+
+	public ProvisioningListenerThread(final int thread) throws CoreException {
+		try {
+			initialize();
+			this.thread = thread;
+		} catch (Exception e) {
+			state = States.SHUTTINGDOWN;
+			LOGGER.error(ConstansListener.UNABLE_INIZIALIZE + e.getMessage(), e);
+			System.out.println(e.getMessage());
+			throw new CoreException(CoreErrors.CREATETHREAD, e);
+		}
+
+	}
+
+	public void initialize() {
+		workingQueue = new ArrayBlockingQueue<Runnable>(1);
+		LOGGER.info(ConstansListener.WORKING_CORRECTLY);
+		executorService = new ThreadPoolExecutor(1, 1, 1, TimeUnit.MILLISECONDS, workingQueue);
+		state = States.STARTED;
+		LOGGER.info(ConstansListener.INIZIALIZE_FINALIZED);
+	}
+
+	/**
+	 * Shutdown.
+	 */
+	public void shutdown() {
+		state = States.SHUTTINGDOWN;
+		executorService.shutdownNow();
+
+	}
+
+	@SuppressWarnings("unchecked")
+	@Override
+	public void run() {
+		while (state == States.STARTED) {
+			ProvisioningManager manager = null;
+
+			try {
+				ServiceSessionEJBLocal<ProvisioningManager> serviceSession = ServiceSessionEJB.getInstance();
+				manager = (ProvisioningManager) serviceSession.getSessionDataSource(ProvisioningManager.class, "bsim");
+				List<EbsProvisioningDTO> listProvisionings = manager.getEbsProvisioning();
+
+				if (!listProvisionings.isEmpty()) {
+					for (EbsProvisioningDTO ebsProvisioningDTO : listProvisionings) {
+						try {
+							// Instancia de CbsServiceProvider
+							CbsServiceProvider cbsServiceProvider = new CbsServiceProvider(
+									ConstansListener.SERVICE_PROVIDER_PORT);
+
+							// Obtener el detalle y la cantidad de líneas
+							String detail = ebsProvisioningDTO.getDetail();
+							int quantityLines = ebsProvisioningDTO.getQuantityLines();
+
+							System.out.println("DETAIL: " + detail);
+							System.out.println("QUANTITY: " + quantityLines);
+
+							// Dividir el detalle en pares
+							String[] pairs = detail.split(";");
+							StringBuilder jsonResponse = new StringBuilder();
+							boolean hasError = false;
+
+							// Procesar cada par
+							for (int i = 0; i < quantityLines; i++) {
+								String[] serials = pairs[i].split(",");
+								if (serials.length == 2) {
+									String startSerialNo = serials[0];
+									String stopSerialNo = serials[1];
+
+									// Crear el mensaje de solicitud
+									ModifyVoucherActbyRangeRequestMsg requestMsg = new ModifyVoucherActbyRangeRequestMsg();
+									ModifyVoucherActbyRangeRequest modifyRequest = new ModifyVoucherActbyRangeRequest();
+
+									// Configurar el RequestHeader
+									RequestHeader requestHeader = new RequestHeader();
+									requestHeader.setVersion(ConstansListener.VERSION);
+									requestHeader.setBusinessCode(ConstansListener.BUSINESS_CODE);
+									requestHeader.setMessageSeq(UUID.randomUUID().toString());
+
+									// Configurar AccessSecurity
+									SecurityInfo accessSecurity = new SecurityInfo();
+									accessSecurity.setLoginSystemCode(ConstansListener.LOGIN_SYSTEM_CODE);
+									accessSecurity.setPassword(ConstansListener.PASSWORD);
+									accessSecurity.setRemoteIP(ConstansListener.REMOTE_IP);
+									requestHeader.setAccessSecurity(accessSecurity);
+
+									// Configurar OperatorInfo
+									OperatorInfo operatorInfo = new OperatorInfo();
+									operatorInfo.setOperatorID(ConstansListener.OPERATOR_ID);
+									operatorInfo.setChannelID(ConstansListener.CHANNEL_ID);
+									requestHeader.setOperatorInfo(operatorInfo);
+
+									// Configurar TimeFormat
+									TimeFormat timeFormat = new TimeFormat();
+									timeFormat.setTimeType(ConstansListener.TIME_TYPE);
+									timeFormat.setTimeZoneID(ConstansListener.TIME_ZONE_ID);
+									requestHeader.setTimeFormat(timeFormat);
+
+									// Configurar los datos del request
+									modifyRequest.setStartSerialNo(startSerialNo);
+									modifyRequest.setStopSerialNo(stopSerialNo);
+									modifyRequest.setOperationType(ConstansListener.OPERATION_TYPE);
+
+									// Asignar el RequestHeader al mensaje
+									requestMsg.setRequestHeader(requestHeader);
+									requestMsg.setModifyVoucherActbyRangeRequest(modifyRequest);
+
+									// Consumo del servicio
+									ModifyVoucherActbyRangeResultMsg result = cbsServiceProvider
+											.modifyVoucherActbyRange(requestMsg);
+
+									System.out.println("RESULT SERVICE: " + result);
+
+									// Verificar el resultado
+									if (result != null) {
+										ResultHeader resultHeader = result.getResultHeader();
+										String resultCode = resultHeader.getResultCode();
+										String resultDesc = resultHeader.getResultDesc();
+
+										// Construir el JSON de respuesta
+										jsonResponse.append("{\"startSerialNo\":\"").append(startSerialNo)
+												.append("\",\"stopSerialNo\":\"").append(stopSerialNo)
+												.append("\",\"resultCode\":\"").append(resultCode)
+												.append("\",\"resultDesc\":\"").append(resultDesc).append("\"},");
+
+										// Verificar si hubo un error
+										if (!"0".equals(resultCode)) {
+											hasError = true;
+										}
+									}
+
+								}
+							}
+
+							if (hasError) {
+								manager.updateStatusEbsProvisioning("E", jsonResponse.toString(),
+										ebsProvisioningDTO.getId());
+							} else {
+								manager.updateStatusEbsProvisioning("F", jsonResponse.toString(),
+										ebsProvisioningDTO.getId());
+							}
+						} catch (Exception e) {
+							e.printStackTrace();
+							LOGGER.error("Error al procesar ebsProvisioningDTO con ID: " + ebsProvisioningDTO.getId(),
+									e);
+						}
+					}
+				}
+			} catch (Exception e) {
+				NewRelicImpl.addNewRelicError(e.getMessage());
+				LOGGER.error(ConstansListener.THREAD_NAME + thread + " " + this.getClass().getName(), e);
+			} finally {
+				try {
+					if (manager != null) {
+						manager.close();
+					}
+				} catch (Exception e) {
+					LOGGER.error("Error al cerrar el ProvisioningManager", e);
+				}
+				this.sleepThread(10000);
+			}
+		}
+
+		executorService.shutdown();
+	}
+
+	private void sleepThread(final int milliSecounds) {
+		try {
+			Thread.sleep(milliSecounds);
+		} catch (InterruptedException e) {
+			LOGGER.error(ConstansListener.THREAD_NAME + e.getMessage(), e);
+		}
+	}
+}

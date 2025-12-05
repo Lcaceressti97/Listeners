@@ -1,0 +1,18 @@
+{
+	"ocepQueueConfig": {
+		"queueConfigList": [
+			{
+				"platform": "ScratchCards_SRAgent",
+				"url": "t3://127.0.0.1:7001",
+				"connection": "jms/cbsScratchcardProductCF",
+				"destination": "jms/cbsScratchcardProductDQ"
+			},
+			{
+				"platform": "SuperRecargaCPEAgent",
+				"url": "t3://127.0.0.1:7001",
+				"connection": "jms/SuperrecargasCF",
+				"destination": "jms/SuperrecargasTmDQ"
+			}
+		]
+	}
+}

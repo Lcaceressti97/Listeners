@@ -1,0 +1,54 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<groupId>hn.com.tigo.ebs</groupId>
+	<artifactId>EbsProvisioningListenerEAR</artifactId>
+	<version>1.0.0</version>
+	<packaging>ear</packaging>
+	<name>EbsProvisioningListenerEAR</name>
+	<build>
+		<plugins>
+			<plugin>
+				<artifactId>maven-ear-plugin</artifactId>
+				<version>3.0.1</version>
+				<configuration>
+					<earSourceDirectory>EarContent</earSourceDirectory>
+					<generateApplicationXml>false</generateApplicationXml>
+					<version>7</version>
+					<defaultLibBundleDir>lib</defaultLibBundleDir>
+					<modules>
+						<ejbModule>
+							<groupId>hn.com.tigo.ebs</groupId>
+							<artifactId>EbsProvisioningListener</artifactId>
+							<uri>EbsProvisioningListener.jar</uri>
+							<bundleFileName>EbsProvisioningListener.jar</bundleFileName>
+						</ejbModule>
+						<ejbModule>
+							<groupId>core.tigo</groupId>
+							<artifactId>persistence.lite</artifactId>
+							<uri>persistence.lite.jar</uri>
+							<bundleFileName>persistence.lite.jar</bundleFileName>
+						</ejbModule>
+					</modules>
+				</configuration>
+			</plugin>
+
+		</plugins>
+	</build>
+	<dependencies>
+		<dependency>
+			<groupId>hn.com.tigo.ebs</groupId>
+			<artifactId>EbsProvisioningListener</artifactId>
+			<version>1.0.0</version>
+			<type>ejb</type>
+		</dependency>
+		<dependency>
+			<groupId>core.tigo</groupId>
+			<artifactId>persistence.lite</artifactId>
+			<version>1.0.0</version>
+			<type>ejb</type>
+		</dependency>
+	</dependencies>
+
+</project>

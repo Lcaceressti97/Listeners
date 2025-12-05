@@ -1,0 +1,11 @@
+{
+    "endpoints": [{
+	                 "name": "ScratchCards_SRAgent",
+					 "url": "http://192.168.159.16:7004/TagAndTrigger/TagAndTriggerService"
+				  },
+				  {
+	                 "name": "SuperRecargaCPEAgent",
+					 "url": "http://192.168.159.14:7004/TagAndTrigger/TagAndTriggerService"
+				  }
+			]	
+}

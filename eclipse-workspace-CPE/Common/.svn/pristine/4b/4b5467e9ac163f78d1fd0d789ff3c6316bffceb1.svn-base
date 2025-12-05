@@ -1,0 +1,59 @@
+package hn.com.tigo.josm.common.broker.compiler.task;
+
+import java.util.concurrent.Callable;
+
+import javax.script.ScriptEngine;
+import javax.script.ScriptException;
+
+import org.apache.log4j.Logger;
+
+/**
+ * ScriptEngineThread.
+ *
+ * @author Gary Gonzalez Zepeda <mailto:ggzepeda@stefanini.com />
+ * @version
+ * @see
+ * @since 6/04/2018 10:07:41 AM 2018
+ */
+public class ScriptEngineThread implements Callable<String> {
+
+	/** This attribute will store an instance of log4j for Broker class. */
+	private static final Logger LOGGER = Logger.getLogger(ScriptEngineThread.class);
+
+	/** Attribute that determine engine. */
+	private final ScriptEngine engine;
+
+	/** Attribute that determine the _script field. */
+	private final String _script;
+
+	/**
+	 * Instantiates a new script engine thread.
+	 *
+	 * @param engine
+	 *            the engine
+	 * @param script
+	 *            the script
+	 */
+	public ScriptEngineThread(final ScriptEngine engine, final String script) {
+		this.engine = engine;
+		this._script = script;
+	}
+
+	/*
+	 * (non-Javadoc)
+	 * 
+	 * @see java.util.concurrent.Callable#call()
+	 */
+	@Override
+	public String call() {
+		String result = null;
+		try {
+			this.engine.eval(_script);
+		} catch (ScriptException e) {
+			result = e.getMessage();
+			LOGGER.error(e.getMessage(), e);
+		}
+		return result;
+	}
+
+}

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../.resources/report.css" type="text/css"/><link rel="shortcut icon" href="../.resources/report.gif" type="image/gif"/><title>TigoApiAdapter.java</title><link rel="stylesheet" href="../.resources/prettify.css" type="text/css"/><script type="text/javascript" src="../.resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../.sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">TigoApiAdapter</a> &gt; <a href="index.source.html" class="el_package">hn.com.tigo.josm.orchestrator.adapter.tigoapi</a> &gt; <span class="el_source">TigoApiAdapter.java</span></div><h1>TigoApiAdapter.java</h1><pre class="source lang-java linenums">package hn.com.tigo.josm.orchestrator.adapter.tigoapi;
+
+import static javax.ejb.ConcurrencyManagementType.BEAN;
+import hn.com.tigo.josm.common.adapter.AbstractAdapter;
+import hn.com.tigo.josm.common.adapter.config.AdapterConfig;
+import hn.com.tigo.josm.common.exceptions.AdapterException;
+import hn.com.tigo.josm.persistence.core.ServiceSession;
+import hn.com.tigo.josm.tigoapi.core.TigoApiDriver;
+
+import javax.ejb.ConcurrencyManagement;
+import javax.ejb.DependsOn;
+import javax.ejb.EJB;
+import javax.ejb.Singleton;
+import javax.ejb.Startup;
+
+import org.apache.log4j.Logger;
+
+/**
+ * The Class TigoApiAdapter is a class used to manage the configuration for
+ * attributes Throughput and TimeOut for tasks in TigoApiAdapter create a
+ * Driver's Pool to manage the maintenance threads execution and monitoring.
+ *
+ * @author Hsabillon &lt;mailto:hsabillon@stefaninicolombia.com/&gt;, Joseph Cooper &lt;mailto:kcooper@hngsystems.com/&gt;, ana.sorto
+ * @version 1.0.1
+ * @since 26-abr-2016
+ */
+@Singleton
+@Startup
+@DependsOn(&quot;MonitoringManager&quot;)
+@ConcurrencyManagement(BEAN)
+public class TigoApiAdapter extends AbstractAdapter&lt;TigoApiDriver&gt; {
+
+	/** The Constant LOGGER. */
+<span class="fc" id="L34">	private static final Logger LOGGER = Logger.getLogger(TigoApiAdapter.class);</span>
+	
+	@EJB
+	private ServiceSession serviceSession;
+
+
+	/**
+	 * Instantiates a new TigoApi adapter. Also loads the configuration and
+	 * initializes a driver.
+	 */
+	public TigoApiAdapter() {
+<span class="fc" id="L45">		super();</span>
+<span class="fc" id="L46">		LOGGER.info(&quot;Init TigoApiAdapter Singleton&quot;);</span>
+<span class="fc" id="L47">	}</span>
+
+	/**
+	 * Creates the session is used to create a new TigoApiDriver and put it on
+	 * drivers pool map.
+	 *
+	 * @return the TigoApi adapter session
+	 * @throws AdapterException the adapter exception
+	 */
+	@Override
+	protected TigoApiDriver createDriver() throws AdapterException {
+<span class="fc" id="L58">		final AdapterConfig config =  this.getConfigurationType();</span>
+<span class="fc" id="L59">		return new TigoApiDriver(config, serviceSession);</span>
+	}
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.eclemma.org/jacoco">JaCoCo</a> 0.7.1.201405082137</span></div></body></html>

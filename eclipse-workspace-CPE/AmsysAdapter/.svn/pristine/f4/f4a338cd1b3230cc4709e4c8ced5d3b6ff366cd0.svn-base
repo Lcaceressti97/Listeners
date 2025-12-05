@@ -1,0 +1,19 @@
+{
+	"configExpiration": 604800000,
+	"maxThroughput": 500,
+	"driverPoolSize": 50,
+	"driverConfig": {
+		"endPoint": "http://192.168.161.61:8003/enterprise/amsysLowProcess/lowProcessService/v1",
+		"requestTimeOut": 5000,
+		"userName": "mdwUser",
+		"password": "Tigo2016!",
+		"connectTimeOut": 5000
+	},
+	"mockTaskDelayList": [{
+		"taskName": "AmsysLowProcessMockTask",
+		"taskDelay": 100
+	}],
+	"fields": null,
+	"inactiveEndpoint": "http://192.168.161.61:8003/platform/activationsServices/getInactiveNumberByMSISDN/v1",
+	"withSchema": false
+}

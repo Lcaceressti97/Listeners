@@ -1,0 +1,85 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:rm="http://www.millicom.com/jsf/rm">
+
+	<p:dialog id="dialogDetailAudit" resizable="false" height="500" width="750" modal="true"
+		header="#{msg.header_panel_detailAudit} - #{adminConfigAuditView.adminConfigAuditImpl.configurationAudit.entity.name}" widgetVar="configureDetailAudit">
+		
+		<rm:form id="formDetailAudit">
+			<ui:define name="contentSection">
+				<rm:sectionFormTable idSection="sectionDetailAudit"
+					idForm="formDetailAudit" managedBean="adminDetailAuditView"
+					header="#{msg.header_panel_detailAudit}" render="tableDetailAudit"
+					table="tableDetailAudit"
+					dataModel="#{adminDetailAuditView.adminDetailAuditImpl.detailConfigAuditList}">
+
+					<p:dataTable rowKey="#{data.id}" rowKeyVar="rkv"
+						id="tableDetailAudit" rowStyleClass="table"
+						value="#{adminDetailAuditView.adminDetailAuditImpl.detailConfigAuditList.resultList}" var="data"
+						editable="true" editMode="cell" height="350px"
+						rows="#{adminDetailAuditView.adminDetailAuditImpl.detailConfigAuditList.pageSize + 1}">
+
+						<p:column style="width:16px;text-align:center">
+							<h:selectBooleanCheckbox value="#{data.selected}"
+								rendered="#{!data.isLastTable}">
+								<p:ajax event="change" update=":formDetailAudit:buttonDelete"
+									ajax="true" />
+							</h:selectBooleanCheckbox>
+						</p:column>
+						
+						<p:column headerText="#{msg.label_detailAudit_fieldName}">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputFieldName" value="#{data.fieldName}" />
+									<p:message id="msgFieldName" for="outputFieldName" />
+								</f:facet>
+								<f:facet name="input">
+									<h:selectOneMenu id="fieldName" value="#{data.fieldName}">
+										<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+										<f:selectItems
+											value="#{adminDetailAuditView.adminDetailAuditImpl.fieldEntityList}"
+											var="fieldName" itemValue="#{fieldName}"
+											itemLabel="#{fieldName}" />
+										<p:ajax partialSubmit="true" event="blur" />
+									</h:selectOneMenu>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+						
+						<p:column headerText="#{msg.label_configAudit_enableAudit}">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputEnableAudit" value="#{data.enableAudit}" />
+									<p:message id="msgEnableAudit" for="outputEnableAudit" />
+								</f:facet>
+								<f:facet name="input">
+									<h:selectOneMenu id="enableAudit" value="#{data.enableAudit}">
+										<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+										<f:selectItem itemLabel="#{msg.label_common_yes}" itemValue="true"/>
+										<f:selectItem itemLabel="#{msg.label_common_no}" itemValue="false"/>	
+										<p:ajax partialSubmit="true" event="blur" />									
+									</h:selectOneMenu>															
+								</f:facet>
+							</p:cellEditor>
+						</p:column>	
+						
+						<rm:columnEmpty />
+
+					</p:dataTable>
+				</rm:sectionFormTable>
+
+				<rm:sectionActions render="formDetailAudit,tableDetailAudit"
+					dataModel="#{adminDetailAuditView.adminDetailAuditImpl.detailConfigAuditList}"
+					idForm="formDetailAudit" managedBean="adminDetailAuditView"
+					showButtonCreate="false" showButtonEdit="false"
+					showButtonBack="false" idBlock="sectionDetailAudit"/>
+			</ui:define>
+		</rm:form>			
+	</p:dialog>	
+</ui:composition>

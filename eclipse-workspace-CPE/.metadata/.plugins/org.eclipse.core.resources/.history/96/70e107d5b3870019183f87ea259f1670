@@ -1,0 +1,58 @@
+package hn.com.tigo.josm.orchestrator.adapter.siebel.task;
+
+import javax.ejb.EJB;
+import javax.ejb.Stateless;
+import javax.jws.WebService;
+
+import hn.com.tigo.cpe.siebel.driver.core.SiebelDriver;
+import hn.com.tigo.cpe.siebel.driver.operation.GetSimcardInfo;
+import hn.com.tigo.josm.common.adapter.AbstractAdapter;
+import hn.com.tigo.josm.common.adapter.AdapterValidationType;
+import hn.com.tigo.josm.common.adapter.dto.TaskRequestType;
+import hn.com.tigo.josm.common.adapter.dto.TaskResponseType;
+import hn.com.tigo.josm.common.adapter.task.AbstractTask;
+import hn.com.tigo.josm.common.adapter.task.Task;
+import hn.com.tigo.josm.common.exceptions.AdapterException;
+import hn.com.tigo.josm.orchestrator.adapter.siebel.SiebelAdapter;
+import hn.com.tigo.josm.orchestrator.adapter.siebel.common.SiebelAdapterConstant;
+
+@WebService
+@Stateless(mappedName = "SiebelGetSimcardInfoTask")
+public class GetSimcardInfoTask extends AbstractTask<GetSimcardInfo, SiebelDriver> implements Task {
+
+	@EJB
+	private SiebelAdapter adapter;
+
+	@Override
+	protected GetSimcardInfo createRequest(TaskRequestType taskType) throws AdapterException {
+
+		final String externalApplicationID = SiebelAdapter
+				.getParameterValue(SiebelAdapterConstant.EXTERNAL_APPLICATION_ID, taskType);
+		printParameterValue(SiebelAdapterConstant.EXTERNAL_APPLICATION_ID, externalApplicationID);
+		validateParameter(SiebelAdapterConstant.EXTERNAL_APPLICATION_ID, externalApplicationID,
+				AdapterValidationType.NUMERIC, true);
+
+		final String externalTransactionID = SiebelAdapter
+				.getParameterValue(SiebelAdapterConstant.EXTERNAL_TRANSACTION_ID, taskType);
+		printParameterValue(SiebelAdapterConstant.EXTERNAL_TRANSACTION_ID, externalTransactionID);
+		validateParameter(SiebelAdapterConstant.EXTERNAL_TRANSACTION_ID, externalTransactionID,
+				AdapterValidationType.NUMERIC, true);
+
+		final String simcard = SiebelAdapter.getParameterValue(SiebelAdapterConstant.SIMCARD, taskType);
+		printParameterValue(SiebelAdapterConstant.SIMCARD, simcard);
+		validateParameter(SiebelAdapterConstant.SIMCARD, simcard, AdapterValidationType.NUMERIC, true);
+
+		return new GetSimcardInfo(externalApplicationID, externalTransactionID, simcard);
+	}
+
+	@Override
+	protected TaskResponseType executeDriverTask(final SiebelDriver driver) throws AdapterException {
+		return driver.executeDriver(request);
+	}
+
+	@Override
+	protected AbstractAdapter<SiebelDriver> getSingletonAdapter() {
+		return adapter;
+	}
+
+}

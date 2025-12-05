@@ -1,0 +1,90 @@
+package hn.com.tigo.amsys.manager.dto;
+
+import hn.com.tigo.josm.common.adapter.config.AdapterConfig;
+
+/**
+ * Class that maps the configuration attributes of AmsysAdapter.
+ *
+ * @author Gary Gonzalez Zepeda <mailto:ggzepeda@stefanini.com />
+ * @version
+ * @see
+ * @since 10/05/2018 01:48:00 PM 2018
+ */
+public class AmsysAdapterConfigType extends AdapterConfig {
+
+	/** Attribute that determine a Constant of serialVersionUID. */
+	private static final long serialVersionUID = 1L;
+
+	/** Attribute that determine fields. */
+	private String fields;
+
+	/** Attribute that determine inactiveEndpoint. */
+	private String inactiveEndpoint;
+
+	/** Attribute that determine withSchema. */
+	private boolean withSchema;
+
+	/**
+	 * Instantiates a new amsys adapter config type.
+	 */
+	public AmsysAdapterConfigType() {
+	}
+
+	/**
+	 * Gets the fields.
+	 *
+	 * @return the fields
+	 */
+	public String getFields() {
+		return fields;
+	}
+
+	/**
+	 * Sets the fields.
+	 *
+	 * @param fields
+	 *            the new fields
+	 */
+	public void setFields(String fields) {
+		this.fields = fields;
+	}
+
+	/**
+	 * Gets the inactive endpoint.
+	 *
+	 * @return the inactive endpoint
+	 */
+	public String getInactiveEndpoint() {
+		return inactiveEndpoint;
+	}
+
+	/**
+	 * Sets the inactive endpoint.
+	 *
+	 * @param inactiveEndpoint
+	 *            the new inactive endpoint
+	 */
+	public void setInactiveEndpoint(String inactiveEndpoint) {
+		this.inactiveEndpoint = inactiveEndpoint;
+	}
+
+	/**
+	 * Checks if is with schema.
+	 *
+	 * @return true, if is with schema
+	 */
+	public boolean isWithSchema() {
+		return withSchema;
+	}
+
+	/**
+	 * Sets the with schema.
+	 *
+	 * @param withSchema
+	 *            the new with schema
+	 */
+	public void setWithSchema(boolean withSchema) {
+		this.withSchema = withSchema;
+	}
+
+}

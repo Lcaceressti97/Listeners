@@ -1,0 +1,107 @@
+{
+	"RegisterCustomer": {
+		"OpType": "2",
+		"CustKey": "UT2018051311552708",
+		"CustInfo": {
+			"CustType": "1",
+			"CustNodeType": "1",
+			"CustClass": "2",
+			"CustCode": "UT2018051311552708"
+		},
+		"IndividualInfo": {
+			"IDType": "4",
+			"IDNumber": "08011987458962",
+			"Title": "1",
+			"FirstName": "cpe",
+			"MiddleName": "cbs",
+			"LastName": "junit",
+			"Gender": "1"
+		}
+	},
+	"Account": [{
+		"AcctKey": "2018051311552708",
+		"AcctInfo": {
+			"AcctCode": "2018051311552708",
+			"UserCustomerKey": "UT2018051311552708",
+			"AcctBasicInfo": {
+				"AcctName": "cpe cbs junit",
+				"BillLang": "2047",
+				"DunningFlag": "1",
+				"LateFeeChargeable": "N",
+				"RedlistFlag": "0",
+				"ContactInfo": {
+					"Title": "1",
+					"FirstName": "cpe",
+					"MiddleName": "cbs",
+					"LastName": "junit"
+				}
+			},
+			"BillCycleType": "25",
+			"AcctType": "1",
+			"PaymentType": "0",
+			"AcctClass": "1",
+			"CurrencyID": 1061,
+			"InitBalance": 10000000000,
+			"AcctPayMethod": "1"
+		}
+	}],
+	"Subscriber": {
+		"SubscriberKey": "27555035",
+		"SubscriberInfo": {
+			"SubBasicInfo": {
+				"WrittenLang": "2047",
+				"IVRLang": "2047",
+				"SubLevel": "1",
+				"DunningFlag": "3",
+				"SubProperty": [{
+					"Code": "C_HANDSET_TYPE",
+					"Value": "L"
+				}]
+			},
+			"UserCustomerKey": "UT2018051311552708",
+			"SubIdentity": [{
+				"SubIdentityType": "1",
+				"SubIdentity": "27555035",
+				"PrimaryFlag": "1"
+			}],
+			"Brand": "1966632237",
+			"SubClass": "2",
+			"NetworkType": "1",
+			"Status": "2",
+			"ActiveTimeLimit": "20191212120000"
+		},
+		"SubPaymentMode": {
+			"PaymentMode": "0",
+			"PayRelationKey": "27555035",
+			"AcctKey": "2018051311552708"
+		}
+	},
+	"PrimaryOffering": {
+		"OfferingKey": {
+			"OfferingID": 771471051
+		},
+		"BundledFlag": "S",
+		"OfferingClass": "I",
+		"Status": "2",
+		"ProductInst": [{
+			"ProductID": 1053,
+			"PrimaryFlag": "M",
+			"PackageFlag": "A",
+			"NetworkType": "1",
+			"ProductType": "1"
+		}]
+	},
+	"SupplementaryOffering": [{
+		"OfferingKey": {
+			"OfferingID": 1348786196
+		},
+		"BundledFlag": "S",
+		"OfferingClass": "I",
+		"Status": "2",
+		"EffectiveTime": {
+			"Mode": "I",
+			"Time": "20180519114500"
+		},
+		"ExpirationTime": "20361019114500"
+	}]
+}

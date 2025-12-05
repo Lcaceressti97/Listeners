@@ -1,0 +1,9 @@
+
+Šsquid:S3008 "VRename this field "_docFactory" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ïÃç´ùÿÿÿÿHˆîRMINORZ
+CODE_SMELL
+fsquid:S2755©"-Disable XML external entity (XXE) processing.(ÌªÅüûÿÿÿÿH‹îRBLOCKERZVULNERABILITY
+‡squid:S00116."XRename this field "_contextCache" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ğ«ºH‰îRMINORZ
+CODE_SMELL
+squid:S1488ˆ"\Immediately return this expression instead of assigning it to the temporary variable "body".(†ğ—üÿÿÿÿH‡îRMINORZ
+CODE_SMELL
+`squid:S2755="-Disable XML external entity (XXE) processing.(üè‡çHŠîRBLOCKERZVULNERABILITY

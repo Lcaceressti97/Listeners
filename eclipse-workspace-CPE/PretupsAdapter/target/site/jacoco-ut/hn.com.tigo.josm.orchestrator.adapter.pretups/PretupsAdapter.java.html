@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../.resources/report.css" type="text/css"/><link rel="shortcut icon" href="../.resources/report.gif" type="image/gif"/><title>PretupsAdapter.java</title><link rel="stylesheet" href="../.resources/prettify.css" type="text/css"/><script type="text/javascript" src="../.resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../.sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">PretupsAdapter</a> &gt; <a href="index.source.html" class="el_package">hn.com.tigo.josm.orchestrator.adapter.pretups</a> &gt; <span class="el_source">PretupsAdapter.java</span></div><h1>PretupsAdapter.java</h1><pre class="source lang-java linenums">package hn.com.tigo.josm.orchestrator.adapter.pretups;
+
+import static javax.ejb.ConcurrencyManagementType.BEAN;
+
+import java.util.Map;
+
+import javax.ejb.ConcurrencyManagement;
+import javax.ejb.DependsOn;
+import javax.ejb.EJB;
+import javax.ejb.Singleton;
+import javax.ejb.Startup;
+
+import org.apache.log4j.Logger;
+
+import hn.com.tigo.josm.common.adapter.AbstractAdapter;
+import hn.com.tigo.josm.common.adapter.config.ConnectionConfig;
+import hn.com.tigo.josm.common.exceptions.AdapterException;
+import hn.com.tigo.josm.orchestrator.pretups.driver.core.PretupsDriver;
+import hn.com.tigo.josm.persistence.core.ServiceSession;
+
+/**
+ * The Class PretupsDriver class singleton, used to manage the configuration for
+ * attributes Throughput and TimeOut for tasks in PretupsDriver .This attributes
+ * come from ConfigurationJosm service from PretupsDriver.xml. Also create a
+ * Driver's Pool to manage the maintenance threads execution and monitoring.
+ * 
+ * @author erick.rapalo
+ * @version 1.0.0
+ * @since Aug 22, 2016
+ */
+@Singleton
+@Startup
+@DependsOn(&quot;MonitoringManager&quot;)
+@ConcurrencyManagement(BEAN)
+public class PretupsAdapter extends AbstractAdapter&lt;PretupsDriver&gt; {
+
+	/** The Constant LOGGER. */
+<span class="fc" id="L38">	private static final transient Logger LOGGER = Logger.getLogger(PretupsAdapter.class);</span>
+	
+	/** Attribute that determine a Constant of CONNECTION. */
+	private static final String CONNECTION = &quot;PretupsConf&quot;;
+
+	/** Attribute that determine the service session. */
+	@EJB
+	private ServiceSession serviceSession;
+
+	/**
+	 * Instantiates a new Pretups adapter and create a PretupsAdapterMonitor
+	 * instance. Also Load the configuration and create the drivers.
+	 */
+	public PretupsAdapter() {
+<span class="fc" id="L52">		super();</span>
+<span class="fc" id="L53">		LOGGER.info(&quot;Init PretupsAdapter Singleton&quot;);</span>
+<span class="fc" id="L54">	}</span>
+
+	/* (non-Javadoc)
+	 * @see hn.com.tigo.josm.common.adapter.AbstractAdapter#createDriver()
+	 */
+	@Override
+	protected PretupsDriver createDriver() throws AdapterException {
+<span class="fc" id="L61">		final Map&lt;String, ConnectionConfig&gt; connection = this.getConfigurationType().getDriverConfig().getConnections();</span>
+<span class="fc" id="L62">		final String ip = connection.get(CONNECTION).getParameters().get(&quot;ip&quot;);</span>
+<span class="fc" id="L63">		final String user = connection.get(CONNECTION).getParameters().get(&quot;user&quot;);</span>
+<span class="fc" id="L64">		final String pass = connection.get(CONNECTION).getParameters().get(&quot;pass&quot;);</span>
+<span class="fc" id="L65">		final String ds = connection.get(CONNECTION).getParameters().get(&quot;ds&quot;);</span>
+<span class="fc" id="L66">		final String port = connection.get(CONNECTION).getParameters().get(&quot;port&quot;);</span>
+<span class="fc" id="L67">		final String requestGatewayCode = connection.get(CONNECTION).getParameters().get(&quot;request_gateway_code&quot;);</span>
+<span class="fc" id="L68">		final String requestGatewayType = connection.get(CONNECTION).getParameters().get(&quot;request_gateway_type&quot;);</span>
+<span class="fc" id="L69">		final String sourceType = connection.get(CONNECTION).getParameters().get(&quot;source_type&quot;);</span>
+<span class="fc" id="L70">		final String servicePort = connection.get(CONNECTION).getParameters().get(&quot;service_port&quot;);</span>
+
+<span class="fc" id="L72">		final PretupsDriver driver = new PretupsDriver(ip, user, pass, serviceSession, ds, port, requestGatewayCode,</span>
+				requestGatewayType, sourceType, servicePort);
+<span class="fc" id="L74">		return driver;</span>
+	}
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.eclemma.org/jacoco">JaCoCo</a> 0.7.1.201405082137</span></div></body></html>

@@ -1,0 +1,357 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PROCESS model-entity="JSFProcess">
+ <PROCESS-ITEM NAME="rules:#login.xhtml" PATH="/login.xhtml"
+  SHAPE="256,33,0,0" model-entity="JSFProcessGroup">
+  <PROCESS-ITEM ID="rules:#login.xhtml:0" NAME="item"
+   PATH="/login.xhtml" model-entity="JSFProcessItem">
+   <PROCESS-ITEM-OUTPUT ID="loggedIn::#pages#home.xhtml" NAME="output"
+    PATH="/pages/home.xhtml" TARGET="rules:#pages#home.xhtml"
+    TITLE="loggedIn" model-entity="JSFProcessItemOutput"/>
+  </PROCESS-ITEM>
+ </PROCESS-ITEM>
+ <PROCESS-ITEM NAME="rules:*" PATH="*" SHAPE="32,17,0,0" model-entity="JSFProcessGroup">
+  <PROCESS-ITEM ID="rules:*:0" NAME="item" PATH="*" model-entity="JSFProcessItem">
+   <PROCESS-ITEM-OUTPUT ID="logout:#{loginView.logout}:#login.xhtml"
+    NAME="output" PATH="/login.xhtml" TARGET="rules:#login.xhtml"
+    TITLE="#{loginView.logout}:logout" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT
+    ID="ADMIN_USER:#{handlerActionMenu.execute}:#pages#security#user#adminUser.xhtml"
+    NAME="output1" PATH="/pages/security/user/adminUser.xhtml"
+    TARGET="rules:#pages#security#user#adminUser.xhtml"
+    TITLE="#{handlerActionMenu.execute}:ADMIN_USER" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT
+    ID="ADMIN_TASK_TYPE_CATEGORY:#{handlerActionMenu.execute}:#pages#business#tasktypecategory#adminTaskTypeCategory.xhtml"
+    NAME="output2"
+    PATH="/pages/business/tasktypecategory/adminTaskTypeCategory.xhtml"
+    TARGET="rules:#pages#business#tasktypecategory#adminTaskTypeCategory.xhtml"
+    TITLE="#{handlerActionMenu.execute}:ADMIN_TASK_TYPE_CATEGORY" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT
+    ID="ADMIN_SKILL:#{handlerActionMenu.execute}:#pages#business#skill#adminSkill.xhtml"
+    NAME="output3" PATH="/pages/business/skill/adminSkill.xhtml"
+    TARGET="rules:#pages#business#skill#adminSkill.xhtml"
+    TITLE="#{handlerActionMenu.execute}:ADMIN_SKILL" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT
+    ID="ADMIN_TASK_TYPE:#{handlerActionMenu.execute}:#pages#business#tasktype#adminTaskType.xhtml"
+    NAME="output4" PATH="/pages/business/tasktype/adminTaskType.xhtml"
+    TARGET="rules:#pages#business#tasktype#adminTaskType.xhtml"
+    TITLE="#{handlerActionMenu.execute}:ADMIN_TASK_TYPE" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT
+    ID="ADMIN_CLOSING_REASON:#{handlerActionMenu.execute}:#pages#business#closingreason#adminClosingReason.xhtml"
+    NAME="output5"
+    PATH="/pages/business/closingreason/adminClosingReason.xhtml"
+    TARGET="rules:#pages#business#closingreason#adminClosingReason.xhtml"
+    TITLE="#{handlerActionMenu.execute}:ADMIN_CLOSING_REASON" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT
+    ID="ADMIN_PROVIDER:#{handlerActionMenu.execute}:#pages#business#provider#adminProvider.xhtml"
+    NAME="output6" PATH="/pages/business/provider/adminProvider.xhtml"
+    TARGET="rules:#pages#business#provider#adminProvider.xhtml"
+    TITLE="#{handlerActionMenu.execute}:ADMIN_PROVIDER" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT
+    ID="ADMIN_ENGINEER:#{handlerActionMenu.execute}:#pages#business#engineer#adminEngineer.xhtml"
+    NAME="output7" PATH="/pages/business/engineer/adminEngineer.xhtml"
+    TARGET="rules:#pages#business#engineer#adminEngineer.xhtml"
+    TITLE="#{handlerActionMenu.execute}:ADMIN_ENGINEER" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT
+    ID="ADMIN_CALENDAR:#{handlerActionMenu.execute}:#pages#business#calendar#adminCalendar.xhtml"
+    NAME="output8" PATH="/pages/business/calendar/adminCalendar.xhtml"
+    TARGET="rules:#pages#business#calendar#adminCalendar.xhtml"
+    TITLE="#{handlerActionMenu.execute}:ADMIN_CALENDAR" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT
+    ID="ADMIN_NODE:#{handlerActionMenu.execute}:#pages#business#node#adminNode.xhtml"
+    NAME="output9" PATH="/pages/business/node/adminNode.xhtml"
+    TARGET="rules:#pages#business#node#adminNode.xhtml"
+    TITLE="#{handlerActionMenu.execute}:ADMIN_NODE" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT
+    ID="ADMIN_LOCATION:#{handlerActionMenu.execute}:#pages#business#location#adminLocation.xhtml"
+    NAME="output10" PATH="/pages/business/location/adminLocation.xhtml"
+    TARGET="rules:#pages#business#location#adminLocation.xhtml"
+    TITLE="#{handlerActionMenu.execute}:ADMIN_LOCATION" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT
+    ID="ADMIN_SYSTEM_PARAMETER:#{handlerActionMenu.execute}:#pages#system#params#adminSystemParameter.xhtml"
+    NAME="output11"
+    PATH="/pages/system/params/adminSystemParameter.xhtml"
+    TARGET="rules:#pages#system#params#adminSystemParameter.xhtml"
+    TITLE="#{handlerActionMenu.execute}:ADMIN_SYSTEM_PARAMETER" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT
+    ID="ADMIN_MENU:#{handlerActionMenu.execute}:#pages#security#menu#adminMenu.xhtml"
+    NAME="output12" PATH="/pages/security/menu/adminMenu.xhtml"
+    TARGET="rules:#pages#security#menu#adminMenu.xhtml"
+    TITLE="#{handlerActionMenu.execute}:ADMIN_MENU" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT
+    ID="ADMIN_ROLE:#{handlerActionMenu.execute}:#pages#security#role#adminRole.xhtml"
+    NAME="output13" PATH="/pages/security/role/adminRole.xhtml"
+    TARGET="rules:#pages#security#role#adminRole.xhtml"
+    TITLE="#{handlerActionMenu.execute}:ADMIN_ROLE" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT
+    ID="ADMIN_TASK:#{handlerActionMenu.execute}:#pages#business#task#adminTask.xhtml"
+    NAME="output14" PATH="/pages/business/task/adminTask.xhtml"
+    TARGET="rules:#pages#business#task#adminTask.xhtml"
+    TITLE="#{handlerActionMenu.execute}:ADMIN_TASK" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT
+    ID="JOB_SCHEDULING:#{handlerActionMenu.execute}:#pages#async#jobGroup#jobScheduling.xhtml"
+    NAME="output15" PATH="/pages/async/jobGroup/jobScheduling.xhtml"
+    TARGET="rules:#pages#async#jobGroup#jobScheduling.xhtml"
+    TITLE="#{handlerActionMenu.execute}:JOB_SCHEDULING" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT
+    ID="ADMIN_JOB:#{handlerActionMenu.execute}:#pages#async#job#adminJob.xhtml"
+    NAME="output16" PATH="/pages/async/job/adminJob.xhtml"
+    TARGET="rules:#pages#async#job#adminJob.xhtml"
+    TITLE="#{handlerActionMenu.execute}:ADMIN_JOB" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT
+    ID="CONFIGURE_FILE:#{handlerActionMenu.execute}:#pages#files#configureFile.xhtml"
+    NAME="output17" PATH="/pages/files/configureFile.xhtml"
+    TARGET="rules:#pages#files#configureFile.xhtml"
+    TITLE="#{handlerActionMenu.execute}:CONFIGURE_FILE" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT
+    ID="RE_EXECUTE:#{handlerActionMenu.execute}:#pages#audit#reexecute#updateOutgoingMessagesStatus.xhtml"
+    NAME="output18"
+    PATH="/pages/audit/reexecute/updateOutgoingMessagesStatus.xhtml"
+    TARGET="rules:#pages#audit#reexecute#updateOutgoingMessagesStatus.xhtml"
+    TITLE="#{handlerActionMenu.execute}:RE_EXECUTE" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT
+    ID="OM_STATISTICS:#{handlerActionMenu.execute}:#pages#audit#reexecute#messagesStatistics.xhtml"
+    NAME="output19"
+    PATH="/pages/audit/reexecute/messagesStatistics.xhtml"
+    TARGET="rules:#pages#audit#reexecute#messagesStatistics.xhtml"
+    TITLE="#{handlerActionMenu.execute}:OM_STATISTICS" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT
+    ID="ADMIN_WS_AUDIT:#{handlerActionMenu.execute}:#pages#audit#ws#adminWSAudit.xhtml"
+    NAME="output20" PATH="/pages/audit/ws/adminWSAudit.xhtml"
+    TARGET="rules:#pages#audit#ws#adminWSAudit.xhtml"
+    TITLE="#{handlerActionMenu.execute}:ADMIN_WS_AUDIT" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT
+    ID="ADMIN_WS_AUDIT_MASTER:#{handlerActionMenu.execute}:#pages#audit#ws#adminWSAuditMaster.xhtml"
+    NAME="output21" PATH="/pages/audit/ws/adminWSAuditMaster.xhtml"
+    TARGET="rules:#pages#audit#ws#adminWSAuditMaster.xhtml"
+    TITLE="#{handlerActionMenu.execute}:ADMIN_WS_AUDIT_MASTER" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT
+    ID="ADMIN_TASK_ERROR:#{handlerActionMenu.execute}:#pages#business#taskerror#adminTaskError.xhtml"
+    NAME="output22"
+    PATH="/pages/business/taskerror/adminTaskError.xhtml"
+    TARGET="rules:#pages#business#taskerror#adminTaskError.xhtml"
+    TITLE="#{handlerActionMenu.execute}:ADMIN_TASK_ERROR" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT
+    ID="ADMIN_CONFIG_AUDIT:#{handlerActionMenu.execute}:#pages#audit#config#adminConfigAudit.xhtml"
+    NAME="output23" PATH="/pages/audit/config/adminConfigAudit.xhtml"
+    TARGET="rules:#pages#audit#config#adminConfigAudit.xhtml"
+    TITLE="#{handlerActionMenu.execute}:ADMIN_CONFIG_AUDIT" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT
+    ID="ADMIN_LOG_AUDIT:#{handlerActionMenu.execute}:#pages#audit#log#adminLogAudit.xhtml"
+    NAME="output24" PATH="/pages/audit/log/adminLogAudit.xhtml"
+    TARGET="rules:#pages#audit#log#adminLogAudit.xhtml"
+    TITLE="#{handlerActionMenu.execute}:ADMIN_LOG_AUDIT" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT
+    ID="ADMIN_JOB_BATCH:#{handlerActionMenu.execute}:#pages#async#jobBatch#adminJobBatch.xhtml"
+    NAME="output25" PATH="/pages/async/jobBatch/adminJobBatch.xhtml"
+    TARGET="rules:#pages#async#jobBatch#adminJobBatch.xhtml"
+    TITLE="#{handlerActionMenu.execute}:ADMIN_JOB_BATCH" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT
+    ID="CHANGE_PASSWORD:#{handlerActionMenu.execute}:#pages#security#user#changePassword.xhtml"
+    NAME="output26" PATH="/pages/security/user/changePassword.xhtml"
+    TARGET="rules:#pages#security#user#changePassword.xhtml"
+    TITLE="#{handlerActionMenu.execute}:CHANGE_PASSWORD" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT
+    ID="WORK_ORDER:#{handlerActionMenu.execute}:#pages#business#order#formOrderWork.xhtml"
+    NAME="output27" PATH="/pages/business/order/formOrderWork.xhtml"
+    TARGET="rules:#pages#business#order#formOrderWork.xhtml"
+    TITLE="#{handlerActionMenu.execute}:WORK_ORDER" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT
+    ID="ADMIN_LABOR_TYPE:#{handlerActionMenu.execute}:#pages#business#labortype#adminLaborType.xhtml"
+    NAME="output28"
+    PATH="/pages/business/labortype/adminLaborType.xhtml"
+    TARGET="rules:#pages#business#labortype#adminLaborType.xhtml"
+    TITLE="#{handlerActionMenu.execute}:ADMIN_LABOR_TYPE" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT
+    ID="ASYNC_REPORT:#{handlerActionMenu.execute}:#pages#async#reports#adminAsyncReport.xhtml"
+    NAME="output29" PATH="/pages/async/reports/adminAsyncReport.xhtml"
+    TARGET="rules:#pages#async#reports#adminAsyncReport.xhtml"
+    TITLE="#{handlerActionMenu.execute}:ASYNC_REPORT" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT
+    ID="ADMIN_MATERIAL:#{handlerActionMenu.execute}:#pages#business#material#adminMaterial.xhtml"
+    NAME="output30" PATH="/pages/business/material/adminMaterial.xhtml"
+    TARGET="rules:#pages#business#material#adminMaterial.xhtml"
+    TITLE="#{handlerActionMenu.execute}:ADMIN_MATERIAL" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT
+    ID="SHIPPING_PROVIDER:#{handlerActionMenu.execute}:#pages#business#shippingProvider#adminShippingProvider.xhtml"
+    NAME="output31"
+    PATH="/pages/business/shippingProvider/adminShippingProvider.xhtml"
+    TARGET="rules:#pages#business#shippingProvider#adminShippingProvider.xhtml"
+    TITLE="#{handlerActionMenu.execute}:SHIPPING_PROVIDER" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT
+    ID="SHIPPING_CONTRACTOR:#{handlerActionMenu.execute}:#pages#business#shippingContractor#adminShippingContractor.xhtml"
+    NAME="output32"
+    PATH="/pages/business/shippingContractor/adminShippingContractor.xhtml"
+    TARGET="rules:#pages#business#shippingContractor#adminShippingContractor.xhtml"
+    TITLE="#{handlerActionMenu.execute}:SHIPPING_CONTRACTOR" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT
+    ID="VIEW_SHIPPING:#{handlerActionMenu.execute}:#pages#business#viewShipping#viewShipping.xhtml"
+    NAME="output33"
+    PATH="/pages/business/viewShipping/viewShipping.xhtml"
+    TARGET="rules:#pages#business#viewShipping#viewShipping.xhtml"
+    TITLE="#{handlerActionMenu.execute}:VIEW_SHIPPING" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT
+    ID="REPORT_MATERIALS:#{handlerActionMenu.execute}:#pages#business#reportMaterials#adminReportMaterials.xhtml"
+    NAME="output34"
+    PATH="/pages/business/reportMaterials/adminReportMaterials.xhtml"
+    TARGET="rules:#pages#business#reportMaterials#adminReportMaterials.xhtml"
+    TITLE="#{handlerActionMenu.execute}:REPORT_MATERIALS" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT
+    ID="LABOR_REPORT:#{handlerActionMenu.execute}:#pages#business#laborReport#laborReport.xhtml"
+    NAME="output35" PATH="/pages/business/laborReport/laborReport.xhtml"
+    TARGET="rules:#pages#business#laborReport#laborReport.xhtml"
+    TITLE="#{handlerActionMenu.execute}:LABOR_REPORT" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT
+    ID="MANUAL_DOWNLOAD:#{handlerActionMenu.execute}:#pages#business#manualDownload#manualDownload.xhtml"
+    NAME="output36"
+    PATH="/pages/business/manualDownload/manualDownload.xhtml"
+    TARGET="rules:#pages#business#manualDownload#manualDownload.xhtml"
+    TITLE="#{handlerActionMenu.execute}:MANUAL_DOWNLOAD" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT
+    ID="CANCEL_EDIT_TASK:#{handlerActionMenu.execute}:#pages#business#task#adminCancelEditTask.xhtml"
+    NAME="output37"
+    PATH="/pages/business/task/adminCancelEditTask.xhtml"
+    TARGET="rules:#pages#business#task#adminCancelEditTask.xhtml"
+    TITLE="#{handlerActionMenu.execute}:CANCEL_EDIT_TASK" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT
+    ID="ABOUT_PAGE:#{handlerActionMenu.execute}:#pages#business#version#about.xhtml"
+    NAME="output38" PATH="/pages/business/version/about.xhtml"
+    TARGET="rules:#pages#business#version#about.xhtml"
+    TITLE="#{handlerActionMenu.execute}:ABOUT_PAGE" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT
+    ID="VERSION_HISTORY:#{handlerActionMenu.execute}:#pages#business#version#versionHistory.xhtml"
+    NAME="output39" PATH="/pages/business/version/versionHistory.xhtml"
+    TARGET="rules:#pages#business#version#versionHistory.xhtml"
+    TITLE="#{handlerActionMenu.execute}:VERSION_HISTORY" model-entity="JSFProcessItemOutput"/>
+   <PROCESS-ITEM-OUTPUT
+    ID="RETURNED_MATERIAL:#{handlerActionMenu.execute}:#pages#business#returnedMaterial#returnedMaterial.xhtml"
+    NAME="output40"
+    PATH="/pages/business/returnedMaterial/returnedMaterial.xhtml"
+    TARGET="rules:#pages#business#returnedMaterial#returnedMaterial.xhtml"
+    TITLE="#{handlerActionMenu.execute}:RETURNED_MATERIAL" model-entity="JSFProcessItemOutput"/>
+  </PROCESS-ITEM>
+ </PROCESS-ITEM>
+ <PROCESS-ITEM NAME="rules:#pages#files#configureFile.xhtml"
+  PATH="/pages/files/configureFile.xhtml" SHAPE="304,801,0,0" model-entity="JSFProcessGroup"/>
+ <PROCESS-ITEM NAME="rules:#pages#business#skill#adminSkill.xhtml"
+  PATH="/pages/business/skill/adminSkill.xhtml" SHAPE="304,593,0,0" model-entity="JSFProcessGroup"/>
+ <PROCESS-ITEM NAME="rules:#pages#security#menu#adminMenu.xhtml"
+  PATH="/pages/security/menu/adminMenu.xhtml" SHAPE="304,577,0,0" model-entity="JSFProcessGroup"/>
+ <PROCESS-ITEM
+  NAME="rules:#pages#business#viewShipping#viewShipping.xhtml"
+  PATH="/pages/business/viewShipping/viewShipping.xhtml"
+  SHAPE="304,1313,0,0" model-entity="JSFProcessGroup"/>
+ <PROCESS-ITEM NAME="rules:#pages#async#job#adminJob.xhtml"
+  PATH="/pages/async/job/adminJob.xhtml" SHAPE="304,737,0,0" model-entity="JSFProcessGroup"/>
+ <PROCESS-ITEM NAME="rules:#pages#audit#config#adminConfigAudit.xhtml"
+  PATH="/pages/audit/config/adminConfigAudit.xhtml" SHAPE="304,993,0,0" model-entity="JSFProcessGroup"/>
+ <PROCESS-ITEM NAME="rules:#pages#security#user#changePassword.xhtml"
+  PATH="/pages/security/user/changePassword.xhtml" SHAPE="304,1057,0,0" model-entity="JSFProcessGroup"/>
+ <PROCESS-ITEM NAME="rules:#pages#business#node#adminNode.xhtml"
+  PATH="/pages/business/node/adminNode.xhtml" SHAPE="304,641,0,0" model-entity="JSFProcessGroup"/>
+ <PROCESS-ITEM NAME="rules:#pages#async#jobBatch#adminJobBatch.xhtml"
+  PATH="/pages/async/jobBatch/adminJobBatch.xhtml" SHAPE="304,1025,0,0" model-entity="JSFProcessGroup"/>
+ <PROCESS-ITEM NAME="rules:#pages#business#order#formOrderWork.xhtml"
+  PATH="/pages/business/order/formOrderWork.xhtml" SHAPE="304,1441,0,0" model-entity="JSFProcessGroup"/>
+ <PROCESS-ITEM
+  NAME="rules:#pages#system#params#adminSystemParameter.xhtml"
+  PATH="/pages/system/params/adminSystemParameter.xhtml"
+  SHAPE="304,657,0,0" model-entity="JSFProcessGroup"/>
+ <PROCESS-ITEM
+  NAME="rules:#pages#audit#reexecute#updateOutgoingMessagesStatus.xhtml"
+  PATH="/pages/audit/reexecute/updateOutgoingMessagesStatus.xhtml"
+  SHAPE="304,1089,0,0" model-entity="JSFProcessGroup"/>
+ <PROCESS-ITEM NAME="rules:#pages#business#version#about.xhtml"
+  PATH="/pages/business/version/about.xhtml" SHAPE="304,1473,0,0" model-entity="JSFProcessGroup"/>
+ <PROCESS-ITEM NAME="rules:#pages#home.xhtml" PATH="/pages/home.xhtml"
+  SHAPE="448,17,0,0" model-entity="JSFProcessGroup"/>
+ <PROCESS-ITEM
+  NAME="rules:#pages#business#shippingContractor#adminShippingContractor.xhtml"
+  PATH="/pages/business/shippingContractor/adminShippingContractor.xhtml"
+  SHAPE="304,2433,0,0" model-entity="JSFProcessGroup"/>
+ <PROCESS-ITEM NAME="rules:#pages#business#location#adminLocation.xhtml"
+  PATH="/pages/business/location/adminLocation.xhtml"
+  SHAPE="304,737,0,0" model-entity="JSFProcessGroup"/>
+ <PROCESS-ITEM
+  NAME="rules:#pages#business#laborReport#laborReport.xhtml"
+  PATH="/pages/business/laborReport/laborReport.xhtml"
+  SHAPE="304,1377,0,0" model-entity="JSFProcessGroup"/>
+ <PROCESS-ITEM NAME="rules:#pages#business#tasktype#adminTaskType.xhtml"
+  PATH="/pages/business/tasktype/adminTaskType.xhtml"
+  SHAPE="304,705,0,0" model-entity="JSFProcessGroup"/>
+ <PROCESS-ITEM NAME="rules:#pages#async#jobGroup#jobScheduling.xhtml"
+  PATH="/pages/async/jobGroup/jobScheduling.xhtml" SHAPE="304,705,0,0" model-entity="JSFProcessGroup"/>
+ <PROCESS-ITEM NAME="rules:#pages#async#reports#adminAsyncReport.xhtml"
+  PATH="/pages/async/reports/adminAsyncReport.xhtml"
+  SHAPE="304,1313,0,0" model-entity="JSFProcessGroup"/>
+ <PROCESS-ITEM
+  NAME="rules:#pages#business#shippingTechnical#adminShippingTechnical.xhtml"
+  PATH="/pages/business/shippingTechnical/adminShippingTechnical.xhtml"
+  SHAPE="304,2545,0,0" model-entity="JSFProcessGroup"/>
+ <PROCESS-ITEM
+  NAME="rules:#pages#business#manualDownload#manualDownload.xhtml"
+  PATH="/pages/business/manualDownload/manualDownload.xhtml"
+  SHAPE="304,1553,0,0" model-entity="JSFProcessGroup"/>
+ <PROCESS-ITEM NAME="rules:#pages#audit#ws#adminWSAuditMaster.xhtml"
+  PATH="/pages/audit/ws/adminWSAuditMaster.xhtml" SHAPE="304,897,0,0" model-entity="JSFProcessGroup"/>
+ <PROCESS-ITEM NAME="rules:#pages#audit#ws#adminWSAudit.xhtml"
+  PATH="/pages/audit/ws/adminWSAudit.xhtml" SHAPE="304,865,0,0" model-entity="JSFProcessGroup"/>
+ <PROCESS-ITEM
+  NAME="rules:#pages#audit#reexecute#messagesStatistics.xhtml"
+  PATH="/pages/audit/reexecute/messagesStatistics.xhtml"
+  SHAPE="304,1201,0,0" model-entity="JSFProcessGroup"/>
+ <PROCESS-ITEM
+  NAME="rules:#pages#business#taskerror#adminTaskError.xhtml"
+  PATH="/pages/business/taskerror/adminTaskError.xhtml"
+  SHAPE="304,929,0,0" model-entity="JSFProcessGroup"/>
+ <PROCESS-ITEM
+  NAME="rules:#pages#business#task#adminCancelEditTask.xhtml"
+  PATH="/pages/business/task/adminCancelEditTask.xhtml"
+  SHAPE="304,2673,0,0" model-entity="JSFProcessGroup"/>
+ <PROCESS-ITEM
+  NAME="rules:#pages#business#closingreason#adminClosingReason.xhtml"
+  PATH="/pages/business/closingreason/adminClosingReason.xhtml"
+  SHAPE="304,817,0,0" model-entity="JSFProcessGroup"/>
+ <PROCESS-ITEM NAME="rules:#pages#security#user#adminUser.xhtml"
+  PATH="/pages/security/user/adminUser.xhtml" SHAPE="256,177,0,0" model-entity="JSFProcessGroup"/>
+ <PROCESS-ITEM NAME="rules:#pages#business#task#adminTask.xhtml"
+  PATH="/pages/business/task/adminTask.xhtml" SHAPE="304,753,0,0" model-entity="JSFProcessGroup"/>
+ <PROCESS-ITEM
+  NAME="rules:#pages#business#labortype#adminLaborType.xhtml"
+  PATH="/pages/business/labortype/adminLaborType.xhtml"
+  SHAPE="304,1201,0,0" model-entity="JSFProcessGroup"/>
+ <PROCESS-ITEM
+  NAME="rules:#pages#business#tasktypecategory#adminTaskTypeCategory.xhtml"
+  PATH="/pages/business/tasktypecategory/adminTaskTypeCategory.xhtml"
+  SHAPE="304,481,0,0" model-entity="JSFProcessGroup"/>
+ <PROCESS-ITEM NAME="rules:#pages#business#engineer#adminEngineer.xhtml"
+  PATH="/pages/business/engineer/adminEngineer.xhtml"
+  SHAPE="304,1041,0,0" model-entity="JSFProcessGroup"/>
+ <PROCESS-ITEM
+  NAME="rules:#pages#business#shippingProvider#adminShippingProvider.xhtml"
+  PATH="/pages/business/shippingProvider/adminShippingProvider.xhtml"
+  SHAPE="304,2321,0,0" model-entity="JSFProcessGroup"/>
+ <PROCESS-ITEM NAME="rules:#pages#business#provider#adminProvider.xhtml"
+  PATH="/pages/business/provider/adminProvider.xhtml"
+  SHAPE="304,929,0,0" model-entity="JSFProcessGroup"/>
+ <PROCESS-ITEM NAME="rules:#pages#business#material#adminMaterial.xhtml"
+  PATH="/pages/business/material/adminMaterial.xhtml"
+  SHAPE="304,1425,0,0" model-entity="JSFProcessGroup"/>
+ <PROCESS-ITEM NAME="rules:#pages#security#role#adminRole.xhtml"
+  PATH="/pages/security/role/adminRole.xhtml" SHAPE="304,609,0,0" model-entity="JSFProcessGroup"/>
+ <PROCESS-ITEM
+  NAME="rules:#pages#business#reportMaterials#adminReportMaterials.xhtml"
+  PATH="/pages/business/reportMaterials/adminReportMaterials.xhtml"
+  SHAPE="304,1345,0,0" model-entity="JSFProcessGroup"/>
+ <PROCESS-ITEM NAME="rules:#pages#audit#log#adminLogAudit.xhtml"
+  PATH="/pages/audit/log/adminLogAudit.xhtml" SHAPE="304,993,0,0" model-entity="JSFProcessGroup"/>
+ <PROCESS-ITEM NAME="rules:#pages#business#calendar#adminCalendar.xhtml"
+  PATH="/pages/business/calendar/adminCalendar.xhtml"
+  SHAPE="304,545,0,0" model-entity="JSFProcessGroup"/>
+ <PROCESS-ITEM NAME="rules:#pages#business#version#versionHistory.xhtml"
+  PATH="/pages/business/version/versionHistory.xhtml"
+  SHAPE="304,1505,0,0" model-entity="JSFProcessGroup"/>
+ <PROCESS-ITEM
+  NAME="rules:#pages#business#returnedMaterial#returnedMaterial.xhtml"
+  PATH="/pages/business/returnedMaterial/returnedMaterial.xhtml"
+  SHAPE="304,1537,0,0" model-entity="JSFProcessGroup"/>
+</PROCESS>

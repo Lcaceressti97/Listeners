@@ -1,0 +1,17 @@
+
+‡squid:S2293,"YReplace the type specification in this constructor call with the diamond operator ("<>").(éùş¯HªûRMINORZ
+CODE_SMELL
+squid:S2293"YReplace the type specification in this constructor call with the diamond operator ("<>").(ìÙ·»üÿÿÿÿH«ûRMINORZ
+CODE_SMELL
+{"squid:ObjectFinalizeOverridenCheck¨"-Do not override the Object.finalize() method.(ÖÒ˜ÙùÿÿÿÿH¬ûRCRITICALZ
+CODE_SMELL
+Œsquid:S00116%"]Rename this field "_initialContextMap" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ä§÷¸H­ûRMINORZ
+CODE_SMELL
+Šsquid:S1149"VReplace the synchronized class "Hashtable" by an unsynchronized one such as "HashMap".(ìÙ·»üÿÿÿÿH®ûRMAJORZ
+CODE_SMELL
+Œsquid:S2293+"YReplace the type specification in this constructor call with the diamond operator ("<>").(Ê…©ÏıÿÿÿÿH¯ûRMINORZ
+CODE_SMELL
+squid:S00116""`Rename this field "_connectionFactoryMap" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Øã“3H°ûRMINORZ
+CODE_SMELL
+ˆsquid:S3008"ZRename this field "_jmsQueueClient" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Âïä÷H±ûRMINORZ
+CODE_SMELL

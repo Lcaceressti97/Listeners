@@ -1,0 +1,7 @@
+hn\com\tigo\cpe\cassandra\test\TableTest.class
+hn\com\tigo\cpe\cassandra\test\ConfigurationTest.class
+hn\com\tigo\cpe\cassandra\test\CassandraSessionTest.class
+hn\com\tigo\cpe\cassandra\test\TestSuite.class
+hn\com\tigo\cpe\cassandra\test\EntityTest.class
+hn\com\tigo\cpe\cassandra\test\SecurityTest.class
+hn\com\tigo\cpe\cassandra\test\SchemaTest.class

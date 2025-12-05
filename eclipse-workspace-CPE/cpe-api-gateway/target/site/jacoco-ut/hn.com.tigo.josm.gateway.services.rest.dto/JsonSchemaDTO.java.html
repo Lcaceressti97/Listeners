@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../.resources/report.css" type="text/css"/><link rel="shortcut icon" href="../.resources/report.gif" type="image/gif"/><title>JsonSchemaDTO.java</title><link rel="stylesheet" href="../.resources/prettify.css" type="text/css"/><script type="text/javascript" src="../.resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../.sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">cpe-api-gateway</a> &gt; <a href="index.source.html" class="el_package">hn.com.tigo.josm.gateway.services.rest.dto</a> &gt; <span class="el_source">JsonSchemaDTO.java</span></div><h1>JsonSchemaDTO.java</h1><pre class="source lang-java linenums">package hn.com.tigo.josm.gateway.services.rest.dto;
+
+/**
+ * Tha class JsonSchemaDTO is a Data Transfer Object that contains the json
+ * schmema definitions for request rest services.
+ * 
+ * @author Andres Felipe Hinestroza &lt;mailto:afhinestroza@stefanini.com /&gt;
+ * @version 1.0
+ * @since 31/05/2019
+ */
+<span class="fc" id="L11">public class JsonSchemaDTO {</span>
+
+	/**
+	 * Attribute that determine the value of complexSchema.
+	 */
+	private String complexSchema;
+	
+	/**
+	 * Attribute that determine the value of simpleSchema.
+	 */
+	private String simpleSchema;
+
+	/**
+	 * Method responsible to gets the complex json schema definition.
+	 * 
+	 * @return the complexSchema
+	 */
+	public String getComplexSchema() {
+<span class="fc" id="L29">		return complexSchema;</span>
+	}
+
+	/**
+	 * Method responsible to sets the complex json schema definition.
+	 * 
+	 * @param complexSchema
+	 */
+	public void setComplexSchema(String complexSchema) {
+<span class="fc" id="L38">		this.complexSchema = complexSchema;</span>
+<span class="fc" id="L39">	}</span>
+
+	/**
+	 * Method responsible to gets the simple json schema definition.
+	 * 
+	 * @return the simpleSchema
+	 */
+	public String getSimpleSchema() {
+<span class="fc" id="L47">		return simpleSchema;</span>
+	}
+
+	/**
+	 * Method responsible to sets the simple json schema definition.
+	 * 
+	 * @param simpleSchema
+	 */
+	public void setSimpleSchema(String simpleSchema) {
+<span class="fc" id="L56">		this.simpleSchema = simpleSchema;</span>
+<span class="fc" id="L57">	}</span>
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.eclemma.org/jacoco">JaCoCo</a> 0.7.1.201405082137</span></div></body></html>

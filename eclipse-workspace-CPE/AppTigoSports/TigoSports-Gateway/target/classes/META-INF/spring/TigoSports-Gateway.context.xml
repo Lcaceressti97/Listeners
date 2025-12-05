@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:osgi="http://www.springframework.org/schema/osgi"
+	xmlns:wlevs="http://www.bea.com/ns/wlevs/spring" xmlns:jdbc="http://www.oracle.com/ns/ocep/jdbc"
+	xmlns:hadoop="http://www.oracle.com/ns/oep/hadoop" xmlns:nosqldb="http://www.oracle.com/ns/oep/nosqldb"
+	xsi:schemaLocation="
+  http://www.springframework.org/schema/beans
+  http://www.springframework.org/schema/beans/spring-beans.xsd
+  http://www.springframework.org/schema/osgi
+  http://www.springframework.org/schema/osgi/spring-osgi.xsd
+  http://www.bea.com/ns/wlevs/spring
+  http://www.bea.com/ns/wlevs/spring/ocep-epn.xsd
+  http://www.oracle.com/ns/ocep/jdbc
+  http://www.oracle.com/ns/ocep/jdbc/ocep-jdbc.xsd
+  http://www.oracle.com/ns/oep/hadoop
+  http://www.oracle.com/ns/oep/hadoop/oep-hadoop.xsd
+  http://www.oracle.com/ns/oep/nosqldb
+  http://www.oracle.com/ns/oep/nosqldb/oep-nosqldb.xsd">
+
+	<wlevs:event-type-repository>
+		<wlevs:event-type type-name="TigoSportsEvent">
+			<wlevs:class>hn.com.tigo.ne.common.nevents.TigoSportsEvent</wlevs:class>
+		</wlevs:event-type>
+	</wlevs:event-type-repository>
+
+	<!-- Rest Service -->
+	<bean id="tigoSportsJsonMapper" class="com.oracle.cep.mappers.jaxb.JAXBMapperFactory" factory-method="create">
+        <property name="eventTypeName" value="TigoSportsEvent"/>
+        <property name="mediaType" value="application/json"/>
+    </bean>
+    <wlevs:adapter id="tigoSportsRestAdapter" provider="rest-inbound">
+        <wlevs:listener ref="tigoSportsChannel"/>
+        <wlevs:instance-property name="eventTypeName" value="TigoSportsEvent"/>
+        <wlevs:instance-property name="contextPath" value="/tigoSportsEvent"/>
+        <wlevs:instance-property name="jsonMapper" ref="tigoSportsJsonMapper"/>
+    </wlevs:adapter>
+
+	<!-- Channel -->
+	<wlevs:channel id="tigoSportsChannel" event-type="TigoSportsEvent">	
+	<wlevs:listener ref="tigoSports-jms-DQ" />
+	</wlevs:channel>
+	
+	<!-- Eir Writter -->
+	<bean id="tigoSportsJmsWritter" class="hn.com.tigo.ne.common.jms.TigoSportsWritter" />
+
+	<!-- Outbound Queue Adapter -->
+	<wlevs:adapter id="tigoSports-jms-DQ" provider="jms-outbound">
+		<wlevs:instance-property name="converterBean"
+			ref="tigoSportsJmsWritter" />
+	</wlevs:adapter>
+
+</beans>

@@ -1,0 +1,7 @@
+
+wsquid:S4201\"IRemove this unnecessary null check; "instanceof" returns false for nulls.(Žý£ÐHœÚRMINORZ
+CODE_SMELL
+…squid:S00116%"QRename this field "LOGGER" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(æ×‘…ÿÿÿÿÿH›ÚRMINORZ
+CODE_SMELL
+csquid:S2065%"0Remove the "transient" modifier from this field.(æ×‘…ÿÿÿÿÿHšÚRMINORZ
+CODE_SMELL

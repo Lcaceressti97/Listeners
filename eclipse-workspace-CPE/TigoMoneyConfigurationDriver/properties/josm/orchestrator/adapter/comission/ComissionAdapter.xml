@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tns:ResponseJOSM
+	xmlns:tns="http://www.tigo.com.hn/ResponseJOSM" xmlns:tns1="http://www.tigo.com.hn/configuration/AdapterConfigType/V1"
+	xmlns:tns2="http://tigo.com.hn/ComissionAdapterConfigType/V1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.tigo.com.hn/ResponseJOSM ResponseJOSM.xsd ">
+	<tns:Configurations>
+		<tns:configExpiration>60000</tns:configExpiration>
+		<tns2:ComissionAdapterConfig>
+			<tns1:DriverConfig>
+				<tns1:endPoint>http://192.168.161.4:13013/cgi-bin/sendsms</tns1:endPoint>
+				<tns1:user>hngSMS2</tns1:user>
+				<tns1:password>hngSMS</tns1:password>
+				<tns1:request_timeOut>3000</tns1:request_timeOut>
+				<tns1:conect_timeOut>3000</tns1:conect_timeOut>
+			</tns1:DriverConfig>
+			<tns1:MaitenanceConfig>
+				<tns1:time>0</tns1:time>
+			</tns1:MaitenanceConfig>
+			<tns1:MaxThroughput>100</tns1:MaxThroughput>
+			<tns1:DriverPoolSize>40</tns1:DriverPoolSize>
+			<tns1:TaskMockDelayList>
+				<tns1:taskList>
+					<tns1:taskName>ComissionMockTask</tns1:taskName>
+					<tns1:taskDelay>200</tns1:taskDelay>
+				</tns1:taskList>
+			</tns1:TaskMockDelayList>
+			<tns2:dataSource>ORACLE,jdbc/asteriscodar</tns2:dataSource>
+		</tns2:ComissionAdapterConfig>
+	</tns:Configurations>
+	<tns:status>
+		<tns:status>OK</tns:status>
+		<tns:code>0000</tns:code>
+	</tns:status>
+</tns:ResponseJOSM>

@@ -1,0 +1,312 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+	<sql id="invokeSequence">
+	<![CDATA[SELECT TIGO_MONEY.seq_Mobiquity.nextval FROM dual]]>
+	</sql>
+		<sql id="invokeSequenceLog">
+	<![CDATA[SELECT TIGO_MONEY.SEQ_TAG_TRIGGER_LOG.nextval FROM dual]]>
+	</sql>	
+
+	<sql id="extractTigoMoneyParameters">
+	<![CDATA[SELECT tmp.name,tmp.value
+FROM tigo_money.tigo_money_parameters]]>
+	</sql>
+	
+	<sql id="extractTigoMoneyWhitelistParameters">
+	<![CDATA[SELECT CONCAT(CONCAT(tmp.product_id, '#'), tmp.param_name),CONCAT(CONCAT(tmp.product_id, '#'), tmp.param_name)
+FROM tigo_money.TAG_TRIGGER_PARAM_WHITELIST tmp]]>
+	</sql>
+
+	<sql id="validateServiceTTActivated">
+	<![CDATA[SELECT tmp.value
+FROM tigo_money.tigo_money_parameters tmp
+WHERE tmp.name='TIGOMONEY_ACTIVE']]>
+	</sql>
+
+	<sql id="validateCashInResult">
+	<![CDATA[SELECT tmp.value
+FROM tigo_money.tigo_money_parameters tmp
+WHERE tmp.name='CASHIN_RESULT']]>
+	</sql>
+
+	<sql id="validateCheckError">
+	<![CDATA[SELECT tmp.value
+FROM tigo_money.tigo_money_parameters tmp
+WHERE tmp.name='CHECK_ERROR']]>
+	</sql>
+	
+	<sql id="extractNotificationErrorMessage">
+	<![CDATA[SELECT tmp.value
+FROM tigo_money.tigo_money_parameters tmp
+WHERE tmp.name='NOTIFICATION_ERROR_MESSAGE']]>
+	</sql>
+	
+	<sql id="extractMessageErrorGeneral">
+	<![CDATA[SELECT tmp.value
+FROM tigo_money.tigo_money_parameters tmp
+WHERE tmp.name='MESSAGE_ERROR_GENERAL']]>
+	</sql>
+	
+	<sql id="extractMessageErrorConfiguration">
+	<![CDATA[SELECT tmp.value
+FROM tigo_money.tigo_money_parameters tmp
+WHERE tmp.name='MESSAGE_ERROR_CONFIGURATION']]>
+	</sql>
+
+	<sql id="updateServiceTT">
+	<![CDATA[UPDATE TIGO_MONEY.TIGO_MONEY_PARAMETERS TMP
+SET TMP.VALUE =0
+WHERE NAME    = 'TIGOMONEY_ACTIVE']]>
+	</sql>
+
+	<sql id="updateConfiguration">
+	<![CDATA[UPDATE TIGO_MONEY.TAG_TRIGGER_CONFIGURATION TTC
+SET TTC.ACTIVE	=0
+WHERE TTC.CONFIGURATION_ID = ?]]>
+	</sql>
+
+	<sql id="validateSubscriber">
+	<![CDATA[SELECT tmp.value
+FROM tigo_money.tigo_money_parameters tmp
+WHERE tmp.name='SUBSCRIBER_NOT_FOUND']]>
+	</sql>
+
+	<sql id="selectGender">
+	<![CDATA[SELECT tmp.value
+FROM tigo_money.tigo_money_parameters tmp
+WHERE tmp.name='GENDER']]>
+	</sql>
+
+	<sql id="validateProceedNotification">
+	<![CDATA[SELECT tmp.value
+FROM tigo_money.tigo_money_parameters tmp
+WHERE tmp.name='NOTIFICATION_SUCESS']]>
+	</sql>
+	
+	<sql id="valueFromKannelAdapter">
+	<![CDATA[SELECT tmp.value
+FROM tigo_money.tigo_money_parameters tmp
+WHERE tmp.name='KANNEL_ADAPTER_FROM_VALUE']]>
+	</sql>
+	
+	<sql id="validateDeleteSpaceFNAME">
+	<![CDATA[SELECT tmp.value
+FROM tigo_money.tigo_money_parameters tmp
+WHERE tmp.name='DELETE_SPACE_FNAM_CUSREG']]>
+	</sql>
+	
+	<sql id="validateDeleteSpaceLNAME">
+	<![CDATA[SELECT tmp.value
+FROM tigo_money.tigo_money_parameters tmp
+WHERE tmp.name='DELETE_SPACE_LNAME_CUSREG']]>
+	</sql>
+	
+	<sql id="validateChangeFormatDOB">
+	<![CDATA[SELECT tmp.value
+FROM tigo_money.tigo_money_parameters tmp
+WHERE tmp.name='CHANGE_FORMAT_DOB_BIRTHDATE']]>
+	</sql>
+	
+	<sql id="getMobiquityCel">
+	<![CDATA[SELECT tmp.value
+FROM tigo_money.tigo_money_parameters tmp
+WHERE tmp.name='GET_VALUE_MSISDN2']]>
+	</sql>
+	
+	<sql id="selectEndPointMobiquityCashIn">
+	<![CDATA[SELECT tmp.value
+FROM tigo_money.tigo_money_parameters tmp
+WHERE tmp.name='URL_MOBIQUITY_CASHIN']]>
+	</sql>
+
+<sql id="selectEndPointMobiquityCusReg">
+	<![CDATA[SELECT tmp.value
+FROM tigo_money.tigo_money_parameters tmp
+WHERE tmp.name='URL_MOBIQUITY_CUSREG']]>
+	</sql>
+
+<sql id="selectEndPointMobiquityTigoApi">
+	<![CDATA[SELECT tmp.value
+FROM tigo_money.tigo_money_parameters tmp
+WHERE tmp.name='URL_MOBIQUITY_TIGOAPI']]>
+	</sql>
+	
+	<sql id="selectEndPointAs400">
+	<![CDATA[SELECT tmp.value
+FROM tigo_money.tigo_money_parameters tmp
+WHERE tmp.name='URL_AS400']]>
+	</sql>
+	
+	<sql id="selectEndPointKannel">
+	<![CDATA[SELECT tmp.value
+FROM tigo_money.tigo_money_parameters tmp
+WHERE tmp.name='URL_KANNEL']]>
+	</sql>
+	
+	<sql id="selectEndPointOnTheFly">
+	<![CDATA[SELECT tmp.value
+FROM tigo_money.tigo_money_parameters tmp
+WHERE tmp.name='URL_ON_THE_FLY']]>
+	</sql>
+	
+	<sql id="selectEndPointRuleTrigger">
+	<![CDATA[SELECT tmp.value
+FROM tigo_money.tigo_money_parameters tmp
+WHERE tmp.name='URL_RULE_TRIGGER']]>
+	</sql>
+	
+	<sql id="selectSendCash">
+	<![CDATA[SELECT tmp.value
+FROM tigo_money.tigo_money_parameters tmp
+WHERE tmp.name='SEND_CASH']]>
+	</sql>
+	
+	<sql id="selectRegexAs400">
+	<![CDATA[SELECT tmp.value
+FROM tigo_money.tigo_money_parameters tmp
+WHERE tmp.name='REGEX_GET_ACCOUNT_GENERAL_INFO']]>
+	</sql>
+	
+
+	<sql id="extractConfigurationByProductId">
+	<![CDATA[SELECT ttc.configuration_id,
+  ttc.configuration_name,
+  ttc.active,
+  ttc.previous_message,
+  ttc.final_message,
+  ttc.amount,
+  ttc.msisdn_pdv,
+  ttc.msisdn_sender,
+  ttc.pin,
+  ttc.expiration_days,
+  ttc.configuration_type,
+  ttc.product_id,
+  ttc.error_message
+FROM tigo_money.tag_trigger_configuration ttc
+WHERE ttc.product_id=?]]>
+	</sql>
+
+	<sql id="validateAsociatedRules">
+	<![CDATA[SELECT r.rule_id,
+  r.description,
+  r.type,
+  r.active,
+  r.validation_query,
+  r.query_result,
+  r.datasource
+FROM tigo_money.rules_configuration rc
+JOIN rules r
+ON rc.rule_id          = r.rule_id
+WHERE r.active         =1
+AND rc.configuration_id=?]]>
+	</sql>
+
+	<sql id="resetSequence">
+	<![CDATA[{CALL TIGO_MONEY.REINICIO_SECUENCIA(?)}]]>
+	</sql>
+
+	<sql id="selectEvent">
+	<![CDATA[SELECT EVENT_ID,
+  NAME,
+  DESCRIPTION,
+  VALIDATE_SUBSCRIBER,
+  ADD_REGISTER,
+  VALIDATE_ON_FLY,
+  SEND_CASH,
+  SEND_SMS,
+  EVENT_LOG,
+  EVENT_RULES
+FROM TIGO_MONEY.EVENTS e
+where E.NAME=?]]>
+	</sql>
+
+	<sql id="insertSubscriberPromotion">
+	<![CDATA[INSERT
+INTO TIGO_MONEY.SUBSCRIBER_PROMOTION
+  (
+    SUBSCRIBER_ID,
+    SUBSCRIBER,
+    PROMOTION,
+    REGISTRATION_DATE
+  )
+  VALUES
+  (
+    TIGO_MONEY.SEQ_SUBSCRIBER_PROMOTION.nextval,
+    ?,
+    ?,
+    ?
+  )]]>
+	</sql>
+	
+		<sql id="insertTagTriggerLogParam">
+	<![CDATA[INSERT
+INTO TAG_TRIGGER_LOG_PARAM
+  (
+    PARAM_LOG_ID,
+    LOG_ID,
+    PARAM_NAME,
+    PARAM_VALUE,
+    REGISTRATION_DATE    
+  )
+  VALUES
+  (
+    TIGO_MONEY.SEQ_TAG_TRIGGER_LOG_PARAM.nextval,
+    ?,
+    ?,
+    ?,
+    ?
+  )]]>
+	</sql>
+
+	<sql id="insertTagTriggerLog">
+	<![CDATA[INSERT
+INTO TIGO_MONEY.TAG_TRIGGER_LOG
+  (
+    LOG_ID,
+    SUBSCRIBER,
+    REGISTRATION_DATE,
+    PRODUCT_ID,
+    CONFIGURATION_ID,
+    MOBIQUITY_RESULT,
+    FINAL_RESULT,
+    STATE,
+    AMOUNT,
+    ADDITIONAL_INFO,
+    TRANS_ID,
+    EXT_TRANS_ID,
+    CHANNEL_ID,
+    JSON_REQUEST,
+    PDV
+  )
+  VALUES
+  (
+    ?,
+    ?,
+    ?,
+    ?,
+    ?,
+    ?,
+    ?,
+    ?,
+    ?,
+    ?,
+    ?,
+    ?,
+    ?,
+    ?,
+    ?
+  )]]>
+	</sql>
+
+	<sql id="extractMobiquityError">
+	<![CDATA[SELECT ME.ERROR_CODE,
+  ME.DESCRIPTION,
+  ME.ACTIVE,
+  ME.GENERAL_ERROR,
+  ME.CONFIGURATION_ERROR,
+  ME.SEND_ERROR
+FROM TIGO_MONEY.MOBIQUITY_ERROR ME
+WHERE ME.ACTIVE  =1
+AND ME.ERROR_CODE=?]]>
+	</sql>
+</root>

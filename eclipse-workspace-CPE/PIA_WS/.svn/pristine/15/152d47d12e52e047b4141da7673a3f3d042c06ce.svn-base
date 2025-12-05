@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Context reloadable="true" crossContext="true" path="/PIA_WS" >
+	<Resource name="jdbc/EAF"
+		auth="Container"
+		type="javax.sql.DataSource"
+		removeAbandoned="true"
+		removeAbandonedTimeout="300"
+		maxActive="-1"
+		initialSize="2"
+		maxIdle="2"
+		maxwait="1000" 
+		username="SE_EAF" 
+		password="Celtel2009"
+		driverClassName="oracle.jdbc.driver.OracleDriver"
+		url="jdbc:oracle:thin:SE_EAF/Celtel2009@192.168.172.90:1521:SEOrclTestDB"/>
+</Context>

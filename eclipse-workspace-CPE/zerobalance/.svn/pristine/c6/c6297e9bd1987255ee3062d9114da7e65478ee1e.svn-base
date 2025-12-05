@@ -1,0 +1,40 @@
+package hn.com.tigo.josm.orchestrator.adapter.zerobalance.driver.constants;
+
+public enum Message {
+	
+	METHOD_ERROR("Failed to execute REST service %s, no element was obtained (%s) response"),
+	
+	SERVICE_ERROR("%s Error in service execution."),
+	
+	MISSING_PARAM("Missing parameter while executing operation %s"),
+	
+	JSON_INVALID("JSON INVALID , CHECK THE STATUS OF SERVICE REST OF ZEROBALANCE."),
+	
+	SUCCESS(0, "SUCCESS"),
+	
+	ERROR(1, "ERROR"),
+	
+	ENDPOINT_NULL("EndPoint empty or null.");
+	
+	private String message;
+	
+	private int code;
+
+	private Message(final String message) {
+		this.message = message;
+	}
+
+	private Message(final int code, final String message) {
+		this.message = message;
+		this.code = code;
+	}
+
+	public String getMessage() {
+		return message;
+	}
+
+	public int getCode() {
+		return code;
+	}
+	
+}

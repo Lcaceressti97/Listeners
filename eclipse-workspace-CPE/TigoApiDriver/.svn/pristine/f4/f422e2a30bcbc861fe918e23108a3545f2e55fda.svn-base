@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../.resources/report.css" type="text/css"/><link rel="shortcut icon" href="../.resources/report.gif" type="image/gif"/><title>ExistsOnTheFlyOperation.java</title><link rel="stylesheet" href="../.resources/prettify.css" type="text/css"/><script type="text/javascript" src="../.resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../.sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">TigoApiDriver</a> &gt; <a href="index.source.html" class="el_package">hn.com.tigo.josm.tigoapi.operations</a> &gt; <span class="el_source">ExistsOnTheFlyOperation.java</span></div><h1>ExistsOnTheFlyOperation.java</h1><pre class="source lang-java linenums">package hn.com.tigo.josm.tigoapi.operations;
+
+import hn.com.tigo.josm.abstractsdriver.ExistsOnTheFlyAbstractDriver;
+import hn.com.tigo.josm.common.adapter.dto.TaskResponseType;
+import hn.com.tigo.josm.common.exceptions.AdapterException;
+import hn.com.tigo.josm.constans.ConstansOnTheFlyBalance;
+import hn.com.tigo.josm.tigoapi.util.AbstractDriverUtil;
+
+import java.nio.charset.StandardCharsets;
+
+import com.tigo.xmlns.mfs.getontheflybalancerequest.v1.schema.GetOnTheFlyBalanceRequest;
+
+/**
+ * The class ExistsOnTheFlyOperation contains the method execute
+ * GetOnTheFlyBalance service.
+ *
+ * @author ana.sorto
+ * @version 1.0.0
+ * @since 12/10/2018
+ */
+public class ExistsOnTheFlyOperation extends ExistsOnTheFlyAbstractDriver&lt;GetOnTheFlyBalanceRequest&gt;{
+
+	/** The request. */
+	private final GetOnTheFlyBalanceRequest request;
+
+	/**
+	 * Instantiates a new tigo api exists on the fly operation.
+	 *
+	 * @param request the request
+	 * @throws AdapterException the adapter exception
+	 */
+<span class="fc" id="L32">	public ExistsOnTheFlyOperation(final GetOnTheFlyBalanceRequest request ) throws AdapterException {</span>
+<span class="fc" id="L33">		this.request = request;</span>
+<span class="fc" id="L34">	}</span>
+
+	/* (non-Javadoc)
+	 * @see hn.com.tigo.josm.tigoapi2.core.TTAbstractDriver#execute()
+	 */
+	@Override
+	public TaskResponseType execute() throws AdapterException {
+<span class="fc" id="L41">		String finalrequest = AbstractDriverUtil.getRequest(request, GetOnTheFlyBalanceRequest.class,ConstansOnTheFlyBalance.METHOD);</span>
+<span class="fc" id="L42">		final String response = httpConnector.invoke(finalrequest, StandardCharsets.UTF_8);</span>
+<span class="fc" id="L43">		return generateResponse(response);</span>
+	}
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.eclemma.org/jacoco">JaCoCo</a> 0.7.1.201405082137</span></div></body></html>

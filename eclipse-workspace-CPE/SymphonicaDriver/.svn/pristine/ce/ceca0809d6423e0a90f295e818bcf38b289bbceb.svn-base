@@ -1,0 +1,67 @@
+
+package hn.com.tigo.josm.orchestrator.driver.symphonica.model;
+
+import javax.annotation.Generated;
+import com.google.gson.annotations.Expose;
+import com.google.gson.annotations.SerializedName;
+
+@Generated("jsonschema2pojo")
+public class LoginModel {
+
+    @SerializedName("status")
+    @Expose
+    private String status;
+    @SerializedName("errcode")
+    @Expose
+    private String errcode;
+    @SerializedName("errmessage")
+    @Expose
+    private String errmessage;
+    @SerializedName("_links")
+    @Expose
+    private Links links;
+    @SerializedName("_embedded")
+    @Expose
+    private Embedded embedded;
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
+    public String getErrcode() {
+        return errcode;
+    }
+
+    public void setErrcode(String errcode) {
+        this.errcode = errcode;
+    }
+
+    public String getErrmessage() {
+        return errmessage;
+    }
+
+    public void setErrmessage(String errmessage) {
+        this.errmessage = errmessage;
+    }
+
+    public Links getLinks() {
+        return links;
+    }
+
+    public void setLinks(Links links) {
+        this.links = links;
+    }
+
+    public Embedded getEmbedded() {
+        return embedded;
+    }
+
+    public void setEmbedded(Embedded embedded) {
+        this.embedded = embedded;
+    }
+
+}

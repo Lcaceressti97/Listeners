@@ -1,0 +1,57 @@
+/**
+ * TertioAdapter.java
+ * TertioAdapter
+ * Copyright (c) Tigo Honduras.
+ */
+package hn.com.tigo.josm.orchestrator.adapter.tertio.core;
+
+import hn.com.tigo.josm.common.adapter.AbstractAdapter;
+import hn.com.tigo.josm.common.configuration.dto.AdapterConfigType;
+import hn.com.tigo.josm.common.exceptions.AdapterException;
+import hn.com.tigo.josm.orchestrator.adapter.tertio.driver.TertioDriver;
+import hn.com.tigo.josm.orchestrator.adapter.tertio.utils.TertioAdapterConstants;
+
+import javax.ejb.ConcurrencyManagement;
+import javax.ejb.ConcurrencyManagementType;
+import javax.ejb.Singleton;
+
+import org.apache.log4j.Logger;
+
+/**
+ * TertioAdapter.
+ * 
+ * Class that determine the adapter of the project, this class allows manage the
+ * driver.
+ *
+ * @author Harold Castillo
+ * @version 1.0
+ * @since 31/07/2015 11:55:36
+ */
+@Singleton
+@ConcurrencyManagement(ConcurrencyManagementType.BEAN)
+public class TertioAdapter extends AbstractAdapter<TertioDriver> {
+	
+	/** This attribute will store an instance of log4j for TertioAdapter class. */
+	private static final transient Logger LOGGER = Logger.getLogger(TertioAdapter.class);
+	
+	public TertioAdapter() {
+		LOGGER.info("Init TertioAdapter singleton");
+	}
+
+	/* (non-Javadoc)
+	 * @see hn.com.tigo.josm.common.adapter.AbstractAdapter#setAdapterProperties(hn.com.tigo.josm.common.configuration.dto.AdapterConfigType)
+	 */
+	@Override
+	public void setAdapterProperties(final AdapterConfigType adapterConfigType) {
+		return;
+	}
+
+	/* (non-Javadoc)
+	 * @see hn.com.tigo.josm.common.adapter.AbstractAdapter#createDriver()
+	 */
+	@Override
+	protected TertioDriver createDriver() throws AdapterException {
+		return new TertioDriver();
+	}
+
+}

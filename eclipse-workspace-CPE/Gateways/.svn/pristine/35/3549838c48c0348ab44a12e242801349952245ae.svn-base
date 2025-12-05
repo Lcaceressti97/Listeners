@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:osgi="http://www.springframework.org/schema/osgi"
+       xmlns:wlevs="http://www.bea.com/ns/wlevs/spring"
+       xmlns:jdbc="http://www.oracle.com/ns/ocep/jdbc"
+       xmlns:hadoop="http://www.oracle.com/ns/oep/hadoop"
+       xmlns:nosqldb="http://www.oracle.com/ns/oep/nosqldb"
+       xsi:schemaLocation="
+  http://www.springframework.org/schema/beans
+  http://www.springframework.org/schema/beans/spring-beans.xsd
+  http://www.springframework.org/schema/osgi
+  http://www.springframework.org/schema/osgi/spring-osgi.xsd
+  http://www.bea.com/ns/wlevs/spring
+  http://www.bea.com/ns/wlevs/spring/ocep-epn.xsd
+  http://www.oracle.com/ns/ocep/jdbc
+  http://www.oracle.com/ns/ocep/jdbc/ocep-jdbc.xsd
+  http://www.oracle.com/ns/oep/hadoop
+  http://www.oracle.com/ns/oep/hadoop/oep-hadoop.xsd
+  http://www.oracle.com/ns/oep/nosqldb
+  http://www.oracle.com/ns/oep/nosqldb/oep-nosqldb.xsd">
+    <wlevs:event-type-repository>
+        <wlevs:event-type type-name="ScheduleEvent">
+            <wlevs:class>hn.com.tigo.ne.event.ScheduleEvent</wlevs:class>
+        </wlevs:event-type>
+    </wlevs:event-type-repository>
+    
+    <bean id="JSONScheduleJmsMessageConverter" class="hn.com.tigo.ne.common.converter.json.JSONScheduleJmsMessageConverter"/>
+    
+    <bean id="scheduleJsonMapper" class="com.oracle.cep.mappers.jaxb.JAXBMapperFactory" factory-method="create">
+        <property name="eventTypeName" value="ScheduleEvent"/>
+        <property name="mediaType" value="application/json"/>
+    </bean>
+    
+    <wlevs:adapter id="scheduleRestAdapter" provider="rest-inbound">
+        <wlevs:listener ref="scheduleChannel"/>
+        <wlevs:instance-property name="eventTypeName" value="ScheduleEvent"/>
+        <wlevs:instance-property name="contextPath" value="/scheduleEvent"/>
+        <wlevs:instance-property name="jsonMapper" ref="scheduleJsonMapper"/>
+    </wlevs:adapter>
+    
+    <wlevs:channel id="scheduleChannel" event-type="ScheduleEvent">
+        <wlevs:listener ref="scheduledq-jms-outbound-adapter"/>
+    </wlevs:channel>
+    
+    <wlevs:adapter id="scheduledq-jms-outbound-adapter" provider="jms-outbound">
+        <wlevs:instance-property name="converterBean" ref="JSONScheduleJmsMessageConverter"/>
+    </wlevs:adapter>
+</beans>

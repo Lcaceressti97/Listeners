@@ -1,0 +1,11 @@
+
+Hsquid:S1220""Move this file to a named package.H“öRMINORZ
+CODE_SMELL
+squid:S2293‡"YReplace the type specification in this constructor call with the diamond operator ("<>").(ªãĞ”8£©’ÿ°-H•öRMINORZ
+CODE_SMELL
+squid:S2293]"YReplace the type specification in this constructor call with the diamond operator ("<>").(ªãĞ”8¹ôı°-H–öRMINORZ
+CODE_SMELL
+«squid:UselessImportCheck"iRemove this unused import 'hn.com.tigo.josm.orchestrator.adapter.tertio.driver.request.RequiredServices'.(ØÃò 8º‰¡ü°-H”öRMINORZ
+CODE_SMELL
+¯squid:UselessImportCheck	"mRemove this unused import 'hn.com.tigo.josm.orchestrator.adapter.tertio.driver.request.ServiceOrderRequests'.(•ó€É8º‰¡ü°-H’öRMINORZ
+CODE_SMELL

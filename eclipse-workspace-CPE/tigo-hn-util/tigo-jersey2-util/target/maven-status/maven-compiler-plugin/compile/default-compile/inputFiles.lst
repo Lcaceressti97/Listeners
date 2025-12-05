@@ -1,0 +1,12 @@
+C:\Users\yunir\eclipse-workspace\tigo-hn-util\tigo-jersey2-util\src\main\java\hn\com\tigo\util\jersey\security\Roles.java
+C:\Users\yunir\eclipse-workspace\tigo-hn-util\tigo-jersey2-util\src\main\java\hn\com\tigo\util\jersey\filter\JwtTokenBasedFilter.java
+C:\Users\yunir\eclipse-workspace\tigo-hn-util\tigo-jersey2-util\src\main\java\hn\com\tigo\util\jersey\exception\ResourceException.java
+C:\Users\yunir\eclipse-workspace\tigo-hn-util\tigo-jersey2-util\src\main\java\hn\com\tigo\util\jersey\resource\Resource.java
+C:\Users\yunir\eclipse-workspace\tigo-hn-util\tigo-jersey2-util\src\main\java\hn\com\tigo\util\jersey\helper\JwtTokenHelper.java
+C:\Users\yunir\eclipse-workspace\tigo-hn-util\tigo-jersey2-util\src\main\java\hn\com\tigo\util\jersey\payload\InPayload.java
+C:\Users\yunir\eclipse-workspace\tigo-hn-util\tigo-jersey2-util\src\main\java\hn\com\tigo\util\jersey\filter\CORSFilter.java
+C:\Users\yunir\eclipse-workspace\tigo-hn-util\tigo-jersey2-util\src\main\java\hn\com\tigo\util\jersey\payload\PageableResponsePayload.java
+C:\Users\yunir\eclipse-workspace\tigo-hn-util\tigo-jersey2-util\src\main\java\hn\com\tigo\util\jersey\payload\LinkDto.java
+C:\Users\yunir\eclipse-workspace\tigo-hn-util\tigo-jersey2-util\src\main\java\hn\com\tigo\util\jersey\resource\AbstractResource.java
+C:\Users\yunir\eclipse-workspace\tigo-hn-util\tigo-jersey2-util\src\main\java\hn\com\tigo\util\jersey\security\User.java
+C:\Users\yunir\eclipse-workspace\tigo-hn-util\tigo-jersey2-util\src\main\java\hn\com\tigo\util\jersey\exception\ResourceNotFoundException.java

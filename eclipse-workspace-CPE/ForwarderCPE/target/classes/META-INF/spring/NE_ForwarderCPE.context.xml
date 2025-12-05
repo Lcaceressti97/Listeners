@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:osgi="http://www.springframework.org/schema/osgi" xmlns:wlevs="http://www.bea.com/ns/wlevs/spring"
+       xmlns:jdbc="http://www.oracle.com/ns/ocep/jdbc" xmlns:hadoop="http://www.oracle.com/ns/oep/hadoop"
+       xmlns:nosqldb="http://www.oracle.com/ns/oep/nosqldb"
+       xsi:schemaLocation="   http://www.springframework.org/schema/beans   http://www.springframework.org/schema/beans/spring-beans.xsd   http://www.springframework.org/schema/osgi   http://www.springframework.org/schema/osgi/spring-osgi.xsd   http://www.bea.com/ns/wlevs/spring   http://www.bea.com/ns/wlevs/spring/ocep-epn.xsd   http://www.oracle.com/ns/ocep/jdbc   http://www.oracle.com/ns/ocep/jdbc/ocep-jdbc.xsd   http://www.oracle.com/ns/oep/hadoop   http://www.oracle.com/ns/oep/hadoop/oep-hadoop.xsd   http://www.oracle.com/ns/oep/nosqldb   http://www.oracle.com/ns/oep/nosqldb/oep-nosqldb.xsd">
+    <wlevs:event-type-repository>
+        <wlevs:event-type type-name="CpeOcepEvent">
+            <wlevs:class>hn.com.tigo.ocep.event.CpeOcepEvent</wlevs:class>
+        </wlevs:event-type>
+    </wlevs:event-type-repository>
+    <!-- Inbound -->
+    <bean id="JSONCpeJmsMessageConverter" class="hn.com.tigo.ocep.common.converter.json.JSONCpeJmsMessageConverter"/>
+    <wlevs:adapter id="cpe-jms-inbound" provider="jms-inbound">
+        <wlevs:instance-property name="converterBean" ref="JSONCpeJmsMessageConverter"/>
+        <wlevs:listener ref="cpeJmsChannel"/>
+    </wlevs:adapter>
+    <wlevs:adapter id="cpeRecycle-jms-inbound" provider="jms-inbound">
+        <wlevs:instance-property name="converterBean" ref="JSONCpeJmsMessageConverter"/>
+        <wlevs:listener ref="cpeJmsChannel"/>
+    </wlevs:adapter>
+    <!-- channel -->
+    <wlevs:channel id="cpeJmsChannel" event-type="CpeOcepEvent">
+        <wlevs:listener ref="cpeEventsProcessor"/>
+    </wlevs:channel>
+    <!-- processor -->
+    <wlevs:processor id="cpeEventsProcessor"/>
+    
+     <!-- CPE-AsteriscoDAR -->
+    <!-- channel -->
+    <wlevs:channel id="cpeAsteriscoDarStream" event-type="CpeOcepEvent">
+        <wlevs:listener ref="cpeAsteriscoDar-jms-outbound"/>
+        <wlevs:source ref="cpeEventsProcessor"/>
+    </wlevs:channel>
+
+    <!-- outbound adapter -->
+    <wlevs:adapter id="cpeAsteriscoDar-jms-outbound" provider="jms-outbound">
+        <wlevs:instance-property name="converterBean" ref="JSONCpeJmsMessageConverter"/>
+    </wlevs:adapter>
+    
+    <!-- CPE-RA -->
+    <!-- channel -->
+    <wlevs:channel id="cpeRaStream" event-type="CpeOcepEvent">
+        <wlevs:listener ref="cpeRa-jms-outbound"/>
+        <wlevs:source ref="cpeEventsProcessor"/>
+    </wlevs:channel>
+   
+    <!-- outbound adapter -->
+    <wlevs:adapter id="cpeRa-jms-outbound" provider="jms-outbound">
+        <wlevs:instance-property name="converterBean" ref="JSONCpeJmsMessageConverter"/>
+    </wlevs:adapter>
+    <!-- CPEDWH -->
+    <!-- channel -->
+    <wlevs:channel id="cpeDwhStream" event-type="CpeOcepEvent">
+        <wlevs:listener ref="cpeDWH-jms-outbound"/>
+        <wlevs:source ref="cpeEventsProcessor"/>
+    </wlevs:channel>
+    <!-- outbound adapter -->
+    <wlevs:adapter id="cpeDWH-jms-outbound" provider="jms-outbound">
+        <wlevs:instance-property name="converterBean" ref="JSONCpeJmsMessageConverter"/>
+    </wlevs:adapter>
+    <!-- CPEPASC -->
+    <!-- channel -->
+    <wlevs:channel id="cpePascStream" event-type="CpeOcepEvent">
+        <wlevs:listener ref="cpePasc-jms-outbound"/>
+        <wlevs:source ref="cpeEventsProcessor"/>
+    </wlevs:channel>
+    <!-- outbound adapter -->
+    <wlevs:adapter id="cpePasc-jms-outbound" provider="jms-outbound">
+        <wlevs:instance-property name="converterBean" ref="JSONCpeJmsMessageConverter"/>
+    </wlevs:adapter>
+    <!-- CPEPRETUPSRECHARGE -->
+    <!-- channel -->
+    <wlevs:channel id="cpePretupsRechargeStream" event-type="CpeOcepEvent">
+        <wlevs:listener ref="cpePretupsRecharge-jms-outbound"/>
+        <wlevs:source ref="cpeEventsProcessor"/>
+    </wlevs:channel>
+    <!-- outbound adapter -->
+    <wlevs:adapter id="cpePretupsRecharge-jms-outbound" provider="jms-outbound">
+        <wlevs:instance-property name="converterBean" ref="JSONCpeJmsMessageConverter"/>
+    </wlevs:adapter>
+    <!-- CPEDEEZER -->
+    <!-- Channel -->
+    <wlevs:channel id="cpeDeezerStream" event-type="CpeOcepEvent">
+        <wlevs:listener ref="cpeDeezer-jms-outbound"/>
+        <wlevs:source ref="cpeEventsProcessor"/>
+    </wlevs:channel>
+    
+    <!-- outbound adapter -->
+    <wlevs:adapter id="cpeDeezer-jms-outbound" provider="jms-outbound">
+        <wlevs:instance-property name="converterBean" ref="JSONCpeJmsMessageConverter"/>
+    </wlevs:adapter>
+    <!-- CPEPRESTAMITO -->
+    <!--channel -->
+    <wlevs:channel id="cpePrestamitoStream" event-type="CpeOcepEvent">
+        <wlevs:listener ref="cpePrestamito-jms-outbound"/>
+        <wlevs:source ref="cpeEventsProcessor"/>
+    </wlevs:channel>
+    <!-- outbound adapter -->
+    <wlevs:adapter id="cpePrestamito-jms-outbound" provider="jms-outbound">
+        <wlevs:instance-property name="converterBean" ref="JSONCpeJmsMessageConverter"/>
+    </wlevs:adapter>
+    <!-- CPETIGOMONEY -->
+    <!--channel -->
+    <wlevs:channel id="cpeTigoMoneyStream" event-type="CpeOcepEvent">
+        <wlevs:listener ref="cpeTigoMoney-jms-outbound"/>
+        <wlevs:source ref="cpeEventsProcessor"/>
+    </wlevs:channel>
+    <!-- outbound adapter -->
+    <wlevs:adapter id="cpeTigoMoney-jms-outbound" provider="jms-outbound">
+        <wlevs:instance-property name="converterBean" ref="JSONCpeJmsMessageConverter"/>
+    </wlevs:adapter>
+    <!-- CPEMOBIQUITY -->
+    <!--channel -->
+    <wlevs:channel id="cpeMobiquityStream" event-type="CpeOcepEvent">
+        <wlevs:listener ref="cpeMobiquity-jms-outbound"/>
+        <wlevs:source ref="cpeEventsProcessor"/>
+    </wlevs:channel>
+    <!-- outbound adapter -->
+    <wlevs:adapter id="cpeMobiquity-jms-outbound" provider="jms-outbound">
+        <wlevs:instance-property name="converterBean" ref="JSONCpeJmsMessageConverter"/>
+    </wlevs:adapter>
+    <!-- CPECHANGESIMCARD -->
+    <!--channel -->
+    <wlevs:channel id="cpeChangeSIMCardStream" event-type="CpeOcepEvent">
+        <wlevs:listener ref="cpeChangeSIMCard-jms-outbound"/>
+        <wlevs:source ref="cpeEventsProcessor"/>
+    </wlevs:channel>
+    <!-- outbound adapter -->
+    <wlevs:adapter id="cpeChangeSIMCard-jms-outbound" provider="jms-outbound">
+        <wlevs:instance-property name="converterBean" ref="JSONCpeJmsMessageConverter"/>
+    </wlevs:adapter>
+    
+    <!-- CPEWelcomePorting -->
+    <!--channel -->
+    <wlevs:channel id="cpeWelcomePortinStream" event-type="CpeOcepEvent">
+        <wlevs:listener ref="cpeWelcomePortin-jms-outbound"/>
+        <wlevs:source ref="cpeEventsProcessor"/>
+    </wlevs:channel>
+    <!-- outbound adapter -->
+    <wlevs:adapter id="cpeWelcomePortin-jms-outbound" provider="jms-outbound">
+        <wlevs:instance-property name="converterBean" ref="JSONCpeJmsMessageConverter"/>
+    </wlevs:adapter>
+	
+	<!-- CPERoaming -->
+    <!--channel -->
+    <wlevs:channel id="cpeRoamingStream" event-type="CpeOcepEvent">
+        <wlevs:listener ref="cpeRoaming-jms-outbound"/>
+        <wlevs:source ref="cpeEventsProcessor"/>
+    </wlevs:channel>
+    <!-- outbound adapter -->
+    <wlevs:adapter id="cpeRoaming-jms-outbound" provider="jms-outbound">
+        <wlevs:instance-property name="converterBean" ref="JSONCpeJmsMessageConverter"/>
+    </wlevs:adapter>
+	
+	<!-- CPEPromotion -->
+    <!--channel -->
+    <wlevs:channel id="cpePromotionStream" event-type="CpeOcepEvent">
+        <wlevs:listener ref="cpePromotion-jms-outbound"/>
+        <wlevs:source ref="cpeEventsProcessor"/>
+    </wlevs:channel>
+    <!-- outbound adapter -->
+    <wlevs:adapter id="cpePromotion-jms-outbound" provider="jms-outbound">
+        <wlevs:instance-property name="converterBean" ref="JSONCpeJmsMessageConverter"/>
+    </wlevs:adapter>
+	
+	<!-- CPEPaquetigosBundle -->
+    <!--channel -->
+    <wlevs:channel id="cpePaquetigosBundleStream" event-type="CpeOcepEvent">
+        <wlevs:listener ref="cpe-Paquetigos-Bundle"/>
+        <wlevs:source ref="cpeEventsProcessor"/>
+    </wlevs:channel>
+    <!-- outbound adapter -->
+    <wlevs:adapter id="cpe-Paquetigos-Bundle" provider="jms-outbound">
+        <wlevs:instance-property name="converterBean" ref="JSONCpeJmsMessageConverter"/>
+    </wlevs:adapter>
+	
+	<!-- CPESmartPhone -->
+    <!--channel -->
+    <wlevs:channel id="cpeSmartPhoneStream" event-type="CpeOcepEvent">
+        <wlevs:listener ref="cpeSmarthphone-jms-outbound"/>
+        <wlevs:source ref="cpeEventsProcessor"/>
+    </wlevs:channel>
+    <!-- outbound adapter -->
+    <wlevs:adapter id="cpeSmarthphone-jms-outbound" provider="jms-outbound">
+        <wlevs:instance-property name="converterBean" ref="JSONCpeJmsMessageConverter"/>
+    </wlevs:adapter>
+	
+     <!-- CPETigoSports Paquete 5.5 -->
+    <!--channel -->
+    <wlevs:channel id="cpeTigoSportsStream" event-type="CpeOcepEvent">
+        <wlevs:listener ref="cpeTigoSports-jms-outbound"/>
+        <wlevs:source ref="cpeEventsProcessor"/>
+    </wlevs:channel>
+    <!-- outbound adapter -->
+    <wlevs:adapter id="cpeTigoSports-jms-outbound" provider="jms-outbound">
+        <wlevs:instance-property name="converterBean" ref="JSONCpeJmsMessageConverter"/>
+    </wlevs:adapter>
+    
+    <!-- Super Recargas -->
+    <!--channel -->
+   <wlevs:channel id="cpeSuperRecargasStream" event-type="CpeOcepEvent">
+        <wlevs:listener ref="cpeSuperRecargas-jms-outbound"/>
+        <wlevs:source ref="cpeEventsProcessor"/>
+    </wlevs:channel>
+    <!-- outbound adapter -->
+    <wlevs:adapter id="cpeSuperRecargas-jms-outbound" provider="jms-outbound">
+        <wlevs:instance-property name="converterBean" ref="JSONCpeJmsMessageConverter"/>
+    </wlevs:adapter>
+    
+    <!-- Super Recargas TMY -->
+    <!--channel -->
+   <wlevs:channel id="cpeSuperRecargasTmyStream" event-type="CpeOcepEvent">
+        <wlevs:listener ref="cpeSuperRecargasTmy-jms-outbound"/>
+        <wlevs:source ref="cpeEventsProcessor"/>
+    </wlevs:channel>
+    <!-- outbound adapter -->
+    <wlevs:adapter id="cpeSuperRecargasTmy-jms-outbound" provider="jms-outbound">
+        <wlevs:instance-property name="converterBean" ref="JSONCpeJmsMessageConverter"/>
+    </wlevs:adapter>
+    
+     <!-- AsteriscoDar T&T -->
+     <!--channel -->
+     <wlevs:channel id="asteriscoDarCPEStream" event-type="CpeOcepEvent">
+        <wlevs:listener ref="asteriscoDarCPETT-jms-outbound"/>
+        <wlevs:source ref="cpeEventsProcessor"/>
+    </wlevs:channel>
+   
+    <!-- outbound adapter -->
+    <wlevs:adapter id="asteriscoDarCPETT-jms-outbound" provider="jms-outbound">
+        <wlevs:instance-property name="converterBean" ref="JSONCpeJmsMessageConverter"/>
+    </wlevs:adapter>
+    
+     <!-- Loyalty Events Tigo Shop-->
+    <!--channel -->
+     <wlevs:channel id="loyaltyEventsStream" event-type="CpeOcepEvent">
+        <wlevs:listener ref="loyaltyEvents-jms-outbound"/>
+        <wlevs:source ref="cpeEventsProcessor"/>
+    </wlevs:channel>
+   
+    <!-- outbound adapter -->
+    <wlevs:adapter id="loyaltyEvents-jms-outbound" provider="jms-outbound">
+        <wlevs:instance-property name="converterBean" ref="JSONCpeJmsMessageConverter"/>
+    </wlevs:adapter>
+    
+    <osgi:service interface="com.bea.wlevs.ede.api.FaultHandler">
+        <osgi:service-properties>
+            <entry key="application.identity" value="ne.forwarderCPE"/>
+            <entry key="stage.identity" value="cpeEventsProcessor"/>
+        </osgi:service-properties>
+        <bean class="hn.com.tigo.ne.handler.ForwarderCPEFaultHandler"/>
+    </osgi:service>
+</beans>

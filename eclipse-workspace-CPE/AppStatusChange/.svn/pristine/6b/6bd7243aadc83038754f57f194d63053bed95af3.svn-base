@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:osgi="http://www.springframework.org/schema/osgi"
+	xmlns:wlevs="http://www.bea.com/ns/wlevs/spring" xmlns:jdbc="http://www.oracle.com/ns/ocep/jdbc"
+	xmlns:hadoop="http://www.oracle.com/ns/oep/hadoop" xmlns:nosqldb="http://www.oracle.com/ns/oep/nosqldb"
+	xsi:schemaLocation="
+  http://www.springframework.org/schema/beans
+  http://www.springframework.org/schema/beans/spring-beans.xsd
+  http://www.springframework.org/schema/osgi
+  http://www.springframework.org/schema/osgi/spring-osgi.xsd
+  http://www.bea.com/ns/wlevs/spring
+  http://www.bea.com/ns/wlevs/spring/ocep-epn.xsd
+  http://www.oracle.com/ns/ocep/jdbc
+  http://www.oracle.com/ns/ocep/jdbc/ocep-jdbc.xsd
+  http://www.oracle.com/ns/oep/hadoop
+  http://www.oracle.com/ns/oep/hadoop/oep-hadoop.xsd
+  http://www.oracle.com/ns/oep/nosqldb
+  http://www.oracle.com/ns/oep/nosqldb/oep-nosqldb.xsd">
+
+	<wlevs:event-type-repository>
+		<wlevs:event-type type-name="CbsOcepEvent">
+			<wlevs:class>hn.com.tigo.ne.common.nevents.CbsOcepEvent</wlevs:class>
+		</wlevs:event-type>
+	</wlevs:event-type-repository>
+
+	<bean id="jmsWritter" class="hn.com.tigo.ne.bean.AgentStatusChangeBean" />
+
+	<!-- Adapter can be created from a local class, without having to go through 
+		a adapter factory -->
+	<wlevs:adapter id="statusChange-jms-inboundDQ" provider="jms-inbound">
+		<wlevs:instance-property name="converterBean"
+			ref="jmsWritter" />
+		<wlevs:listener ref="statusChangeInputChannel" />
+	</wlevs:adapter>
+   
+    <wlevs:adapter id="statusChange-jms-inboundRQ" provider="jms-inbound">
+		<wlevs:instance-property name="converterBean"
+			ref="jmsWritter" />
+		<wlevs:listener ref="statusChangeInputChannel" />
+	</wlevs:adapter>
+
+	<wlevs:channel id="statusChangeInputChannel" event-type="CbsOcepEvent">
+		<wlevs:listener ref="statusChangeBean" />
+	</wlevs:channel>
+
+	 <!-- MBEAN -->
+    <bean id="mbean" class="hn.com.tigo.ne.jmx.monitoring.NotificationManager" scope="singleton"/>
+    
+    <bean id="statusChangeBean" class="hn.com.tigo.ne.bean.StatusChangeBean" >
+     	<property name="notificationManager" ref="mbean"/>
+     </bean>
+
+	<osgi:service interface="com.bea.wlevs.ede.api.FaultHandler">
+		<osgi:service-properties>
+			<entry key="application.identity" value="AgentStatusChange.1.0.1" />
+			<entry key="stage.identity" value="statusChangeBean" />
+		</osgi:service-properties>
+		<bean class="hn.com.tigo.ne.handler.AgentStatusChangeFaultHandler" />
+	</osgi:service>
+
+</beans>

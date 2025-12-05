@@ -1,0 +1,12 @@
+1586971136287	Delete element
+1586971256249	Rename type 'AgentScratchCardsRecargasBean'
+1586971285335	Rename type 'ScratchCardsRecargasBean'
+1586971317224	Rename type 'AgentScratchCardsRecargasFaultHandler'
+1586971367165	Rename type 'AgentDataLowConsumeFaultHandler'
+1586971385976	Rename type 'ScratchCardsRecargasConstants'
+1586986217509	Delete element
+1586986257240	Rename type 'ScratchCardsRecargasBeanTest'
+1586988255468	Delete element
+1586988694353	Delete element
+1586989045565	Delete element
+1586990035848	Rename resource 'AgentScratchCardsRecargas.context.xml'

@@ -1,0 +1,23 @@
+
+r"squid:SwitchLastCaseIsDefaultCheck¬""Add a default case to this switch.(¸‰Êñ8¡Û¿½“.H»¤RCRITICALZ
+CODE_SMELL
+“squid:S1149ı"_Replace the synchronized class "StringBuffer" by an unsynchronized one such as "StringBuilder".(èìˆüÿÿÿÿH¼¤RMAJORZ
+CODE_SMELL
+“squid:S1488"_Immediately return this expression instead of assigning it to the temporary variable "dateOut".(äÅÂ€ùÿÿÿÿH½¤RMINORZ
+CODE_SMELL
+“squid:S1149ÿ"_Replace the synchronized class "StringBuffer" by an unsynchronized one such as "StringBuilder".(¡ıªÇøÿÿÿÿH¾¤RMAJORZ
+CODE_SMELL
+Xsquid:S1940Û")Use the opposite operator ("!=") instead.(‘¥³—H¿¤RMINORZ
+CODE_SMELL
+csquid:S1066È"/Merge this if statement with the enclosing one.(™¦Â²ùÿÿÿÿHÀ¤RMAJORZ
+CODE_SMELL
+lsquid:S00107ì"<Method has 8 parameters, which is greater than 7 authorized.(ÿÒ„œHÁ¤RMAJORZ
+CODE_SMELL
+^squid:S1066Û"/Merge this if statement with the enclosing one.(‘¥³—HÂ¤RMAJORZ
+CODE_SMELL
+]squid:S1940È")Use the opposite operator ("!=") instead.(™¦Â²ùÿÿÿÿHÃ¤RMINORZ
+CODE_SMELL
+’squid:S1488í"cImmediately return this expression instead of assigning it to the temporary variable "convertDate".(–ÈÈHÄ¤RMINORZ
+CODE_SMELL
+˜squid:S1488Û"dImmediately return this expression instead of assigning it to the temporary variable "responseType".(§ÒÆÃüÿÿÿÿHÅ¤RMINORZ
+CODE_SMELL

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE log4j:configuration SYSTEM "log4j.dtd">
+<log4j:configuration xmlns:log4j="http://jakarta.apache.org/log4j/">
+
+    <!-- Async appender for all components of RESOURCES_MANAGER_WEB_ASYNC -->
+	<appender name="RESOURCES_MANAGER_WEB" class="org.apache.log4j.RollingFileAppender">
+		<param name="File" value="./ResourcesManager/log/ResourcesManager.log"/>
+		<param name="maxFileSize" value="5MB" />
+		<param name="maxBackupIndex" value="40" />
+		<layout class="com.millicom.rm.api.logger.RMPatternLayout">
+			<param name="ConversionPattern" value="[%d{dd/MM/yyyy HH\:mm\:ss S}] [%z] [%-5p]: %m%n"/>
+		</layout>
+	</appender>
+
+	<!-- Async appender for all components of RESOURCES_MANAGER_WEB_ASYNC -->
+	<appender name="RESOURCES_MANAGER_TIME" class="org.apache.log4j.RollingFileAppender">
+		<param name="File" value="./ResourcesManager/log/ResourcesManagerTime.log"/>
+		<param name="maxFileSize" value="5MB" />
+		<param name="maxBackupIndex" value="40" />
+		<layout class="com.millicom.rm.api.logger.RMPatternLayout">
+			<param name="ConversionPattern" value="[%d{dd/MM/yyyy HH\:mm\:ss S}] [%z]: %m%n"/>
+		</layout>
+	</appender>
+
+
+	<!-- Async appender for all components of RESOURCES_MANAGER_WEB_ASYNC -->
+	<appender name="RESOURCES_MANAGER_WEB_ASYNC" class="org.apache.log4j.AsyncAppender">
+		<param name="BufferSize" value="500"/>
+		<appender-ref ref="RESOURCES_MANAGER_WEB"/>
+	</appender>
+
+	<category name="com.millicom.rm">
+		<priority value="DEBUG" />
+		<appender-ref ref="RESOURCES_MANAGER_WEB_ASYNC" />
+	</category>
+
+	<category name="com.millicom.rm.api.logger.RMTimeLogger">
+		<priority value="DEBUG" />
+		<appender-ref ref="RESOURCES_MANAGER_TIME" />
+	</category>
+
+</log4j:configuration>

@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../.resources/report.css" type="text/css"/><link rel="shortcut icon" href="../.resources/report.gif" type="image/gif"/><title>CalendarPolicyUtil.java</title><link rel="stylesheet" href="../.resources/prettify.css" type="text/css"/><script type="text/javascript" src="../.resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../.sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">CalendarPolicy</a> &gt; <a href="index.source.html" class="el_package">hn.com.tigo.josm.policy.calendar</a> &gt; <span class="el_source">CalendarPolicyUtil.java</span></div><h1>CalendarPolicyUtil.java</h1><pre class="source lang-java linenums">package hn.com.tigo.josm.policy.calendar;
+
+import hn.com.tigo.josm.common.order.PluginResponse;
+import hn.com.tigo.josm.plugin.configuration.dto.CalendarPolicy;
+import hn.com.tigo.josm.plugin.configuration.dto.Interval;
+import hn.com.tigo.josm.plugin.configuration.dto.Schedule;
+
+import java.util.Date;
+
+/**
+ * CalendarPolicyUtil.
+ *
+ * @author Gary Gonzalez Zepeda &lt;mailto:ggzepeda@stefanini.com /&gt;
+ * @version 1.0.0
+ * @see
+ * @since 13/08/2018 08:34:03 AM 2018
+ */
+public final class CalendarPolicyUtil {
+
+	/** Attribute that determine HOUR_FACTOR. */
+	private static final int HOUR_FACTOR = 100;
+
+	/** Attribute that determine MESSAGE_RESPONSE. */
+	private static final String MESSAGE_RESPONSE = &quot;Calendar Policy. The product is unavailable for the current date&quot;;
+
+	/**
+	 * Instantiates a new calendar policy util.
+	 */
+<span class="fc" id="L29">	public CalendarPolicyUtil() {</span>
+
+<span class="fc" id="L31">	}</span>
+
+	/**
+	 * Compare dates.
+	 * 
+	 * @param currentDateTime
+	 *            the current date time
+	 * @param currentHour
+	 *            the current hour
+	 * @param policy
+	 *            the policy
+	 * @param instance
+	 *            the instance
+	 * @return the plugin response
+	 */
+	public PluginResponse compareDates(final Date currentDateTime, final int currentHour, final CalendarPolicy policy,
+			final String instance) {
+
+<span class="fc" id="L49">		PluginResponse response = new PluginResponse();</span>
+<span class="fc" id="L50">		response.setResult(true);</span>
+<span class="fc" id="L51">		response.setMessage(&quot;&quot;);</span>
+
+<span class="fc" id="L53">		final Schedule schedule = policy.getSchedule();</span>
+<span class="pc bpc" id="L54" title="1 of 4 branches missed.">		if (schedule.getStartDate() == null || schedule.getEndDate() == null) {</span>
+<span class="fc" id="L55">			return response;</span>
+		}
+<span class="fc" id="L57">		final Date startDate = schedule.getStartDate().toGregorianCalendar().getTime();</span>
+<span class="fc" id="L58">		final Date endDate = schedule.getEndDate().toGregorianCalendar().getTime();</span>
+
+<span class="pc bpc" id="L60" title="1 of 2 branches missed.">		final boolean caseStartDate = currentDateTime.compareTo(startDate) &gt;= 0;</span>
+<span class="pc bpc" id="L61" title="1 of 2 branches missed.">		final boolean caseEndDate = currentDateTime.compareTo(endDate) &lt;= 0;</span>
+
+<span class="pc bpc" id="L63" title="2 of 4 branches missed.">		if (caseStartDate &amp;&amp; caseEndDate) {</span>
+<span class="nc" id="L64">			response = compareIntervals(response, currentHour, policy, instance);</span>
+		}
+
+<span class="fc" id="L67">		return response;</span>
+	}
+
+	/**
+	 * Compare intervals.
+	 * 
+	 * @param currentHour
+	 *            the current hour
+	 * @param policy
+	 *            the policy
+	 * @param instance
+	 *            the instance
+	 * @return the plugin response
+	 */
+	private PluginResponse compareIntervals(final PluginResponse response, final int currentHour,
+			final CalendarPolicy policy, final String instance) {
+
+<span class="nc bnc" id="L84" title="All 2 branches missed.">		for (final Interval interval : policy.getInterval()) {</span>
+<span class="nc" id="L85">			final int initHour = (interval.getInitHour().getHour() * HOUR_FACTOR) + interval.getInitHour().getMinute();</span>
+<span class="nc" id="L86">			final int endHour = (interval.getEndHour().getHour() * HOUR_FACTOR) + interval.getEndHour().getMinute();</span>
+
+<span class="nc bnc" id="L88" title="All 2 branches missed.">			final boolean caseInitHour = currentHour &gt;= initHour;</span>
+<span class="nc bnc" id="L89" title="All 2 branches missed.">			final boolean caseEndHour = currentHour &lt;= endHour;</span>
+
+<span class="nc bnc" id="L91" title="All 4 branches missed.">			if (caseInitHour &amp;&amp; caseEndHour) {</span>
+<span class="nc" id="L92">				response.setResult(false);</span>
+<span class="nc" id="L93">				response.setMessage(MESSAGE_RESPONSE);</span>
+<span class="nc" id="L94">				break;</span>
+			}
+
+<span class="nc" id="L97">		}</span>
+
+<span class="nc" id="L99">		return response;</span>
+	}
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.eclemma.org/jacoco">JaCoCo</a> 0.7.1.201405082137</span></div></body></html>

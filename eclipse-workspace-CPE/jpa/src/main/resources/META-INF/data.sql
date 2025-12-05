@@ -1,0 +1,1 @@
+insert into Noticia (titulo,autor,fecha) values ("Java 9 ha salido","Cecilio","2018-01-01");

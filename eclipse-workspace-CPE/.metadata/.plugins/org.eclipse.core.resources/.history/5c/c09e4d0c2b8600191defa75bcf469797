@@ -1,0 +1,41 @@
+package hn.com.tigo.cpe.siebel.driver.operation;
+
+import java.nio.charset.StandardCharsets;
+
+import org.apache.log4j.Logger;
+
+import hn.com.tigo.cpe.siebel.driver.common.SiebelDriverConstants;
+import hn.com.tigo.cpe.siebel.driver.core.AbstractDriver;
+import hn.com.tigo.josm.common.adapter.dto.TaskResponseType;
+import hn.com.tigo.josm.common.exceptions.AdapterException;
+
+public class GetSimcardInfo extends AbstractDriver<Object>{
+
+	private static final Logger LOGGER = Logger.getLogger(GetSimcardInfo.class);
+	
+	private String externalApplicationID;
+	private String externalTransactionID;
+	private String simCard;
+	
+	
+	public GetSimcardInfo(final String externalApplicationID, final String externalTransactionID, final String simCard ) throws AdapterException {
+	
+		this.externalApplicationID = externalApplicationID;
+		this.externalTransactionID = externalTransactionID;
+		this.simCard = simCard;
+	}
+
+	@Override
+	public TaskResponseType execute() throws AdapterException {
+		
+		final String requestStr = this.generateRequest();
+		final String result = this.httpConnector.invoke(requestStr, StandardCharsets.UTF_8);
+		return null;
+	}
+	
+	private String generateRequest() {
+		final StringBuilder xmlCommand = new StringBuilder(SiebelDriverConstants.GSCI_HEADER);
+		xmlCommand.append(SiebelDriverConstants.GSCI_BODY);
+		return String.format(xmlCommand.toString(),this.externalApplicationID,this.externalTransactionID, this.simCard);
+	}
+}

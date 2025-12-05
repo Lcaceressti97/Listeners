@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sch:UpdateStatusNotification
+	xmlns:sch="http://tigo.com/NotificationServices/UpdateStatusNotification/schema"
+	xmlns:sch1="http://tigo.com/commons/resources/additional/v1/schema">
+	<sch:subscriber>%1$s</sch:subscriber>
+	<sch:currentStatus>%2$s</sch:currentStatus>
+	<sch:previousStatus>%3$s</sch:previousStatus>
+	<sch:annex>%4$s</sch:annex>
+	<sch1:additionals></sch1:additionals>
+</sch:UpdateStatusNotification>

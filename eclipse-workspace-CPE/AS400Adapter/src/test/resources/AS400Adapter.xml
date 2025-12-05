@@ -1,0 +1,428 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tns:ResponseJOSM xmlns:tns="http://www.tigo.com.hn/ResponseJOSM"
+        xmlns:tns1="http://www.tigo.com.hn/configuration/AdapterConfigType/V1"
+        xmlns:tns2="http://tigo.com.hn/AS400AdapterConfig/V1" 
+        xmlns:tns3="http://tigo.com.hn/AS400AdapterConfigType/V1"
+        xmlns:tns4="http://tigo.com.hn/adapter/AS400ProgramConfigType/V1"
+        xmlns:p="http://www.tigo.com.hn/configuration/AS400DriverType/V1"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.tigo.com.hn/ResponseJOSM ResponseJOSM.xsd ">
+        <tns:Configurations>
+                <tns:configExpiration>604800000</tns:configExpiration>
+                <tns3:AS400AdapterConfig>
+                        <tns1:DriverConfig>
+                                <tns1:endPoint>AS400_DS</tns1:endPoint>
+                                <tns1:user></tns1:user>
+                                <tns1:password></tns1:password>
+                                <tns1:request_timeOut>30000</tns1:request_timeOut>
+                                <tns1:conect_timeOut>30000</tns1:conect_timeOut>
+                        </tns1:DriverConfig>
+                        <tns1:MaxThroughput>600</tns1:MaxThroughput>
+                        <tns1:DriverPoolSize>50</tns1:DriverPoolSize>
+                        <tns1:TaskMockDelayList>
+                                <tns1:taskList>
+                                        <tns1:taskName>GetSubscriberBasicInfoMockTask</tns1:taskName>
+                                        <tns1:taskDelay>100</tns1:taskDelay>
+                                </tns1:taskList>
+                                <tns1:taskList>
+                                        <tns1:taskName>AS400QueueMockTask</tns1:taskName>
+                                        <tns1:taskDelay>100</tns1:taskDelay>
+                                </tns1:taskList>
+                                <tns1:taskList>
+                                        <tns1:taskName>AS400ExecuteProgramMockTask</tns1:taskName>
+                                        <tns1:taskDelay>100</tns1:taskDelay>
+                                </tns1:taskList>
+                        </tns1:TaskMockDelayList>
+                        <tns3:AS400DriverConfig>
+                                <tns1:endPoint>192.168.0.100</tns1:endPoint>
+                                <tns1:user>USRCPE</tns1:user>
+                                <tns1:password>SRCP2015</tns1:password>
+                                <tns1:request_timeOut>3000</tns1:request_timeOut>
+                                <tns1:conect_timeOut>3000</tns1:conect_timeOut>
+                                <p:queueName>NAVENVIA</p:queueName>
+                                <p:queueInputType>string</p:queueInputType>
+                                <p:queueSplit>;</p:queueSplit>
+                                <p:queueDefinition>codigoCliente;valorPago;Banco;autorizacion;tipoTransaccion;operador;moneda;tasaCambio;codigoServicio</p:queueDefinition>
+                                <p:queueLibName>V4STCP</p:queueLibName>
+                        </tns3:AS400DriverConfig>
+						<tns3:AS400DriverConfig>
+								<tns1:endPoint>192.168.0.100</tns1:endPoint>
+								<tns1:user>USRCPE</tns1:user>
+								<tns1:password>SRCP2015</tns1:password>
+								<tns1:request_timeOut>3000</tns1:request_timeOut>
+								<tns1:conect_timeOut>3000</tns1:conect_timeOut>
+								<p:queueName>MOTSUSQ01</p:queueName>
+								<p:queueInputType>string</p:queueInputType>
+								<p:queueSplit>;</p:queueSplit>
+								<p:queueDefinition>trama</p:queueDefinition>
+								<p:queueLibName>V4STCD</p:queueLibName>
+						</tns3:AS400DriverConfig>
+                        <tns3:AS400ProgramConfig>
+                                <tns1:endPoint>192.168.0.100</tns1:endPoint>
+                                <tns1:user>USRCPE</tns1:user>
+                                <tns1:password>SRCP2015</tns1:password>
+                                <tns1:request_timeOut>3000</tns1:request_timeOut>
+                                <tns1:conect_timeOut>3000</tns1:conect_timeOut>
+                                <tns4:as400ProgramName>V1ACD671</tns4:as400ProgramName>
+                                <tns4:as400ProgramLib>V4STCP</tns4:as400ProgramLib>
+                                <tns4:as400ParameterConfig complement="false" output="false" type="string">
+                                        <tns4:name>TRAMA</tns4:name>
+                                        <tns4:size>100</tns4:size>
+                                </tns4:as400ParameterConfig>
+                                <tns4:as400ParameterConfig complement="false" output="true" type="string">
+                                        <tns4:name>PARAMETRO</tns4:name>
+                                        <tns4:size>1</tns4:size>
+                                </tns4:as400ParameterConfig>
+                        </tns3:AS400ProgramConfig>
+                        <tns3:AS400ProgramConfig>
+                                <tns1:endPoint>192.168.0.100</tns1:endPoint>
+                                <tns1:user>USRCPE</tns1:user>
+                                <tns1:password>SRCP2015</tns1:password>
+                                <tns1:request_timeOut>3000</tns1:request_timeOut>
+                                <tns1:conect_timeOut>3000</tns1:conect_timeOut>
+                                <tns4:as400ProgramName>C1SALACT</tns4:as400ProgramName>
+                                <tns4:as400ProgramLib>V4STCP</tns4:as400ProgramLib>
+                                <tns4:as400ParameterConfig complement="false" output="false" type="decimal">
+                                        <tns4:name>ANEXO</tns4:name>
+                                        <tns4:size>10</tns4:size>
+                                </tns4:as400ParameterConfig>
+                                <tns4:as400ParameterConfig complement="false" output="true" type="decimal">
+                                        <tns4:name>SALDO</tns4:name>
+                                        <tns4:size>13</tns4:size>
+                                </tns4:as400ParameterConfig>
+                        </tns3:AS400ProgramConfig>
+                        <tns3:AS400ProgramConfig>
+                                <tns1:endPoint>192.168.0.100</tns1:endPoint>
+                                <tns1:user>USRCPE</tns1:user>
+                                <tns1:password>SRCP2015</tns1:password>
+                                <tns1:request_timeOut>3000</tns1:request_timeOut>
+                                <tns1:conect_timeOut>3000</tns1:conect_timeOut>
+                                <tns4:as400ProgramName>QSNDDTAQ</tns4:as400ProgramName>
+                                <tns4:as400ProgramLib>QSYS</tns4:as400ProgramLib>
+                                <tns4:as400ParameterConfig complement="false" output="false" type="string">
+                                        <tns4:name>COLA</tns4:name>
+                                        <tns4:size>10</tns4:size>
+                                </tns4:as400ParameterConfig>
+                                <tns4:as400ParameterConfig complement="false" output="false" type="string">
+                                        <tns4:name>LIBRERIA</tns4:name>
+                                        <tns4:size>10</tns4:size>
+                                </tns4:as400ParameterConfig>
+                                <tns4:as400ParameterConfig complement="false" output="false" type="decimal">
+                                        <tns4:name>TAMANO</tns4:name>
+                                        <tns4:size>5</tns4:size>
+                                </tns4:as400ParameterConfig>
+                                <tns4:as400ParameterConfig complement="true" output="false" type="string">
+                                        <tns4:name>TRAMA</tns4:name>
+                                        <tns4:size>300</tns4:size>
+                                </tns4:as400ParameterConfig>
+                                <tns4:as400ParameterConfig complement="false" output="false" type="decimal">
+                                        <tns4:name>LLAVE</tns4:name>
+                                        <tns4:size>3</tns4:size>
+                                </tns4:as400ParameterConfig>
+                                <tns4:as400ParameterConfig complement="true" output="false" type="string">
+                                        <tns4:name>ID_TRANSACCION</tns4:name>
+                                        <tns4:size>10</tns4:size>
+                                </tns4:as400ParameterConfig>
+                        </tns3:AS400ProgramConfig>
+                        <tns3:AS400ProgramConfig>
+                                <tns1:endPoint>192.168.0.100</tns1:endPoint>
+                                <tns1:user>USRCPE</tns1:user>
+                                <tns1:password>SRCP2015</tns1:password>
+                                <tns1:request_timeOut>3000</tns1:request_timeOut>
+                                <tns1:conect_timeOut>3000</tns1:conect_timeOut>
+                                <tns4:as400ProgramName>V1CLS234</tns4:as400ProgramName>
+                                <tns4:as400ProgramLib>V4STCP</tns4:as400ProgramLib>
+                                <tns4:as400ParameterConfig complement="false" output="false" type="decimal">
+                                        <tns4:name>LOCATION</tns4:name>
+                                        <tns4:size>2</tns4:size>
+                                </tns4:as400ParameterConfig>
+                                <tns4:as400ParameterConfig complement="false" output="false" type="decimal">
+                                        <tns4:name>SUBLOCATION</tns4:name>
+                                        <tns4:size>2</tns4:size>
+                                </tns4:as400ParameterConfig>
+                                <tns4:as400ParameterConfig complement="true" output="false" type="decimal">
+                                        <tns4:name>YEAR</tns4:name>
+                                        <tns4:size>4</tns4:size>
+                                </tns4:as400ParameterConfig>
+                                <tns4:as400ParameterConfig complement="true" output="false" type="decimal">
+                                        <tns4:name>MONTH</tns4:name>
+                                        <tns4:size>2</tns4:size>
+                                </tns4:as400ParameterConfig>
+                                <tns4:as400ParameterConfig complement="true" output="false" type="decimal">
+                                        <tns4:name>DAY</tns4:name>
+                                        <tns4:size>2</tns4:size>
+                                </tns4:as400ParameterConfig>
+                        </tns3:AS400ProgramConfig>
+                        <tns3:AS400ProgramConfig>
+                                <tns1:endPoint>192.168.0.100</tns1:endPoint>
+                                <tns1:user>USRCPE</tns1:user>
+                                <tns1:password>SRCP2015</tns1:password>
+                                <tns1:request_timeOut>3000</tns1:request_timeOut>
+                                <tns1:conect_timeOut>3000</tns1:conect_timeOut>
+                                <tns4:as400ProgramName>V1CONSUM</tns4:as400ProgramName>
+                                <tns4:as400ProgramLib>V4STCP</tns4:as400ProgramLib>
+                                <tns4:as400ParameterConfig complement="false" output="false" type="decimal">
+                                        <tns4:name>ANEXO</tns4:name>
+                                        <tns4:size>10</tns4:size>
+                                </tns4:as400ParameterConfig>
+                                <tns4:as400ParameterConfig complement="false" output="true" decimals="2" type="decimal">
+                                        <tns4:name>CONSUM</tns4:name>
+                                        <tns4:size>9</tns4:size>
+                                </tns4:as400ParameterConfig>
+                                <tns4:as400ParameterConfig complement="true" output="false" type="decimal">
+                                        <tns4:name>MINTOT</tns4:name>
+                                        <tns4:size>7</tns4:size>
+                                </tns4:as400ParameterConfig>
+                                <tns4:as400ParameterConfig complement="true" output="false" type="string">
+                                        <tns4:name>FACT</tns4:name>
+                                        <tns4:size>3</tns4:size>
+                                </tns4:as400ParameterConfig>
+                                <tns4:as400ParameterConfig complement="true" output="false" type="string">
+                                        <tns4:name>FACL</tns4:name>
+                                        <tns4:size>1</tns4:size>
+                                </tns4:as400ParameterConfig>
+                                <tns4:as400ParameterConfig complement="true" output="false" type="decimal">
+                                        <tns4:name>FACN</tns4:name>
+                                        <tns4:size>7</tns4:size>
+                                </tns4:as400ParameterConfig>
+                                <tns4:as400ParameterConfig complement="true" output="false" type="decimal">
+                                        <tns4:name>FACVEN</tns4:name>
+                                        <tns4:size>8</tns4:size>
+                                </tns4:as400ParameterConfig>
+                                <tns4:as400ParameterConfig complement="true" output="false" type="decimal">
+                                        <tns4:name>FACVAL</tns4:name>
+                                        <tns4:size>13</tns4:size>
+                                </tns4:as400ParameterConfig>
+                        </tns3:AS400ProgramConfig>
+						<tns3:AS400ProgramConfig>
+							<tns1:endPoint>192.168.0.100</tns1:endPoint>
+							<tns1:user>USRCPE</tns1:user>
+							<tns1:password>SRCP2015</tns1:password>
+							<tns1:request_timeOut>3000</tns1:request_timeOut>
+							<tns1:conect_timeOut>3000</tns1:conect_timeOut>
+							<tns4:as400ProgramName>C1ACD150</tns4:as400ProgramName>
+							<tns4:as400ProgramLib>V4STCP</tns4:as400ProgramLib>
+							<tns4:as400ParameterConfig complement="false" output="false" type="decimal">
+								<tns4:name>ANEXO</tns4:name>
+								<tns4:size>10</tns4:size>
+							</tns4:as400ParameterConfig>
+							<tns4:as400ParameterConfig complement="false" decimals="2" output="false" type="decimal" >
+								<tns4:name>VALOR</tns4:name>
+								<tns4:size>13</tns4:size>
+							</tns4:as400ParameterConfig>
+							<tns4:as400ParameterConfig complement="false" output="false" type="string">
+								<tns4:name>TIPDOC</tns4:name>
+								<tns4:size>3</tns4:size>
+							</tns4:as400ParameterConfig>
+							<tns4:as400ParameterConfig complement="false" output="false" type="string">
+								<tns4:name>MOTIVO</tns4:name>
+								<tns4:size>3</tns4:size>
+							</tns4:as400ParameterConfig>
+							<tns4:as400ParameterConfig complement="false" output="false" type="decimal">
+								<tns4:name>FECDOC</tns4:name>
+								<tns4:size>8</tns4:size>
+							</tns4:as400ParameterConfig>
+							<tns4:as400ParameterConfig complement="false" output="false" type="decimal">
+								<tns4:name>FECVEN</tns4:name>
+								<tns4:size>8</tns4:size>
+							</tns4:as400ParameterConfig>
+							<tns4:as400ParameterConfig complement="false" output="false" type="decimal">
+								<tns4:name>NUMDOC</tns4:name>
+								<tns4:size>8</tns4:size>
+							</tns4:as400ParameterConfig>
+							<tns4:as400ParameterConfig complement="false" output="false" type="decimal">
+								<tns4:name>RECIBO</tns4:name>
+								<tns4:size>7</tns4:size>
+							</tns4:as400ParameterConfig>
+							<tns4:as400ParameterConfig complement="false" output="false" type="string">
+								<tns4:name>LETDO8</tns4:name>
+								<tns4:size>1</tns4:size>
+							</tns4:as400ParameterConfig>
+							<tns4:as400ParameterConfig complement="true" output="false" type="string">
+								<tns4:name>USERTRS</tns4:name>
+								<tns4:size>25</tns4:size>
+							</tns4:as400ParameterConfig>
+						</tns3:AS400ProgramConfig>
+						<tns3:AS400ProgramConfig>
+							<tns1:endPoint>192.168.0.100</tns1:endPoint>
+							<tns1:user>USRCPE</tns1:user>
+							<tns1:password>SRCP2015</tns1:password>
+							<tns1:request_timeOut>3000</tns1:request_timeOut>
+							<tns1:conect_timeOut>3000</tns1:conect_timeOut>
+							<tns4:as400ProgramName>I4ACD156</tns4:as400ProgramName>
+							<tns4:as400ProgramLib>V4STCP</tns4:as400ProgramLib>
+							<tns4:as400ParameterConfig complement="true" output="false" type="decimal">
+								<tns4:name>IDTRXM</tns4:name>
+								<tns4:size>15</tns4:size>
+							</tns4:as400ParameterConfig>
+							<tns4:as400ParameterConfig complement="true" output="false" type="decimal" >
+								<tns4:name>IDCORR</tns4:name>
+								<tns4:size>15</tns4:size>
+							</tns4:as400ParameterConfig>
+							<tns4:as400ParameterConfig complement="false" output="false" type="decimal">
+								<tns4:name>LOCALI</tns4:name>
+								<tns4:size>2</tns4:size>
+							</tns4:as400ParameterConfig>
+							<tns4:as400ParameterConfig complement="false" output="false" type="decimal">
+								<tns4:name>SUBLOC</tns4:name>
+								<tns4:size>2</tns4:size>
+							</tns4:as400ParameterConfig>
+							<tns4:as400ParameterConfig complement="false" output="false" type="decimal">
+								<tns4:name>BODORI</tns4:name>
+								<tns4:size>3</tns4:size>
+							</tns4:as400ParameterConfig>
+							<tns4:as400ParameterConfig complement="false" output="false" type="decimal">
+								<tns4:name>BODDES</tns4:name>
+								<tns4:size>3</tns4:size>
+							</tns4:as400ParameterConfig>
+							<tns4:as400ParameterConfig complement="false" output="false" type="string">
+								<tns4:name>MODELO</tns4:name>
+								<tns4:size>6</tns4:size>
+							</tns4:as400ParameterConfig>
+							<tns4:as400ParameterConfig complement="true" output="false" type="decimal">
+								<tns4:name>CANTID</tns4:name>
+								<tns4:size>5</tns4:size>
+							</tns4:as400ParameterConfig>
+							<tns4:as400ParameterConfig complement="true" output="false" type="string">
+								<tns4:name>CODDIS</tns4:name>
+								<tns4:size>10</tns4:size>
+							</tns4:as400ParameterConfig>
+							<tns4:as400ParameterConfig complement="true" output="false" type="string">
+								<tns4:name>ESN</tns4:name>
+								<tns4:size>25</tns4:size>
+							</tns4:as400ParameterConfig>
+							<tns4:as400ParameterConfig complement="true" output="true" type="decimal">
+								<tns4:name>CODERR</tns4:name>
+								<tns4:size>3</tns4:size>
+							</tns4:as400ParameterConfig>
+							<tns4:as400ParameterConfig complement="true" output="true" type="string">
+								<tns4:name>DESERR</tns4:name>
+								<tns4:size>80</tns4:size>
+							</tns4:as400ParameterConfig>
+							<tns4:as400ParameterConfig complement="true" output="true" type="decimal">
+								<tns4:name>NUMLOT</tns4:name>
+								<tns4:size>8</tns4:size>
+							</tns4:as400ParameterConfig>
+						</tns3:AS400ProgramConfig>
+						<tns3:AS400ProgramConfig>
+							<tns1:endPoint>192.168.0.100</tns1:endPoint>
+							<tns1:user>USRCPE</tns1:user>
+							<tns1:password>SRCP2015</tns1:password>
+							<tns1:request_timeOut>3000</tns1:request_timeOut>
+							<tns1:conect_timeOut>3000</tns1:conect_timeOut>
+							<tns4:as400ProgramName>V2ACD033</tns4:as400ProgramName>
+							<tns4:as400ProgramLib>V4STCP</tns4:as400ProgramLib>
+							<tns4:as400ParameterConfig complement="false" output="false" type="string">
+								<tns4:name>CELULAR</tns4:name>
+								<tns4:size>8</tns4:size>
+							</tns4:as400ParameterConfig>
+							<tns4:as400ParameterConfig complement="false" output="false" type="string">
+								<tns4:name>ESTADO</tns4:name>
+								<tns4:size></tns4:size>
+							</tns4:as400ParameterConfig>
+							<tns4:as400ParameterConfig complement="false" output="true" type="string">
+								<tns4:name>RESULTADO</tns4:name>
+								<tns4:size>2</tns4:size>
+							</tns4:as400ParameterConfig>
+					</tns3:AS400ProgramConfig>
+					<tns3:AS400ProgramConfig>
+                                <tns1:endPoint>192.168.0.100</tns1:endPoint>
+                                <tns1:user>USRROAMING</tns1:user>
+                                <tns1:password>SRRMNG2015</tns1:password>
+                                <tns1:request_timeOut>3000</tns1:request_timeOut>
+                                <tns1:conect_timeOut>3000</tns1:conect_timeOut>
+                                <tns4:as400ProgramName>V2ACD081</tns4:as400ProgramName>
+                                <tns4:as400ProgramLib>V4STCP</tns4:as400ProgramLib>
+                                <tns4:as400ParameterConfig complement="true" output="false" type="string">
+                                        <tns4:name>TELEFONO</tns4:name>
+                                        <tns4:size>12</tns4:size>
+                                </tns4:as400ParameterConfig>
+                                <tns4:as400ParameterConfig complement="true" output="false" type="string">
+                                        <tns4:name>CODIGOPA</tns4:name>
+                                        <tns4:size>20</tns4:size>
+                                </tns4:as400ParameterConfig>
+								<tns4:as400ParameterConfig complement="true" output="false" type="string">
+										<tns4:name>IDREVE</tns4:name>
+										<tns4:size>20</tns4:size>
+								</tns4:as400ParameterConfig>
+                                <tns4:as400ParameterConfig complement="true" output="true" type="string">
+                                        <tns4:name>IDTRANSA</tns4:name>
+                                        <tns4:size>20</tns4:size>
+                                </tns4:as400ParameterConfig>
+                                <tns4:as400ParameterConfig complement="true" output="true" type="string">
+                                        <tns4:name>CODERR</tns4:name>
+                                        <tns4:size>2</tns4:size>
+                                </tns4:as400ParameterConfig>
+                                <tns4:as400ParameterConfig complement="true" output="true" type="string">
+                                        <tns4:name>DESERR</tns4:name>
+                                        <tns4:size>50</tns4:size>
+                                </tns4:as400ParameterConfig>                               
+                        </tns3:AS400ProgramConfig>
+						<tns3:AS400ProgramConfig>
+							<tns1:endPoint>192.168.0.100</tns1:endPoint>
+							<tns1:user>USRCPE</tns1:user>
+							<tns1:password>SRCP2015</tns1:password>
+							<tns1:request_timeOut>3000</tns1:request_timeOut>
+							<tns1:conect_timeOut>3000</tns1:conect_timeOut>
+							<tns4:as400ProgramName>R4ACD150</tns4:as400ProgramName>
+							<tns4:as400ProgramLib>V4STCP</tns4:as400ProgramLib>
+							<tns4:as400ParameterConfig complement="false" output="false" type="string">
+								<tns4:name>ID_TRANSACCION</tns4:name>
+								<tns4:size>64</tns4:size>
+							</tns4:as400ParameterConfig>
+							<tns4:as400ParameterConfig complement="false" output="false" type="string">
+								<tns4:name>USUARIO</tns4:name>
+								<tns4:size>10</tns4:size>
+							</tns4:as400ParameterConfig>
+							<tns4:as400ParameterConfig complement="false" output="false" type="string">
+								<tns4:name>TELEFONO</tns4:name>
+								<tns4:size>12</tns4:size>
+							</tns4:as400ParameterConfig>
+							<tns4:as400ParameterConfig complement="false" decimals="2" output="false" type="decimal">
+								<tns4:name>VALOR</tns4:name>
+								<tns4:size>13</tns4:size>
+							</tns4:as400ParameterConfig>
+							<tns4:as400ParameterConfig complement="false" output="false" type="string">
+								<tns4:name>TIPO_DOCUMENTO</tns4:name>
+								<tns4:size>3</tns4:size>
+							</tns4:as400ParameterConfig>
+							<tns4:as400ParameterConfig complement="false" output="false" type="string">
+								<tns4:name>FECHA_EMISION</tns4:name>
+								<tns4:size>8</tns4:size>
+							</tns4:as400ParameterConfig>
+							<tns4:as400ParameterConfig complement="false" output="false" type="string">
+								<tns4:name>FECHA_VENCIMIENTO</tns4:name>
+								<tns4:size>8</tns4:size>
+							</tns4:as400ParameterConfig>
+							<tns4:as400ParameterConfig complement="false" output="false" type="string">
+								<tns4:name>MOTIVO</tns4:name>
+								<tns4:size>3</tns4:size>
+							</tns4:as400ParameterConfig>
+							<tns4:as400ParameterConfig complement="false" output="true" type="string">
+								<tns4:name>CODIGO_RESPUESTA</tns4:name>
+								<tns4:size>4</tns4:size>
+							</tns4:as400ParameterConfig>
+							<tns4:as400ParameterConfig complement="false" output="true" type="string">
+								<tns4:name>DESCRIPCION_RESPUESTA</tns4:name>
+								<tns4:size>80</tns4:size>
+							</tns4:as400ParameterConfig>
+							<tns4:as400ParameterConfig complement="false" output="true" type="string">
+								<tns4:name>TIPO</tns4:name>
+								<tns4:size>3</tns4:size>
+							</tns4:as400ParameterConfig>
+							<tns4:as400ParameterConfig complement="false" output="true" type="string">
+								<tns4:name>LETRA</tns4:name>
+								<tns4:size>1</tns4:size>
+							</tns4:as400ParameterConfig>
+							<tns4:as400ParameterConfig complement="false" output="true" type="decimal">
+								<tns4:name>NUMERO</tns4:name>
+								<tns4:size>8</tns4:size>
+							</tns4:as400ParameterConfig>
+						</tns3:AS400ProgramConfig>
+                </tns3:AS400AdapterConfig>
+        </tns:Configurations>
+        <tns:status>
+                <tns:status>OK</tns:status>
+                <tns:code>0000</tns:code>
+        </tns:status>
+</tns:ResponseJOSM>

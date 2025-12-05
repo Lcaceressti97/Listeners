@@ -1,0 +1,1316 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../.resources/report.css" type="text/css"/><link rel="shortcut icon" href="../.resources/report.gif" type="image/gif"/><title>GetUserDetailsResponse.java</title><link rel="stylesheet" href="../.resources/prettify.css" type="text/css"/><script type="text/javascript" src="../.resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../.sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">TigoApiDriver</a> &gt; <a href="index.source.html" class="el_package">hn.com.tigo.josm.tigoapi.xmlns.mfs.getuserdetailsresponse.v1.schema</a> &gt; <span class="el_source">GetUserDetailsResponse.java</span></div><h1>GetUserDetailsResponse.java</h1><pre class="source lang-java linenums">package hn.com.tigo.josm.tigoapi.xmlns.mfs.getuserdetailsresponse.v1.schema;
+
+
+import hn.com.tigo.josm.tigoapi.xmlns.parametertype.v2.ParameterType;
+import hn.com.tigo.josm.tigoapi.xmlns.responseheader.v3.ResponseHeader;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import javax.xml.bind.annotation.XmlAccessType;
+import javax.xml.bind.annotation.XmlAccessorType;
+import javax.xml.bind.annotation.XmlElement;
+import javax.xml.bind.annotation.XmlRootElement;
+import javax.xml.bind.annotation.XmlSchemaType;
+import javax.xml.bind.annotation.XmlType;
+import javax.xml.datatype.XMLGregorianCalendar;
+
+
+
+/**
+ * &lt;p&gt;Java class for anonymous complex type at its request it contains 34 elements.
+ * 
+ * &lt;p&gt;The following schema fragment specifies the expected content contained within this class.
+ * 
+ * &lt;pre&gt;
+ * &amp;lt;complexType&gt;
+ *   &amp;lt;complexContent&gt;
+ *     &amp;lt;restriction base=&quot;{http://www.w3.org/2001/XMLSchema}anyType&quot;&gt;
+ *       &amp;lt;sequence&gt;
+ *         &amp;lt;element ref=&quot;{http://xmlns.tigo.com/ResponseHeader/V3}ResponseHeader&quot;/&gt;
+ *         &amp;lt;element name=&quot;responseBody&quot;&gt;
+ *           &amp;lt;complexType&gt;
+ *             &amp;lt;complexContent&gt;
+ *               &amp;lt;restriction base=&quot;{http://www.w3.org/2001/XMLSchema}anyType&quot;&gt;
+ *                 &amp;lt;sequence&gt;
+ *                   &amp;lt;element name=&quot;sessionId&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot;/&gt;
+ *                   &amp;lt;element name=&quot;Id&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot;/&gt;
+ *                   &amp;lt;element name=&quot;firstName&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot;/&gt;
+ *                   &amp;lt;element name=&quot;middleName&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot;/&gt;
+ *                   &amp;lt;element name=&quot;lastName&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot;/&gt;
+ *                   &amp;lt;element name=&quot;primaryIdType&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot;/&gt;
+ *                   &amp;lt;element name=&quot;primaryIdNumber&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot;/&gt;
+ *                   &amp;lt;element name=&quot;primaryIdIssueDate&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}dateTime&quot;/&gt;
+ *                   &amp;lt;element name=&quot;primaryIdExpDate&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}dateTime&quot;/&gt;
+ *                   &amp;lt;element name=&quot;birthDate&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}dateTime&quot;/&gt;
+ *                   &amp;lt;element name=&quot;countryOfBirth&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot;/&gt;
+ *                   &amp;lt;element name=&quot;nationality&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot;/&gt;
+ *                   &amp;lt;element name=&quot;occupation&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot;/&gt;
+ *                   &amp;lt;element name=&quot;address&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot;/&gt;
+ *                   &amp;lt;element name=&quot;region&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot;/&gt;
+ *                   &amp;lt;element name=&quot;msisdn&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot;/&gt;
+ *                   &amp;lt;element name=&quot;username&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot;/&gt;
+ *                   &amp;lt;element name=&quot;reference&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot;/&gt;
+ *                   &amp;lt;element name=&quot;agented&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot;/&gt;
+ *                   &amp;lt;element name=&quot;ownerId&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot;/&gt;
+ *                   &amp;lt;element name=&quot;emailAddress&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot;/&gt;
+ *                   &amp;lt;element name=&quot;alternateContact&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot;/&gt;
+ *                   &amp;lt;element name=&quot;language&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot;/&gt;
+ *                   &amp;lt;element name=&quot;iccid&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot;/&gt;
+ *                   &amp;lt;element name=&quot;status&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot;/&gt;
+ *                   &amp;lt;element name=&quot;profile&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot;/&gt;
+ *                   &amp;lt;element name=&quot;userType&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot;/&gt;
+ *                   &amp;lt;element name=&quot;groupName&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot;/&gt;
+ *                   &amp;lt;element name=&quot;createdDate&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}dateTime&quot;/&gt;
+ *                   &amp;lt;element name=&quot;deletedDate&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}dateTime&quot;/&gt;
+ *                   &amp;lt;element name=&quot;commissionDetails&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot;/&gt;
+ *                   &amp;lt;element name=&quot;minimumAmount&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot;/&gt;
+ *                   &amp;lt;element name=&quot;maximumAmount&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot;/&gt;
+ *                   &amp;lt;element name=&quot;category&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot;/&gt;
+ *                   &amp;lt;element name=&quot;additionalResults&quot; minOccurs=&quot;0&quot;&gt;
+ *                     &amp;lt;complexType&gt;
+ *                       &amp;lt;complexContent&gt;
+ *                         &amp;lt;restriction base=&quot;{http://www.w3.org/2001/XMLSchema}anyType&quot;&gt;
+ *                           &amp;lt;sequence&gt;
+ *                             &amp;lt;element ref=&quot;{http://xmlns.tigo.com/ParameterType/V2}ParameterType&quot; maxOccurs=&quot;unbounded&quot; minOccurs=&quot;0&quot;/&gt;
+ *                           &amp;lt;/sequence&gt;
+ *                         &amp;lt;/restriction&gt;
+ *                       &amp;lt;/complexContent&gt;
+ *                     &amp;lt;/complexType&gt;
+ *                   &amp;lt;/element&gt;
+ *                 &amp;lt;/sequence&gt;
+ *               &amp;lt;/restriction&gt;
+ *             &amp;lt;/complexContent&gt;
+ *           &amp;lt;/complexType&gt;
+ *         &amp;lt;/element&gt;
+ *       &amp;lt;/sequence&gt;
+ *     &amp;lt;/restriction&gt;
+ *   &amp;lt;/complexContent&gt;
+ * &amp;lt;/complexType&gt;
+ * &lt;/pre&gt;
+ *
+ * @author Hsabillon &lt;mailto:hsabillon@stefaninicolombia.com/&gt;
+ * @version 1.0.0
+ * @since 27-abr-2016
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = &quot;&quot;, propOrder = {
+    &quot;responseHeader&quot;,
+    &quot;responseBody&quot;
+})
+@XmlRootElement(name = &quot;getUserDetailsResponse&quot;, namespace=&quot;http://xmlns.tigo.com/MFS/GetUserDetailsResponse/V1/schema&quot;)
+<span class="fc" id="L102">public class GetUserDetailsResponse {</span>
+
+    /** The response header. */
+    @XmlElement(name = &quot;ResponseHeader&quot;, namespace = &quot;http://xmlns.tigo.com/ResponseHeader/V3&quot;, required = true)
+    protected ResponseHeader responseHeader;
+    
+    /** The response body. */
+    @XmlElement(required = true, namespace = &quot;http://xmlns.tigo.com/MFS/GetUserDetailsResponse/V1/schema&quot;)
+    protected GetUserDetailsResponse.ResponseBody responseBody;
+
+    /**
+     * Gets the value of the responseHeader property.
+     * 
+     * @return
+     *     possible object is
+     *     {@link ResponseHeader }
+     *     
+     */
+    public ResponseHeader getResponseHeader() {
+<span class="fc" id="L121">        return responseHeader;</span>
+    }
+
+    /**
+     * Sets the value of the responseHeader property.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link ResponseHeader }
+     *     
+     */
+    public void setResponseHeader(ResponseHeader value) {
+<span class="nc" id="L133">        this.responseHeader = value;</span>
+<span class="nc" id="L134">    }</span>
+
+    /**
+     * Gets the value of the responseBody property.
+     * 
+     * @return
+     *     possible object is
+     *     {@link GetUserDetailsResponse.ResponseBody }
+     *     
+     */
+    public GetUserDetailsResponse.ResponseBody getResponseBody() {
+<span class="fc" id="L145">        return responseBody;</span>
+    }
+
+    /**
+     * Sets the value of the responseBody property.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link GetUserDetailsResponse.ResponseBody }
+     *     
+     */
+    public void setResponseBody(GetUserDetailsResponse.ResponseBody value) {
+<span class="nc" id="L157">        this.responseBody = value;</span>
+<span class="nc" id="L158">    }</span>
+
+
+    /**
+     * &lt;p&gt;Java class for anonymous complex type at its request it contains 34 elements.
+     * 
+     * &lt;p&gt;The following schema fragment specifies the expected content contained within this class.
+     * 
+     * &lt;pre&gt;
+     * &amp;lt;complexType&gt;
+     *   &amp;lt;complexContent&gt;
+     *     &amp;lt;restriction base=&quot;{http://www.w3.org/2001/XMLSchema}anyType&quot;&gt;
+     *       &amp;lt;sequence&gt;
+     *         &amp;lt;element name=&quot;sessionId&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot;/&gt;
+     *         &amp;lt;element name=&quot;Id&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot;/&gt;
+     *         &amp;lt;element name=&quot;firstName&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot;/&gt;
+     *         &amp;lt;element name=&quot;middleName&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot;/&gt;
+     *         &amp;lt;element name=&quot;lastName&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot;/&gt;
+     *         &amp;lt;element name=&quot;primaryIdType&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot;/&gt;
+     *         &amp;lt;element name=&quot;primaryIdNumber&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot;/&gt;
+     *         &amp;lt;element name=&quot;primaryIdIssueDate&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}dateTime&quot;/&gt;
+     *         &amp;lt;element name=&quot;primaryIdExpDate&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}dateTime&quot;/&gt;
+     *         &amp;lt;element name=&quot;birthDate&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}dateTime&quot;/&gt;
+     *         &amp;lt;element name=&quot;countryOfBirth&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot;/&gt;
+     *         &amp;lt;element name=&quot;nationality&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot;/&gt;
+     *         &amp;lt;element name=&quot;occupation&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot;/&gt;
+     *         &amp;lt;element name=&quot;address&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot;/&gt;
+     *         &amp;lt;element name=&quot;region&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot;/&gt;
+     *         &amp;lt;element name=&quot;msisdn&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot;/&gt;
+     *         &amp;lt;element name=&quot;username&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot;/&gt;
+     *         &amp;lt;element name=&quot;reference&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot;/&gt;
+     *         &amp;lt;element name=&quot;agented&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot;/&gt;
+     *         &amp;lt;element name=&quot;ownerId&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot;/&gt;
+     *         &amp;lt;element name=&quot;emailAddress&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot;/&gt;
+     *         &amp;lt;element name=&quot;alternateContact&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot;/&gt;
+     *         &amp;lt;element name=&quot;language&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot;/&gt;
+     *         &amp;lt;element name=&quot;iccid&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot;/&gt;
+     *         &amp;lt;element name=&quot;status&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot;/&gt;
+     *         &amp;lt;element name=&quot;profile&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot;/&gt;
+     *         &amp;lt;element name=&quot;userType&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot;/&gt;
+     *         &amp;lt;element name=&quot;groupName&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot;/&gt;
+     *         &amp;lt;element name=&quot;createdDate&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}dateTime&quot;/&gt;
+     *         &amp;lt;element name=&quot;deletedDate&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}dateTime&quot;/&gt;
+     *         &amp;lt;element name=&quot;commissionDetails&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot;/&gt;
+     *         &amp;lt;element name=&quot;minimumAmount&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot;/&gt;
+     *         &amp;lt;element name=&quot;maximumAmount&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot;/&gt;
+     *         &amp;lt;element name=&quot;category&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot;/&gt;
+     *         &amp;lt;element name=&quot;additionalResults&quot; minOccurs=&quot;0&quot;&gt;
+     *           &amp;lt;complexType&gt;
+     *             &amp;lt;complexContent&gt;
+     *               &amp;lt;restriction base=&quot;{http://www.w3.org/2001/XMLSchema}anyType&quot;&gt;
+     *                 &amp;lt;sequence&gt;
+     *                   &amp;lt;element ref=&quot;{http://xmlns.tigo.com/ParameterType/V2}ParameterType&quot; maxOccurs=&quot;unbounded&quot; minOccurs=&quot;0&quot;/&gt;
+     *                 &amp;lt;/sequence&gt;
+     *               &amp;lt;/restriction&gt;
+     *             &amp;lt;/complexContent&gt;
+     *           &amp;lt;/complexType&gt;
+     *         &amp;lt;/element&gt;
+     *       &amp;lt;/sequence&gt;
+     *     &amp;lt;/restriction&gt;
+     *   &amp;lt;/complexContent&gt;
+     * &amp;lt;/complexType&gt;
+     * &lt;/pre&gt;
+     *
+     * @author Hsabillon &lt;mailto:hsabillon@stefaninicolombia.com/&gt;
+     * @version 1.0.0
+     * @since 27-abr-2016
+     */
+    @XmlAccessorType(XmlAccessType.FIELD)
+    @XmlType(name = &quot;&quot;, propOrder = {
+        &quot;sessionId&quot;,
+        &quot;id&quot;,
+        &quot;firstName&quot;,
+        &quot;middleName&quot;,
+        &quot;lastName&quot;,
+        &quot;primaryIdType&quot;,
+        &quot;primaryIdNumber&quot;,
+        &quot;primaryIdIssueDate&quot;,
+        &quot;primaryIdExpDate&quot;,
+        &quot;birthDate&quot;,
+        &quot;countryOfBirth&quot;,
+        &quot;nationality&quot;,
+        &quot;occupation&quot;,
+        &quot;address&quot;,
+        &quot;region&quot;,
+        &quot;msisdn&quot;,
+        &quot;username&quot;,
+        &quot;reference&quot;,
+        &quot;agented&quot;,
+        &quot;ownerId&quot;,
+        &quot;emailAddress&quot;,
+        &quot;alternateContact&quot;,
+        &quot;language&quot;,
+        &quot;iccid&quot;,
+        &quot;status&quot;,
+        &quot;profile&quot;,
+        &quot;userType&quot;,
+        &quot;groupName&quot;,
+        &quot;createdDate&quot;,
+        &quot;deletedDate&quot;,
+        &quot;commissionDetails&quot;,
+        &quot;minimumAmount&quot;,
+        &quot;maximumAmount&quot;,
+        &quot;category&quot;,
+        &quot;additionalResults&quot;
+    })
+<span class="fc" id="L264">    public static class ResponseBody {</span>
+
+        /** The session id. */
+        @XmlElement(required = true, namespace=&quot;http://xmlns.tigo.com/MFS/GetUserDetailsResponse/V1/schema&quot;)
+        protected String sessionId;
+        
+        /** The id. */
+        @XmlElement(name = &quot;Id&quot;, required = true, namespace=&quot;http://xmlns.tigo.com/MFS/GetUserDetailsResponse/V1/schema&quot;)
+        protected String id;
+        
+        /** The first name. */
+        @XmlElement(required = true, namespace=&quot;http://xmlns.tigo.com/MFS/GetUserDetailsResponse/V1/schema&quot;)
+        protected String firstName;
+        
+        /** The middle name. */
+        @XmlElement(required = true, namespace=&quot;http://xmlns.tigo.com/MFS/GetUserDetailsResponse/V1/schema&quot;)
+        protected String middleName;
+        
+        /** The last name. */
+        @XmlElement(required = true, namespace=&quot;http://xmlns.tigo.com/MFS/GetUserDetailsResponse/V1/schema&quot;)
+        protected String lastName;
+        
+        /** The primary id type. */
+        @XmlElement(required = true, namespace=&quot;http://xmlns.tigo.com/MFS/GetUserDetailsResponse/V1/schema&quot;)
+        protected String primaryIdType;
+        
+        /** The primary id number. */
+        @XmlElement(required = true, namespace=&quot;http://xmlns.tigo.com/MFS/GetUserDetailsResponse/V1/schema&quot;)
+        protected String primaryIdNumber;
+        
+        /** The primary id issue date. */
+        @XmlElement(required = true, namespace=&quot;http://xmlns.tigo.com/MFS/GetUserDetailsResponse/V1/schema&quot;)
+        @XmlSchemaType(name = &quot;dateTime&quot;)
+        protected XMLGregorianCalendar primaryIdIssueDate;
+        
+        /** The primary id exp date. */
+        @XmlElement(required = true, namespace=&quot;http://xmlns.tigo.com/MFS/GetUserDetailsResponse/V1/schema&quot;)
+        @XmlSchemaType(name = &quot;dateTime&quot;)
+        protected XMLGregorianCalendar primaryIdExpDate;
+        
+        /** The birth date. */
+        @XmlElement(required = true, namespace=&quot;http://xmlns.tigo.com/MFS/GetUserDetailsResponse/V1/schema&quot;)
+        @XmlSchemaType(name = &quot;dateTime&quot;)
+        protected XMLGregorianCalendar birthDate;
+        
+        /** The country of birth. */
+        @XmlElement(required = true, namespace=&quot;http://xmlns.tigo.com/MFS/GetUserDetailsResponse/V1/schema&quot;)
+        protected String countryOfBirth;
+        
+        /** The nationality. */
+        @XmlElement(required = true)
+        protected String nationality;
+        
+        /** The occupation. */
+        @XmlElement(required = true, namespace=&quot;http://xmlns.tigo.com/MFS/GetUserDetailsResponse/V1/schema&quot;)
+        protected String occupation;
+        
+        /** The address. */
+        @XmlElement(required = true, namespace=&quot;http://xmlns.tigo.com/MFS/GetUserDetailsResponse/V1/schema&quot;)
+        protected String address;
+        
+        /** The region. */
+        @XmlElement(required = true, namespace=&quot;http://xmlns.tigo.com/MFS/GetUserDetailsResponse/V1/schema&quot;)
+        protected String region;
+        
+        /** The msisdn. */
+        @XmlElement(required = true, namespace=&quot;http://xmlns.tigo.com/MFS/GetUserDetailsResponse/V1/schema&quot;)
+        protected String msisdn;
+        
+        /** The username. */
+        @XmlElement(required = true, namespace=&quot;http://xmlns.tigo.com/MFS/GetUserDetailsResponse/V1/schema&quot;)
+        protected String username;
+        
+        /** The reference. */
+        @XmlElement(required = true, namespace=&quot;http://xmlns.tigo.com/MFS/GetUserDetailsResponse/V1/schema&quot;)
+        protected String reference;
+        
+        /** The agented. */
+        @XmlElement(required = true, namespace=&quot;http://xmlns.tigo.com/MFS/GetUserDetailsResponse/V1/schema&quot;)
+        protected String agented;
+        
+        /** The owner id. */
+        @XmlElement(required = true, namespace=&quot;http://xmlns.tigo.com/MFS/GetUserDetailsResponse/V1/schema&quot;)
+        protected String ownerId;
+        
+        /** The email address. */
+        @XmlElement(required = true, namespace=&quot;http://xmlns.tigo.com/MFS/GetUserDetailsResponse/V1/schema&quot;)
+        protected String emailAddress;
+        
+        /** The alternate contact. */
+        @XmlElement(required = true, namespace=&quot;http://xmlns.tigo.com/MFS/GetUserDetailsResponse/V1/schema&quot;)
+        protected String alternateContact;
+        
+        /** The language. */
+        @XmlElement(required = true, namespace=&quot;http://xmlns.tigo.com/MFS/GetUserDetailsResponse/V1/schema&quot;)
+        protected String language;
+        
+        /** The iccid. */
+        @XmlElement(required = true, namespace=&quot;http://xmlns.tigo.com/MFS/GetUserDetailsResponse/V1/schema&quot;)
+        protected String iccid;
+        
+        /** The status. */
+        @XmlElement(required = true, namespace=&quot;http://xmlns.tigo.com/MFS/GetUserDetailsResponse/V1/schema&quot;)
+        protected String status;
+        
+        /** The profile. */
+        @XmlElement(required = true, namespace=&quot;http://xmlns.tigo.com/MFS/GetUserDetailsResponse/V1/schema&quot;)
+        protected String profile;
+        
+        /** The user type. */
+        @XmlElement(required = true, namespace=&quot;http://xmlns.tigo.com/MFS/GetUserDetailsResponse/V1/schema&quot;)
+        protected String userType;
+        
+        /** The group name. */
+        @XmlElement(required = true, namespace=&quot;http://xmlns.tigo.com/MFS/GetUserDetailsResponse/V1/schema&quot;)
+        protected String groupName;
+        
+        /** The created date. */
+        @XmlElement(required = true, namespace=&quot;http://xmlns.tigo.com/MFS/GetUserDetailsResponse/V1/schema&quot;)
+        @XmlSchemaType(name = &quot;dateTime&quot;)
+        protected XMLGregorianCalendar createdDate;
+        
+        /** The deleted date. */
+        @XmlElement(required = true, namespace=&quot;http://xmlns.tigo.com/MFS/GetUserDetailsResponse/V1/schema&quot;)
+        @XmlSchemaType(name = &quot;dateTime&quot;)
+        protected XMLGregorianCalendar deletedDate;
+        
+        /** The commission details. */
+        @XmlElement(required = true, namespace=&quot;http://xmlns.tigo.com/MFS/GetUserDetailsResponse/V1/schema&quot;)
+        protected String commissionDetails;
+        
+        /** The minimum amount. */
+        @XmlElement(required = true, namespace=&quot;http://xmlns.tigo.com/MFS/GetUserDetailsResponse/V1/schema&quot;)
+        protected String minimumAmount;
+        
+        /** The maximum amount. */
+        @XmlElement(required = true, namespace=&quot;http://xmlns.tigo.com/MFS/GetUserDetailsResponse/V1/schema&quot;)
+        protected String maximumAmount;
+        
+        /** The category. */
+        @XmlElement(required = true, namespace=&quot;http://xmlns.tigo.com/MFS/GetUserDetailsResponse/V1/schema&quot;)
+        protected String category;
+        
+        /** The additional results. */
+        protected GetUserDetailsResponse.ResponseBody.AdditionalResults additionalResults;
+
+        /**
+         * Gets the value of the sessionId property.
+         * 
+         * @return
+         *     possible object is
+         *     {@link String }
+         *     
+         */
+        public String getSessionId() {
+<span class="nc" id="L419">            return sessionId;</span>
+        }
+
+        /**
+         * Sets the value of the sessionId property.
+         * 
+         * @param value
+         *     allowed object is
+         *     {@link String }
+         *     
+         */
+        public void setSessionId(String value) {
+<span class="nc" id="L431">            this.sessionId = value;</span>
+<span class="nc" id="L432">        }</span>
+
+        /**
+         * Gets the value of the id property.
+         * 
+         * @return
+         *     possible object is
+         *     {@link String }
+         *     
+         */
+        public String getId() {
+<span class="fc" id="L443">            return id;</span>
+        }
+
+        /**
+         * Sets the value of the id property.
+         * 
+         * @param value
+         *     allowed object is
+         *     {@link String }
+         *     
+         */
+        public void setId(String value) {
+<span class="nc" id="L455">            this.id = value;</span>
+<span class="nc" id="L456">        }</span>
+
+        /**
+         * Gets the value of the firstName property.
+         * 
+         * @return
+         *     possible object is
+         *     {@link String }
+         *     
+         */
+        public String getFirstName() {
+<span class="fc" id="L467">            return firstName;</span>
+        }
+
+        /**
+         * Sets the value of the firstName property.
+         * 
+         * @param value
+         *     allowed object is
+         *     {@link String }
+         *     
+         */
+        public void setFirstName(String value) {
+<span class="nc" id="L479">            this.firstName = value;</span>
+<span class="nc" id="L480">        }</span>
+
+        /**
+         * Gets the value of the middleName property.
+         * 
+         * @return
+         *     possible object is
+         *     {@link String }
+         *     
+         */
+        public String getMiddleName() {
+<span class="nc" id="L491">            return middleName;</span>
+        }
+
+        /**
+         * Sets the value of the middleName property.
+         * 
+         * @param value
+         *     allowed object is
+         *     {@link String }
+         *     
+         */
+        public void setMiddleName(String value) {
+<span class="nc" id="L503">            this.middleName = value;</span>
+<span class="nc" id="L504">        }</span>
+
+        /**
+         * Gets the value of the lastName property.
+         * 
+         * @return
+         *     possible object is
+         *     {@link String }
+         *     
+         */
+        public String getLastName() {
+<span class="fc" id="L515">            return lastName;</span>
+        }
+
+        /**
+         * Sets the value of the lastName property.
+         * 
+         * @param value
+         *     allowed object is
+         *     {@link String }
+         *     
+         */
+        public void setLastName(String value) {
+<span class="nc" id="L527">            this.lastName = value;</span>
+<span class="nc" id="L528">        }</span>
+
+        /**
+         * Gets the value of the primaryIdType property.
+         * 
+         * @return
+         *     possible object is
+         *     {@link String }
+         *     
+         */
+        public String getPrimaryIdType() {
+<span class="nc" id="L539">            return primaryIdType;</span>
+        }
+
+        /**
+         * Sets the value of the primaryIdType property.
+         * 
+         * @param value
+         *     allowed object is
+         *     {@link String }
+         *     
+         */
+        public void setPrimaryIdType(String value) {
+<span class="nc" id="L551">            this.primaryIdType = value;</span>
+<span class="nc" id="L552">        }</span>
+
+        /**
+         * Gets the value of the primaryIdNumber property.
+         * 
+         * @return
+         *     possible object is
+         *     {@link String }
+         *     
+         */
+        public String getPrimaryIdNumber() {
+<span class="nc" id="L563">            return primaryIdNumber;</span>
+        }
+
+        /**
+         * Sets the value of the primaryIdNumber property.
+         * 
+         * @param value
+         *     allowed object is
+         *     {@link String }
+         *     
+         */
+        public void setPrimaryIdNumber(String value) {
+<span class="nc" id="L575">            this.primaryIdNumber = value;</span>
+<span class="nc" id="L576">        }</span>
+
+        /**
+         * Gets the value of the primaryIdIssueDate property.
+         * 
+         * @return
+         *     possible object is
+         *     {@link XMLGregorianCalendar }
+         *     
+         */
+        public XMLGregorianCalendar getPrimaryIdIssueDate() {
+<span class="nc" id="L587">            return primaryIdIssueDate;</span>
+        }
+
+        /**
+         * Sets the value of the primaryIdIssueDate property.
+         * 
+         * @param value
+         *     allowed object is
+         *     {@link XMLGregorianCalendar }
+         *     
+         */
+        public void setPrimaryIdIssueDate(XMLGregorianCalendar value) {
+<span class="nc" id="L599">            this.primaryIdIssueDate = value;</span>
+<span class="nc" id="L600">        }</span>
+
+        /**
+         * Gets the value of the primaryIdExpDate property.
+         * 
+         * @return
+         *     possible object is
+         *     {@link XMLGregorianCalendar }
+         *     
+         */
+        public XMLGregorianCalendar getPrimaryIdExpDate() {
+<span class="nc" id="L611">            return primaryIdExpDate;</span>
+        }
+
+        /**
+         * Sets the value of the primaryIdExpDate property.
+         * 
+         * @param value
+         *     allowed object is
+         *     {@link XMLGregorianCalendar }
+         *     
+         */
+        public void setPrimaryIdExpDate(XMLGregorianCalendar value) {
+<span class="nc" id="L623">            this.primaryIdExpDate = value;</span>
+<span class="nc" id="L624">        }</span>
+
+        /**
+         * Gets the value of the birthDate property.
+         * 
+         * @return
+         *     possible object is
+         *     {@link XMLGregorianCalendar }
+         *     
+         */
+        public XMLGregorianCalendar getBirthDate() {
+<span class="fc" id="L635">            return birthDate;</span>
+        }
+
+        /**
+         * Sets the value of the birthDate property.
+         * 
+         * @param value
+         *     allowed object is
+         *     {@link XMLGregorianCalendar }
+         *     
+         */
+        public void setBirthDate(XMLGregorianCalendar value) {
+<span class="nc" id="L647">            this.birthDate = value;</span>
+<span class="nc" id="L648">        }</span>
+
+        /**
+         * Gets the value of the countryOfBirth property.
+         * 
+         * @return
+         *     possible object is
+         *     {@link String }
+         *     
+         */
+        public String getCountryOfBirth() {
+<span class="nc" id="L659">            return countryOfBirth;</span>
+        }
+
+        /**
+         * Sets the value of the countryOfBirth property.
+         * 
+         * @param value
+         *     allowed object is
+         *     {@link String }
+         *     
+         */
+        public void setCountryOfBirth(String value) {
+<span class="nc" id="L671">            this.countryOfBirth = value;</span>
+<span class="nc" id="L672">        }</span>
+
+        /**
+         * Gets the value of the nationality property.
+         * 
+         * @return
+         *     possible object is
+         *     {@link String }
+         *     
+         */
+        public String getNationality() {
+<span class="nc" id="L683">            return nationality;</span>
+        }
+
+        /**
+         * Sets the value of the nationality property.
+         * 
+         * @param value
+         *     allowed object is
+         *     {@link String }
+         *     
+         */
+        public void setNationality(String value) {
+<span class="nc" id="L695">            this.nationality = value;</span>
+<span class="nc" id="L696">        }</span>
+
+        /**
+         * Gets the value of the occupation property.
+         * 
+         * @return
+         *     possible object is
+         *     {@link String }
+         *     
+         */
+        public String getOccupation() {
+<span class="nc" id="L707">            return occupation;</span>
+        }
+
+        /**
+         * Sets the value of the occupation property.
+         * 
+         * @param value
+         *     allowed object is
+         *     {@link String }
+         *     
+         */
+        public void setOccupation(String value) {
+<span class="nc" id="L719">            this.occupation = value;</span>
+<span class="nc" id="L720">        }</span>
+
+        /**
+         * Gets the value of the address property.
+         * 
+         * @return
+         *     possible object is
+         *     {@link String }
+         *     
+         */
+        public String getAddress() {
+<span class="nc" id="L731">            return address;</span>
+        }
+
+        /**
+         * Sets the value of the address property.
+         * 
+         * @param value
+         *     allowed object is
+         *     {@link String }
+         *     
+         */
+        public void setAddress(String value) {
+<span class="nc" id="L743">            this.address = value;</span>
+<span class="nc" id="L744">        }</span>
+
+        /**
+         * Gets the value of the region property.
+         * 
+         * @return
+         *     possible object is
+         *     {@link String }
+         *     
+         */
+        public String getRegion() {
+<span class="nc" id="L755">            return region;</span>
+        }
+
+        /**
+         * Sets the value of the region property.
+         * 
+         * @param value
+         *     allowed object is
+         *     {@link String }
+         *     
+         */
+        public void setRegion(String value) {
+<span class="nc" id="L767">            this.region = value;</span>
+<span class="nc" id="L768">        }</span>
+
+        /**
+         * Gets the value of the msisdn property.
+         * 
+         * @return
+         *     possible object is
+         *     {@link String }
+         *     
+         */
+        public String getMsisdn() {
+<span class="fc" id="L779">            return msisdn;</span>
+        }
+
+        /**
+         * Sets the value of the msisdn property.
+         * 
+         * @param value
+         *     allowed object is
+         *     {@link String }
+         *     
+         */
+        public void setMsisdn(String value) {
+<span class="nc" id="L791">            this.msisdn = value;</span>
+<span class="nc" id="L792">        }</span>
+
+        /**
+         * Gets the value of the username property.
+         * 
+         * @return
+         *     possible object is
+         *     {@link String }
+         *     
+         */
+        public String getUsername() {
+<span class="nc" id="L803">            return username;</span>
+        }
+
+        /**
+         * Sets the value of the username property.
+         * 
+         * @param value
+         *     allowed object is
+         *     {@link String }
+         *     
+         */
+        public void setUsername(String value) {
+<span class="nc" id="L815">            this.username = value;</span>
+<span class="nc" id="L816">        }</span>
+
+        /**
+         * Gets the value of the reference property.
+         * 
+         * @return
+         *     possible object is
+         *     {@link String }
+         *     
+         */
+        public String getReference() {
+<span class="fc" id="L827">            return reference;</span>
+        }
+
+        /**
+         * Sets the value of the reference property.
+         * 
+         * @param value
+         *     allowed object is
+         *     {@link String }
+         *     
+         */
+        public void setReference(String value) {
+<span class="nc" id="L839">            this.reference = value;</span>
+<span class="nc" id="L840">        }</span>
+
+        /**
+         * Gets the value of the agented property.
+         * 
+         * @return
+         *     possible object is
+         *     {@link String }
+         *     
+         */
+        public String getAgented() {
+<span class="nc" id="L851">            return agented;</span>
+        }
+
+        /**
+         * Sets the value of the agented property.
+         * 
+         * @param value
+         *     allowed object is
+         *     {@link String }
+         *     
+         */
+        public void setAgented(String value) {
+<span class="nc" id="L863">            this.agented = value;</span>
+<span class="nc" id="L864">        }</span>
+
+        /**
+         * Gets the value of the ownerId property.
+         * 
+         * @return
+         *     possible object is
+         *     {@link String }
+         *     
+         */
+        public String getOwnerId() {
+<span class="nc" id="L875">            return ownerId;</span>
+        }
+
+        /**
+         * Sets the value of the ownerId property.
+         * 
+         * @param value
+         *     allowed object is
+         *     {@link String }
+         *     
+         */
+        public void setOwnerId(String value) {
+<span class="nc" id="L887">            this.ownerId = value;</span>
+<span class="nc" id="L888">        }</span>
+
+        /**
+         * Gets the value of the emailAddress property.
+         * 
+         * @return
+         *     possible object is
+         *     {@link String }
+         *     
+         */
+        public String getEmailAddress() {
+<span class="nc" id="L899">            return emailAddress;</span>
+        }
+
+        /**
+         * Sets the value of the emailAddress property.
+         * 
+         * @param value
+         *     allowed object is
+         *     {@link String }
+         *     
+         */
+        public void setEmailAddress(String value) {
+<span class="nc" id="L911">            this.emailAddress = value;</span>
+<span class="nc" id="L912">        }</span>
+
+        /**
+         * Gets the value of the alternateContact property.
+         * 
+         * @return
+         *     possible object is
+         *     {@link String }
+         *     
+         */
+        public String getAlternateContact() {
+<span class="nc" id="L923">            return alternateContact;</span>
+        }
+
+        /**
+         * Sets the value of the alternateContact property.
+         * 
+         * @param value
+         *     allowed object is
+         *     {@link String }
+         *     
+         */
+        public void setAlternateContact(String value) {
+<span class="nc" id="L935">            this.alternateContact = value;</span>
+<span class="nc" id="L936">        }</span>
+
+        /**
+         * Gets the value of the language property.
+         * 
+         * @return
+         *     possible object is
+         *     {@link String }
+         *     
+         */
+        public String getLanguage() {
+<span class="nc" id="L947">            return language;</span>
+        }
+
+        /**
+         * Sets the value of the language property.
+         * 
+         * @param value
+         *     allowed object is
+         *     {@link String }
+         *     
+         */
+        public void setLanguage(String value) {
+<span class="nc" id="L959">            this.language = value;</span>
+<span class="nc" id="L960">        }</span>
+
+        /**
+         * Gets the value of the iccid property.
+         * 
+         * @return
+         *     possible object is
+         *     {@link String }
+         *     
+         */
+        public String getIccid() {
+<span class="nc" id="L971">            return iccid;</span>
+        }
+
+        /**
+         * Sets the value of the iccid property.
+         * 
+         * @param value
+         *     allowed object is
+         *     {@link String }
+         *     
+         */
+        public void setIccid(String value) {
+<span class="nc" id="L983">            this.iccid = value;</span>
+<span class="nc" id="L984">        }</span>
+
+        /**
+         * Gets the value of the status property.
+         * 
+         * @return
+         *     possible object is
+         *     {@link String }
+         *     
+         */
+        public String getStatus() {
+<span class="fc" id="L995">            return status;</span>
+        }
+
+        /**
+         * Sets the value of the status property.
+         * 
+         * @param value
+         *     allowed object is
+         *     {@link String }
+         *     
+         */
+        public void setStatus(String value) {
+<span class="nc" id="L1007">            this.status = value;</span>
+<span class="nc" id="L1008">        }</span>
+
+        /**
+         * Gets the value of the profile property.
+         * 
+         * @return
+         *     possible object is
+         *     {@link String }
+         *     
+         */
+        public String getProfile() {
+<span class="nc" id="L1019">            return profile;</span>
+        }
+
+        /**
+         * Sets the value of the profile property.
+         * 
+         * @param value
+         *     allowed object is
+         *     {@link String }
+         *     
+         */
+        public void setProfile(String value) {
+<span class="nc" id="L1031">            this.profile = value;</span>
+<span class="nc" id="L1032">        }</span>
+
+        /**
+         * Gets the value of the userType property.
+         * 
+         * @return
+         *     possible object is
+         *     {@link String }
+         *     
+         */
+        public String getUserType() {
+<span class="nc" id="L1043">            return userType;</span>
+        }
+
+        /**
+         * Sets the value of the userType property.
+         * 
+         * @param value
+         *     allowed object is
+         *     {@link String }
+         *     
+         */
+        public void setUserType(String value) {
+<span class="nc" id="L1055">            this.userType = value;</span>
+<span class="nc" id="L1056">        }</span>
+
+        /**
+         * Gets the value of the groupName property.
+         * 
+         * @return
+         *     possible object is
+         *     {@link String }
+         *     
+         */
+        public String getGroupName() {
+<span class="nc" id="L1067">            return groupName;</span>
+        }
+
+        /**
+         * Sets the value of the groupName property.
+         * 
+         * @param value
+         *     allowed object is
+         *     {@link String }
+         *     
+         */
+        public void setGroupName(String value) {
+<span class="nc" id="L1079">            this.groupName = value;</span>
+<span class="nc" id="L1080">        }</span>
+
+        /**
+         * Gets the value of the createdDate property.
+         * 
+         * @return
+         *     possible object is
+         *     {@link XMLGregorianCalendar }
+         *     
+         */
+        public XMLGregorianCalendar getCreatedDate() {
+<span class="fc" id="L1091">            return createdDate;</span>
+        }
+
+        /**
+         * Sets the value of the createdDate property.
+         * 
+         * @param value
+         *     allowed object is
+         *     {@link XMLGregorianCalendar }
+         *     
+         */
+        public void setCreatedDate(XMLGregorianCalendar value) {
+<span class="nc" id="L1103">            this.createdDate = value;</span>
+<span class="nc" id="L1104">        }</span>
+
+        /**
+         * Gets the value of the deletedDate property.
+         * 
+         * @return
+         *     possible object is
+         *     {@link XMLGregorianCalendar }
+         *     
+         */
+        public XMLGregorianCalendar getDeletedDate() {
+<span class="nc" id="L1115">            return deletedDate;</span>
+        }
+
+        /**
+         * Sets the value of the deletedDate property.
+         * 
+         * @param value
+         *     allowed object is
+         *     {@link XMLGregorianCalendar }
+         *     
+         */
+        public void setDeletedDate(XMLGregorianCalendar value) {
+<span class="nc" id="L1127">            this.deletedDate = value;</span>
+<span class="nc" id="L1128">        }</span>
+
+        /**
+         * Gets the value of the commissionDetails property.
+         * 
+         * @return
+         *     possible object is
+         *     {@link String }
+         *     
+         */
+        public String getCommissionDetails() {
+<span class="nc" id="L1139">            return commissionDetails;</span>
+        }
+
+        /**
+         * Sets the value of the commissionDetails property.
+         * 
+         * @param value
+         *     allowed object is
+         *     {@link String }
+         *     
+         */
+        public void setCommissionDetails(String value) {
+<span class="nc" id="L1151">            this.commissionDetails = value;</span>
+<span class="nc" id="L1152">        }</span>
+
+        /**
+         * Gets the value of the minimumAmount property.
+         * 
+         * @return
+         *     possible object is
+         *     {@link String }
+         *     
+         */
+        public String getMinimumAmount() {
+<span class="nc" id="L1163">            return minimumAmount;</span>
+        }
+
+        /**
+         * Sets the value of the minimumAmount property.
+         * 
+         * @param value
+         *     allowed object is
+         *     {@link String }
+         *     
+         */
+        public void setMinimumAmount(String value) {
+<span class="nc" id="L1175">            this.minimumAmount = value;</span>
+<span class="nc" id="L1176">        }</span>
+
+        /**
+         * Gets the value of the maximumAmount property.
+         * 
+         * @return
+         *     possible object is
+         *     {@link String }
+         *     
+         */
+        public String getMaximumAmount() {
+<span class="nc" id="L1187">            return maximumAmount;</span>
+        }
+
+        /**
+         * Sets the value of the maximumAmount property.
+         * 
+         * @param value
+         *     allowed object is
+         *     {@link String }
+         *     
+         */
+        public void setMaximumAmount(String value) {
+<span class="nc" id="L1199">            this.maximumAmount = value;</span>
+<span class="nc" id="L1200">        }</span>
+
+        /**
+         * Gets the value of the category property.
+         * 
+         * @return
+         *     possible object is
+         *     {@link String }
+         *     
+         */
+        public String getCategory() {
+<span class="fc" id="L1211">            return category;</span>
+        }
+
+        /**
+         * Sets the value of the category property.
+         * 
+         * @param value
+         *     allowed object is
+         *     {@link String }
+         *     
+         */
+        public void setCategory(String value) {
+<span class="nc" id="L1223">            this.category = value;</span>
+<span class="nc" id="L1224">        }</span>
+
+        /**
+         * Gets the value of the additionalResults property.
+         * 
+         * @return
+         *     possible object is
+         *     {@link GetUserDetailsResponse.ResponseBody.AdditionalResults }
+         *     
+         */
+        public GetUserDetailsResponse.ResponseBody.AdditionalResults getAdditionalResults() {
+<span class="nc" id="L1235">            return additionalResults;</span>
+        }
+
+        /**
+         * Sets the value of the additionalResults property.
+         * 
+         * @param value
+         *     allowed object is
+         *     {@link GetUserDetailsResponse.ResponseBody.AdditionalResults }
+         *     
+         */
+        public void setAdditionalResults(GetUserDetailsResponse.ResponseBody.AdditionalResults value) {
+<span class="nc" id="L1247">            this.additionalResults = value;</span>
+<span class="nc" id="L1248">        }</span>
+
+
+        /**
+         * &lt;p&gt;Java class for anonymous complex type at its class it contains list Parameters.
+         * 
+         * &lt;p&gt;The following schema fragment specifies the expected content contained within this class.
+         * 
+         * &lt;pre&gt;
+         * &amp;lt;complexType&gt;
+         *   &amp;lt;complexContent&gt;
+         *     &amp;lt;restriction base=&quot;{http://www.w3.org/2001/XMLSchema}anyType&quot;&gt;
+         *       &amp;lt;sequence&gt;
+         *         &amp;lt;element ref=&quot;{http://xmlns.tigo.com/ParameterType/V2}ParameterType&quot; maxOccurs=&quot;unbounded&quot; minOccurs=&quot;0&quot;/&gt;
+         *       &amp;lt;/sequence&gt;
+         *     &amp;lt;/restriction&gt;
+         *   &amp;lt;/complexContent&gt;
+         * &amp;lt;/complexType&gt;
+         * &lt;/pre&gt;
+         *
+         * @author Hsabillon &lt;mailto:hsabillon@stefaninicolombia.com/&gt;
+         * @version 1.0.0
+         * @since 27-abr-2016
+         */
+        @XmlAccessorType(XmlAccessType.FIELD)
+        @XmlType(name = &quot;&quot;, propOrder = {
+            &quot;parameterType&quot;
+        })
+<span class="nc" id="L1276">        public static class AdditionalResults {</span>
+
+            /** The parameter type. */
+            @XmlElement(name = &quot;ParameterType&quot;, namespace = &quot;http://xmlns.tigo.com/ParameterType/V2&quot;)
+            protected List&lt;ParameterType&gt; parameterType;
+
+            /**
+             * Gets the value of the parameterType property.
+             * 
+             * &lt;p&gt;
+             * This accessor method returns a reference to the live list,
+             * not a snapshot. Therefore any modification you make to the
+             * returned list will be present inside the JAXB object.
+             * This is why there is not a &lt;CODE&gt;set&lt;/CODE&gt; method for the parameterType property.
+             * 
+             * &lt;p&gt;
+             * For example, to add a new item, do as follows:
+             * &lt;pre&gt;
+             *    getParameterType().add(newItem);
+             * &lt;/pre&gt;
+             * 
+             * 
+             * &lt;p&gt;
+             * Objects of the following type(s) are allowed in the list
+             * {@link ParameterType }
+             *
+             * @return the parameter type
+             */
+            public List&lt;ParameterType&gt; getParameterType() {
+<span class="nc bnc" id="L1305" title="All 2 branches missed.">                if (parameterType == null) {</span>
+<span class="nc" id="L1306">                    parameterType = new ArrayList&lt;ParameterType&gt;();</span>
+                }
+<span class="nc" id="L1308">                return this.parameterType;</span>
+            }
+
+        }
+
+    }
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.eclemma.org/jacoco">JaCoCo</a> 0.7.1.201405082137</span></div></body></html>

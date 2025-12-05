@@ -1,0 +1,428 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XMLSpy v2011 (http://www.altova.com) by TeaM DJiNN (TeaM DJiNN) -->
+<!-- 编辑使用 XMLSpy v2006 U (http://www.altova.com) 由 any (any) -->
+<!-- 编辑使用 XMLSpy v2006 U (http://www.altova.com) 由 any (any) -->
+<!-- 编辑使用 XMLSpy v2006 U (http://www.altova.com) 由 any (any) -->
+<definitions xmlns="http://schemas.xmlsoap.org/wsdl/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:cbscommon="http://www.huawei.com/bme/cbsinterface/cbscommon" xmlns:bb="http://www.huawei.com/bme/cbsinterface/bbservices" targetNamespace="http://www.huawei.com/bme/cbsinterface/bbservices">
+	<types>
+		<xs:schema xmlns="http://www.w3.org/2001/XMLSchema" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" targetNamespace="http://www.huawei.com/bme/cbsinterface/bbservices">
+			<import namespace="http://www.huawei.com/bme/cbsinterface/cbscommon" schemaLocation="CBSInterface_MessageHeader.xsd"/>
+			<include schemaLocation="CBSInterface_BB_QueryFreeUnit.xsd"/>
+			<include schemaLocation="CBSInterface_BB_QueryCDR.xsd"/>
+			<include schemaLocation="CBSInterface_BB_QueryUnbilledAmount.xsd"/>
+			<include schemaLocation="CBSInterface_BB_Charge2Bill.xsd"/>
+			<include schemaLocation="CBSInterface_BB_QueryAggregationAmount.xsd"/>
+			<include schemaLocation="CBSInterface_BB_AdjustFreeUnit.xsd"/>
+			<include schemaLocation="CBSInterface_BB_QueryUnbilledUsageLastCDRDate.xsd"/>
+			<include schemaLocation="CBSInterface_BB_BillSuppress.xsd"/>
+			<include schemaLocation="CBSInterface_BB_HotBilling.xsd"/>
+			<include schemaLocation="CBSInterface_BB_QueryCDRDetail.xsd"/>
+			<!-- QueryUnbilledUsageLastCDRDate ElementStart -->
+			<element name="BillSuppressRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="BillSuppressRequest" type="bb:BillSuppressRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="BillSuppressResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="QueryUnbilledUsageLastCDRDateRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="QueryUnbilledUsageLastCDRDateRequest" type="bb:QueryUnbilledUsageLastCDRDateRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="QueryUnbilledUsageLastCDRDateResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+						<xs:element name="QueryUnbilledUsageLastCDRDateResult" type="bb:QueryUnbilledUsageLastCDRDateResult"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<!-- QueryUnbilledUsageLastCDRDate Element End -->
+			<!-- AdjustFreeUnit ElementStart -->
+			<element name="AdjustFreeUnitRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="AdjustFreeUnitRequest" type="bb:AdjustFreeUnitRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="AdjustFreeUnitResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+						<xs:element name="AdjustFreeUnitResult" type="bb:AdjustFreeUnitResult"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<!-- AdjustFreeUnit Element End -->
+			<element name="QueryFreeUnitRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="QueryFreeUnitRequest" type="bb:QueryFreeUnitRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="QueryFreeUnitResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+						<xs:element name="QueryFreeUnitResult" type="bb:QueryFreeUnitResult"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="QueryCDRRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="QueryCDRRequest" type="bb:QueryCDRRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="QueryCDRResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+						<xs:element name="QueryCDRResult" type="bb:QueryCDRResult"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="QueryUnbilledAmountRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="QueryUnbilledAmountRequest" type="bb:QueryUnbilledAmountRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="QueryUnbilledAmountResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+						<xs:element name="QueryUnbilledAmountResult" type="bb:QueryUnbilledAmountResult"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="Charge2BillRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="Charge2BillRequest" type="bb:Charge2BillRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="Charge2BillResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+						<xs:element name="Charge2BillResult" type="bb:Charge2BillResult"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="QueryAggregationAmountRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="QueryAggregationAmountRequest" type="bb:QueryAggregationAmountRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="QueryAggregationAmountResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+						<xs:element name="QueryAggregationAmountResult" type="bb:QueryAggregationAmountResult"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="HotBillingRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="HotBillingRequest" type="bb:HotBillingRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="HotBillingResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+						<xs:element name="HotBillingResult" type="bb:HotBillingResult"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="HotBillingQryRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="HotBillingQryRequest" type="bb:HotBillingQryRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="HotBillingQryResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+						<xs:element name="HotBillingQryResult" type="bb:HotBillingQryResult"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="QueryCDRDetailRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="QueryCDRDetailRequest" type="bb:QueryCDRDetailRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="QueryCDRDetailResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+						<xs:element name="QueryCDRDetailResult" type="bb:QueryCDRDetailResult"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+		</xs:schema>
+	</types>
+	<message name="BillSuppressRequestMessage">
+		<part name="BillSuppressRequestMsg" element="bb:BillSuppressRequestMsg"/>
+	</message>
+	<message name="BillSuppressResultMessage">
+		<part name="BillSuppressResultMsg" element="bb:BillSuppressResultMsg"/>
+	</message>
+	<message name="QueryUnbilledUsageLastCDRDateRequestMessage">
+		<part name="QueryUnbilledUsageLastCDRDateRequestMsg" element="bb:QueryUnbilledUsageLastCDRDateRequestMsg"/>
+	</message>
+	<message name="QueryUnbilledUsageLastCDRDateResultMessage">
+		<part name="QueryUnbilledUsageLastCDRDateResultMsg" element="bb:QueryUnbilledUsageLastCDRDateResultMsg"/>
+	</message>
+	<message name="AdjustFreeUnitRequestMessage">
+		<part name="AdjustFreeUnitRequestMsg" element="bb:AdjustFreeUnitRequestMsg"/>
+	</message>
+	<message name="AdjustFreeUnitResultMessage">
+		<part name="AdjustFreeUnitResultMsg" element="bb:AdjustFreeUnitResultMsg"/>
+	</message>
+	<message name="QueryFreeUnitRequestMessage">
+		<part name="QueryFreeUnitRequestMsg" element="bb:QueryFreeUnitRequestMsg"/>
+	</message>
+	<message name="QueryFreeUnitResultMessage">
+		<part name="QueryFreeUnitResultMsg" element="bb:QueryFreeUnitResultMsg"/>
+	</message>
+	<message name="QueryCDRRequestMessage">
+		<part name="QueryCDRRequestMsg" element="bb:QueryCDRRequestMsg"/>
+	</message>
+	<message name="QueryCDRResultMessage">
+		<part name="QueryCDRResultMsg" element="bb:QueryCDRResultMsg"/>
+	</message>
+	<message name="QueryUnbilledAmountRequestMessage">
+		<part name="QueryUnbilledAmountRequestMsg" element="bb:QueryUnbilledAmountRequestMsg"/>
+	</message>
+	<message name="QueryUnbilledAmountResultMessage">
+		<part name="QueryUnbilledAmountResultMsg" element="bb:QueryUnbilledAmountResultMsg"/>
+	</message>
+	<message name="Charge2BillRequestMessage">
+		<part name="Charge2BillRequestMsg" element="bb:Charge2BillRequestMsg"/>
+	</message>
+	<message name="Charge2BillResultMessage">
+		<part name="Charge2BillResultMsg" element="bb:Charge2BillResultMsg"/>
+	</message>
+	<message name="QueryAggregationAmountRequestMessage">
+		<part name="QueryAggregationAmountRequestMsg" element="bb:QueryAggregationAmountRequestMsg"/>
+	</message>
+	<message name="QueryAggregationAmountResultMessage">
+		<part name="QueryAggregationAmountResultMsg" element="bb:QueryAggregationAmountResultMsg"/>
+	</message>
+	<message name="HotBillingRequestMessage">
+		<part name="HotBillingRequestMsg" element="bb:HotBillingRequestMsg"/>
+	</message>
+	<message name="HotBillingResultMessage">
+		<part name="HotBillingResultMsg" element="bb:HotBillingResultMsg"/>
+	</message>
+	<message name="HotBillingQryRequestMessage">
+		<part name="HotBillingQryRequestMsg" element="bb:HotBillingQryRequestMsg"/>
+	</message>
+	<message name="HotBillingQryResultMessage">
+		<part name="HotBillingQryResultMsg" element="bb:HotBillingQryResultMsg"/>
+	</message>
+	<message name="QueryCDRDetailRequestMessage">
+		<part name="QueryCDRDetailRequestMsg" element="bb:QueryCDRDetailRequestMsg"/>
+	</message>
+	<message name="QueryCDRDetailResultMessage">
+		<part name="QueryCDRDetailResultMsg" element="bb:QueryCDRDetailResultMsg"/>
+	</message>
+	<portType name="BbServices">
+		<!-- QueryUnbilledUsageLastCDRDate operation -->
+		<operation name="BillSuppress">
+			<input message="bb:BillSuppressRequestMessage"/>
+			<output message="bb:BillSuppressResultMessage"/>
+		</operation>
+		<operation name="QueryUnbilledUsageLastCDRDate">
+			<input message="bb:QueryUnbilledUsageLastCDRDateRequestMessage"/>
+			<output message="bb:QueryUnbilledUsageLastCDRDateResultMessage"/>
+		</operation>
+		<!-- AdjustFreeUnit operation -->
+		<operation name="AdjustFreeUnit">
+			<input message="bb:AdjustFreeUnitRequestMessage"/>
+			<output message="bb:AdjustFreeUnitResultMessage"/>
+		</operation>
+		<operation name="QueryUnbilledAmount">
+			<input message="bb:QueryUnbilledAmountRequestMessage"/>
+			<output message="bb:QueryUnbilledAmountResultMessage"/>
+		</operation>
+		<operation name="QueryFreeUnit">
+			<input message="bb:QueryFreeUnitRequestMessage"/>
+			<output message="bb:QueryFreeUnitResultMessage"/>
+		</operation>
+		<operation name="QueryCDR">
+			<input message="bb:QueryCDRRequestMessage"/>
+			<output message="bb:QueryCDRResultMessage"/>
+		</operation>
+		<operation name="Charge2Bill">
+			<input message="bb:Charge2BillRequestMessage"/>
+			<output message="bb:Charge2BillResultMessage"/>
+		</operation>
+		<operation name="QueryAggregationAmount">
+			<input message="bb:QueryAggregationAmountRequestMessage"/>
+			<output message="bb:QueryAggregationAmountResultMessage"/>
+		</operation>
+		<operation name="HotBilling">
+			<input message="bb:HotBillingRequestMessage"/>
+			<output message="bb:HotBillingResultMessage"/>
+		</operation>
+		<operation name="HotBillingQry">
+			<input message="bb:HotBillingQryRequestMessage"/>
+			<output message="bb:HotBillingQryResultMessage"/>
+		</operation>
+		<operation name="QueryCDRDetail">
+			<input message="bb:QueryCDRDetailRequestMessage"/>
+			<output message="bb:QueryCDRDetailResultMessage"/>
+		</operation>
+	</portType>
+	<binding name="BbServicsBinding" type="bb:BbServices">
+		<soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+		<!-- QueryUnbilledUsageLastCDRDate operation -->
+		<operation name="BillSuppress">
+			<soap:operation soapAction="BillSuppress" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="QueryUnbilledUsageLastCDRDate">
+			<soap:operation soapAction="QueryUnbilledUsageLastCDRDate" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<!-- AdjustFreeUnit operation -->
+		<operation name="AdjustFreeUnit">
+			<soap:operation soapAction="AdjustFreeUnit" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="QueryUnbilledAmount">
+			<soap:operation soapAction="QueryUnbilledAmount" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="QueryFreeUnit">
+			<soap:operation soapAction="QueryFreeUnit" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="QueryCDR">
+			<soap:operation soapAction="QueryCDR" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="Charge2Bill">
+			<soap:operation soapAction="Charge2Bill" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="QueryAggregationAmount">
+			<soap:operation soapAction="QueryAggregationAmount" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="HotBilling">
+			<soap:operation soapAction="HotBilling" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="HotBillingQry">
+			<soap:operation soapAction="HotBillingQry" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="QueryCDRDetail">
+			<soap:operation soapAction="QueryCDRDetail" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+	</binding>
+	<service name="BbServices">
+		<port name="BbServicesPort" binding="bb:BbServicsBinding">
+			<soap:address location="http://www.huawei.com/bme/cbsinterface/bbservices/wsdl/CBSInterface_BB_Services.wsdl"/>
+		</port>
+	</service>
+	<!-- QueryUnbilledUsageLastCDRDate message Start -->
+	<!-- QueryUnbilledUsageLastCDRDate message End -->
+	<!-- AdjustFreeUnit message Start -->
+	<!-- AdjustFreeUnit message End -->
+</definitions>

@@ -1,0 +1,102 @@
+package hn.com.tigo.josm.orchestrator.adapter.zbp;
+
+import hn.com.tigo.josm.common.adapter.AbstractAdapter;
+import hn.com.tigo.josm.common.adapter.AdapterValidationType;
+import hn.com.tigo.josm.common.adapter.dto.TaskRequestType;
+import hn.com.tigo.josm.common.adapter.dto.TaskResponseType;
+import hn.com.tigo.josm.common.adapter.task.AbstractTask;
+import hn.com.tigo.josm.common.adapter.task.Task;
+import hn.com.tigo.josm.common.exceptions.AdapterException;
+import hn.com.tigo.josm.orchestrator.adapter.constants.ZeroBalancePlatformAdapterConstantsAdapter;
+import hn.com.tigo.josm.orchestrator.adapter.zbp.ZeroBalancePlatformDriver;
+import hn.com.tigo.josm.orchestrator.driver.constants.CancelLoanRequest;
+
+import javax.ejb.EJB;
+import javax.ejb.Stateless;
+import javax.jws.WebService;
+
+/**
+ * The Class ZeroBalancePlatformCancelLoanTask is used to execute the method
+ * CancelLoan (ZeroBalancePlatformDriver) The response is an error or exito:
+ * Code , Description and parameters(Name:returnValue , Value: NUMBER)
+ * 
+ * @author Rolando Ardon
+ * @version 1.0
+ * @since 08/06/2015
+ */
+@WebService
+@Stateless(mappedName = "ZeroBalancePlatformCancelLoanTask")
+public class ZeroBalancePlatformCancelLoanTask extends AbstractTask<CancelLoanRequest, ZeroBalancePlatformDriver> implements Task {
+	@EJB
+	ZeroBalancePlatformAdapter adapter;
+	/**
+	 * Instantiates a new ZeroBalancePlatformCancelLoanTask.
+	 */
+	public ZeroBalancePlatformCancelLoanTask() {
+		super();
+	}
+	
+	/**
+	 * Method used to get Singleton for ZeroBalancePlatformAdapter.
+	 * 
+	 * @return the singleton adapter
+	 */
+	@Override
+	protected AbstractAdapter<ZeroBalancePlatformDriver> getSingletonAdapter() {
+		return adapter;
+	}
+
+	/**
+	 * Method responsible to create the request for CancelLoan
+	 * (ZeroBalancePlatformDriver) the incoming parameter.
+	 * 
+	 * @param taskType
+	 *            the task type is an object with a set of parameters with pair
+	 *            values.
+	 * @return the CancelLoanRequest.
+	 * @throws AdapterException
+	 *             exception controlled
+	 */
+	@Override
+	protected CancelLoanRequest createRequest(final TaskRequestType taskType) throws AdapterException {
+		CancelLoanRequest commiRequest = new CancelLoanRequest();
+		
+		/////////
+		final String msisdn = ZeroBalancePlatformAdapter.getParameterValue(ZeroBalancePlatformAdapterConstantsAdapter.ATTRIBUTE_MSISDN, taskType);
+		validateParameter(ZeroBalancePlatformAdapterConstantsAdapter.ATTRIBUTE_MSISDN, msisdn, AdapterValidationType.NUMERIC, true);
+		printParameterValue(ZeroBalancePlatformAdapterConstantsAdapter.ATTRIBUTE_MSISDN, msisdn);
+		commiRequest.setMSISDN(msisdn);
+		/////////
+		final String idPrestamo = ZeroBalancePlatformAdapter.getParameterValue(ZeroBalancePlatformAdapterConstantsAdapter.ATTRIBUTE_ID_PRESTAMO, taskType);
+		validateParameter(ZeroBalancePlatformAdapterConstantsAdapter.ATTRIBUTE_ID_PRESTAMO, idPrestamo, AdapterValidationType.NUMERIC, true);
+		printParameterValue(ZeroBalancePlatformAdapterConstantsAdapter.ATTRIBUTE_ID_PRESTAMO, idPrestamo);
+		commiRequest.setID_PRESTAMO(idPrestamo);
+		/////////
+		final String reason = ZeroBalancePlatformAdapter.getParameterValue(ZeroBalancePlatformAdapterConstantsAdapter.ATTRIBUTE_REASON, taskType);
+		validateParameter(ZeroBalancePlatformAdapterConstantsAdapter.ATTRIBUTE_REASON, reason, AdapterValidationType.ALFANUMERIC_EXTENDED, false);
+		printParameterValue(ZeroBalancePlatformAdapterConstantsAdapter.ATTRIBUTE_REASON, reason);
+		commiRequest.setREASON(reason);
+		/////////
+		final String idTransaction = ZeroBalancePlatformAdapter.getParameterValue(ZeroBalancePlatformAdapterConstantsAdapter.ATTRIBUTE_ID_TRANSACTION, taskType);
+		validateParameter(ZeroBalancePlatformAdapterConstantsAdapter.ATTRIBUTE_ID_TRANSACTION, idTransaction, AdapterValidationType.ALFANUMERIC_EXTENDED, false);
+		printParameterValue(ZeroBalancePlatformAdapterConstantsAdapter.ATTRIBUTE_ID_TRANSACTION, idTransaction);
+		commiRequest.setID_TRASACTION(idTransaction);
+		/////////
+		return commiRequest;
+	}
+
+	/**
+	 * Method main responsible to execute CancelLoan
+	 * task(ZeroBalancePlatformDriver)
+	 * 
+	 * @return taskResponse is a object response with Code , Description and
+	 *         parameters(Name:returnValue , Value: NUMBER) attributes.
+	 * @throws AdapterException
+	 *             the adapter exception
+	 */
+	@Override
+	protected TaskResponseType executeDriverTask(final ZeroBalancePlatformDriver driver) throws AdapterException {
+		return driver.CancelLoan(_request);
+	}
+
+}

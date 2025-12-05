@@ -1,0 +1,10 @@
+1561143405693	Rename type 'AssetManagementComplexQueryPage_Input'
+1561143741891	Rename type 'AssetManagementQueryRequest'
+1561145111461	Delete element
+1561145320963	Move compilation units
+1561176232576	Rename type 'UpsertServiceRequestTask'
+1561177186613	Rename type 'UpsertServiceRequest'
+1561177215969	Rename type 'UpsertServiceRequestOperation'
+1561177680718	Rename type 'ListOfAssetMgmtAsset'
+1561177740224	Move compilation units
+1561177757394	Move compilation unit

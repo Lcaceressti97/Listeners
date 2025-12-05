@@ -1,0 +1,13 @@
+
+squid:S1192Q"KDefine a constant instead of duplicating this literal "CHANNEL_ID" 3 times.(éãõÚşÿÿÿÿH×ñRCRITICALZ
+CODE_SMELL
+squid:S1192U"NDefine a constant instead of duplicating this literal "SUBSCRIBER_ID" 3 times.(Ç’€HÔñRCRITICALZ
+CODE_SMELL
+squid:S1192Y"KDefine a constant instead of duplicating this literal "PRODUCT_ID" 3 times.(¹öÁîüÿÿÿÿHÒñRCRITICALZ
+CODE_SMELL
+~squid:S1192a"MDefine a constant instead of duplicating this literal "SERVICE_TYPE" 3 times.(Æ½¢HÖñRCRITICALZ
+CODE_SMELL
+€squid:S1192M"ODefine a constant instead of duplicating this literal "TRANSACTION_ID" 3 times.(°¯ŒßHÕñRCRITICALZ
+CODE_SMELL
+xsquid:S1192]"GDefine a constant instead of duplicating this literal "AMOUNT" 3 times.(†Í™HÓñRCRITICALZ
+CODE_SMELL

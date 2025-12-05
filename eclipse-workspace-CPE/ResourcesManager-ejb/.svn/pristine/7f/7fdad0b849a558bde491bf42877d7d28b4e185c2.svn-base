@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence version="2.0"
+	xmlns="http://java.sun.com/xml/ns/persistence"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://java.sun.com/xml/ns/persistence http://java.sun.com/xml/ns/persistence/persistence_2_0.xsd">
+
+	<persistence-unit name="RESOURCES_MANAGER"
+		transaction-type="JTA">
+		<provider>org.eclipse.persistence.jpa.PersistenceProvider</provider>
+		<jta-data-source>RM_DS</jta-data-source>
+
+		<class>com.millicom.rm.entity.RelationshipEntity</class>
+
+		<class>com.millicom.rm.entity.audit.LogAudit</class>
+		<class>com.millicom.rm.entity.audit.ClassConfigAudit</class>
+		<class>com.millicom.rm.entity.audit.ConfigurationAudit</class>
+		<class>com.millicom.rm.entity.audit.DetailConfigAudit</class>
+
+		<class>com.millicom.rm.entity.security.ActionMenu</class>
+		<class>com.millicom.rm.entity.security.Menu</class>
+		<class>com.millicom.rm.entity.security.ModuleSystem</class>
+		<class>com.millicom.rm.entity.security.Password</class>
+		<class>com.millicom.rm.entity.security.Permission</class>
+		<class>com.millicom.rm.entity.security.Role</class>
+		<class>com.millicom.rm.entity.security.RoleMenu</class>
+		<class>com.millicom.rm.entity.security.User</class>
+		<class>com.millicom.rm.entity.security.UserRole</class>
+		<class>com.millicom.rm.entity.security.SystemParameter</class>
+		<class>com.millicom.rm.entity.security.LoginMode</class>
+
+		<class>com.millicom.rm.entity.business.Area</class>
+		<class>com.millicom.rm.entity.business.Assignment</class>
+		<class>com.millicom.rm.entity.business.AssignmentEngineer</class>
+		<class>com.millicom.rm.entity.business.Calendar</class>
+		<class>com.millicom.rm.entity.business.ClosingReason</class>
+		<class>com.millicom.rm.entity.business.ClosingReasonType</class>
+		<class>com.millicom.rm.entity.business.ContractType</class>
+		<class>com.millicom.rm.entity.business.Country</class>
+		<class>com.millicom.rm.entity.business.District</class>
+		<class>com.millicom.rm.entity.business.Engineer</class>
+		<class>com.millicom.rm.entity.business.EngineerPosition</class>
+		<class>com.millicom.rm.entity.business.EngineerSkill</class>
+		<class>com.millicom.rm.entity.business.EngineerStatus</class>
+		<class>com.millicom.rm.entity.business.EngineerType</class>
+		<class>com.millicom.rm.entity.business.NonAvailabilityType</class>
+		<class>com.millicom.rm.entity.business.Provider</class>
+		<class>com.millicom.rm.entity.business.Region</class>
+		<class>com.millicom.rm.entity.business.Skill</class>
+		<class>com.millicom.rm.entity.business.Task</class>
+		<class>com.millicom.rm.entity.business.TaskEngineer</class>
+		<class>com.millicom.rm.entity.business.TaskEngineerList</class>
+		<class>com.millicom.rm.entity.business.TaskSkill</class>
+		<class>com.millicom.rm.entity.business.TaskSkillList</class>
+		<class>com.millicom.rm.entity.business.TaskStatus</class>
+		<class>com.millicom.rm.entity.business.TaskType</class>
+		<class>com.millicom.rm.entity.business.TaskTypeCategory</class>
+		<class>com.millicom.rm.entity.business.MCContractType</class>
+		<class>com.millicom.rm.entity.business.EngineerDistrict</class>
+		<class>com.millicom.rm.entity.business.CalendarInterval</class>
+		<class>com.millicom.rm.entity.business.CalendarIntervalLevel</class>
+		<class>com.millicom.rm.entity.business.TaskTypeSkill</class>
+		<class>com.millicom.rm.entity.sync.ServiceSync</class>
+		<class>com.millicom.rm.entity.sync.ServiceParamSync</class>
+		<class>com.millicom.rm.entity.async.Job</class>
+		<class>com.millicom.rm.entity.async.JobBatch</class>
+		<class>com.millicom.rm.entity.async.JobClass</class>
+		<class>com.millicom.rm.entity.async.JobGroup</class>
+		<class>com.millicom.rm.entity.async.JobLog</class>
+		<class>com.millicom.rm.entity.async.JobParameter</class>
+		<class>com.millicom.rm.entity.business.Node</class>
+		<class>com.millicom.rm.entity.business.Location</class>
+		<class>com.millicom.rm.entity.business.TaskError</class>
+		<class>com.millicom.rm.entity.business.HistoricTaskStatusChange</class>
+		<class>com.millicom.rm.entity.business.HistoricAssignment</class>
+
+		<class>com.millicom.rm.entity.files.FieldConfiguration</class>
+		<class>com.millicom.rm.entity.files.FileConfiguration</class>
+		<class>com.millicom.rm.entity.files.MappedFileClass</class>
+		<class>com.millicom.rm.entity.files.RowConfiguration</class>
+		<class>com.millicom.rm.entity.audit.WSAudit</class>
+		<class>com.millicom.rm.entity.audit.WSAuditMaster</class>
+		<class>com.millicom.rm.entity.business.OgmError</class>
+		<class>com.millicom.rm.entity.business.LaborType</class>
+		<class>com.millicom.rm.entity.business.LaborTypeProvider</class>
+		<class>com.millicom.rm.entity.business.LaborTypeTaskTypeCat</class>
+		<class>com.millicom.rm.entity.async.AsynchronousReport</class>
+		<class>com.millicom.rm.entity.business.Material</class>
+		<class>com.millicom.rm.entity.business.TaskTypeMaterial</class>
+		<class>com.millicom.rm.entity.business.WarehouseMaterial</class>
+		<class>com.millicom.rm.entity.business.ShippingProvider</class>
+		<class>com.millicom.rm.entity.business.ShippingContractWarehouseMaterial</class>
+		<class>com.millicom.rm.entity.business.ShippingTechnician</class>
+		<class>com.millicom.rm.entity.business.ShippingTechnicianMaterial</class>
+		<class>com.millicom.rm.entity.business.Labor</class>
+		<class>com.millicom.rm.entity.audit.ManualLogAudit</class>
+		<class>com.millicom.rm.entity.business.SupervisorProvider</class>
+		<class>com.millicom.rm.entity.business.view.ViewMaterialTask</class>
+		<class>com.millicom.rm.entity.business.view.ViewLaborTask</class>
+		<class>com.millicom.rm.entity.util.SequenceGenerator</class>
+		<class>com.millicom.rm.entity.business.Provisioning</class>
+		<class>com.millicom.rm.entity.business.Version</class>
+		<class>com.millicom.rm.entity.business.NodeEventHistory</class>
+		<class>com.millicom.rm.entity.business.NodeEventCause</class>
+		<class>com.millicom.rm.entity.business.NodeOperativeState</class>
+		<class>com.millicom.rm.entity.business.ReturnMaterial</class>
+		<class>com.millicom.rm.entity.business.ReturnMaterialDetail</class>
+		<class>com.millicom.rm.entity.business.EngineerHistoryCategory</class>
+		<class>com.millicom.rm.entity.business.EngineerHistory</class>
+		
+		
+		<properties>
+			<!-- <property name="eclipselink.cache.shared.default" value="false"/> -->
+			<property name="javax.persistence.validation.mode"
+				value="NONE" />
+			<property name="eclipselink.target-database" value="Oracle" />
+			<property name="eclipselink.target-server"
+				value="WebLogic_10" />
+			<property name="eclipselink.logging.level" value="FINEST" />
+			<property name="eclipselink.jdbc.batch-writing"
+				value="Oracle-JDBC" />
+		</properties>
+	</persistence-unit>
+
+	<!-- <persistence-unit name="RESOURCES_MANAGER" transaction-type="JTA"> -->
+	<!-- <provider>org.hibernate.ejb.HibernatePersistence</provider> -->
+	<!-- <jta-data-source>java:/RM_DS</jta-data-source> -->
+
+	<!-- <class>com.millicom.rm.entity.RelationshipEntity</class> -->
+
+	<!-- <class>com.millicom.rm.entity.audit.LogAudit</class> -->
+	<!-- <class>com.millicom.rm.entity.audit.ClassConfigAudit</class> -->
+	<!-- <class>com.millicom.rm.entity.audit.ConfigurationAudit</class> -->
+	<!-- <class>com.millicom.rm.entity.audit.DetailConfigAudit</class> -->
+
+	<!-- <class>com.millicom.rm.entity.security.ActionMenu</class> -->
+	<!-- <class>com.millicom.rm.entity.security.Menu</class> -->
+	<!-- <class>com.millicom.rm.entity.security.ModuleSystem</class> -->
+	<!-- <class>com.millicom.rm.entity.security.Password</class> -->
+	<!-- <class>com.millicom.rm.entity.security.Permission</class> -->
+	<!-- <class>com.millicom.rm.entity.security.Role</class> -->
+	<!-- <class>com.millicom.rm.entity.security.RoleMenu</class> -->
+	<!-- <class>com.millicom.rm.entity.security.User</class> -->
+	<!-- <class>com.millicom.rm.entity.security.UserRole</class> -->
+	<!-- <class>com.millicom.rm.entity.security.SystemParameter</class> -->
+	<!-- <class>com.millicom.rm.entity.security.LoginMode</class> -->
+
+	<!-- <class>com.millicom.rm.entity.business.Area</class> -->
+	<!-- <class>com.millicom.rm.entity.business.Assignment</class> -->
+	<!-- <class>com.millicom.rm.entity.business.AssignmentEngineer</class> -->
+	<!-- <class>com.millicom.rm.entity.business.Calendar</class> -->
+	<!-- <class>com.millicom.rm.entity.business.ClosingReason</class> -->
+	<!-- <class>com.millicom.rm.entity.business.ClosingReasonType</class> -->
+	<!-- <class>com.millicom.rm.entity.business.ContractType</class> -->
+	<!-- <class>com.millicom.rm.entity.business.Country</class> -->
+	<!-- <class>com.millicom.rm.entity.business.District</class> -->
+	<!-- <class>com.millicom.rm.entity.business.Engineer</class> -->
+	<!-- <class>com.millicom.rm.entity.business.EngineerPosition</class> -->
+	<!-- <class>com.millicom.rm.entity.business.EngineerSkill</class> -->
+	<!-- <class>com.millicom.rm.entity.business.EngineerStatus</class> -->
+	<!-- <class>com.millicom.rm.entity.business.EngineerType</class> -->
+	<!-- <class>com.millicom.rm.entity.business.NonAvailabilityType</class> -->
+	<!-- <class>com.millicom.rm.entity.business.Provider</class> -->
+	<!-- <class>com.millicom.rm.entity.business.Region</class> -->
+	<!-- <class>com.millicom.rm.entity.business.Skill</class> -->
+	<!-- <class>com.millicom.rm.entity.business.Task</class> -->
+	<!-- <class>com.millicom.rm.entity.business.TaskEngineer</class> -->
+	<!-- <class>com.millicom.rm.entity.business.TaskEngineerList</class> -->
+	<!-- <class>com.millicom.rm.entity.business.TaskSkill</class> -->
+	<!-- <class>com.millicom.rm.entity.business.TaskSkillList</class> -->
+	<!-- <class>com.millicom.rm.entity.business.TaskStatus</class> -->
+	<!-- <class>com.millicom.rm.entity.business.TaskType</class> -->
+	<!-- <class>com.millicom.rm.entity.business.TaskTypeCategory</class> -->
+	<!-- <class>com.millicom.rm.entity.business.MCContractType</class> -->
+	<!-- <class>com.millicom.rm.entity.business.EngineerDistrict</class> -->
+	<!-- <class>com.millicom.rm.entity.business.CalendarInterval</class> -->
+	<!-- <class>com.millicom.rm.entity.business.CalendarIntervalLevel</class> -->
+	<!-- <class>com.millicom.rm.entity.business.TaskTypeSkill</class> -->
+	<!-- <class>com.millicom.rm.entity.sync.ServiceSync</class> -->
+	<!-- <class>com.millicom.rm.entity.sync.ServiceParamSync</class> -->
+	<!-- <class>com.millicom.rm.entity.async.Job</class> -->
+	<!-- <class>com.millicom.rm.entity.async.JobBatch</class> -->
+	<!-- <class>com.millicom.rm.entity.async.JobClass</class> -->
+	<!-- <class>com.millicom.rm.entity.async.JobGroup</class> -->
+	<!-- <class>com.millicom.rm.entity.async.JobLog</class> -->
+	<!-- <class>com.millicom.rm.entity.async.JobParameter</class> -->
+	<!-- <class>com.millicom.rm.entity.business.Node</class> -->
+	<!-- <class>com.millicom.rm.entity.business.Location</class> -->
+	<!-- <class>com.millicom.rm.entity.business.TaskError</class> -->
+
+	<!-- <class>com.millicom.rm.entity.files.FieldConfiguration</class> -->
+	<!-- <class>com.millicom.rm.entity.files.FileConfiguration</class> -->
+	<!-- <class>com.millicom.rm.entity.files.MappedFileClass</class> -->
+	<!-- <class>com.millicom.rm.entity.files.RowConfiguration</class> -->
+	<!-- <class>com.millicom.rm.entity.audit.WSAudit</class> -->
+	<!-- <class>com.millicom.rm.entity.audit.WSAuditMaster</class> -->
+	<!-- <class>com.millicom.rm.entity.business.OgmError</class> -->
+
+	<!-- <properties> -->
+	<!-- <property name="hibernate.hbm2ddl.auto" value="update"/> -->
+	<!-- <property name="hibernate.dialect" value="org.hibernate.dialect.Oracle10gDialect"/> -->
+	<!-- <property name="hibernate.default_schema" value="RESOURCE_MANAGER"/> -->
+	<!-- </properties> -->
+	<!-- </persistence-unit> -->
+</persistence>

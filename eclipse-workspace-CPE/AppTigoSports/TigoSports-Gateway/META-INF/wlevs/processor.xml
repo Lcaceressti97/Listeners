@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wlevs:config xmlns:wlevs="http://www.bea.com/ns/wlevs/config/application">
+	<jms-adapter>
+		<name>tigoSports-jms-DQ</name>
+		<jndi-provider-url>t3://${queue.url}</jndi-provider-url>
+		<jndi-factory>weblogic.jndi.WLInitialContextFactory</jndi-factory>
+		<connection-jndi-name>jms/cbsScratchcardSportsCF</connection-jndi-name>
+		<destination-jndi-name>jms/cbsScratchcardSportsDQ</destination-jndi-name>
+		<session-transacted>false</session-transacted>
+		<concurrent-consumers>3</concurrent-consumers>
+	</jms-adapter>	
+	<jms-adapter>
+		<name>tigoSports-jms-RQ</name>
+		<jndi-provider-url>t3://${queue.url}</jndi-provider-url>
+		<jndi-factory>weblogic.jndi.WLInitialContextFactory</jndi-factory>
+		<connection-jndi-name>jms/cbsScratchcardSportsCF</connection-jndi-name>
+		<destination-jndi-name>jms/cbsScratchcardSportsRQ</destination-jndi-name>
+		<session-transacted>false</session-transacted>
+		<concurrent-consumers>3</concurrent-consumers>
+	</jms-adapter>
+</wlevs:config>

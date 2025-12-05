@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../.resources/report.css" type="text/css"/><link rel="shortcut icon" href="../.resources/report.gif" type="image/gif"/><title>TertioAdapter.java</title><link rel="stylesheet" href="../.resources/prettify.css" type="text/css"/><script type="text/javascript" src="../.resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../.sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">TertioAdapter</a> &gt; <a href="index.source.html" class="el_package">hn.com.tigo.josm.orchestrator.adapter.tertio.core</a> &gt; <span class="el_source">TertioAdapter.java</span></div><h1>TertioAdapter.java</h1><pre class="source lang-java linenums">/**
+ * TertioAdapter.java
+ * TertioAdapter
+ * Copyright (c) Tigo Honduras.
+ */
+package hn.com.tigo.josm.orchestrator.adapter.tertio.core;
+
+import hn.com.tigo.josm.common.adapter.AbstractAdapter;
+import hn.com.tigo.josm.common.adapter.config.ConnectionConfig;
+import hn.com.tigo.josm.common.exceptions.AdapterException;
+import hn.com.tigo.josm.orchestrator.adapter.tertio.driver.core.TertioDriver;
+
+import static javax.ejb.ConcurrencyManagementType.BEAN;
+
+import java.util.Map;
+
+import javax.ejb.ConcurrencyManagement;
+import javax.ejb.DependsOn;
+import javax.ejb.Singleton;
+import javax.ejb.Startup;
+
+import org.apache.log4j.Logger;
+
+/**
+ * This class reads from the configuration file from the Common Configuration, 
+ * and obtains the endpoint of the Tertio service.
+ *
+ * @author Yuny Rene Rodriguez Perez &lt;mailto: yrperez@stefanini.com /&gt;
+ * @version 1.0.0
+ * @see 
+ * @since 05-23-2019 02:36:45 PM 2019
+ */
+@Singleton
+@Startup
+@DependsOn(&quot;MonitoringManager&quot;)
+@ConcurrencyManagement(BEAN)
+public class TertioAdapter extends AbstractAdapter&lt;TertioDriver&gt; {
+
+	/** Attribute that determine a Constant of LOGGER. */
+<span class="fc" id="L40">	private static final  Logger LOGGER = Logger.getLogger(TertioAdapter.class);</span>
+	
+	/** Attribute that determine a Constant of CONNECTION. */
+	private static final String CONNECTION = &quot;TertioConf&quot;;
+
+	/**
+	 * Instantiates a new tertio adapter.
+	 */
+	public TertioAdapter() {
+<span class="fc" id="L49">		super();</span>
+<span class="fc" id="L50">		LOGGER.info(&quot;Init TertioAdapter singleton&quot;);</span>
+<span class="fc" id="L51">	}</span>
+
+	/** (non-Javadoc)
+	 * @see hn.com.tigo.josm.common.adapter.AbstractAdapter#createDriver()
+	 */
+	@Override
+	protected TertioDriver createDriver() throws AdapterException {
+<span class="fc" id="L58">		final Map&lt;String, ConnectionConfig&gt; connection = this.getConfigurationType().getDriverConfig().getConnections();</span>
+<span class="fc" id="L59">		final String endpoint = connection.get(CONNECTION).getParameters().get(&quot;endpoint&quot;);</span>
+<span class="fc" id="L60">		return new TertioDriver(endpoint);</span>
+	}
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.eclemma.org/jacoco">JaCoCo</a> 0.7.1.201405082137</span></div></body></html>

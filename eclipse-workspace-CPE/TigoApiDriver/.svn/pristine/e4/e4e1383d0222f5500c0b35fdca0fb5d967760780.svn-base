@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../.resources/report.css" type="text/css"/><link rel="shortcut icon" href="../.resources/report.gif" type="image/gif"/><title>ConstansGetUserDetails.java</title><link rel="stylesheet" href="../.resources/prettify.css" type="text/css"/><script type="text/javascript" src="../.resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../.sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">TigoApiDriver</a> &gt; <a href="index.source.html" class="el_package">hn.com.tigo.josm.constans</a> &gt; <span class="el_source">ConstansGetUserDetails.java</span></div><h1>ConstansGetUserDetails.java</h1><pre class="source lang-java linenums">package hn.com.tigo.josm.constans;
+
+/**
+ * The class ConstansGetUserDetails contains the the attributes that the abstract driver
+ * needs for TigoApiDriver project.
+ *
+ * @author ana.sorto
+ * @version 1.0.0
+ * @since 14/10/2018
+ */
+public class ConstansGetUserDetails {
+
+	/** The Constant METHOD. */
+	public static final String METHOD = &quot;getUserDetailsRequest&quot;;
+
+	/** The Constant TAG_NAME_RESPONSE. */
+	public static final String TAG_NAME_RESPONSE = &quot;getUserDetailsResponse&quot;;
+
+	/** The Constant NAMESPACE_GET_USER_DETAIL. */
+	public static final String NAMESPACE_GET_USER_DETAIL=&quot;http://xmlns.tigo.com/MFS/GetUserDetailsRequest/V1/schema&quot;;
+
+	/** The Constant RESPONSE_PARAM. */
+	public static final String RESPONSE_PARAM=&quot;TIGO_MONEY_EXISTS&quot;;
+
+	/** The Constant RESPONSE_PARAM_VALUE. */
+	public static final String RESPONSE_PARAM_VALUE=&quot;false&quot;;
+
+	/** The Constant GET_USER_DETAIL_CONF. */
+	public static final String GET_USER_DETAIL_CONF = &quot;GetUserDetails&quot;;
+
+	/** The Constant FAULT_TAG. */
+	public static final String FAULT_TAG=&quot;GetUserDetailsFault&quot;;
+
+	/** The Constant BODY_TAG. */
+	public static final String BODY_TAG=&quot;env:Body&quot;;
+
+	/** The Constant DESCRIPTION. */
+	public static final String DESCRIPTION=&quot;v31:description&quot;;
+
+
+	/**
+	 * Instantiates a new constans get user details.
+	 */
+<span class="fc" id="L44">	private ConstansGetUserDetails(){</span>
+<span class="fc" id="L45">	}</span>
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.eclemma.org/jacoco">JaCoCo</a> 0.7.1.201405082137</span></div></body></html>

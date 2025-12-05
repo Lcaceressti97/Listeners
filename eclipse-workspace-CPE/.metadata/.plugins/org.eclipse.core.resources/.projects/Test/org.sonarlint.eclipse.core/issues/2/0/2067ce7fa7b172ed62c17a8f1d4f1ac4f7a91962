@@ -1,0 +1,60 @@
+
+¡squid:UselessImportCheck"fRemove this unused import 'hn.com.tigo.josm.orchestrator.adapter.tertio.driver.request.ParameterDesc'.(èºĞòH«ÕRMINORZ
+CODE_SMELL
+n
+squid:S106Ï"9Replace this use of System.out or System.err by a logger.(î›ˆ¦8½‚æß®-H¬ÕRMAJORZ
+CODE_SMELL
+asquid:S1148Ñ"#Use a logger to log this exception.(€ÉÔ…ıÿÿÿÿ8ş‹Šö°-H­ÕRMINORZVULNERABILITY
+s
+squid:S106Ò"9Replace this use of System.out or System.err by a logger.(ÎŸØäüÿÿÿÿ8“À«ß®-H®ÕRMAJORZ
+CODE_SMELL
+»%squid:RedundantThrowsDeclarationCheckÖ"lRemove the declaration of thrown exception 'java.lang.Exception', as it cannot be thrown from method's body.(¾ãµ8¸ùµ-H¯ÕRMINORZ
+CODE_SMELL
+Šsquid:UselessImportCheck"JRemove this unused import 'com.fasterxml.jackson.core.JsonParseException'.(¸ÔéÿıÿÿÿÿH°ÕRMINORZ
+CODE_SMELL
+‹squid:UselessImportCheck"PRemove this unused import 'com.fasterxml.jackson.databind.JsonMappingException'.(÷™‹ÍH±ÕRMINORZ
+CODE_SMELL
+|squid:S00112Ö"FDefine and throw a dedicated exception instead of using a generic one.(¾ãµ8ÄÓäß®-H²ÕRMAJORZ
+CODE_SMELL
+†squid:CommentedOutCodeLineÉ"<This block of commented-out lines of code should be removed.(Áš—Èşÿÿÿÿ8Æ÷¥ß®-H³ÕRMAJORZ
+CODE_SMELL
+~squid:CommentedOutCodeLineh"<This block of commented-out lines of code should be removed.(”Ç©šùÿÿÿÿH´ÕRMAJORZ
+CODE_SMELL
+ysquid:UselessImportCheck"9Remove this unused import 'java.io.ByteArrayInputStream'.(Ëôæ±ûÿÿÿÿHµÕRMINORZ
+CODE_SMELL
+usquid:UselessImportCheck":Remove this unused import 'javax.xml.soap.MessageFactory'.(ÑÙ»H¶ÕRMINORZ
+CODE_SMELL
+ªsquid:UselessImportCheck"jRemove this unused import 'hn.com.tigo.josm.orchestrator.adapter.tertio.driver.request.ActionDescription'.(˜ÆèÆÿÿÿÿÿH·ÕRMINORZ
+CODE_SMELL
+qsquid:UselessImportCheck"1Remove this unused import 'java.util.Collection'.(¹ÉĞšùÿÿÿÿH¸ÕRMINORZ
+CODE_SMELL
+£squid:UselessImportCheck"iRemove this unused import 'hn.com.tigo.josm.orchestrator.adapter.tertio.driver.request.ModifiedServices'.(êÙğH¹ÕRMINORZ
+CODE_SMELL
+Hsquid:S1220""Move this file to a named package.HºÕRMINORZ
+CODE_SMELL
+ysquid:CommentedOutCodeLine-"<This block of commented-out lines of code should be removed.(ó½í¼H»ÕRMAJORZ
+CODE_SMELL
+–squid:S1488í"bImmediately return this expression instead of assigning it to the temporary variable "valueChain".(ÁääÂûÿÿÿÿH¼ÕRMINORZ
+CODE_SMELL
+psquid:UselessImportCheck"0Remove this unused import 'java.io.IOException'.(ªº»ÚıÿÿÿÿH½ÕRMINORZ
+CODE_SMELL
+dsquid:UselessImportCheck")Remove this unused import 'org.json.XML'.(÷îH¾ÕRMINORZ
+CODE_SMELL
+Šsquid:UselessImportCheck"JRemove this unused import 'com.fasterxml.jackson.core.type.TypeReference'.(ãĞß¤ÿÿÿÿÿH¿ÕRMINORZ
+CODE_SMELL
+ksquid:UselessImportCheck	"+Remove this unused import 'java.util.List'.(Õë±ÄøÿÿÿÿHÀÕRMINORZ
+CODE_SMELL
+squid:CommentedOutCodeLine·"<This block of commented-out lines of code should be removed.(ˆ«€ÿÿÿÿÿHÁÕRMAJORZ
+CODE_SMELL
+£squid:UselessImportCheck"hRemove this unused import 'hn.com.tigo.josm.orchestrator.adapter.tertio.driver.request.Personalisation'.(²ÖŸÚHÂÕRMINORZ
+CODE_SMELL
+isquid:UnusedPrivateMethodè"-Remove this unused private "getChain" method.(¸ÃaHÃÕRMAJORZ
+CODE_SMELL
+ssquid:UselessImportCheck"9Remove this unused import 'javax.xml.soap.SOAPException'.(Áî²^HÄÕRMINORZ
+CODE_SMELL
+wsquid:UselessImportCheck"7Remove this unused import 'javax.xml.soap.SOAPMessage'.(š½ñÏùÿÿÿÿHÅÕRMINORZ
+CODE_SMELL
+psquid:UselessImportCheck"0Remove this unused import 'org.json.JSONObject'.(œÖ´üşÿÿÿÿHÆÕRMINORZ
+CODE_SMELL
+ksquid:UselessImportCheck"0Remove this unused import 'java.io.InputStream'.(¹»ºHÇÕRMINORZ
+CODE_SMELL

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../.resources/report.css" type="text/css"/><link rel="shortcut icon" href="../.resources/report.gif" type="image/gif"/><title>GenericEntity.java</title><link rel="stylesheet" href="../.resources/prettify.css" type="text/css"/><script type="text/javascript" src="../.resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../.sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">TigoApiDriver</a> &gt; <a href="index.source.html" class="el_package">hn.com.tigo.josm.tigoapi.session</a> &gt; <span class="el_source">GenericEntity.java</span></div><h1>GenericEntity.java</h1><pre class="source lang-java linenums">package hn.com.tigo.josm.tigoapi.session;
+
+import java.sql.ResultSet;
+import java.util.List;
+
+import hn.com.tigo.josm.persistence.core.EntityBase;
+import hn.com.tigo.josm.persistence.core.SessionBase;
+import hn.com.tigo.josm.persistence.exception.PersistenceException;
+
+/**
+ * The class GenericEntity contains the Entity Generic for TigoApiDriver project.
+ *
+ * @author Peter Galdamez, Hsabillon &lt;mailto:hsabillon@stefaninicolombia.com/&gt;
+ * @version 1.0.0
+ * @since 27/04/2016
+ */
+public class GenericEntity extends EntityBase&lt;GenericEntity&gt; {
+
+	 /**
+ 	 * Instantiates a new generic entity.
+ 	 *
+ 	 * @param sessionBase the session base
+ 	 * @throws PersistenceException the persistence exception
+ 	 */
+ 	public GenericEntity(final SessionBase sessionBase) throws PersistenceException {
+<span class="nc" id="L26">		super(sessionBase);</span>
+<span class="nc" id="L27">	}</span>
+	
+ 	/** Method responsible to Fills a list of entities from a result set.
+	 * @see hn.com.tigo.josm.persistence.core.EntityBase#fillList(java.sql.ResultSet)
+	 * @param resultSet the ResulSet
+	 * @throws PersistenceException the persistence exception
+	 */
+	@Override
+	protected List&lt;GenericEntity&gt; fillList(ResultSet resultSet)
+			throws PersistenceException {
+<span class="nc" id="L37">		return null;</span>
+	}
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.eclemma.org/jacoco">JaCoCo</a> 0.7.1.201405082137</span></div></body></html>

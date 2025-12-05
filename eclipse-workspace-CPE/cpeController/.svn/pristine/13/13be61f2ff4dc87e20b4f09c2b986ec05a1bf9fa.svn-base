@@ -1,0 +1,74 @@
+package hn.com.tigo.ne.cpe.controller;
+
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+
+import javax.ws.rs.core.Response;
+import javax.xml.soap.SOAPBody;
+import javax.xml.soap.SOAPException;
+import javax.xml.soap.SOAPFault;
+import javax.xml.soap.SOAPMessage;
+
+import org.apache.http.HttpStatus;
+
+import hn.com.tigo.ne.common.cache.ObjectFactoryCache;
+import hn.com.tigo.ne.common.exceptions.HttpClientException;
+import hn.com.tigo.ne.common.exceptions.NotificationEngineException;
+import hn.com.tigo.ne.common.http.Buildable;
+import hn.com.tigo.ne.common.http.PoolingBuilder;
+import hn.com.tigo.ne.common.http.PostMethod;
+
+/**
+ * HttpConnector.
+ *
+ * @author Gary Gonzalez Zepeda <mailto:ggzepeda@stefanini.com />
+ * @version
+ * @see
+ * @since 22/03/2018 10:29:36 AM 2018
+ */
+public class HttpConnector extends PostMethod<String> {
+
+	/** The instance of a {@link Buildable} object. */
+	private static Buildable buildable = PoolingBuilder.getInstance("cpe");
+
+	/**
+	 * Instantiates a new http connector.
+	 *
+	 * @param url
+	 *            the url
+	 */
+	public HttpConnector(final String url) {
+		super(url, buildable);
+	}
+
+	/*
+	 * (non-Javadoc)
+	 * 
+	 * @see hn.com.tigo.ne.common.http.ServiceInvoker#getResponse(java.lang.String,
+	 * int, java.lang.String)
+	 */
+	@Override
+	protected String getResponse(final String response, final int responseCode, final String responseMessage)
+			throws HttpClientException {
+		if (responseCode == Response.Status.OK.getStatusCode()) {
+			return response;
+		} else if (response != null && !response.isEmpty()) {
+			try (final ByteArrayInputStream byteArrayInputStream = new ByteArrayInputStream(
+					response.getBytes(StandardCharsets.UTF_8))) {
+				final SOAPMessage message = ObjectFactoryCache.getInstance().getMessageFactory().createMessage(null,
+						byteArrayInputStream);
+				final SOAPBody body = message.getSOAPBody();
+				if (body.hasFault()) {
+					final SOAPFault fault = body.getFault();
+					throw new NotificationEngineException(HttpStatus.SC_INTERNAL_SERVER_ERROR, fault.getFaultString(), null);
+				}
+			} catch (SOAPException | IOException | NotificationEngineException e) {
+				throw new HttpClientException(e.getMessage(), e);
+			}
+		}
+
+		throw new HttpClientException(responseMessage);
+	}
+
+}

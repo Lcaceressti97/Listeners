@@ -1,0 +1,464 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:rm="http://www.millicom.com/jsf/rm"
+	template="/layout/template.xhtml">
+
+	<ui:define name="body">
+		<rm:form id="formAdminReportMaterials">
+			<ui:define name="contentSection">
+
+				<p:fieldset legend="#{msg.label_filter}" toggleable="true"
+					toggleSpeed="500" collapsed="true" id="generalFilter">
+
+					<p:fragment autoUpdate="true">
+
+						<p:accordionPanel multiple="true">
+
+							<p:tab title="#{msg.label_filter_general_information}">
+								<h:panelGrid columns="2">
+
+									<ui:decorate template="/layout/display.xhtml">
+										<ui:define name="label">#{msg.label_material_code}</ui:define>
+										<p:inputText style="width=150px" id="code" maxlength="20"
+											size="20"
+											value="#{adminReportMaterialsView.adminReportMaterialsImpl.reportMaterialsFilter.warehouseMaterial.code}" />
+										<ui:param name="idField" value="code" />
+									</ui:decorate>
+
+									<ui:decorate template="/layout/display.xhtml">
+										<ui:define name="label">#{msg.label_serie}</ui:define>
+										<p:inputText style="width=150px" id="serie"
+											value="#{adminReportMaterialsView.adminReportMaterialsImpl.reportMaterialsFilter.warehouseMaterial.serial}" />
+										<ui:param name="idField" value="serie" />
+									</ui:decorate>
+
+									<ui:decorate template="/layout/display.xhtml">
+										<ui:define name="label">#{msg.label_number_ot}</ui:define>
+										<p:inputText style="width=150px" id="taskNumberOt"
+											value="#{adminReportMaterialsView.adminReportMaterialsImpl.reportMaterialsFilter.warehouseMaterial.callId}" />
+										<ui:param name="idField" value="taskNumberOt" />
+									</ui:decorate>
+
+									<ui:decorate template="/layout/display.xhtml">
+										<ui:define name="label">#{msg.label_client_name}</ui:define>
+										<p:inputText style="width=150px" id="taskCustomer"
+											value="#{adminReportMaterialsView.adminReportMaterialsImpl.reportMaterialsFilter.warehouseMaterial.task.customer}" />
+										<ui:param name="idField" value="taskCustomer" />
+									</ui:decorate>
+
+									<ui:decorate template="/layout/display.xhtml">
+										<ui:define name="label">#{msg.label_client_code}</ui:define>
+										<p:inputText style="width=150px" id="taskCustomerCode"
+											value="#{adminReportMaterialsView.adminReportMaterialsImpl.reportMaterialsFilter.warehouseMaterial.task.mcCustomerCode}" />
+										<ui:param name="idField" value="taskCustomerCode" />
+									</ui:decorate>
+
+									<ui:decorate template="/layout/display.xhtml">
+										<ui:define name="label">#{msg.label_status}</ui:define>
+										<p:selectOneMenu id="materialStatus" style="width:150px;"
+											value="#{adminReportMaterialsView.adminReportMaterialsImpl.reportMaterialsFilter.warehouseMaterial.materialStatus}">
+											<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+											<f:selectItems
+												value="#{handlerEnumValues.materialStatusForMaterialReport}"
+												var="status" itemValue="#{status}"
+												itemLabel="#{msg[status.label]}" />
+											<p:ajax partialSubmit="true" event="blur" />
+										</p:selectOneMenu>
+
+										<ui:param name="idField" value="materialStatus" />
+									</ui:decorate>
+
+								</h:panelGrid>
+
+							</p:tab>
+							<p:tab title="#{msg.label_filter_location}">
+								<h:panelGrid columns="2">
+									<ui:decorate template="/layout/display.xhtml">
+										<ui:define name="label">#{msg.label_region}</ui:define>
+										<p:selectOneMenu id="taskRegions"
+											value="#{adminReportMaterialsView.adminReportMaterialsImpl.reportMaterialsFilter.warehouseMaterial.task.region}">
+											<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+											<f:selectItems
+												value="#{adminReportMaterialsView.adminReportMaterialsImpl.regionList}"
+												var="region" itemValue="#{region}"
+												itemLabel="#{region.name}" />
+											<f:converter converterId="entityConverter" />
+											<p:ajax partialSubmit="true" event="blur" />
+											<p:ajax
+												listener="#{adminReportMaterialsView.adminReportMaterialsImpl.onRegionChange}"
+												update="taskDistricts" />
+										</p:selectOneMenu>
+										<ui:param name="idField" value="taskRegions" />
+									</ui:decorate>
+
+									<ui:decorate template="/layout/display.xhtml">
+										<ui:define name="label">#{msg.label_district}</ui:define>
+										<p:selectOneMenu id="taskDistricts"
+											value="#{adminReportMaterialsView.adminReportMaterialsImpl.reportMaterialsFilter.warehouseMaterial.task.district}">
+											<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+											<f:selectItems
+												value="#{adminReportMaterialsView.adminReportMaterialsImpl.districtList}"
+												var="district" itemValue="#{district}"
+												itemLabel="#{district.name}" />
+											<f:converter converterId="entityConverter" />
+											<p:ajax partialSubmit="true" event="blur" />
+										</p:selectOneMenu>
+										<ui:param name="idField" value="taskDistricts" />
+									</ui:decorate>
+								</h:panelGrid>
+
+							</p:tab>
+
+							<p:tab title="#{msg.label_filter_categoty_and_type}">
+								<h:panelGrid columns="2">
+									<ui:decorate template="/layout/display.xhtml">
+										<ui:define name="label">#{msg.label_task_type_category}</ui:define>
+
+										<p:selectOneMenu id="taskTypeCategory"
+											value="#{adminReportMaterialsView.adminReportMaterialsImpl.reportMaterialsFilter.warehouseMaterial.task.taskTypeCategory}">
+											<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+											<f:selectItems
+												value="#{adminReportMaterialsView.adminReportMaterialsImpl.taskTypeCategoryList}"
+												var="typesCategory" itemValue="#{typesCategory}"
+												itemLabel="#{typesCategory.name}" />
+											<f:converter converterId="entityConverter" />
+											<p:ajax partialSubmit="true" event="blur" />
+											<p:ajax
+												listener="#{adminReportMaterialsView.adminReportMaterialsImpl.onCategoryChange}"
+												update="pickListTaskType" />
+										</p:selectOneMenu>
+										<ui:param name="idField" value="taskTypeCategory" />
+									</ui:decorate>
+
+
+									<ui:decorate template="/layout/display.xhtml">
+										<ui:define name="label">#{msg.label_task_type}</ui:define>
+
+										<p:pickList id="pickListTaskType" effect="none"
+											value="#{adminReportMaterialsView.adminReportMaterialsImpl.taskTypeDualList}"
+											var="taskType" itemLabel="#{taskType.name}"
+											itemValue="#{taskType}" filter="true"
+											filterMatchMode="contains" showSourceFilter="true"
+											showTargetFilter="true">
+											<f:converter converterId="entityConverter" />
+										</p:pickList>
+
+										<ui:param name="idField" value="pickListTaskType" />
+									</ui:decorate>
+								</h:panelGrid>
+
+							</p:tab>
+
+							<p:tab title="#{msg.label_filter_provider_and_engineer}">
+								<h:panelGrid columns="2">
+									<ui:decorate template="/layout/display.xhtml">
+										<ui:define name="label">#{msg.label_provider}</ui:define>
+										<p:selectOneMenu style="width:150px;" id="taskProvider"
+											filter="true" filterMatchMode="contains"
+											value="#{adminReportMaterialsView.adminReportMaterialsImpl.provider}">
+											<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+											<f:selectItems
+												value="#{adminReportMaterialsView.adminReportMaterialsImpl.providerList}"
+												var="provider" itemValue="#{provider}"
+												itemLabel="#{provider.name}" />
+											<f:converter converterId="entityConverter" />
+											<p:ajax partialSubmit="true" event="blur" />
+											<p:ajax
+												listener="#{adminReportMaterialsView.adminReportMaterialsImpl.onProviderChange}"
+												update="pickListEngineer" />
+										</p:selectOneMenu>
+										<ui:param name="idField" value="taskProvider" />
+									</ui:decorate>
+
+									<ui:decorate template="/layout/display.xhtml">
+										<ui:define name="label">#{msg.label_engineer}</ui:define>
+										<p:pickList id="pickListEngineer"
+											value="#{adminReportMaterialsView.adminReportMaterialsImpl.engineerDualList}"
+											var="engineer" itemLabel="#{engineer.name}"
+											itemValue="#{engineer}" filter="true"
+											filterMatchMode="contains" showSourceFilter="true"
+											showTargetFilter="true">
+											<f:converter converterId="entityConverter" />
+										</p:pickList>
+
+										<ui:param name="idField" value="pickListEngineer" />
+									</ui:decorate>
+								</h:panelGrid>
+
+							</p:tab>
+
+							<p:tab title="#{msg.label_filter_date}">
+								<h:panelGrid columns="2">
+									<ui:decorate template="/layout/display.xhtml">
+										<ui:define name="label">#{msg.label_creation_date}</ui:define>
+										<p:calendar id="taskCreationDate"
+											placeholder="dd/MM/yyyy HH24:mm:ss"
+											title="#{msg.label_creation_date} #{sessionScope.TIME_ZONE}"
+											value="#{adminReportMaterialsView.adminReportMaterialsImpl.reportMaterialsFilter.openDateStart}"
+											pattern="dd/MM/yyyy HH:mm:ss"
+											timeZone="#{sessionScope.TIME_ZONE}">
+											<f:convertDateTime pattern="dd/MM/yyyy HH:mm:ss" />
+										</p:calendar>
+										<p:calendar placeholder="dd/MM/yyyy HH24:mm:ss"
+											value="#{adminReportMaterialsView.adminReportMaterialsImpl.reportMaterialsFilter.openDateEnd}"
+											pattern="dd/MM/yyyy HH:mm:ss"
+											title="#{msg.label_creation_date} #{sessionScope.TIME_ZONE}"
+											timeZone="#{sessionScope.TIME_ZONE}">
+											<f:convertDateTime pattern="dd/MM/yyyy HH:mm:ss" />
+										</p:calendar>
+										<ui:param name="idField" value="taskCreationDate" />
+									</ui:decorate>
+
+									<ui:decorate template="/layout/display.xhtml">
+										<ui:define name="label">#{msg.label_closing_date}</ui:define>
+										<p:calendar id="taskClosingDate"
+											placeholder="dd/MM/yyyy HH24:mm:ss"
+											title="#{msg.label_closing_date}"
+											value="#{adminReportMaterialsView.adminReportMaterialsImpl.reportMaterialsFilter.closingDateStart}"
+											pattern="dd/MM/yyyy HH:mm:ss"
+											timeZone="#{sessionScope.TIME_ZONE}">
+											<f:convertDateTime pattern="dd/MM/yyyy HH:mm:ss" />
+										</p:calendar>
+										<p:calendar placeholder="dd/MM/yyyy HH24:mm:ss"
+											title="#{msg.label_closing_date}"
+											value="#{adminReportMaterialsView.adminReportMaterialsImpl.reportMaterialsFilter.closingDateFinish}"
+											pattern="dd/MM/yyyy HH:mm:ss"
+											timeZone="#{sessionScope.TIME_ZONE}">
+											<f:convertDateTime pattern="dd/MM/yyyy HH:mm:ss" />
+										</p:calendar>
+
+										<ui:param name="idField" value="taskClosingDate" />
+									</ui:decorate>
+
+									<ui:decorate template="/layout/display.xhtml">
+										<ui:define name="label">#{msg.label_assignment_date}</ui:define>
+										<p:calendar id="assigmentDate"
+											placeholder="dd/MM/yyyy HH24:mm:ss"
+											title="#{msg.label_assignment_date} #{sessionScope.TIME_ZONE}"
+											value="#{adminReportMaterialsView.adminReportMaterialsImpl.reportMaterialsFilter.assigmentDateStart}"
+											pattern="dd/MM/yyyy HH:mm:ss"
+											timeZone="#{sessionScope.TIME_ZONE}">
+											<f:convertDateTime pattern="dd/MM/yyyy HH:mm:ss" />
+										</p:calendar>
+										<p:calendar placeholder="dd/MM/yyyy HH24:mm:ss"
+											title="#{msg.label_assignment_date} #{sessionScope.TIME_ZONE}"
+											value="#{adminReportMaterialsView.adminReportMaterialsImpl.reportMaterialsFilter.assigmentDateFinish}"
+											pattern="dd/MM/yyyy HH:mm:ss"
+											timeZone="#{sessionScope.TIME_ZONE}">
+											<f:convertDateTime pattern="dd/MM/yyyy HH:mm:ss" />
+										</p:calendar>
+
+										<ui:param name="idField" value="assigmentDate" />
+									</ui:decorate>
+
+								</h:panelGrid>
+
+							</p:tab>
+
+						</p:accordionPanel>
+
+					</p:fragment>
+
+					<br />
+
+					<p:commandButton id="buttonSearch" onstart="showBlockUI();"
+						oncomplete="hideBlockUI();" value="#{msg.label_common_search}"
+						title="#{msg.title_common_search}"
+						actionListener="#{handlerActionEvent.handleEventSearch}"
+						style="font-weight: normal; margin-right:4px;"
+						update=":formAdminReportMaterials">
+						<f:attribute name="currentManagedBean"
+							value="adminReportMaterialsView" />
+					</p:commandButton>
+
+					<p:commandButton id="buttonCleanFilter"
+						value="#{msg.label_clean_filter}"
+						title="#{msg.label_clean_filter}"
+						action="#{adminReportMaterialsView.adminReportMaterialsImpl.cleanFilter}"
+						style="font-weight: normal; margin-right:4px;"
+						update="formAdminReportMaterials">
+					</p:commandButton>
+
+
+				</p:fieldset>
+				<br />
+				<p:fragment autoUpdate="true">
+
+					<rm:sectionFormTable idSection="sectionAdminReportMaterials"
+						idForm="formAdminReportMaterials"
+						managedBean="adminReportMaterials"
+						header="#{msg.header_panel_adminReportMaterials}"
+						render="tableAdminReportMaterials"
+						table="tableAdminReportMaterials"
+						dataModel="#{adminReportMaterialsView.adminReportMaterialsImpl.reportMaterialsList}">
+
+
+						<p:dataTable rowKey="#{data.id}" rowKeyVar="rkv"
+							id="tableAdminReportMaterials"
+							value="#{adminReportMaterialsView.adminReportMaterialsImpl.reportMaterialsList.resultList}"
+							var="data" editable="true" editMode="cell" height="350px"
+							rows="#{adminReportMaterialsView.adminReportMaterialsImpl.reportMaterialsList.pageSize}"
+							emptyMessage="#{msg.label_common_noData}">
+
+							<p:column headerText="#{msg.label_callId}"
+								styleClass="nameColumn">
+								<h:outputText value="#{data.otNumber}" styleClass="textfield" />
+							</p:column>
+
+							<p:column headerText="#{msg.label_client_name}"
+								styleClass="ownerColumn">
+								<h:outputText value="#{data.otCustomerName}"
+									styleClass="textfield" />
+							</p:column>
+
+							<p:column headerText="#{msg.label_task_type}"
+								styleClass="returnStatusColumn">
+								<h:outputText value="#{data.otType}" styleClass="textfield" />
+							</p:column>
+
+							<p:column headerText="#{msg.label_provider}"
+								styleClass="ownerColumn">
+								<h:outputText
+									value="#{data.materialProviderName != null ? data.materialProviderName : data.materialSupervisorName}"
+									styleClass="textfield" />
+							</p:column>
+
+							<p:column headerText="#{msg.label_material_code}"
+								styleClass="codeColumn">
+								<h:outputText value="#{data.materialCode}"
+									styleClass="textfield" />
+							</p:column>
+
+							<p:column headerText="#{msg.label_material_name}"
+								styleClass="nameColumn">
+								<h:outputText value="#{data.materialName}"
+									styleClass="textfield" />
+							</p:column>
+
+							<p:column headerText="#{msg.label_serial}"
+								styleClass="serialColumn">
+								<h:outputText value="#{data.materialSerial}"
+									styleClass="textfield" />
+							</p:column>
+
+							<p:column headerText="#{msg.label_material_status}"
+								styleClass="statusColumn">
+								<h:outputText value="#{msg[data.materialStatus.label]}"
+									styleClass="textfield" />
+							</p:column>
+
+
+							<p:column headerText="#{msg.label_quantity}"
+								styleClass="availableColumn">
+								<h:outputText value="#{data.materialQuantity}"
+									styleClass="number">
+									<f:convertNumber integerOnly="true" groupingUsed="false"
+										type="number" maxFractionDigits="0" minFractionDigits="0" />
+								</h:outputText>
+							</p:column>
+							
+							<p:column headerText="#{msg.label_common_identifier_1}"
+								styleClass="statusColumn">
+								<h:outputText value="#{data.identifier_1}"
+									styleClass="textfield" />
+							</p:column>
+							
+							<p:column headerText="#{msg.label_common_identifier_2}"
+								styleClass="statusColumn">
+								<h:outputText value="#{data.identifier_2}"
+									styleClass="textfield" />
+							</p:column>
+							
+							<p:column headerText="#{msg.label_common_provisioning}" styleClass="provisioningColumn">
+								<p:commandButton id="buttonGetProvisioning" icon="ui-icon-search" title="#{msg.title_common_viewProvisioning}"
+											onstart="showBlockUI();"
+											 action="#{adminReportMaterialsView.adminReportMaterialsImpl.initProvisioningList}"
+									         update="tableViewInventoryPopUpProvisioning"
+									     oncomplete="hideBlockUI(); PF('dialogProvisioning').show();">
+									<f:setPropertyActionListener value="#{data}" target="#{adminReportMaterialsView.adminReportMaterialsImpl.materialSelected}" />
+								</p:commandButton>
+							</p:column>
+							
+						</p:dataTable>
+
+					</rm:sectionFormTable>
+				</p:fragment>
+
+			</ui:define>
+		</rm:form>
+		
+		<p:dialog id="dialogProvisioning" modal="true" appendTo="@(body)" widgetVar="dialogProvisioning" header="#{msg.title_provisioning_list}" draggable="false" resizable="false" >
+			<p:dataTable id="tableViewInventoryPopUpProvisioning" widgetVar="tableViewInventoryPopUpProvisioning"
+				        var="dataList" value="#{adminReportMaterialsView.adminReportMaterialsImpl.provisioningList}" resizableColumns="true" liveResize="true">
+			
+				<p:column headerText="#{msg.label_common_provisioning_action}" style="width: 40px !important; padding-left: 5px !important; padding-right: 5px !important; text-align: center;">
+			        <h:outputText value="#{dataList.provisioningAction}" />
+			    </p:column>
+			    
+				<p:column headerText="#{msg.label_common_provisioning_comment}">
+			        <h:outputText value="#{dataList.provisioningComment}" />
+			    </p:column>
+			    
+				<p:column headerText="#{msg.label_common_provisioning_status}">
+			        <h:outputText value="#{dataList.provisioningStatus}" />
+			    </p:column>
+			    
+				<p:column headerText="#{msg.label_common_level_1}">
+			        <h:outputText value="#{dataList.level1}" />
+			    </p:column>
+			    
+				<p:column headerText="#{msg.label_common_level_2}">
+			        <h:outputText value="#{dataList.level2}" />
+			    </p:column>
+			    
+				<p:column headerText="#{msg.label_common_level_3}">
+			        <h:outputText value="#{dataList.level3}" />
+			    </p:column>
+			    
+				<p:column headerText="#{msg.label_common_level_4}">
+			        <h:outputText value="#{dataList.level4}" />
+			    </p:column>
+			    
+				<p:column headerText="#{msg.label_common_level_5}">
+			        <h:outputText value="#{dataList.level5}" />
+			    </p:column>
+			    
+				<p:column headerText="#{msg.label_common_level_6}">
+			        <h:outputText value="#{dataList.level6}" />
+			    </p:column>
+			    
+				<p:column headerText="#{msg.label_common_level_7}">
+			        <h:outputText value="#{dataList.level7}" />
+			    </p:column>
+			    
+				<p:column headerText="#{msg.label_common_level_8}">
+			        <h:outputText value="#{dataList.level8}" />
+			    </p:column>
+			    
+				<p:column headerText="#{msg.label_common_level_9}">
+			        <h:outputText value="#{dataList.level9}" />
+			    </p:column>
+			    
+				<p:column headerText="#{msg.label_common_level_10}">
+			        <h:outputText value="#{dataList.level10}" />
+			    </p:column>
+			    
+			</p:dataTable>
+		
+		</p:dialog>
+		
+		<p:blockUI id="tableBlockUI2" widgetVar="tableBlockUI2"
+				    block="tableViewInventoryPopUpProvisioning" trigger="tableViewInventoryPopUpProvisioning">
+			<h:panelGroup>
+				<h:graphicImage value="img/ajax-loader.gif" style="vertical-align: middle;" />
+			</h:panelGroup>
+		</p:blockUI>
+		
+	</ui:define>
+</ui:composition>

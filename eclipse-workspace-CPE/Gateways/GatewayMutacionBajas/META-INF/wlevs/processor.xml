@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wlevs:config xmlns:wlevs="http://www.bea.com/ns/wlevs/config/application">
+ <jms-adapter>
+    <name>mutacionBajadq-jms-outbound-adapter</name>
+    <jndi-provider-url>t3://${queue.url}</jndi-provider-url>
+    <jndi-factory>weblogic.jndi.WLInitialContextFactory</jndi-factory>
+    <connection-jndi-name>jms/mutacionBajasAs400CF</connection-jndi-name>
+    <destination-jndi-name>jms/mutacionBajasAs400DQ</destination-jndi-name>
+    <session-transacted>false</session-transacted>
+    <concurrent-consumers>5</concurrent-consumers>
+  </jms-adapter>
+</wlevs:config>

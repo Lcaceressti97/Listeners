@@ -1,0 +1,392 @@
+package hn.com.tigo.josm.rule.promotionEngine
+dialect "mvel"
+
+import hn.com.tigo.josm.rule.dto.FactRequest
+import hn.com.tigo.josm.rule.dto.FactResponse
+import hn.com.tigo.josm.rule.dto.FactStatus
+import java.util.Map;
+
+global FactResponse response;
+
+function String insertPameters(FactRequest request, String paramTemplate){
+	String paramResult = "";
+	
+	for(Map.Entry<String, String> entry : request.getInput().entrySet()){
+		String param = String.format(paramTemplate, entry.getKey(), entry.getValue());
+		paramResult = paramResult + param;
+	}
+	
+	return paramResult;
+}
+
+
+rule "Action_1_KannerAdapter"
+when 
+    f: FactRequest(input["ACTION"] == "1")
+then
+	
+	f.input.remove("ACTION")
+	
+	response.setEntry("ENDPOINT", "http://192.168.159.192:7003/KannelSendSMSTask/KannelSendSMSTaskService?WSDL");
+    response.setEntry("REQUEST", "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:kan=\"http://kannel.adapter.orchestrator.josm.tigo.com.hn/\" xmlns:v1=\"http://adapter.josm.tigo.com.hn/RequestType/V1\">\n"
+	    	+"<soapenv:Header/>\n"
+	    	+"<soapenv:Body>\n"
+	    		+"<kan:executeTask>\n"
+	    			+"<arg0>\n"
+	    				+"<v1:transactionId>DEVELOPMENT_TEST</v1:transactionId>\n"
+	    				+"<v1:parameters>\n"+ insertPameters(f, "<parameter>\n<name>%s</name>\n<value>%s</value>\n</parameter>\n") +"</v1:parameters>\n"
+	    			+"</arg0>\n"
+	    		+"</kan:executeTask>\n"
+	    	+"</soapenv:Body>\n"
+    	+"</soapenv:Envelope>\n")
+end
+
+rule "Action_2_ExecuteComplexOrder"
+when
+	f: FactRequest(input["ACTION"] == "2")
+then
+
+	f.input.remove("ACTION")
+	
+	response.setEntry("ENDPOINT","http://192.168.159.192:7003/ExecuteComplexOrder/ExecuteComplexOrderService?WSDL");
+	response.setEntry("REQUEST", "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:v1=\"http://tigo.com/josm/gateway/services/order/ComplexOrderRequest/V1\">\n"
+		   +"<soapenv:Header/>\n"
+		   +"<soapenv:Body>\n"
+		      +"<v1:complexOrderRequestInstance>\n"
+		         +"<channelId>"+ f.input.remove("CHANNEL_ID") +"</channelId>\n"
+		         +"<externalTransacionId>"+ f.input.remove("EXT_TRANSACTION_ID")  +"</externalTransacionId>\n"
+		         +"<comment>"+ f.input.remove("COMMENT")  +"</comment>\n"
+		         +"<allOrNothing>"+ f.input.remove("ALL_OR_NOTHING")  +"</allOrNothing>\n"
+		         +"<orderRequestDetail>\n"
+		            +"<subscriberId>"+ f.input.remove("SUBSCRIBER_ID")  +"</subscriberId>\n"
+		            +"<productId>"+ f.input.remove("PRODUCT_ID")  +"</productId>\n"
+		            +"<quantity>"+ f.input.remove("QUANTITY")  +"</quantity>\n"
+		            +"<orderType>"+ f.input.remove("ORDER_TYPE")  +"</orderType>\n"
+		            +"<additionalParameters>\n"+ insertPameters(f, "<parameter>\n<key>%s</key>\n<value>%s</value>\n</parameter>\n") +"</additionalParameters>\n"
+		         +"</orderRequestDetail>\n"
+		      +"</v1:complexOrderRequestInstance>\n"
+		   +"</soapenv:Body>\n"
+		+"</soapenv:Envelope>")
+
+end
+
+rule "Action_3_WelcomeMessage"
+when
+	f: FactRequest(input["ACTION"] == "3")
+then
+
+	f.input.remove("ACTION")
+
+	response.setEntry("ENDPOINT","http://192.168.159.192:7003/ScheduleTask/ScheduleTaskService?wsdl");
+	response.setEntry("REQUEST", "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:sch=\"http://schedule.adapter.orchestrator.josm.tigo.com.hn/\" xmlns:v1=\"http://adapter.josm.tigo.com.hn/RequestType/V1\">\n"
+		   +"<soapenv:Header/>"
+		   +"<soapenv:Body>"
+		      +"<sch:executeTask>"
+		      		+"<arg0>\n"
+	    				+"<v1:transactionId>" + f.input.get("TRANSACTION_ID") +"</v1:transactionId>\n"
+	    				+"<v1:parameters>\n"
+	    					+"<parameter>\n"
+                  				+"<name>MSISDN</name>\n"
+                  				+"<value>"+f.input.get("SUBSCRIBER_ID")+"</value>\n"
+               				+"</parameter>\n"
+	    					+"<parameter>\n"
+                  				+"<name>TASKID</name>\n"
+                  				+"<value>7</value>\n"
+               				+"</parameter>\n"
+               				+"<parameter>\n"
+                  				+"<name>SCHEDULETYPE</name>\n"
+                  				+"<value>56</value>\n"
+               				+"</parameter>\n"
+	    					+"<parameter>\n"
+                  				+"<name>SCHEDULEDATE</name>\n"
+                  				+"<value>17/03/2016 08:00:00</value>\n"
+               				+"</parameter>\n"
+               				+"<parameter>\n"
+                  				+"<name>RECURRENT</name>\n"
+                  				+"<value>FALSE</value>\n"
+               				+"</parameter>\n"
+               				+"<parameter>\n"
+                  				+"<name>CHANNELID</name>\n"
+                  				+"<value>1</value>\n"
+               				+"</parameter>\n"
+               				+"<parameter>\n"
+                  				+"<name>SUBSCRIBERID</name>\n"
+                  				+"<value>"+f.input.remove("SUBSCRIBER_ID")+"</value>\n"
+               				+"</parameter>\n"
+               				+"<parameter>\n"
+                  				+"<name>PRODUCTID</name>\n"
+                  				+"<value>957</value>\n"
+               				+"</parameter>\n"
+               				+"<parameter>\n"
+                  				+"<name>QUANTITY</name>\n"
+                  				+"<value>1</value>\n"
+               				+"</parameter>\n"
+               				+"<parameter>\n"
+                  				+"<name>EXTERNALTRANSACIONID</name>\n"
+                  				+"<value>"+f.input.remove("TRANSACTION_ID")+"</value>\n"
+               				+"</parameter>\n"
+               				+"<parameter>\n"
+                  				+"<name>ADICIONAL_WELCOME_MESSAGE</name>\n"
+                  				+"<value>Bienvenido a la promoción 4</value>\n"
+               				+"</parameter>\n"
+	    				+"</v1:parameters>\n"
+	    			+"</arg0>\n"
+	    	  +"</sch:executeTask>\n"
+   		    +"</soapenv:Body>\n"
+		   +"</soapenv:Envelope>\n")
+
+end
+
+rule "Action_4_Tigo_Cash"
+when
+	f: FactRequest(input["ACTION"] == "4")
+then
+
+	f.input.remove("ACTION")
+	
+	response.setEntry("ENDPOINT","http://192.168.159.192:7003/ExecuteComplexOrder/ExecuteComplexOrderService?WSDL");
+	response.setEntry("REQUEST", "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:v1=\"http://tigo.com/josm/gateway/services/order/ComplexOrderRequest/V1\">\n"
+		   +"<soapenv:Header/>\n"
+		   +"<soapenv:Body>\n"
+		      +"<v1:complexOrderRequestInstance>\n"
+		         +"<channelId>1</channelId>\n"
+		         +"<externalTransacionId>"+ f.input.remove("TRANSACTION_ID")  +"</externalTransacionId>\n"
+		         +"<comment>Promotion test</comment>\n"
+		         +"<allOrNothing>true</allOrNothing>\n"
+		         +"<orderRequestDetail>\n"
+		            +"<subscriberId>"+ f.input.remove("SUBSCRIBER_ID")  +"</subscriberId>\n"
+		            +"<productId>7</productId>\n"
+		            +"<quantity>1</quantity>\n"
+		            +"<orderType>PURCHASE</orderType>\n"
+					+"<additionalParameters>\n"
+               				+"<parameter>\n"
+                  				+"<name>DESTINATARY</name>\n"
+                  				+"<value>98338782</value>\n"
+               				+"</parameter>\n"
+               				+"<parameter>\n"
+                  				+"<name>AMOUNT</name>\n"
+                  				+"<value>3.0</value>\n"
+               				+"</parameter>\n"
+						+"</additionalParameters>\n"	
+		         +"</orderRequestDetail>\n"
+		      +"</v1:complexOrderRequestInstance>\n"
+		   +"</soapenv:Body>\n"
+		+"</soapenv:Envelope>\n")
+end
+
+rule "Action_9_Notificacion_Loyalty"
+when
+	f: FactRequest(input["ACTION"] == "9")
+then
+
+	f.input.remove("ACTION")
+	
+	response.setEntry("ENDPOINT","http://http://192.168.159.17:7003/ExecuteComplexOrder/ExecuteComplexOrderService?WSDL");
+	response.setEntry("REQUEST", "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:v1=\"http://tigo.com/josm/gateway/services/order/ComplexOrderRequest/V1\">\n"
+		   +"<soapenv:Header/>\n"
+		   +"<soapenv:Body>\n"
+		      +"<v1:complexOrderRequestInstance>\n"
+		         +"<channelId>1</channelId>\n"
+		         +"<externalTransacionId>"+ f.input.remove("TRANSACTION_ID")  +"</externalTransacionId>\n"
+		         +"<comment>Promotion Loyalty Notification</comment>\n"
+		         +"<allOrNothing>true</allOrNothing>\n"
+		         +"<orderRequestDetail>\n"
+		            +"<subscriberId>"+ f.input.remove("SUBSCRIBER_ID")  +"</subscriberId>\n"
+		            +"<productId>341</productId>\n"
+		            +"<quantity>1</quantity>\n"
+		            +"<orderType>TRANSFER</orderType>\n"		            						
+		         +"</orderRequestDetail>\n"
+		      +"</v1:complexOrderRequestInstance>\n"
+		   +"</soapenv:Body>\n"
+		+"</soapenv:Envelope>\n")
+end					
+
+rule "Action_10_Activate_Loyalty_A"
+when
+	f: FactRequest(input["ACTION"] == "10")
+then
+
+	f.input.remove("ACTION")
+	
+	response.setEntry("ENDPOINT","http://http://192.168.159.17:7003/ExecuteComplexOrder/ExecuteComplexOrderService?WSDL");
+	response.setEntry("REQUEST", "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:v1=\"http://tigo.com/josm/gateway/services/order/ComplexOrderRequest/V1\">\n"
+		   +"<soapenv:Header/>\n"
+		   +"<soapenv:Body>\n"
+		      +"<v1:complexOrderRequestInstance>\n"
+		         +"<channelId>1</channelId>\n"
+		         +"<externalTransacionId>"+ f.input.remove("TRANSACTION_ID")  +"</externalTransacionId>\n"
+		         +"<comment>Promotion Loyalty A</comment>\n"
+		         +"<allOrNothing>true</allOrNothing>\n"
+		         +"<orderRequestDetail>\n"
+		            +"<subscriberId>"+ f.input.remove("SUBSCRIBER_ID")  +"</subscriberId>\n"
+		            +"<productId>339</productId>\n"
+		            +"<quantity>1</quantity>\n"
+		            +"<orderType>ACTIVATE</orderType>\n"		            						
+		         +"</orderRequestDetail>\n"
+		      +"</v1:complexOrderRequestInstance>\n"
+		   +"</soapenv:Body>\n"
+		+"</soapenv:Envelope>\n")
+end	
+
+rule "Action_87_Notificacion_Incentivos_paquetigos"
+when
+	f: FactRequest(input["ACTION"] == "87")
+then
+
+	f.input.remove("ACTION")
+	
+	response.setEntry("ENDPOINT","http://192.168.159.17:7003/KannelSendSMSTask/KannelSendSMSTaskService?WSDL");
+	response.setEntry("REQUEST", "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:kan=\"http://kannel.adapter.orchestrator.josm.tigo.com.hn/\" xmlns:v1=\"http://adapter.josm.tigo.com.hn/RequestType/V1\">\n"
+   +"<soapenv:Header/>\n"
+   +"<soapenv:Body>\n"
+      +"<kan:executeTask>"
+        +"<arg0>"
+            +"<v1:transactionId>"+f.input.remove("TRANSACTION_ID")+"</v1:transactionId>\n"
+             +"<v1:parameters>\n"
+               +"<parameter>\n"
+                  +"<name>FROM</name>\n"
+                  +"<value>TIGO </value>\n"
+               +"</parameter>\n"
+               +"<parameter>\n"
+                  +"<name>TO</name>\n"
+                  +"<value> 504"+f.input.remove("SUBSCRIBER_ID")+"</value>\n"
+               +"</parameter>\n"
+               +"<parameter>"
+                  +"<name>MESSAGE</name>\n"
+                  +"<value>Inicia promo</value>\n"
+               +"</parameter>\n"
+            +"</v1:parameters>\n"
+         +"</arg0>\n"
+      +"</kan:executeTask>\n"
+   +"</soapenv:Body>\n"
++"</soapenv:Envelope>\n")
+end		
+
+rule "Action_88_Notificacion_Incentivos_paquetigos"
+when
+	f: FactRequest(input["ACTION"] == "88")
+then
+
+	f.input.remove("ACTION")
+	
+	response.setEntry("ENDPOINT","http://192.168.159.17:7003/KannelSendSMSTask/KannelSendSMSTaskService?WSDL");
+	response.setEntry("REQUEST", "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:kan=\"http://kannel.adapter.orchestrator.josm.tigo.com.hn/\" xmlns:v1=\"http://adapter.josm.tigo.com.hn/RequestType/V1\">\n"
+   +"<soapenv:Header/>\n"
+   +"<soapenv:Body>\n"
+      +"<kan:executeTask>"
+        +"<arg0>"
+            +"<v1:transactionId>"+f.input.remove("TRANSACTION_ID")+"</v1:transactionId>\n"
+             +"<v1:parameters>\n"
+               +"<parameter>\n"
+                  +"<name>FROM</name>\n"
+                  +"<value>TIGO </value>\n"
+               +"</parameter>\n"
+               +"<parameter>\n"
+                  +"<name>TO</name>\n"
+                  +"<value> 504"+f.input.remove("SUBSCRIBER_ID")+"</value>\n"
+               +"</parameter>\n"
+               +"<parameter>"
+                  +"<name>MESSAGE</name>\n"
+                  +"<value>Next promo</value>\n"
+               +"</parameter>\n"
+            +"</v1:parameters>\n"
+         +"</arg0>\n"
+      +"</kan:executeTask>\n"
+   +"</soapenv:Body>\n"
++"</soapenv:Envelope>\n")
+end	
+
+rule "Action_89_Notificacion_Incentivos_paquetigos"
+when
+	f: FactRequest(input["ACTION"] == "89")
+then
+
+	f.input.remove("ACTION")
+	
+	response.setEntry("ENDPOINT","http://192.168.159.17:7003/KannelSendSMSTask/KannelSendSMSTaskService?WSDL");
+	response.setEntry("REQUEST", "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:kan=\"http://kannel.adapter.orchestrator.josm.tigo.com.hn/\" xmlns:v1=\"http://adapter.josm.tigo.com.hn/RequestType/V1\">\n"
+   +"<soapenv:Header/>\n"
+   +"<soapenv:Body>\n"
+      +"<kan:executeTask>"
+        +"<arg0>"
+            +"<v1:transactionId>"+f.input.remove("TRANSACTION_ID")+"</v1:transactionId>\n"
+             +"<v1:parameters>\n"
+               +"<parameter>\n"
+                  +"<name>FROM</name>\n"
+                  +"<value>TIGO </value>\n"
+               +"</parameter>\n"
+               +"<parameter>\n"
+                  +"<name>TO</name>\n"
+                  +"<value> 504"+f.input.remove("SUBSCRIBER_ID")+"</value>\n"
+               +"</parameter>\n"
+               +"<parameter>"
+                  +"<name>MESSAGE</name>\n"
+                  +"<value>Felicidades has recibido paquete incentivos</value>\n"
+               +"</parameter>\n"
+            +"</v1:parameters>\n"
+         +"</arg0>\n"
+      +"</kan:executeTask>\n"
+   +"</soapenv:Body>\n"
++"</soapenv:Envelope>\n")
+end	
+
+rule "Action_90_Notificacion_Incentivos_paquetigos"
+when
+	f: FactRequest(input["ACTION"] == "90")
+then
+
+	f.input.remove("ACTION")
+	
+	response.setEntry("ENDPOINT","http://192.168.159.17:7003/KannelSendSMSTask/KannelSendSMSTaskService?WSDL");
+	response.setEntry("REQUEST", "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:kan=\"http://kannel.adapter.orchestrator.josm.tigo.com.hn/\" xmlns:v1=\"http://adapter.josm.tigo.com.hn/RequestType/V1\">\n"
+   +"<soapenv:Header/>\n"
+   +"<soapenv:Body>\n"
+      +"<kan:executeTask>"
+        +"<arg0>"
+            +"<v1:transactionId>"+f.input.remove("TRANSACTION_ID")+"</v1:transactionId>\n"
+             +"<v1:parameters>\n"
+               +"<parameter>\n"
+                  +"<name>FROM</name>\n"
+                  +"<value>TIGO </value>\n"
+               +"</parameter>\n"
+               +"<parameter>\n"
+                  +"<name>TO</name>\n"
+                  +"<value> 504"+f.input.remove("SUBSCRIBER_ID")+"</value>\n"
+               +"</parameter>\n"
+               +"<parameter>"
+                  +"<name>MESSAGE</name>\n"
+                  +"<value>Fin promos</value>\n"
+               +"</parameter>\n"
+            +"</v1:parameters>\n"
+         +"</arg0>\n"
+      +"</kan:executeTask>\n"
+   +"</soapenv:Body>\n"
++"</soapenv:Envelope>\n")
+end		
+
+rule "Action_91_EntregaPaquetigos"
+when
+	f: FactRequest(input["ACTION"] == "91")
+then
+
+	f.input.remove("ACTION")
+	
+	response.setEntry("ENDPOINT","http://http://192.168.159.17:7003/ExecuteComplexOrder/ExecuteComplexOrderService?WSDL");
+	response.setEntry("REQUEST", "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:v1=\"http://tigo.com/josm/gateway/services/order/ComplexOrderRequest/V1\">\n"
+		   +"<soapenv:Header/>\n"
+		   +"<soapenv:Body>\n"
+		      +"<v1:complexOrderRequestInstance>\n"
+		         +"<channelId>41</channelId>\n"
+		         +"<externalTransacionId>"+ f.input.remove("TRANSACTION_ID")  +"</externalTransacionId>\n"
+		         +"<comment>Promotion Loyalty A</comment>\n"
+		         +"<allOrNothing>true</allOrNothing>\n"
+		         +"<orderRequestDetail>\n"
+		            +"<subscriberId>"+ f.input.remove("SUBSCRIBER_ID")  +"</subscriberId>\n"
+		            +"<productId>28</productId>\n"
+		            +"<quantity>1</quantity>\n"
+		            +"<orderType>PURCHASE</orderType>\n"		            						
+		         +"</orderRequestDetail>\n"
+		      +"</v1:complexOrderRequestInstance>\n"
+		   +"</soapenv:Body>\n"
+		+"</soapenv:Envelope>\n")
+end				

@@ -1,0 +1,6 @@
+hn\com\tigo\josm\orchestrator\pretups\driver\test\GetBalancePretupsOperationTest.class
+hn\com\tigo\josm\orchestrator\pretups\driver\test\TransferPretupsOperationTest.class
+hn\com\tigo\josm\orchestrator\pretups\driver\test\ApplyRechargeOperationTest.class
+hn\com\tigo\josm\orchestrator\pretups\driver\test\AllTest.class
+hn\com\tigo\josm\orchestrator\pretups\driver\test\EjbContainerContext.class
+hn\com\tigo\josm\orchestrator\pretups\driver\test\AbstractTest.class

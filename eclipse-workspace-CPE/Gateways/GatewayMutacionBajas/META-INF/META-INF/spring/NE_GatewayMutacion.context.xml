@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:osgi="http://www.springframework.org/schema/osgi"
+       xmlns:wlevs="http://www.bea.com/ns/wlevs/spring"
+       xmlns:jdbc="http://www.oracle.com/ns/ocep/jdbc"
+       xmlns:hadoop="http://www.oracle.com/ns/oep/hadoop"
+       xmlns:nosqldb="http://www.oracle.com/ns/oep/nosqldb"
+       xsi:schemaLocation="
+  http://www.springframework.org/schema/beans
+  http://www.springframework.org/schema/beans/spring-beans.xsd
+  http://www.springframework.org/schema/osgi
+  http://www.springframework.org/schema/osgi/spring-osgi.xsd
+  http://www.bea.com/ns/wlevs/spring
+  http://www.bea.com/ns/wlevs/spring/ocep-epn.xsd
+  http://www.oracle.com/ns/ocep/jdbc
+  http://www.oracle.com/ns/ocep/jdbc/ocep-jdbc.xsd
+  http://www.oracle.com/ns/oep/hadoop
+  http://www.oracle.com/ns/oep/hadoop/oep-hadoop.xsd
+  http://www.oracle.com/ns/oep/nosqldb
+  http://www.oracle.com/ns/oep/nosqldb/oep-nosqldb.xsd">
+<wlevs:event-type-repository>
+        <wlevs:event-type type-name="MutacionEvent">
+            <wlevs:class>hn.com.tigo.ne.event.MutacionEvent</wlevs:class>
+        </wlevs:event-type>        
+    </wlevs:event-type-repository>
+    <bean id="JSONMutacionJmsMessageConverter" class="hn.com.tigo.ne.common.converter.json.JSONMutacionJmsMessageConverter"/>
+    <bean id="mutacionJsonMapper" class="com.oracle.cep.mappers.jaxb.JAXBMapperFactory" factory-method="create">
+        <property name="eventTypeName" value="MutacionEvent"/>
+        <property name="mediaType" value="application/json"/>
+    </bean>
+    <wlevs:adapter id="mutacionRestAdapter" provider="rest-inbound">
+        <wlevs:listener ref="mutacionChannel"/>
+        <wlevs:instance-property name="eventTypeName" value="MutacionEvent"/>
+        <wlevs:instance-property name="contextPath" value="/mutacionEvent"/>
+        <wlevs:instance-property name="jsonMapper" ref="mutacionJsonMapper"/>
+    </wlevs:adapter>
+     <wlevs:channel id="mutacionChannel" event-type="MutacionEvent">
+        <wlevs:listener ref="ProcessJMX"/>
+    </wlevs:channel>
+    
+        
+     <!-- MBEAN -->
+    <bean id="gatewayMutacionJmx" class="hn.com.tigo.ne.jmx.MBeanAbstractClass" scope="singleton">
+        <constructor-arg value="ne.gatewayMutacion"/>
+    </bean>
+    <bean id="gatewayMutacionMBeanRegister" class="hn.com.tigo.ne.jmx.MBeanRegister" scope="singleton">
+        <property name="mbean" ref="gatewayMutacionJmx"/>
+    </bean>
+    <bean id="ProcessJMX" class="hn.com.tigo.ne.jmx.core.ProcessJMX" scope="singleton">
+        <property name="mbeanRegister" ref="gatewayMutacionMBeanRegister"/>
+    </bean>
+    <wlevs:channel id="mutacionChannelJMX" event-type="MutacionEvent">
+        <wlevs:listener ref="mutaciondq-jms-outbound-adapter"/>
+        <wlevs:source ref="ProcessJMX"/>
+    </wlevs:channel>
+    <wlevs:adapter id="mutaciondq-jms-outbound-adapter" provider="jms-outbound">
+        <wlevs:instance-property name="converterBean" ref="JSONMutacionJmsMessageConverter"/>
+    </wlevs:adapter>
+</beans>

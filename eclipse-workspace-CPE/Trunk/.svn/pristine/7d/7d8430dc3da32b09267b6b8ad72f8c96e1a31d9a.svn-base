@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WL5G3N0:definitions targetNamespace="http://tigo.com/siebel/asset_service/v1" xmlns:WL5G3N0="http://schemas.xmlsoap.org/wsdl/" xmlns:WL5G3N1="http://tigo.com/bpel/process/siebel/activation/schema/v1" xmlns:WL5G3N2="http://tigo.com/bpel/process/siebel/recovery/schema/v1" xmlns:WL5G3N3="http://tigo.com/common/result/v1" xmlns:WL5G3N4="http://tigo.com/common/header/transaction/v1" xmlns:WL5G3N5="http://tigo.com/siebel/asset_service/v1" xmlns:WL5G3N6="http://schemas.xmlsoap.org/wsdl/soap12/">
+  <WL5G3N0:types>
+    <xsd:schema xmlns:bap="http://tigo.com/bpel/process/siebel/activation/schema/v1" xmlns:brp="http://tigo.com/bpel/process/siebel/recovery/schema/v1" xmlns:cht="http://tigo.com/common/header/transaction/v1" xmlns:crs="http://tigo.com/common/result/v1" xmlns:sch="http://tigo.com/siebel/asset_service/v1" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+      <xsd:import namespace="http://tigo.com/bpel/process/siebel/activation/schema/v1" schemaLocation="http://localhost:8003/siebel/activation/asset/v1?SCHEMA%2FAOC%2FCore%2FBusiness%2FXSD%2FActivationProcess"/>
+      <xsd:import namespace="http://tigo.com/common/header/transaction/v1" schemaLocation="http://localhost:8003/siebel/activation/asset/v1?SCHEMA%2FAOC%2FCore%2FBusiness%2FXSD%2Ftransaction_header"/>
+      <xsd:import namespace="http://tigo.com/common/result/v1" schemaLocation="http://localhost:8003/siebel/activation/asset/v1?SCHEMA%2FAOC%2FCore%2FBusiness%2FXSD%2Fresult_schema"/>
+      <xsd:import namespace="http://tigo.com/bpel/process/siebel/recovery/schema/v1" schemaLocation="http://localhost:8003/siebel/activation/asset/v1?SCHEMA%2FAOC%2FCore%2FBusiness%2FXSD%2FRecoveryProcess"/>
+    </xsd:schema>
+  </WL5G3N0:types>
+  <WL5G3N0:message name="ActivationRequest_msg">
+    <WL5G3N0:part element="WL5G3N1:ActivationRequest" name="body"/>
+  </WL5G3N0:message>
+  <WL5G3N0:message name="ActivationResponse_msg">
+    <WL5G3N0:part element="WL5G3N1:ActivationResponse" name="body"/>
+  </WL5G3N0:message>
+  <WL5G3N0:message name="RecoveryRequest_msg">
+    <WL5G3N0:part element="WL5G3N2:RecoveryRequest" name="body"/>
+  </WL5G3N0:message>
+  <WL5G3N0:message name="RecoveryResponse_msg">
+    <WL5G3N0:part element="WL5G3N2:RecoveryResponse" name="body"/>
+  </WL5G3N0:message>
+  <WL5G3N0:message name="Fault_msg">
+    <WL5G3N0:part name="ResultData" type="WL5G3N3:result_type"/>
+  </WL5G3N0:message>
+  <WL5G3N0:message name="TransactionHeader_msg">
+    <WL5G3N0:part element="WL5G3N4:TransactionHeader" name="header"/>
+  </WL5G3N0:message>
+  <WL5G3N0:portType name="SiebelAssetServicePort">
+    <WL5G3N0:operation name="Activation">
+      <WL5G3N0:input message="WL5G3N5:ActivationRequest_msg" name="body"/>
+      <WL5G3N0:output message="WL5G3N5:ActivationResponse_msg"/>
+      <WL5G3N0:fault message="WL5G3N5:Fault_msg" name="fault"/>
+    </WL5G3N0:operation>
+    <WL5G3N0:operation name="Recovery">
+      <WL5G3N0:input message="WL5G3N5:RecoveryRequest_msg" name="body"/>
+      <WL5G3N0:output message="WL5G3N5:RecoveryResponse_msg"/>
+      <WL5G3N0:fault message="WL5G3N5:Fault_msg" name="fault"/>
+    </WL5G3N0:operation>
+  </WL5G3N0:portType>
+  <WL5G3N0:binding name="SiebelAssetServicePortBinding" type="WL5G3N5:SiebelAssetServicePort">
+    <WL5G3N6:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <WL5G3N0:operation name="Activation">
+      <WL5G3N6:operation soapAction="Activation" style="document"/>
+      <WL5G3N0:input name="body">
+        <WL5G3N6:body use="literal"/>
+        <WL5G3N6:header message="WL5G3N5:TransactionHeader_msg" part="header" use="literal"/>
+      </WL5G3N0:input>
+      <WL5G3N0:output>
+        <WL5G3N6:body use="literal"/>
+      </WL5G3N0:output>
+      <WL5G3N0:fault name="fault">
+        <WL5G3N6:fault name="fault" use="literal"/>
+      </WL5G3N0:fault>
+    </WL5G3N0:operation>
+    <WL5G3N0:operation name="Recovery">
+      <WL5G3N6:operation soapAction="Recovery" style="document"/>
+      <WL5G3N0:input name="body">
+        <WL5G3N6:body use="literal"/>
+        <WL5G3N6:header message="WL5G3N5:TransactionHeader_msg" part="header" use="literal"/>
+      </WL5G3N0:input>
+      <WL5G3N0:output>
+        <WL5G3N6:body use="literal"/>
+      </WL5G3N0:output>
+      <WL5G3N0:fault name="fault">
+        <WL5G3N6:fault name="fault" use="literal"/>
+      </WL5G3N0:fault>
+    </WL5G3N0:operation>
+  </WL5G3N0:binding>
+  <WL5G3N0:service name="SiebelAssetServicePortBindingQSService">
+    <WL5G3N0:port binding="WL5G3N5:SiebelAssetServicePortBinding" name="SiebelAssetServicePortBindingQSPort">
+      <WL5G3N6:address location="http://localhost:8003/siebel/activation/asset/v1"/>
+    </WL5G3N0:port>
+  </WL5G3N0:service>
+</WL5G3N0:definitions>

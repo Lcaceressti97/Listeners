@@ -1,0 +1,493 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:rm="http://www.millicom.com/jsf/rm"
+	template="/layout/template.xhtml">
+
+	<ui:define name="body">
+		<rm:form id="formGetTask">
+			<ui:define name="contentSection">
+				<rm:sectionForm idSection="sectionGetTask" idForm="formGetTask"
+					header="#{msg.header_panel_adminTask}">
+
+					<p:tabView id="taskTab" orientation="left">
+
+						<p:tab title="#{msg.label_general_information}">
+
+							<p:outputPanel id="taskDetail" style="text-align:center;">
+								<h:panelGrid columns="2">
+
+									<ui:decorate template="/layout/display.xhtml">
+										<ui:define name="label">#{msg.label_callId}</ui:define>
+										<p:inputText id="taskCallId"
+											value="#{adminTaskView.adminTaskImpl.taskTarget.callId}"
+											readonly="true">
+										</p:inputText>
+										<ui:param name="idField" value="taskCallId" />
+									</ui:decorate>
+
+
+									<ui:decorate template="/layout/display.xhtml">
+										<ui:define name="label">#{msg.label_status}</ui:define>
+										<p:inputText id="taskStatus"
+											value="#{adminTaskView.adminTaskImpl.taskTarget.taskStatus.name}"
+											readonly="true">
+										</p:inputText>
+										<ui:param name="idField" value="taskStatus" />
+									</ui:decorate>
+
+									<ui:decorate template="/layout/display.xhtml">
+										<ui:define name="label">#{msg.label_last_status_change}</ui:define>
+										<p:inputText id="lastStatusChange" readonly="true"
+											value="#{adminTaskView.adminTaskImpl.lastStatusChange}">
+											<f:convertDateTime pattern="dd/MM/yyyy HH:mm:ss" />
+										</p:inputText>
+										<ui:param name="idField" value="lastStatusChange" />
+									</ui:decorate>
+
+									<ui:decorate template="/layout/display.xhtml">
+										<ui:define name="label">#{msg.label_task_type}</ui:define>
+										<p:inputText id="taskType"
+											value="#{adminTaskView.adminTaskImpl.taskTarget.taskType.name}"
+											readonly="true">
+										</p:inputText>
+										<ui:param name="idField" value="taskType" />
+									</ui:decorate>
+
+									<ui:decorate template="/layout/display.xhtml">
+										<ui:define name="label">#{msg.label_engineer}</ui:define>
+										<p:inputText id="engineerAssignment"
+											value="#{adminTaskView.adminTaskImpl.taskTarget.engineerAssigment}"
+											readonly="true">
+										</p:inputText>
+										<ui:param name="idField" value="engineerAssignment" />
+									</ui:decorate>
+
+
+
+									<ui:decorate template="/layout/display.xhtml">
+										<ui:define name="label">#{msg.label_task_type_category}</ui:define>
+										<p:inputText id="taskCategory"
+											value="#{adminTaskView.adminTaskImpl.taskTarget.taskTypeCategory.name}"
+											readonly="true">
+										</p:inputText>
+										<ui:param name="idField" value="taskCategory" />
+									</ui:decorate>
+
+									<ui:decorate template="/layout/display.xhtml">
+										<ui:define name="label">#{msg.label_open_date}</ui:define>
+
+										<p:inputText id="openDate" readonly="true"
+											value="#{adminTaskView.adminTaskImpl.taskTarget.openDate}">
+											<f:convertDateTime pattern="dd/MM/yyyy HH:mm:ss" />
+										</p:inputText>
+
+										<ui:param name="idField" value="openDate" />
+									</ui:decorate>
+
+									<ui:decorate template="/layout/display.xhtml">
+										<ui:define name="label">#{msg.label_schedule_date}</ui:define>
+
+										<p:inputText id="scheduleDate" readonly="true"
+											value="#{adminTaskView.adminTaskImpl.taskTarget.assignmentStart}">
+											<f:convertDateTime pattern="dd/MM/yyyy HH:mm:ss" />
+										</p:inputText>
+										<ui:param name="idField" value="scheduleDate" />
+									</ui:decorate>
+
+									<ui:decorate template="/layout/display.xhtml">
+										<ui:define name="label">#{msg.label_onsite_date}</ui:define>
+
+										<p:inputText id="onSiteDate" readonly="true"
+											value="#{adminTaskView.adminTaskImpl.taskTarget.onSiteDate}">
+											<f:convertDateTime pattern="dd/MM/yyyy HH:mm:ss" />
+										</p:inputText>
+
+										<ui:param name="idField" value="onSiteDate" />
+									</ui:decorate>
+
+
+									<ui:decorate template="/layout/display.xhtml">
+										<ui:define name="label">#{msg.label_priority}</ui:define>
+										<p:inputText id="taskPriority"
+											value="#{msg[adminTaskView.adminTaskImpl.taskTarget.priorityLabel]}"
+											readonly="true" />
+										<ui:param name="idField" value="taskPriority" />
+									</ui:decorate>
+
+									<ui:decorate template="/layout/display.xhtml">
+										<ui:define name="label">#{msg.label_rejection_reason}</ui:define>
+										<p:inputText id="taskRejectionReason"
+											value="#{adminTaskView.adminTaskImpl.taskTarget.rejectionReason.name}"
+											readonly="true" />
+										<ui:param name="idField" value="taskRejectionReason" />
+									</ui:decorate>
+
+									<ui:decorate template="/layout/display.xhtml">
+										<ui:define name="label">#{msg.label_rejected_date}</ui:define>
+
+										<p:inputText id="rejectedDate" readonly="true"
+											value="#{adminTaskView.adminTaskImpl.taskTarget.rejectedDate}">
+											<f:convertDateTime pattern="dd/MM/yyyy HH:mm:ss" />
+										</p:inputText>
+										<ui:param name="idField" value="rejectedDate" />
+									</ui:decorate>
+
+									<ui:decorate template="/layout/display.xhtml">
+										<ui:define name="label">#{msg.label_cancellation_reason}</ui:define>
+
+										<p:inputText id="taskCancellationReason"
+											value="#{adminTaskView.adminTaskImpl.taskTarget.cancellationReason.name}"
+											readonly="true">
+										</p:inputText>
+										<ui:param name="idField" value="taskCancellationReason" />
+
+									</ui:decorate>
+
+									<ui:decorate template="/layout/display.xhtml">
+										<ui:define name="label">#{msg.label_cancellation_date}</ui:define>
+										<p:inputText id="cancellationDate" readonly="true"
+											value="#{adminTaskView.adminTaskImpl.taskTarget.cancellationDate}">
+											<f:convertDateTime pattern="dd/MM/yyyy HH:mm:ss" />
+										</p:inputText>
+
+										<ui:param name="idField" value="cancellationDate" />
+
+									</ui:decorate>
+
+									<ui:decorate template="/layout/display.xhtml">
+										<ui:define name="label">#{msg.label_incomplete_reason}</ui:define>
+										<p:inputText id="taskInIncompleteReason"
+											value="#{adminTaskView.adminTaskImpl.taskTarget.incompleteReason.name}"
+											readonly="true" />
+										<ui:param name="idField" value="taskInIncompleteReason" />
+									</ui:decorate>
+
+									<ui:decorate template="/layout/display.xhtml">
+										<ui:define name="label">#{msg.label_solution_reason}</ui:define>
+										<p:inputText id="taskInSolutionReason"
+											value="#{adminTaskView.adminTaskImpl.taskTarget.solutionReason.name}"
+											readonly="true" />
+										<ui:param name="idField" value="taskInSolutionReason" />
+									</ui:decorate>
+
+									<ui:decorate template="/layout/display.xhtml">
+										<ui:define name="label">#{msg.label_coil_Code1}</ui:define>
+										<p:inputText id="taskCoilCode1"
+											value="#{adminTaskView.adminTaskImpl.taskTarget.coilCode1}"
+											readonly="true" />
+										<ui:param name="idField" value="taskCoilCode1" />
+									</ui:decorate>
+
+									<ui:decorate template="/layout/display.xhtml">
+										<ui:define name="label">#{msg.label_coil_Code2}</ui:define>
+										<p:inputText id="taskCoilCode2"
+											value="#{adminTaskView.adminTaskImpl.taskTarget.coilCode2}"
+											readonly="true" />
+										<ui:param name="idField" value="taskCoilCode2" />
+									</ui:decorate>
+									<ui:decorate template="/layout/display.xhtml">
+										<ui:define name="label">#{msg.label_task_duration}</ui:define>
+										<p:inputText id="taskduration"
+											value="#{adminTaskView.adminTaskImpl.taskTarget.duration}"
+											readonly="true" />
+										<ui:param name="idField" value="taskduration"></ui:param>
+									</ui:decorate>
+									<ui:decorate template="/layout/display.xhtml">
+										<ui:define name="label">#{msg.label_custom_Seal}</ui:define>
+										<p:inputText id="taskCustomSeal"
+											value="#{adminTaskView.adminTaskImpl.taskTarget.customSeal}"
+											readonly="true" />
+										<ui:param name="idField" value="taskCustomSeal" />
+									</ui:decorate>
+
+									<ui:decorate template="/layout/display.xhtml">
+										<ui:define name="label">#{msg.label_pinned}</ui:define>
+										<h:selectBooleanCheckbox id="taskPinned" readonly="true"
+											disabled="true"
+											value="#{adminTaskView.adminTaskImpl.taskTarget.pinned}" />
+										<ui:param name="idField" value="taskPinned" />
+									</ui:decorate>
+									<ui:decorate template="/layout/display.xhtml">
+										<ui:define name="label">#{msg.label_task_mcPlate}</ui:define>
+										<p:inputText id="taskPlate"
+											value="#{adminTaskView.adminTaskImpl.taskTarget.mcPlaca}"
+											readonly="true" />
+										<ui:param name="idField" value="taskPlate"></ui:param>
+									</ui:decorate>
+									<ui:decorate template="/layout/display.xhtml">
+										<ui:define name="label">#{msg.label_task_signContract}</ui:define>
+										<h:selectBooleanCheckbox id="taskSignContract" readonly="true"
+											disabled="true"
+											value="#{adminTaskView.adminTaskImpl.taskTarget.signContract}" />
+										<ui:param name="idField" value="taskSignContract" />
+									</ui:decorate>
+									<ui:decorate template="/layout/display.xhtml">
+										<ui:define name="label">#{msg.label_task_mc_building_type}</ui:define>
+										<p:inputText id="mc_building_type"
+											value="#{adminTaskView.adminTaskImpl.taskTarget.mcBuildingType}"
+											readonly="true" />
+										<ui:param name="idField" value="mc_building_type" />
+									</ui:decorate>
+								</h:panelGrid>
+								<h:panelGrid columns="2">
+									<ui:decorate template="/layout/display.xhtml">
+										<ui:define name="label">#{msg.label_task_fieldcomment}</ui:define>
+										<p:scrollPanel style="width:200px:height:200px" >
+											<p:inputTextarea id="taskFielComment" rows="10" cols="20"
+												style="height: 100px; overflow:auto;"
+												value="#{adminTaskView.adminTaskImpl.taskTarget.fieldCommentEng}"
+												autoResize="false" readonly="true">
+											</p:inputTextarea>
+										</p:scrollPanel>
+										<ui:param name="idField" value="taskFielComment"></ui:param>
+									</ui:decorate>
+								</h:panelGrid>
+
+							</p:outputPanel>
+						</p:tab>
+
+						<p:tab title="#{msg.label_customer_contact_info}">
+							<p:outputPanel style="text-align:center;">
+								<h:panelGrid columns="2">
+									<ui:decorate template="/layout/display.xhtml">
+										<ui:define name="label">#{msg.label_mc_customer_code}</ui:define>
+										<p:inputText id="taskMCCustomerCode"
+											value="#{adminTaskView.adminTaskImpl.taskTarget.mcCustomerCode}"
+											readonly="true" />
+										<ui:param name="idField" value="taskMCCustomerCode" />
+									</ui:decorate>
+
+									<ui:decorate template="/layout/display.xhtml">
+										<ui:define name="label">#{msg.label_customer_name}</ui:define>
+										<p:inputText id="customer"
+											value="#{adminTaskView.adminTaskImpl.taskTarget.customer}"
+											readonly="true" />
+										<ui:param name="idField" value="customer" />
+									</ui:decorate>
+
+									<ui:decorate template="/layout/display.xhtml">
+										<ui:define name="label">#{msg.label_mc_customer_phone_number}</ui:define>
+										<p:inputText id="taskMCCustomerPhoneNumber"
+											value="#{adminTaskView.adminTaskImpl.taskTarget.mcCustomerPhoneNumber}"
+											readonly="true" />
+										<ui:param name="idField" value="taskMCCustomerPhoneNumber" />
+									</ui:decorate>
+
+									<ui:decorate template="/layout/display.xhtml">
+										<ui:define name="label">#{msg.label_customer_email}</ui:define>
+										<p:inputText id="customerEmail"
+											value="#{adminTaskView.adminTaskImpl.taskTarget.customerEmail}"
+											readonly="true" />
+										<ui:param name="idField" value="customerEmail" />
+									</ui:decorate>
+									<ui:decorate template="/layout/display.xhtml">
+										<ui:define name="label">#{msg.label_task_mcCustomerIdentityNumber}</ui:define>
+										<p:inputText id="customerIdentity"
+											value="#{adminTaskView.adminTaskImpl.taskTarget.mcCustomerIdentityNumber}"
+											readonly="true" />
+										<ui:param name="idField" value="customerIdentity" />
+									</ui:decorate>
+
+									<ui:decorate template="/layout/display.xhtml">
+										<ui:define name="label">#{msg.label_client_segmentation}</ui:define>
+										<p:inputText id="customersegmentation"
+											value="#{adminTaskView.adminTaskImpl.taskTarget.contractType.name}"
+											readonly="true" />
+										<ui:param name="idField" value="customersegmentation" />
+									</ui:decorate>
+
+									<ui:decorate template="/layout/display.xhtml">
+										<ui:define name="label">#{msg.label_contact_name}</ui:define>
+										<p:inputText id="taskContactName"
+											value="#{adminTaskView.adminTaskImpl.taskTarget.contactName}"
+											readonly="true">
+										</p:inputText>
+										<ui:param name="idField" value="taskContactName" />
+									</ui:decorate>
+
+									<ui:decorate template="/layout/display.xhtml">
+										<ui:define name="label">#{msg.label_contact_phone_number}</ui:define>
+										<p:inputText id="taskContactPhoneNumber"
+											value="#{adminTaskView.adminTaskImpl.taskTarget.contactPhoneNumber}"
+											readonly="true">
+										</p:inputText>
+										<ui:param name="idField" value="taskContactPhoneNumber" />
+									</ui:decorate>
+
+									<ui:decorate template="/layout/display.xhtml">
+										<ui:define name="label">#{msg.label_description_ot}</ui:define>
+										<p:inputTextarea id="taskMCWorkPackageDescription" rows="7"
+											cols="30" style="height: 100px; overflow:auto;"
+											autoResize="false"
+											value="#{adminTaskView.adminTaskImpl.taskTarget.mcWorkPackageDescription}"
+											readonly="true" />
+										<ui:param name="idField" value="taskMCWorkPackageDescription" />
+									</ui:decorate>
+
+									<ui:decorate template="/layout/display.xhtml">
+										<ui:define name="label">#{msg.label_crm_comment}</ui:define>
+										<p:inputTextarea id="taskCRMComment" rows="7" cols="30"
+											style="height: 100px; overflow:auto;"
+											value="#{adminTaskView.adminTaskImpl.taskTarget.comment}"
+											autoResize="false" readonly="true">
+										</p:inputTextarea>
+										<ui:param name="idField" value="taskCRMComment" />
+									</ui:decorate>
+								</h:panelGrid>
+
+							</p:outputPanel>
+
+						</p:tab>
+
+						<p:tab title="#{msg.label_location}">
+							<p:outputPanel style="text-align:center;">
+								<h:panelGrid columns="1" width="100%">
+
+									<ui:decorate template="/layout/display.xhtml">
+										<ui:define name="label">#{msg.label_region}</ui:define>
+										<p:inputText id="region"
+											value="#{adminTaskView.adminTaskImpl.taskTarget.region.name}"
+											readonly="true" />
+										<ui:param name="idField" value="region" />
+									</ui:decorate>
+
+									<ui:decorate template="/layout/display.xhtml">
+										<ui:define name="label">#{msg.label_district}</ui:define>
+										<p:inputText id="district"
+											value="#{adminTaskView.adminTaskImpl.taskTarget.district.name}"
+											readonly="true" />
+										<ui:param name="idField" value="district" />
+									</ui:decorate>
+
+									<ui:decorate template="/layout/display.xhtml">
+										<ui:define name="label">#{msg.label_city}</ui:define>
+										<p:inputText id="city"
+											value="#{adminTaskView.adminTaskImpl.taskTarget.city}"
+											readonly="true" />
+										<ui:param name="idField" value="city" />
+									</ui:decorate>
+
+									<ui:decorate template="/layout/display.xhtml">
+										<ui:define name="label">#{msg.label_address}</ui:define>
+										<p:inputTextarea id="street"
+											value="#{adminTaskView.adminTaskImpl.taskTarget.mcBillingAccountInfo}"
+											readonly="true" />
+										<ui:param name="idField" value="street" />
+									</ui:decorate>
+
+									<ui:decorate template="/layout/display.xhtml">
+										<ui:define name="label">#{msg.label_latitude}</ui:define>
+										<p:inputText id="taskLatitude"
+											value="#{adminTaskView.adminTaskImpl.taskTarget.latitudeLabel}"
+											readonly="true" />
+										<ui:param name="idField" value="taskLatitude" />
+									</ui:decorate>
+
+									<ui:decorate template="/layout/display.xhtml">
+										<ui:define name="label">#{msg.label_longitude}</ui:define>
+										<p:inputText id="taskLongitude"
+											value="#{adminTaskView.adminTaskImpl.taskTarget.longitudeLabel}"
+											readonly="true" />
+										<ui:param name="idField" value="taskLongitude" />
+									</ui:decorate>
+
+
+								</h:panelGrid>
+
+							</p:outputPanel>
+
+						</p:tab>
+
+						<p:tab title="#{msg.label_historical_states_aasignments}">
+							<p:outputPanel style="text-align:center;">
+								<h:panelGrid columns="1" width="100%">
+
+									<p:dataTable id="tableHistoric" style="width:80%;"
+										value="#{adminTaskView.adminTaskImpl.taskStatusHistoricList}"
+										var="data" height="350px" rows="20">
+
+										<f:facet name="header">
+											<p:outputLabel value="#{msg.label_historic_status}" />
+										</f:facet>
+
+										<p:column headerText="#{msg.label_change_date}">
+											<h:outputText value="#{data.changeDate}">
+												<f:convertDateTime pattern="dd/MM/yyyy HH:mm:ss" />
+											</h:outputText>
+										</p:column>
+
+										<p:column headerText="#{msg.label_old_status}">
+											<h:outputText value="#{data.oldDisplayStatus}" />
+										</p:column>
+
+										<p:column headerText="#{msg.label_new_status}">
+											<h:outputText value="#{data.newDisplayStatus}" />
+										</p:column>
+
+
+									</p:dataTable>
+
+									<br />
+
+
+
+									<p:dataTable id="tableHistoricAssigment" style="width:80%;"
+										value="#{adminTaskView.adminTaskImpl.assigmentHistoricList}"
+										var="data" height="350px" rows="20">
+
+										<f:facet name="header">
+											<p:outputLabel value="#{msg.label_historic_assignment}" />
+										</f:facet>
+
+										<p:column headerText="#{msg.label_change_date}">
+											<h:outputText value="#{data.changeDate}">
+												<f:convertDateTime pattern="dd/MM/yyyy HH:mm:ss" />
+											</h:outputText>
+										</p:column>
+
+										<p:column headerText="#{msg.label_assignment_engineer}">
+											<h:outputText value="#{data.assignmentEngineers}" />
+										</p:column>
+
+										<p:column headerText="#{msg.label_start_date}">
+											<h:outputText value="#{data.start}">
+												<f:convertDateTime pattern="dd/MM/yyyy HH:mm:ss" />
+											</h:outputText>
+										</p:column>
+
+										<p:column headerText="#{msg.label_finish_date}">
+											<h:outputText value="#{data.finish}">
+												<f:convertDateTime pattern="dd/MM/yyyy HH:mm:ss" />
+											</h:outputText>
+										</p:column>
+
+									</p:dataTable>
+
+
+								</h:panelGrid>
+
+							</p:outputPanel>
+
+						</p:tab>
+
+
+
+					</p:tabView>
+
+
+
+				</rm:sectionForm>
+
+				<p:commandButton action="adminTask.xhtml" value="Back" />
+
+
+			</ui:define>
+		</rm:form>
+	</ui:define>
+</ui:composition>

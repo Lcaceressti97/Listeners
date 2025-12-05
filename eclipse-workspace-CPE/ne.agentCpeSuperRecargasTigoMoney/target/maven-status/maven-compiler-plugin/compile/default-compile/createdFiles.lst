@@ -1,0 +1,4 @@
+hn\com\tigo\ocep\handler\TigoMoneyFaultHandler.class
+hn\com\tigo\ocep\outbound\SuperRecargasTMInOutbound.class
+hn\com\tigo\ocep\util\Constants.class
+hn\com\tigo\ocep\util\PropertiesLoader.class

@@ -1,0 +1,50 @@
+package hn.com.tigo.josm.orchestrator.adapter.zerobalance;
+
+import java.io.IOException;
+
+import org.junit.AfterClass;
+import org.junit.runner.RunWith;
+import org.junit.runners.Suite;
+import org.junit.runners.Suite.SuiteClasses;
+
+@RunWith(Suite.class)
+@SuiteClasses({CancelLoanRecoveryTaskTest.class,
+	            CancelLoanRecoveryMockTaskTest.class,
+				CancelLoanTaskTest.class,
+				CancelLoanMockTaskTest.class,
+				ChangeNumberTaskTest.class,
+				ChangeNumberMockTaskTest.class,
+				//ChangeStatusTaskTest.class,
+				CheckDefaultTaskTest.class,
+				CheckDefaultMockTaskTest.class,
+				GetActiveLoanChargesTaskTest.class,
+				GetActiveLoanChargesMockTaskTest.class,
+				GetActiveLoansTaskTest.class,
+				GetActiveLoansMockTaskTest.class,
+				GetAllScoringTaskTest.class,
+				GetAllScoringMockTaskTest.class,
+				GetFamiliesTaskTest.class,
+				GetFamiliesMockTaskTest.class,
+				GetPaidLoansChargesTaskTest.class,
+				GetPaidLoansChargesMockTaskTest.class,
+				GetPaidLoansTaskTest.class,
+				GetPaidLoansMockTaskTest.class,
+				GetTotalDebtTaskTest.class,
+				GetTotalDebtMockTaskTest.class,
+				RecycleSubscriberTaskTest.class,
+				RecycleSubscriberMockTaskTest.class,
+				RegisterDefaultScoringTaskTest.class,
+				RegisterDefaultScoringMockTaskTest.class,
+				RegisterLoanRecoveryTaskTest.class,
+				RegisterLoanRecoveryMockTaskTest.class,
+				RegisterLoanTaskTest.class,
+				RegisterLoanMockTaskTest.class
+})
+public class AllTest {
+	
+	@AfterClass
+	public static void tearDownAfterClass() throws IOException {
+		EjbContainerContext.INSTANCE.close();
+	}
+
+}

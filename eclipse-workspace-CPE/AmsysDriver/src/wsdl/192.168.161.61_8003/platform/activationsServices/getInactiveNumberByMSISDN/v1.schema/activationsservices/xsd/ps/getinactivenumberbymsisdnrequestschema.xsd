@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema targetNamespace="http://www.tigo.com/platform/activationsServices/getInactiveNumberByMSISDNRequest/v1/schema" elementFormDefault="qualified" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:sch="http://www.tigo.com/platform/activationsServices/getInactiveNumberByMSISDNRequest/v1/schema" xmlns:colcli="http://www.tigo.com/enterprise/businessEntity/client/Collection/schema" xmlns:rsc="http://tigo.com/commons/resources/additional/v1/schema" xmlns:bsc="http://tigo.com/commons/basicRequest/v1/schema">
+
+	<xsd:import namespace="http://www.tigo.com/enterprise/businessEntity/client/Collection/schema" schemaLocation="http://192.168.161.61:8003/platform/activationsServices/getInactiveNumberByMSISDN/v1?SCHEMA%2FTigoBusiness%2FXSD%2FEntity%2FBusiness%2Fclient%2FBasicClientCollections_schema"/>
+	<xsd:import namespace="http://tigo.com/commons/resources/additional/v1/schema" schemaLocation="http://192.168.161.61:8003/platform/activationsServices/getInactiveNumberByMSISDN/v1?SCHEMA%2FTigoBusiness%2FXSD%2Fcommons%2Fresources%2FBasicAdditional_schema"/>
+	<xsd:import namespace="http://tigo.com/commons/basicRequest/v1/schema" schemaLocation="http://192.168.161.61:8003/platform/activationsServices/getInactiveNumberByMSISDN/v1?SCHEMA%2FTigoBusiness%2FXSD%2Fcommons%2FBasicRequest_schema"/>
+	<!-- Request -->
+	<xsd:element name="GetInactiveNumberByMSISDNRequest" type="sch:GetInactiveNumberByMSISDN_type"/>
+	<xsd:complexType name="GetInactiveNumberByMSISDN_type">
+		<xsd:sequence>
+			<xsd:element ref="bsc:basicRequest"/>
+			<xsd:element name="Details" type="sch:GetInactiveNumberByMSISDNDetails"/>
+		</xsd:sequence>
+	</xsd:complexType>
+
+	<xsd:complexType name="GetInactiveNumberByMSISDNDetails">
+		<xsd:sequence>
+			<xsd:element name="clients" type="colcli:clients" minOccurs="1"/>
+			<xsd:element ref="rsc:additionals" minOccurs="0" maxOccurs="unbounded"/>
+		</xsd:sequence>
+	</xsd:complexType>
+
+</xsd:schema>

@@ -1,0 +1,54 @@
+package hn.com.tigo.josm.orchestrator.driver.symphonica;
+
+import java.util.Date;
+
+public class SingletonSymphonica {
+	
+	private Date getLastExec;
+	private long expeTime;
+	private String token;
+	private static SingletonSymphonica singletonSym;
+	
+	
+	public static SingletonSymphonica getSingletonsym(Date getLastExec, long expeTime, String token, Boolean change) {
+		if(singletonSym == null){
+			singletonSym = new SingletonSymphonica(getLastExec, expeTime, token);
+		}else{
+			if(change){
+				singletonSym = new SingletonSymphonica(getLastExec, expeTime, token);
+			}
+		}
+		return singletonSym;
+	}
+
+	private SingletonSymphonica(Date getLastExec, long expeTime, String token){
+		this.getLastExec = getLastExec;
+		this.expeTime = expeTime;
+		this.token = token;
+	}
+	
+	public SingletonSymphonica() {
+	}
+
+	public Date getGetLastExec() {
+		return getLastExec;
+	}
+	public void setGetLastExec(Date getLastExec) {
+		this.getLastExec = getLastExec;
+	}
+	public long getExpeTime() {
+		return expeTime;
+	}
+	public void setExpeTime(long expeTime) {
+		this.expeTime = expeTime;
+	}
+
+	public String getToken() {
+		return token;
+	}
+
+	public void setToken(String token) {
+		this.token = token;
+	}
+	
+}

@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui">
+
+    <h:inputHidden id="_fromPolicyParent"
+                   value="#{policyBean.setFromParent(fromParent)}" />
+
+    <h:panelGroup id="_dataPolicyPanelGroup">
+        <h:panelGrid id="_dataPolicy" styleClass="panelGrid" columns="2">
+			<h:inputHidden />
+            <h:inputHidden id="_idPolicyTest" value="#{policyBean.idPolicy}" />
+           
+            <h:outputText value="#{txt['policy.Name']}" style="float: left;" />
+            <p:inputText id="_policyNameValue" value="#{policyBean.name}" label = "#{txt['policy.Name']}" required="true"
+                         style="float: left;" >
+                <f:validateLength minimum="1" maximum="50" />
+            </p:inputText>
+
+            <h:outputText value="#{txt['policy.Jndi']}" style="float: left;" />
+            <p:inputText id="_policyJndiValue" value="#{policyBean.jndi}" label = "#{txt['policy.Jndi']}" required="true"
+                         style="float: left;" size="50" >
+                <f:validateLength minimum="1" maximum="200" />
+            </p:inputText>
+
+            <p:outputLabel for="_policyAllOrNothingItem" value="#{txt['policy.all']}" />
+            <p:inputSwitch id="_policyAllOrNothingItem" label = "#{txt['policy.all']}"
+                           value="#{policyBean.allOrNothingBool}" onLabel="True"
+                           offLabel="False" />
+
+            <p:commandButton
+                styleClass="panelButton"
+                actionListener="#{policyBean.insertPolicy(policyBean.idPolicy,policyBean.name,policyBean.jndi,policyBean.allOrNothingBool)}"
+                process="@this,
+                _idPolicyTest,
+                _policyNameValue,
+                _policyJndiValue,
+                _policyAllOrNothingItem"
+                update="#{parentForm}:_idPolicyTest,
+                #{parentForm}:_policyNameValue,
+                #{parentForm}:_policyJndiValue,
+                #{parentForm}:_policyAllOrNothingItem,
+                formJosm:_growlJOSM,
+                #{parentForm}:policyTable"
+                id="_savePolicy" icon="#{txt['icons.save']}"
+                oncomplete="PF('_policyAllOrNotFilterMenu').select($('.ui-radiobutton-box').first());
+                PF('_policyTableWidget').clearFilters();"
+                disabled="#{not policyBean.authorizations.contains(txt['authorization.create'])}" />
+            <p:commandButton id="_refreshPolicy"
+                             styleClass="panelButton"
+                             actionListener="#{policyBean.refreshPolicyBean()}" process="@this"
+                             icon="#{txt['icons.refresh']}"
+                             update="#{parentForm}:_idPolicyTest,
+                             #{parentForm}:_policyNameValue,
+                             #{parentForm}:_policyJndiValue,
+                             #{parentForm}:_policyAllOrNothingItem,
+                             #{parentForm}:policyTable"
+                             oncomplete="PF('_policyAllOrNotFilterMenu').select($('.ui-radiobutton-box').first());                             
+                             PF('_policyTableWidget').clearFilters()"
+                             disabled="#{not policyBean.authorizations.contains(txt['authorization.clear'])}" >
+                <p:resetInput target="#{parentForm}:_dataPolicy" /></p:commandButton>
+            <p:tooltip id="_toolTipTrackSavePolicy" for="_savePolicy"
+                       value="#{txt['tooltip.save']}" trackMouse="true" />
+            <p:tooltip id="_toolTipTrackRefreshPolicy" for="_refreshPolicy"
+                       value="#{txt['tooltip.refresh']}" trackMouse="true" />
+
+
+        </h:panelGrid>
+    </h:panelGroup>
+
+    <p:dataTable id="policyTable" var="policy"
+                 value="#{policyBean.policyDetail}" styleClass="wrapTable"
+                 paginator="true" rows="5"
+                 filteredValue="#{policyBean.policyDetailFilter}"
+                 paginatorTemplate="{FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}"
+                 paginatorPosition="bottom" emptyMessage="#{txt['emptyTbl']}" filterDelay="1000"
+                 widgetVar="_policyTableWidget"
+                 >
+        <f:facet name="header">
+            <h:outputLabel value="#{txt['policy.Title']}" />
+        </f:facet>
+        <p:column filterBy="#{policy.idPolicy}" filterMatchMode="exact"
+                  sortBy="#{policy.idPolicy}" 
+                  headerText="#{txt['policy.Id']}" styleClass="columnStyle">
+            <h:outputText value="#{policy.idPolicy}" />
+        </p:column>
+
+        <p:column filterBy="#{policy.namePolicy}" filterMatchMode="contains"
+                  sortBy="#{policy.namePolicy}"
+                  styleClass="columnStyle" headerText="#{txt['policy.Name']}">
+            <h:outputText value="#{policy.namePolicy}" />
+        </p:column>
+
+        <p:column filterBy="#{policy.jndiPolicy}" filterMatchMode="contains"
+                  sortBy="#{policy.jndiPolicy}" 
+                  styleClass="columnStyle" headerText="#{txt['policy.Jndi']}">
+            <h:outputText value="#{policy.jndiPolicy}" title="#{policy.jndiPolicy}"/>
+        </p:column>
+
+        <p:column headerText="#{txt['policy.all']}" styleClass="columnStyle" 
+                  filterBy="#{policy.allOrNothingPolicy}" filterMatchMode="exact"
+                  sortBy="#{policy.allOrNothingPolicy}" >
+            <f:facet name="filter">
+                <p:selectOneButton onchange="PF('_policyTableWidget').filter()" widgetVar="_policyAllOrNotFilterMenu">
+                    <f:selectItem id="_policyNullSelection" itemLabel="All" itemValue=""  />
+                    <f:selectItem itemLabel="True" itemValue="true" />
+                    <f:selectItem itemLabel="False" itemValue="false" />
+                </p:selectOneButton>
+
+            </f:facet>
+            <h:outputText value="#{policy.allOrNothingPolicy?'True':'False'}" />
+        </p:column>
+
+        <p:column styleClass="columnStyle" >
+            <p:commandButton icon="#{txt['icons.pencil']}"
+                             actionListener="#{policyBean.updatePolicy(policy)}" process="@this"
+                             update="#{parentForm}:_idPolicyTest,
+                             #{parentForm}:_policyNameValue,
+                             #{parentForm}:_policyJndiValue,
+                             #{parentForm}:_policyAllOrNothingItem"
+                             id="_editPoliciy"
+                             disabled="#{not policyBean.authorizations.contains(txt['authorization.edit'])}" >
+                <p:resetInput target="#{parentForm}:_dataPolicy" /></p:commandButton>
+            <p:tooltip id="_toolTipTrack_editPoliciy" for="_editPoliciy"
+                       value="#{txt['tooltip.edit']}" trackMouse="true" />
+            <p:commandButton icon="#{txt['icons.close']}" process="@this"
+                             onclick="PF('_ConfirmDeletePolicyWidget').show()"
+                             id="_deletePolicy"
+                             disabled="#{not policyBean.authorizations.contains(txt['authorization.delete'])}">
+                <p:resetInput target="#{parentForm}:_dataPolicy" />
+                <f:setPropertyActionListener value="#{policy.idPolicy}"
+                                             target="#{policyBean.idPolicyDelete}" />
+            </p:commandButton>
+            <p:tooltip id="_toolTipTrack_deletePolicy" for="_deletePolicy"
+                       value="#{txt['tooltip.delete']}" trackMouse="true" />
+
+        </p:column>
+
+    </p:dataTable>
+
+    <p:confirmDialog id="_ConfirmDeletePolicy"
+                     widgetVar="_ConfirmDeletePolicyWidget" global="true"
+                     showEffect="fade" hideEffect="fade" closable="false"
+                     header="#{txt['confirmDel.header']}" message="#{txt['confirmDel.message']}">
+
+        <p:commandButton value="#{txt['confirmDel.yes']}" immediate="true" process="@this"
+                         actionListener="#{policyBean.deletePolicy()}"
+                         styleClass="ui-confirmdialog-yes" icon="#{txt['icons.pencil']}"
+                         oncomplete="PF('_policyAllOrNotFilterMenu').select($('.ui-radiobutton-box').first());
+                         PF('_policyTableWidget').clearFilters();PF('_ConfirmDeletePolicyWidget').hide();"
+                         onsuccess="PF('_policyAllOrNotFilterMenu').select($('.ui-radiobutton-box').first());
+                         PF('_policyTableWidget').clearFilters();PF('_ConfirmDeletePolicyWidget').hide();"
+                         update="#{parentForm}:_dataPolicy
+                         #{parentForm}:policyTable
+                         formJosm:_growlJOSM"
+                         style="margin-left: 70px;" />
+
+        <p:commandButton value="#{txt['confirmDel.no']}" process="@this"
+                         styleClass="ui-confirmdialog-no" icon="#{txt['icons.close']}"
+                         oncomplete="PF('_ConfirmDeletePolicyWidget').hide()"
+                         onsuccess="PF('_ConfirmDeletePolicyWidget').hide()" />
+    </p:confirmDialog>
+
+</html>

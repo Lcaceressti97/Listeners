@@ -1,0 +1,26 @@
+{
+	"CustAccessCode": {
+		"CustomerKey": "UT2018061591332503"
+	},
+	"AddOffering": [
+		{
+			"OfferingKey": {
+				"OfferingID": 186943881
+			},
+			"OfferingClass": "I",
+			"Status": "2",
+			"OInstProperty": [
+				{
+					"PropCode": "C_REMARKS",
+					"PropType": "1",
+					"Value": "CPE;1;prueba;0;"
+				}
+			],
+			"EffectiveTime": {
+				"Mode": "S",
+				"Time": "20180519114500"
+			},
+			"ExpirationTime": "20181103000000"
+		}
+	]
+}

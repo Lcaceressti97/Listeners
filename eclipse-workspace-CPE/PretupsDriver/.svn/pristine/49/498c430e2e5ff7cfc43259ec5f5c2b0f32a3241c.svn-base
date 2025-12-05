@@ -1,0 +1,135 @@
+package hn.com.tigo.josm.orchestrator.pretups.driver.operations;
+
+import java.nio.charset.StandardCharsets;
+
+import hn.com.tigo.josm.common.adapter.dto.ParameterArray;
+import hn.com.tigo.josm.common.adapter.dto.ParameterType;
+import hn.com.tigo.josm.common.adapter.dto.TaskResponseType;
+import hn.com.tigo.josm.common.exceptions.AdapterException;
+import hn.com.tigo.josm.common.exceptions.HttpClientException;
+import hn.com.tigo.josm.common.exceptions.enumerators.AdapterErrorCode;
+import hn.com.tigo.josm.orchestrator.pretups.driver.constants.PretupsConstantsDriver;
+import hn.com.tigo.josm.orchestrator.pretups.driver.core.AbstractDriver;
+import hn.com.tigo.josm.orchestrator.pretups.driver.request.GetBalancePretupsRequest;
+
+/**
+ * GetBalancePretupsOperation.
+ *
+ * @author Yuny Rene Rodriguez Perez <mailto: yrperez@stefanini.com />
+ * @version 2.0.0
+ * @see 
+ * @since 01-09-2019 04:00:34 PM 2019
+ */
+public class GetBalancePretupsOperation extends AbstractDriver {
+
+	/** Attribute that determine request. */
+	private final GetBalancePretupsRequest request;
+
+	/**
+	 * Instantiates a new gets the balance pretups operation.
+	 *
+	 * @param request the request
+	 */
+	public GetBalancePretupsOperation(final GetBalancePretupsRequest request) {
+		this.request = request;
+	}
+
+	/* (non-Javadoc)
+	 * @see hn.com.tigo.josm.orchestrator.pretups.driver.core.AbstractDriver#execute()
+	 */
+	@Override
+	public TaskResponseType execute() throws AdapterException {
+		int code = 0;
+		String description = null;
+		try {
+			final String requestStr = this.generateRequest();
+			final String result = this.httpPretups.invoke(requestStr, StandardCharsets.UTF_8);
+			int tnxStatusStartIndex = result.indexOf(PretupsConstantsDriver.TNXSTATUS_START_TAG);
+			if (tnxStatusStartIndex >= 0) {
+				
+				tnxStatusStartIndex = tnxStatusStartIndex + PretupsConstantsDriver.TNXSTATUS_START_TAG.length();
+				final int tnxStatusEndIndex = result.indexOf(PretupsConstantsDriver.TNXSTATUS_END_TAG);
+				final String tnxStatus = result.substring(tnxStatusStartIndex, tnxStatusEndIndex);
+				if (tnxStatus.equals(PretupsConstantsDriver.TNXSTATUS_SUCCESS)) {
+					
+						code = PretupsConstantsDriver.SUCCESS_CODE;
+						description = PretupsConstantsDriver.OPERATION_SUCCESSFULLY;
+					
+						ParameterArray param = new ParameterArray();
+						ParameterType parameterType = new ParameterType();
+						
+						int dateStart = result.indexOf(PretupsConstantsDriver.DATE_START_TAG);
+						dateStart = dateStart + PretupsConstantsDriver.DATE_START_TAG.length();
+						int dateEnd = result.indexOf(PretupsConstantsDriver.DATE_END_TAG);
+						String valueDate = result.substring(dateStart, dateEnd);
+						
+						parameterType.setName(PretupsConstantsDriver.PARAMETER_DATE);
+						parameterType.setValue(valueDate);
+						
+						int extrefnumStart = result.indexOf(PretupsConstantsDriver.EXTREFNUM_START_TAG);
+						extrefnumStart = extrefnumStart + PretupsConstantsDriver.EXTREFNUM_START_TAG.length();
+						int extrefnumEnd = result.indexOf(PretupsConstantsDriver.EXTREFNUM_END_TAG);
+						String valueExtrefnum = result.substring(extrefnumStart, extrefnumEnd);
+
+						parameterType.setName(PretupsConstantsDriver.PARAMETER_EXTREFNUM);
+						parameterType.setValue(valueExtrefnum);
+						
+						int productCodeStart = result.indexOf(PretupsConstantsDriver.PRODUCTCODE_START_TAG);
+						productCodeStart = productCodeStart + PretupsConstantsDriver.PRODUCTCODE_START_TAG.length();
+						int productCodeEnd = result.indexOf(PretupsConstantsDriver.PRODUCTCODE_END_TAG);
+						String valueProductCode = result.substring(productCodeStart, productCodeEnd);
+
+						parameterType.setName(PretupsConstantsDriver.PARAMETER_PRODUCTCODE);
+						parameterType.setValue(valueProductCode);
+						
+						int productShortNameStart = result.indexOf(PretupsConstantsDriver.PRODUCTSHORTNAME_START_TAG);
+						productShortNameStart = productShortNameStart + PretupsConstantsDriver.PRODUCTSHORTNAME_START_TAG.length();
+						int productShortNameEnd = result.indexOf(PretupsConstantsDriver.PRODUCTSHORTNAME_END_TAG);
+						String valueProductShortName = result.substring(productShortNameStart, productShortNameEnd);
+
+						parameterType.setName(PretupsConstantsDriver.PARAMETER_PRODUCTSHORTNAME);
+						parameterType.setValue(valueProductShortName);
+						
+						int balanceStart = result.indexOf(PretupsConstantsDriver.BALANCE_START_TAG);
+						balanceStart = balanceStart + PretupsConstantsDriver.BALANCE_START_TAG.length();
+						int balanceEnd = result.indexOf(PretupsConstantsDriver.BALANCE_END_TAG);
+						String valueBalance = result.substring(balanceStart, balanceEnd);
+
+						parameterType.setName(PretupsConstantsDriver.PARAMETER_BALANCE);
+						parameterType.setValue(valueBalance);
+						
+						param.getParameter().add(parameterType);
+						
+						
+					return super.createResponse(code, description, param);
+				} else {
+					
+					String errorMessage = String.format(PretupsConstantsDriver.ERROR_MESSAGE_TNXSTATUS,
+							tnxStatus);
+					throw new AdapterException(PretupsConstantsDriver.ERROR_CODE_TNXSTATUS,
+							errorMessage);
+				}
+			} else {
+				
+				throw new AdapterException(PretupsConstantsDriver.ERROR_CODE_NO_TAG,
+						PretupsConstantsDriver.TNXSTATUS_ERROR);
+			}
+		} catch (HttpClientException e) {
+			LOGGER.error(e.getMessage());
+			throw new AdapterException(AdapterErrorCode.PLATFORM_ERROR, e.getMessage());
+		}
+	}
+
+	/* (non-Javadoc)
+	 * @see hn.com.tigo.josm.orchestrator.pretups.driver.core.AbstractDriver#generateRequest()
+	 */
+	@Override
+	protected String generateRequest() throws AdapterException {
+		final StringBuilder xmlCommand = new StringBuilder(PretupsConstantsDriver.XML_HEADER);
+		xmlCommand.append(PretupsConstantsDriver.XML_GET_BALANCE_PRETUPS_BODY);
+		return String.format(xmlCommand.toString(), request.getType(), request.getDate(), request.getExtnwCode(),
+				request.getMsisdn(), request.getPin(), request.getLoginId(), request.getPassword(),
+				request.getExtCode(), request.getExtRefNum());
+	}
+
+}

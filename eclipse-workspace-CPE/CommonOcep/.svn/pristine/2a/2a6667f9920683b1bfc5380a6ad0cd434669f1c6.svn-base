@@ -1,0 +1,392 @@
+package hn.com.tigo.ne.common.utils;
+
+import java.io.BufferedReader;
+import java.io.DataOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.io.Serializable;
+import java.net.HttpURLConnection;
+import java.net.InetAddress;
+import java.net.URL;
+import java.net.UnknownHostException;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.util.Calendar;
+import java.util.Date;
+import java.util.List;
+
+import org.apache.commons.logging.Log;
+import org.apache.commons.logging.LogFactory;
+
+import hn.com.tigo.ne.as400.cassandra.CassandraServices;
+import hn.com.tigo.ne.as400.cassandra.ConnectionFactory;
+import hn.com.tigo.ne.as400.configuration.EndpointRest;
+import hn.com.tigo.ne.as400.configuration.RetriesConfiguration;
+import hn.com.tigo.ne.as400.configuration.GenericQueueConfiguration;
+import hn.com.tigo.ne.as400.entity.AS400DTO;
+import hn.com.tigo.ne.common.exceptions.HttpClientException;
+import hn.com.tigo.ne.common.exceptions.NotificationEngineException;
+import hn.com.tigo.ne.common.jms.GenericQueue;
+import hn.com.tigo.ne.common.nevents.ScratchCardsEvent;
+import hn.com.tigo.ne.common.nevents.SuperRecargaEvent;
+
+/**
+ * GenericTools.
+ *
+ * @author Yuny Rene Rodriguez Perez <mailto: yrperez@stefanini.com />
+ * @version 
+ * @see 
+ * @since 03-27-2019 03:46:05 PM 2019
+ */
+public class GenericTools implements Serializable {
+
+	/** Attribute that determine a Constant of serialVersionUID. */
+	private static final long serialVersionUID = 1L;
+
+	/** Attribute that determine a Constant of LOGGER. */
+	private static final Log LOGGER = LogFactory.getFactory().getInstance(GenericTools.class);
+
+	/**
+	 * Execute retries.
+	 *
+	 * @param event the event
+	 * @param transactionId the transaction id
+	 * @param component the component
+	 * @param retriesConfiguration the retries configuration
+	 * @param queueConfiguration the queue configuration
+	 */
+	public static void executeRetries(final Object event, final String transactionId, final String component,
+			RetriesConfiguration retriesConfiguration, final GenericQueueConfiguration queueConfiguration) {
+
+		Date date = new Date();
+		Date dateFinal = expirationDateMessage(entryDateMessage(getTimeTransaction(transactionId)),
+				obtainTimeOut(retriesConfiguration, component));
+		if (date.before(dateFinal)) {
+			try {
+
+				final int retry = getRetries(transactionId);
+				if (retry < obtainRetries(retriesConfiguration, component)) {
+					CassandraServices.updateRetries(retry + 1, transactionId);
+					selectionEvent(event, component, queueConfiguration);
+				}
+			} catch (NotificationEngineException e) {
+				LOGGER.error(e.getMessage(), e);
+			}
+		}
+	}
+
+	/**
+	 * Selection event.
+	 *
+	 * @param event the event
+	 * @param component the component
+	 * @param queueConfiguration the queue configuration
+	 * @throws NotificationEngineException the notification engine exception
+	 */
+	private static void selectionEvent(final Object event, final String component,
+			final GenericQueueConfiguration queueConfiguration) throws NotificationEngineException {
+
+		if (component.equals("ScratchCards_SRAgent")) {
+			final ScratchCardsEvent scratchCardsEvent = (ScratchCardsEvent) event;
+			final GenericQueue queue = new GenericQueue(queueConfiguration, component);
+			queue.onInsertScratchCardsEvent(scratchCardsEvent);
+		} else if (component.equals("SuperRecargaCPEAgent")) {
+			final SuperRecargaEvent superRecargaEvent = (SuperRecargaEvent) event;
+			final GenericQueue queue = new GenericQueue(queueConfiguration, component);
+			queue.onInsertSuperRecargaEvent(superRecargaEvent);
+		}
+	}
+
+	/**
+	 * Gets the retries.
+	 *
+	 * @param transactionId the transaction id
+	 * @return the retries
+	 */
+	public static int getRetries(final String transactionId) {
+		final List<AS400DTO> result = CassandraServices.getGetTransaction(transactionId);
+		if (result != null && !result.isEmpty()) {
+			return result.get(0).getRetries();
+		}
+		return 0;
+	}
+
+	/**
+	 * Gets the time transaction.
+	 *
+	 * @param transactionId the transaction id
+	 * @return the time transaction
+	 */
+	public static String getTimeTransaction(final String transactionId) {
+		final List<AS400DTO> result = CassandraServices.getGetTransaction(transactionId);
+		if (result != null && !result.isEmpty()) {
+			return result.get(0).getTimeTransaction();
+		}
+		return null;
+	}
+
+	/**
+	 * Obtain retries.
+	 *
+	 * @param retriesConfiguration the retries configuration
+	 * @param component the component
+	 * @return the int
+	 */
+	public static int obtainRetries(final RetriesConfiguration retriesConfiguration, final String component) {
+
+		for (int i = 0; i < retriesConfiguration.getRetryConfiguration().size(); i++) {
+			if (retriesConfiguration.getRetryConfiguration().get(i).getName().equals(component)) {
+				if (!(retriesConfiguration.getRetryConfiguration().get(i).getRetries() == 0)) {
+					return retriesConfiguration.getRetryConfiguration().get(i).getRetries();
+				}
+			}
+		}
+		return 0;
+	}
+
+	/**
+	 * Obtain time out.
+	 *
+	 * @param retriesConfiguration the retries configuration
+	 * @param component the component
+	 * @return the long
+	 */
+	public static long obtainTimeOut(final RetriesConfiguration retriesConfiguration, final String component) {
+
+		for (int i = 0; i < retriesConfiguration.getRetryConfiguration().size(); i++) {
+			if (retriesConfiguration.getRetryConfiguration().get(i).getName().equals(component)) {
+				if (!(retriesConfiguration.getRetryConfiguration().get(i).getTimeOut() == 0)) {
+					return retriesConfiguration.getRetryConfiguration().get(i).getTimeOut();
+				}
+			}
+		}
+		return 0;
+	}
+
+	/**
+	 * Entry date message.
+	 *
+	 * @param value the value
+	 * @return the date
+	 */
+	public static Date entryDateMessage(String value) {
+
+		SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yyyy HH:mm:ss");
+		try {
+			Date convertDate = dateFormat.parse(value);
+			return convertDate;
+		} catch (ParseException e) {
+			LOGGER.error(e.getMessage(), e);
+		}
+		return null;
+	}
+
+	/**
+	 * Expiration date message.
+	 *
+	 * @param date the date
+	 * @param timeOut the time out
+	 * @return the date
+	 */
+	public static Date expirationDateMessage(Date date, long timeOut) {
+
+		Calendar calendar = Calendar.getInstance();
+		calendar.setTime(date);
+		calendar.add(Calendar.MILLISECOND, Integer.parseInt(String.valueOf(timeOut)));
+		Date dateOut = calendar.getTime();
+		return dateOut;
+	}
+
+	/**
+	 * Obtain url.
+	 *
+	 * @param endpoint the endpoint
+	 * @param component the component
+	 * @return the string
+	 */
+	public static String obtainUrl(final EndpointRest endpoint, final String component) {
+
+		String response = null;
+		for (int i = 0; i < endpoint.getEndpoints().size(); i++) {
+			if (endpoint.getEndpoints().get(i).getName().equals(component)) {
+				if (!(endpoint.getEndpoints().get(i).getUrl() == null
+						|| endpoint.getEndpoints().get(i).getUrl().equals(""))) {
+					return endpoint.getEndpoints().get(i).getUrl();
+				} else {
+					response = "Url not valid";
+				}
+			} else {
+				response = "Name not valid";
+			}
+		}
+		return response;
+	}
+	
+	/**
+	 * Checks if is numeric.
+	 *
+	 * @param productId the product id
+	 * @return true, if is numeric
+	 */
+	public static boolean isNumeric(String productId) {
+		try {
+			Long.parseLong(productId);
+			return true;
+		} catch (NumberFormatException nfe) {
+			return false;
+		}
+	}
+
+	/**
+	 * Response rest.
+	 *
+	 * @param response the response
+	 * @param chainStart the chain start
+	 * @param chainEnd the chain end
+	 * @return the string
+	 */
+	public static String responseRest(final String response, final String chainStart, final String chainEnd) {
+
+		int responseStar = response.indexOf(chainStart);
+		responseStar = responseStar + (chainStart).length();
+		int responseEnd = response.indexOf(chainEnd);
+		String responseType = response.substring(responseStar, responseEnd);
+		return responseType;
+	}
+	
+	/**
+	 * Generate request.
+	 *
+	 * @param transactionId the transaction id
+	 * @param channelId the channel id
+	 * @param subscriberId the subscriber id
+	 * @param productId the product id
+	 * @param serviceType the service type
+	 * @param additionalParams the additional params
+	 * @param header the header
+	 * @param body the body
+	 * @return the string
+	 */
+	public static String generateRequest(final String transactionId, final String channelId, final String subscriberId,
+			final String productId, final String serviceType, final String additionalParams, final String header,
+			final String body) {
+
+		final StringBuilder xmlCommand = new StringBuilder(header);
+		xmlCommand.append(body);
+
+		return String.format(xmlCommand.toString(), transactionId, channelId, subscriberId, productId, serviceType,
+				additionalParams);
+	}
+	
+	/**
+	 * Gets the additional params.
+	 *
+	 * @param additionalParams the additional params
+	 * @return the additional params
+	 */
+	public static StringBuffer getAdditionalParams(final List<AdittionalParams> additionalParams) {
+
+		StringBuffer parameters = new StringBuffer();
+		for (int i = 0; i < additionalParams.size(); i++) {
+			parameters.append(" <parameter>\r\n<name>" + additionalParams.get(i).getAttribute() + "</name>\r\n<value>"
+					+ additionalParams.get(i).getValue() + "</value>\r\n</parameter>");
+		}
+
+		return parameters;
+
+	}
+	
+	/**
+	 * Excute post.
+	 *
+	 * @param targetURL the target URL
+	 * @param request the request
+	 * @return the string
+	 * @throws IOException Signals that an I/O exception has occurred.
+	 */
+	public static String postMethodGeneric(final String targetURL, final String request) throws IOException {
+		URL url;
+		HttpURLConnection connection = null;
+		try {
+
+			url = new URL(targetURL);
+			connection = (HttpURLConnection) url.openConnection();
+			connection.setRequestMethod("POST");
+			connection.setRequestProperty("Content-Type", "text/xml");
+
+			connection.setRequestProperty("Content-Length", "" + Integer.toString(request.getBytes().length));
+			connection.setRequestProperty("Content-Language", "en-US");
+
+			connection.setUseCaches(false);
+			connection.setDoInput(true);
+			connection.setDoOutput(true);
+
+			DataOutputStream wr = new DataOutputStream(connection.getOutputStream());
+			wr.writeBytes(request);
+			wr.flush();
+			wr.close();
+
+			InputStream is = connection.getInputStream();
+			BufferedReader rd = new BufferedReader(new InputStreamReader(is));
+			String line;
+			StringBuffer response = new StringBuffer();
+			while ((line = rd.readLine()) != null) {
+				response.append(line);
+				response.append('\r');
+			}
+			rd.close();
+			return response.toString();
+
+		} catch (IOException e) {
+			LOGGER.error(e);
+			throw new HttpClientException(e);
+		} finally {
+
+			if (connection != null) {
+				connection.disconnect();
+			}
+		}
+	}
+	
+	/**
+	 * Insert cassandra transaction.
+	 *
+	 * @param json the json
+	 * @param subscriberId the subscriber id
+	 * @param transactionId the transaction id
+	 * @param event the event
+	 * @throws UnknownHostException the unknown host exception
+	 */
+	public static void insertCassandraTransaction(final String json, final String subscriberId , final String transactionId, final String event)
+			throws UnknownHostException {
+		final AS400DTO entity = new AS400DTO(ConnectionFactory.getCon());
+		entity.setAdditionalsParams(json);
+		entity.setAnnex("");
+		entity.setEvent(event);
+		entity.setExternalTransaction("");
+		entity.setHostIp(InetAddress.getLocalHost().getHostAddress());
+		entity.setResponseCode(-1);
+		entity.setResponseDescription("");
+		entity.setRetries(0);
+		entity.setSubevent("");
+		entity.setSubscirber(subscriberId);
+		entity.setSubscriberType("");
+		entity.setTransaction(transactionId);
+		entity.setTypePlan("");
+		CassandraServices.createTransaction(entity);
+	}
+	
+	/**
+	 * Update cassandra.
+	 *
+	 * @param transactionId the transaction id
+	 * @param responseCode the response code
+	 * @param responseMessage the response message
+	 */
+	public static void updateCassandra(final String transactionId, final String responseCode,
+			final String responseMessage) {
+		CassandraServices.updateTransaction(Integer.parseInt(responseCode), responseMessage, "",
+				transactionId);
+	}
+}

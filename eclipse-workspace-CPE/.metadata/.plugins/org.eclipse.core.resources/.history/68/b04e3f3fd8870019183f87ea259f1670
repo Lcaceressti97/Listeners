@@ -1,0 +1,51 @@
+package hn.com.tigo.cpe.siebel.adapter.test;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.fail;
+
+import org.junit.Test;
+
+import hn.com.tigo.josm.common.adapter.dto.ParameterArray;
+import hn.com.tigo.josm.common.adapter.dto.ParameterType;
+import hn.com.tigo.josm.common.adapter.dto.TaskRequestType;
+import hn.com.tigo.josm.common.adapter.dto.TaskResponseType;
+import hn.com.tigo.josm.common.exceptions.AdapterException;
+import hn.com.tigo.josm.orchestrator.adapter.siebel.common.SiebelAdapterConstant;
+
+public class SiebelGetPersonalInformationTaskTest extends SiebelAbstractTest{
+
+	public SiebelGetPersonalInformationTaskTest() throws Exception {
+		super("");
+		
+	}
+
+
+	@Test
+	public void test() {
+		try {
+			TaskResponseType response = task.executeTask(createRequest("123", "PREPAGO"));
+			assertEquals(0, response.getResponseCode());
+		} catch (AdapterException e) {
+			fail(e.getMessage());
+		}
+	}
+	public TaskRequestType createRequest(String idApp, String identidad){
+		final TaskRequestType request = new TaskRequestType();
+		final ParameterArray params = new ParameterArray();
+		
+		request.setTransactionId(transactionId);
+		
+		ParameterType param = new ParameterType();
+		param.setName(SiebelAdapterConstant.ID_APP);
+		param.setValue(idApp);
+		params.getParameter().add(param);
+		
+		param = new ParameterType();
+		param.setName(SiebelAdapterConstant.IDENTIDAD);
+		param.setValue(identidad);
+		params.getParameter().add(param);
+			
+		request.setParameters(params);
+		return request;
+	}
+}

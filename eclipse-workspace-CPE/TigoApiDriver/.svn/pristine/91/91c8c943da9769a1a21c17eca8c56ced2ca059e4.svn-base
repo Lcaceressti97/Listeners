@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../.resources/report.css" type="text/css"/><link rel="shortcut icon" href="../.resources/report.gif" type="image/gif"/><title>ConstansOnTheFlyBalance.java</title><link rel="stylesheet" href="../.resources/prettify.css" type="text/css"/><script type="text/javascript" src="../.resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../.sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">TigoApiDriver</a> &gt; <a href="index.source.html" class="el_package">hn.com.tigo.josm.constans</a> &gt; <span class="el_source">ConstansOnTheFlyBalance.java</span></div><h1>ConstansOnTheFlyBalance.java</h1><pre class="source lang-java linenums">package hn.com.tigo.josm.constans;
+
+
+/**
+ * The class ConstansOnTheFlyBalance contains the the attributes that the abstract driver
+ * needs for TigoApiDriver project.
+ *
+ * @author ana.sorto
+ * @version 1.0.0
+ * @since 12/10/2018
+ */
+public final class ConstansOnTheFlyBalance {
+
+	/** The Constant ON_FLY_BALANCE_CONF. */
+	public static final String ON_FLY_BALANCE_CONF=&quot;OnTheFlyBalance&quot;;
+
+	/** The Constant TAG_NAME_RESPONSE. */
+	public static final String TAG_NAME_RESPONSE = &quot;getOnTheFlyBalanceResponse&quot;;
+
+	/** The Constant SUCCESS_STATUS. */
+	public static final String SUCCESS_STATUS = &quot;OK&quot;;
+
+	/** The Constant SUCCESS_RESPONSE_MESSAGE. */
+	public static final String SUCCESS_RESPONSE_MESSAGE = &quot;success&quot;;
+
+	/** The Constant ON_THE_FLY_RESPONSE_PARAM. */
+	public static final String ON_THE_FLY_RESPONSE_PARAM = &quot;RESULT&quot;;
+
+	/** The Constant SUCCESS_RESPONSE_CODE. */
+	public static final int SUCCESS_RESPONSE_CODE = 0;
+
+	/** The Constant NAMESPACE_TT. */
+	public static final String NAMESPACE_OFB = &quot;http://xmlns.tigo.com/MFS/GetOnTheFlyBalanceRequest/V1/schema&quot;;
+
+	/** The Constant PREFIX_JAX_ELEMENT. */
+	public static final String PREFIX_JAX_ELEMENT = &quot;xmlns&quot;;
+
+	/** The Constant TAG_CODE. */
+	public static final String TAG_CODE = &quot;ns3:code&quot;;
+
+	/** The Constant TAG_MESSAGE. */
+	public static final String TAG_MESSAGE = &quot;ns3:message&quot;;
+
+	/** The Constant TAG_TRXID. */
+	public static final String TAG_TRXID = &quot;ns3:transactionId&quot;;
+
+	/** The Constant CODE_SUCESS_TT. */
+	public static final String CODE_SUCESS_TT = &quot;0&quot;;
+
+	/** The Constant OPERATION_SUCCESS. */
+	public static final String OPERATION_SUCCESS = &quot;Operation Successful&quot;;
+
+	/** The Constant NAME_UTI_SERVICE_REPONSE. */
+	public static final String NAME_TXID_SERVICE_REPONSE = &quot;TRANSACTION_ID&quot;;
+
+	/** The Constant NAME_CODE_SERVICE_REPONSE. */
+	public static final String NAME_CODE_SERVICE_REPONSE = &quot;CODE&quot;;
+
+	/** The Constant NAME_MESSAGE_SERVICE_REPONSE. */
+	public static final String NAME_MESSAGE_SERVICE_REPONSE = &quot;MESSAGE&quot;;
+
+	/** The Constant FAILURE. */
+	public static final String FAILURE = &quot;Failure&quot;;
+
+	/** The Constant ERROR_CODE_NODATA. */
+	public static final String ERROR_CODE_NODATA = &quot;-2&quot;;
+
+	/** The Constant ERROR_CODE_CATCH. */
+	public static final String ERROR_CODE_CATCH = &quot;-1&quot;;
+
+	/** The Constant ERROR_GENERATE_JAXCONTEXT_CLASS. */
+	public final static String ERROR_GENERATE_JAXCONTEXT_CLASS = &quot;Error on Jax Context Class&quot;;
+
+	/** The Constant METHOD. */
+	public static final String METHOD = &quot;getOnTheFlyBalanceRequest&quot;;
+
+	/** The Constant STATIC_URL. */
+	public static final String STATIC_URL = &quot;http://192.168.161.59:8003/MFS/GetOnTheFlyBalance/V1?WSDL&quot;;
+	
+	/** The Constant ON_THE_FLY_REFERENCE_PARAM. */
+	public static final String ON_THE_FLY_REFERENCE_PARAM = &quot;REFERENCE&quot;;
+
+	/** The Constant ON_THE_FLY_DATE_PARAM. */
+	public static final String ON_THE_FLY_DATE_PARAM = &quot;DATE&quot;;
+
+	/** The Constant ON_THE_FLY_STATUS_PARAM. */
+	public static final String ON_THE_FLY_STATUS_PARAM = &quot;STATUS&quot;;
+
+	/** The Constant ON_THE_FLY_AMOUNT_PARAM. */
+	public static final String ON_THE_FLY_AMOUNT_PARAM = &quot;AMOUNT&quot;;
+
+	/** The Constant ON_THE_FLY_SUBSCRIBER_ACCOUNT_PARAM. */
+	public static final String ON_THE_FLY_SUBSCRIBER_ACCOUNT_PARAM = &quot;SUBSCRIBER_ACCOUNT&quot;;
+
+	/**
+	 * Instantiates a new constans driver.
+	 */
+<span class="fc" id="L98">	private ConstansOnTheFlyBalance() {</span>
+<span class="fc" id="L99">	}</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.eclemma.org/jacoco">JaCoCo</a> 0.7.1.201405082137</span></div></body></html>

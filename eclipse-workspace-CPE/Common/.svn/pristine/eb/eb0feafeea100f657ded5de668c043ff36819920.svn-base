@@ -1,0 +1,80 @@
+/**
+ * ScriptTask.java
+ * Common
+ * Copyright (C) Tigo Honduras
+*/
+package hn.com.tigo.josm.common.broker.compiler.task;
+
+import java.util.LinkedList;
+
+import javax.script.ScriptException;
+
+import hn.com.tigo.josm.common.exceptions.BPMNExecutionException;
+import hn.com.tigo.josm.common.exceptions.enumerators.OrchestratorErrorCode;
+
+/**
+ * ScriptTask.
+ *
+ * @author Jose David Martinez
+ * @version
+ * @since 17/02/2015 05:24:17 PM 2015
+ */
+public class ScriptTask extends AbstractElement {
+
+	/** Attribute that determine a Constant of serialVersionUID. */
+	private static final long serialVersionUID = 1L;
+
+	/** Attribute that determine the _script field. */
+	private String _script;
+	
+	
+	/**
+	 * Instantiates a new script task.
+	 */
+	private ScriptTask(){
+		this.setType(TaskType.SCRIPT);
+	}
+
+	/**
+	 * Instantiates a new script task.
+	 *
+	 * @param script the script
+	 */
+	public ScriptTask(final String script) {
+		this();
+		this._script = script;
+	}
+	
+	/* (non-Javadoc)
+	 * @see hn.com.tigo.josm.common.broker.compiler.task.AbstractElement#execute(hn.com.tigo.josm.common.broker.compiler.task.ExecutionContext)
+	 */
+	@Override
+	public LinkedList<AbstractElement> execute(final ExecutionContext executionContext) throws BPMNExecutionException{
+		try {			
+			executionContext.getScriptEngine().eval(_script, executionContext.getScriptContext());
+		} catch (ScriptException e) {
+			throw new BPMNExecutionException(OrchestratorErrorCode.SCRIPT_TASK_ERROR.getError(), e.getMessage(), e);
+		}
+		return null;
+	}
+
+	/**
+	 * Gets the script.
+	 *
+	 * @return the script
+	 */
+	public String getScript() {
+		return _script;
+	}
+
+	/* (non-Javadoc)
+	 * @see java.lang.Object#toString()
+	 */
+	@Override
+	public String toString() {
+		StringBuilder s = new StringBuilder();
+		s.append("Name: " + _name + ", Type: " + _type);
+		return s.toString();
+	}
+
+}

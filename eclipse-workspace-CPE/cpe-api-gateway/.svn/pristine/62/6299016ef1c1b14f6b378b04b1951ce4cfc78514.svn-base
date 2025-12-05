@@ -1,0 +1,97 @@
+package hn.com.tigo.josm.gateway.services.rest.cache;
+
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+
+import org.apache.log4j.Logger;
+
+import hn.com.tigo.josm.common.cache.Cache;
+import hn.com.tigo.josm.common.exceptions.GatewayException;
+import hn.com.tigo.josm.gateway.services.rest.dto.JsonSchemaDTO;
+
+/**
+ * The class JsonSchemaCache is a cache component that contains the json schema
+ * definitions.
+ * 
+ * @author Andres Felipe Hinestroza <mailto:afhinestroza@stefanini.com />
+ * @version 1.0
+ * @since 31/05/2019
+ */
+public class JsonSchemaLoader extends Cache<JsonSchemaDTO, GatewayException> {
+	
+	/**
+	 * Attribute that determine the value of LOGGER.
+	 */
+	private static final Logger LOGGER = Logger.getLogger(JsonSchemaLoader.class);
+	
+	private static final int EXPIRATION_TIME = 84000000;
+	
+	private static JsonSchemaLoader jsonSchemaLoader;
+	
+	/**
+	 * Attribute that determine the value of PATH.
+	 */
+	private static final String JOSN_SCHEMA_PATH = "./properties/api-gateway/schemas/";
+	
+	/**
+	 * Attribute that determine the value of JSON_COMPLEX_FILE.
+	 */
+	private static final String JSON_COMPLEX_FILE = "ComplexOrderRequest.json";
+	
+	/**
+	 * Attribute that determine the value of JSON_SIMPLE_FILE.
+	 */
+	private static final String JSON_SIMPLE_FILE = "SimpleOrderRequest.json";
+	
+	/**
+	 * Construct method responsible to create the JsonSchemaLoader.java object.
+	 *
+	 */
+	private JsonSchemaLoader() {
+		super(EXPIRATION_TIME, "");
+	}
+	
+	/**
+	 * Method responsible to gets a unique instance of JsonSchemaLoader.
+	 * 
+	 * @return JsonSchemaLoader
+	 */
+	public static JsonSchemaLoader getInstance() {
+		if(jsonSchemaLoader == null) {
+			jsonSchemaLoader = new JsonSchemaLoader();
+		}
+		return jsonSchemaLoader;
+	}
+	
+	/**
+	 * Loads the data of the current cache.
+	 *
+	 * @return JsonSchemaDTO
+	 */
+	@Override
+	protected JsonSchemaDTO loadData() throws GatewayException {
+		final JsonSchemaDTO jsonSchemaDTO = new JsonSchemaDTO();
+		try {
+			jsonSchemaDTO.setComplexSchema(getFileResouces(JSON_COMPLEX_FILE));
+			jsonSchemaDTO.setSimpleSchema(getFileResouces(JSON_SIMPLE_FILE));
+		} catch (IOException e) {
+			LOGGER.error(e.getMessage(), e);
+		}
+		
+		return jsonSchemaDTO;
+	}
+	
+	/**
+	 * Method responsible to gets file definition from JsonSchema path.
+	 * 
+	 * @param fileName
+	 * @return JsonSchema definition as string.
+	 * @throws IOException
+	 */
+	private static String getFileResouces(final String fileName) throws IOException {
+		final File file  = new File(JOSN_SCHEMA_PATH + fileName);
+		return new String(Files.readAllBytes(file.toPath()));
+	}
+
+}

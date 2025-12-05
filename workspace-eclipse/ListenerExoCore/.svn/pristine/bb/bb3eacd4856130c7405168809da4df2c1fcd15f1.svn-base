@@ -1,0 +1,975 @@
+/**
+ * Class PlanTableDetail.
+ * 
+ * @author Leonardo Vijil
+ * @since 26/6/2020
+ */
+package hn.com.tigo.core.invoice.pdf;
+
+import hn.com.tigo.core.invoice.pdf.structure.Description;
+import hn.com.tigo.core.invoice.utils.InvoiceConstantListener;
+import hn.com.tigo.core.invoice.utils.InvoiceUtils;
+import hn.com.tigo.core.invoice.xml.jaxb.BILLINFO;
+import hn.com.tigo.core.invoice.xml.jaxb.BILLINFO.BILLRUN.ACCTINFO.DETAILCHARGE;
+import hn.com.tigo.core.invoice.xml.jaxb.BILLINFO.BILLRUN.ACCTINFO.BILLEDCHARGESUMM.DISPFEECATEGORY;
+import hn.com.tigo.core.invoice.xml.jaxb.BILLINFO.BILLRUN.ACCTINFO.BILLEDCHARGESUMM.DISPFEECATEGORY.CATEGORYCHARGESUMM;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.regex.Pattern;
+
+import com.itextpdf.kernel.color.Color;
+import com.itextpdf.layout.element.Table;
+import com.itextpdf.layout.property.TextAlignment;
+
+public class PlanTableDetail {
+
+    private Cells cell = new Cells();
+    private Double totalPrecioSinIva = 0.0;
+    private Double exento = 0.0;
+    private Double descuento = 0.0;
+    private String totalAPagar;
+    
+    //Cuota equipo
+    private Double cuota = 0.00;
+    private String volumeInit;
+    private String volumeEnd;
+    private String code;
+    private boolean cuotaEquipo = false;
+    private int countCuotaEquipo=0;
+    
+    //Cuota Financiamiento
+    private String cuotaFinanciamiento = "0.0";
+    private String volumeInitFinanciamiento;
+    private String volumeEndFinanciamiento;
+    private String codeFinanciamiento;
+    private boolean cuotaEquipoFinanciamiento = false;
+    
+    public Table planSubTotalDescription(final BILLINFO objBill, final InvoiceUtils utils) {
+        List<Description> description = new ArrayList<Description>();
+        float[] pointColumnWidths = {185F, 35F, 40F, 50F, 100F, 35F, 5F};
+        Table tablePlanDescription = new Table(pointColumnWidths);
+        tablePlanDescription.setTextAlignment(TextAlignment.CENTER);
+        tablePlanDescription.addCell(cell.cellDetail("Descripción")).setTextAlignment(TextAlignment.CENTER);
+        tablePlanDescription.addCell(cell.cellTitleTablePlan("Cantidad")).setTextAlignment(TextAlignment.CENTER);
+        tablePlanDescription.addCell(cell.cellTitleTablePlan("Precio(Unitario)")).setTextAlignment(TextAlignment.CENTER);
+        tablePlanDescription.addCell(cell.cellTitleTablePlan("Sub-Total")).setTextAlignment(TextAlignment.CENTER);
+        tablePlanDescription.addCell(cell.cellTitleTablePlan("Descuento y Rebajas\n" + "Otorgados")).setTextAlignment(TextAlignment.CENTER);
+        tablePlanDescription.addCell(cell.cellTitleTablePlan("Total")).setTextAlignment(TextAlignment.CENTER);
+        tablePlanDescription.addCell(cell.cellTitleTablePlan("")).setTextAlignment(TextAlignment.CENTER);
+        boolean exonerado = false;
+        if("E".equalsIgnoreCase(objBill.getBILLRUN().get(0).getACCTINFO().get(0).getACCTPROP().getTAXPOLICYTYPE())) {
+        	exonerado = true;
+        }
+        
+        for (DISPFEECATEGORY objDif : objBill.getBILLRUN().get(0).getACCTINFO().get(0).getBILLEDCHARGESUMM().getDISPFEECATEGORY()) {
+            for (CATEGORYCHARGESUMM obj : objDif.getCATEGORYCHARGESUMM()) {
+            	if("0".equalsIgnoreCase(obj.getCHGFEEWOTAX())) {
+            		obj.setCHGFEEWOTAX("0.00");
+            	}
+            	if("0".equalsIgnoreCase(obj.getCHGFEEWTAX())) {
+            		obj.setCHGFEEWTAX("0.00");
+            	}
+            	if (obj.getDESC().contains("Cuota Equipo")) {
+            		if(Double.valueOf(obj.getCHGFEEWTAX())>0.0 /*&& !cuotaEquipo*/) {
+	            		//cuota = String.valueOf(Double.valueOf(obj.getCHGFEEWTAX()) + Double.valueOf(cuota));
+            			cuota+=Double.valueOf(obj.getCHGFEEWTAX());
+            			volumeInit = obj.getCYCLES();
+	            		volumeEnd= obj.getTOTALCYCLES();
+	            		code = obj.getDESC();
+	            		code = code.replace("replace", "(" + volumeInit + "/" + volumeEnd + ")");
+	            		cuotaEquipo =  true;
+	            		countCuotaEquipo++;
+            		}
+            	}else if (obj.getDESC().contains("Cuota Financiamiento")){
+            		if(Double.valueOf(obj.getCHGFEEWTAX())>0.0 && !cuotaEquipoFinanciamiento) {
+	            		cuotaFinanciamiento = String.valueOf(Double.valueOf(obj.getCHGFEEWTAX()) + Double.valueOf(cuotaFinanciamiento));
+	            		volumeInitFinanciamiento = obj.getCYCLES();
+	            		volumeEndFinanciamiento= obj.getTOTALCYCLES();
+	            		codeFinanciamiento = obj.getDESC();
+	            		codeFinanciamiento = codeFinanciamiento.replace("replace", "(" + volumeInitFinanciamiento + "/" + volumeEndFinanciamiento + ")");
+	            		cuotaEquipoFinanciamiento =  true;
+            		}
+            	}else if(obj.getDESC().contains("Recargo por Mora")) {
+            		description.add(new Description(obj.getDESC().toString(), "1", obj.getCHGFEEWOTAX() + "00", obj.getCHGFEEWOTAX(), "0.00", obj.getCHGFEEWOTAX(), exonerado?"(E)":"(E)"));
+            		exento = exento + Double.valueOf(obj.getCHGFEEWOTAX());
+            		this.totalPrecioSinIva = this.totalPrecioSinIva + Double.valueOf(obj.getCHGFEEWOTAX());
+            	}else if(obj.getDESC().contains("Cuota financiamiento arreglo de pago pendiente")) {
+            		description.add(new Description(obj.getDESC().toString(), "1", obj.getCHGFEEWOTAX() + "00", obj.getCHGFEEWOTAX(), "0.00", obj.getCHGFEEWOTAX(), exonerado?"(E)":"(E)"));
+            		exento = exento + Double.valueOf(obj.getCHGFEEWOTAX());
+            		this.totalPrecioSinIva = this.totalPrecioSinIva + Double.valueOf(obj.getCHGFEEWOTAX());
+            	}else if(obj.getDISPFEEITEMGROUP().contains("C_GPRS_FREE")){
+            		continue;
+            	}else {
+	                String priceUnit = "";
+	                if (Double.valueOf(obj.getCHGFEEWOTAX()) > 0) {
+	                	String cantidad = "";
+	                    this.totalPrecioSinIva = this.totalPrecioSinIva + Double.valueOf(obj.getCHGFEEWOTAX());
+	                    if("".equalsIgnoreCase(obj.getDURATIONVOLUME())) {
+	                    	if("B2B Licencias".equalsIgnoreCase(objBill.getBILLRUN().get(0).getACCTINFO().get(0).getACCTPROP().getACCOUNTINFO2())) {
+	                    		if ("C_CORPORATE_SERVICES".equalsIgnoreCase(objDif.getDISPFEECATEGORY())) {
+	                    	
+	                    			if(obj.getDESC().contains("_x")) {
+		                    			cantidad = obj.getDESC().split("_x")[1];
+		                    			obj.setDESC(obj.getDESC().split("_x")[0]);
+		                    			cantidad = String.valueOf(Long.valueOf(cantidad) * Long.valueOf(obj.getQUANTITY()));
+			                    		priceUnit = String.valueOf(utils.roundOutDecimal(Double.valueOf(obj.getCHGFEEWOTAX()) / Double.valueOf(cantidad), 4));
+	                    			}else {
+	                    				cantidad = obj.getQUANTITY();
+			                    		priceUnit = String.valueOf(utils.roundOutDecimal(Double.valueOf(obj.getCHGFEEWOTAX()) / Double.valueOf(obj.getQUANTITY()), 4));
+	                    			}
+	                    		}else {
+	                    			cantidad = obj.getQUANTITY();
+		                    		priceUnit = String.valueOf(utils.roundOutDecimal(Double.valueOf(obj.getCHGFEEWOTAX()) / Double.valueOf(obj.getQUANTITY()), 4));
+	                    		}
+	                    	}else {
+	                    		cantidad = obj.getQUANTITY();
+	                    		priceUnit = String.valueOf(utils.roundOutDecimal(Double.valueOf(obj.getCHGFEEWOTAX()) / Double.valueOf(obj.getQUANTITY()), 4));
+	                    	}
+	                    }else {
+	                    	cantidad = obj.getDURATIONVOLUME();
+	                    	if(cantidad.contains("Seconds")) {
+	                    		cantidad =cantidad.replace("Seconds", "");
+	                    		cantidad = utils.formatAmount(utils.roundOutDecimal(Double.valueOf(cantidad)/60, 2));
+	                    		
+	                    		String tiempoBase = String.valueOf(cantidad);
+	                            String [] tiempoSeparado = tiempoBase.split("\\.");
+	                            long tiempoMinutos = 60 * Long.valueOf(tiempoSeparado[0]);
+	                            tiempoMinutos = Long.valueOf(obj.getDURATIONVOLUME().replace("Seconds", "")) - tiempoMinutos;
+	                            if (tiempoMinutos < 10) {
+	                            	cantidad = tiempoSeparado[0] + ".0" + tiempoMinutos;
+	                            } else {
+	                            	cantidad = tiempoSeparado[0] + "." + utils.spaceCero(String.valueOf(tiempoMinutos), 2 - Integer.valueOf(String.valueOf(tiempoMinutos).length()));
+	                            }
+	                    	}else if (cantidad.contains("Items")) {
+	                    		cantidad =cantidad.replace("Items", "");
+	                    	}else {
+	                    		cantidad = obj.getQUANTITY();
+	                    	}
+	                    	priceUnit = String.valueOf(utils.roundOutDecimal(Double.valueOf(obj.getCHGFEEWOTAX()) / Double.valueOf(cantidad), 4));
+	                    }
+	                    if (Double.valueOf(priceUnit) > 0) {
+	                        String[] completeDecimal = priceUnit.split("\\.");
+	                        priceUnit = completeDecimal[0] + "." + utils.spaceCero(completeDecimal[1], 4 - completeDecimal[1].length());
+	                        priceUnit = String.valueOf(utils.formatAmountFour(utils.roundOutDecimal(Double.valueOf(priceUnit), 4)));
+	                    } else {
+	                        priceUnit = "0.0000";
+	                    }
+	                    if ("C_OTHER_CHARGES".equalsIgnoreCase(objDif.getDISPFEECATEGORY())) {
+	                        exento = exento + Double.valueOf(obj.getCHGFEEWOTAX());
+	                        description.add(new Description(obj.getDESC().toString(), cantidad, priceUnit, obj.getCHGFEEWOTAX(), "0.00", obj.getCHGFEEWOTAX(), exonerado?"(E)":"(E)"));
+	                    }else{
+	                        description.add(new Description(obj.getDESC().toString(), cantidad, priceUnit, obj.getCHGFEEWOTAX(), "0.00", obj.getCHGFEEWOTAX(), exonerado?"(Ex)":"(G)"));
+	                    }
+	                } else if (Double.valueOf(obj.getCHGFEEWOTAX()) < 0) {
+	                    String[] completeDecimal = obj.getCHGFEEWOTAX().split("\\.");
+	                    description.add(new Description("(-) " + obj.getDESC().toString(), obj.getQUANTITY(), completeDecimal[0].replace("-", "") + "." + utils.spaceCero(completeDecimal[1], 4 - completeDecimal[1].length()), "0.00", obj.getCHGFEEWOTAX().replace("-", ""), obj.getCHGFEEWOTAX().replace("-", ""), exonerado?"(Ex)":"(E)"));
+	                    descuento = descuento + Double.valueOf(obj.getCHGFEEWOTAX().replace("-", ""));
+	                }
+	                if ("C_INT_PLANS_SERVICES".equalsIgnoreCase(objDif.getDISPFEECATEGORY())) {
+	                	if("0".equalsIgnoreCase(obj.getCHGFEEWOTAX())) {
+	                		obj.setCHGFEEWOTAX("0.00");
+	                	}
+	                    if ("0.00".equalsIgnoreCase(obj.getCHGFEEWOTAX())) {
+	                        priceUnit = "0.0000";
+	                        this.totalPrecioSinIva = this.totalPrecioSinIva + Double.valueOf(obj.getCHGFEEWOTAX());
+	                        description.add(new Description(obj.getDESC().toString(), obj.getQUANTITY(), priceUnit, obj.getCHGFEEWOTAX(), "0.00", obj.getCHGFEEWOTAX(), exonerado?"(Ex)":"(G)"));
+	                    }
+	                }
+	               if ("C_SMS_SERVICES".equalsIgnoreCase(objDif.getDISPFEECATEGORY())) {
+	                	if("0".equalsIgnoreCase(obj.getCHGFEEWOTAX())) {
+	                		obj.setCHGFEEWOTAX("0.00");
+	                	}
+	                	if("C_SUPP_SMS".equalsIgnoreCase(obj.getDISPFEEITEMGROUP())) {
+	                		if ("0.00".equalsIgnoreCase(obj.getCHGFEEWOTAX())) {
+		                        tablePlanDescription.addCell(cell.cellGeneralSevenLeft(obj.getDESC().toString()));
+		                        tablePlanDescription.addCell(cell.cellGeneralSevenRight(".").setFontColor(Color.WHITE));
+		                        tablePlanDescription.addCell(cell.cellGeneralSevenRight(".").setFontColor(Color.WHITE));
+		                        tablePlanDescription.addCell(cell.cellGeneralSevenRight(".").setFontColor(Color.WHITE));
+		                        tablePlanDescription.addCell(cell.cellGeneralSevenCenter(".").setFontColor(Color.WHITE));
+		                        tablePlanDescription.addCell(cell.cellGeneralSevenRight(".").setFontColor(Color.WHITE));
+		                        tablePlanDescription.addCell(cell.cellGeneralSevenRight(".").setFontColor(Color.WHITE));
+		                    }
+	                	}
+	                }
+	                
+	                if ("C_VOICE_PLAN_SERVICE".equalsIgnoreCase(objDif.getDISPFEECATEGORY())) {
+	                	if ("C_VOICE_FREE".equalsIgnoreCase(obj.getDISPFEEITEMGROUP())) {
+		                	if("0".equalsIgnoreCase(obj.getCHGFEEWOTAX())) {
+		                		obj.setCHGFEEWOTAX("0.00");
+		                	}
+		                    if ("0.00".equalsIgnoreCase(obj.getCHGFEEWOTAX())) {
+		                    	String cantidad = obj.getDURATIONVOLUME();
+		                    	if(cantidad.contains("Seconds")) {
+		                    		cantidad =cantidad.replace("Seconds", "");
+		                    		cantidad = utils.formatAmount(utils.roundOutDecimal(Double.valueOf(cantidad)/60, 2));
+		                    		
+		                    		String tiempoBase = String.valueOf(cantidad);
+		                            String [] tiempoSeparado = tiempoBase.split("\\.");
+		                            long tiempoMinutos = 60 * Long.valueOf(tiempoSeparado[0]);
+		                            tiempoMinutos = Long.valueOf(obj.getDURATIONVOLUME().replace("Seconds", "")) - tiempoMinutos;
+		                            if (tiempoMinutos < 10) {
+		                            	cantidad = tiempoSeparado[0] + ".0" + tiempoMinutos;
+		                            } else {
+		                            	cantidad = tiempoSeparado[0] + "." + utils.spaceCero(String.valueOf(tiempoMinutos), 2 - Integer.valueOf(String.valueOf(tiempoMinutos).length()));
+		                            }
+		                    	}else if (cantidad.contains("Items")) {
+		                    		cantidad =cantidad.replace("Items", "");
+		                    	}else {
+		                    		cantidad = obj.getQUANTITY();
+		                    	}
+		                        priceUnit = "0.0000";
+		                        this.totalPrecioSinIva = this.totalPrecioSinIva + Double.valueOf(obj.getCHGFEEWOTAX());
+		                        description.add(new Description(obj.getDESC().toString(), cantidad, priceUnit, obj.getCHGFEEWOTAX(), "0.00", obj.getCHGFEEWOTAX(), exonerado?"(Ex)":"(G)"));
+		                    }
+		                }
+	                	if("C_PRIMARY_VOICE".equalsIgnoreCase(obj.getDISPFEEITEMGROUP())) {
+	                		if ("0.00".equalsIgnoreCase(obj.getCHGFEEWOTAX())) {
+		                        tablePlanDescription.addCell(cell.cellGeneralSevenLeft(obj.getDESC().toString()));
+		                        tablePlanDescription.addCell(cell.cellGeneralSevenRight(".").setFontColor(Color.WHITE));
+		                        tablePlanDescription.addCell(cell.cellGeneralSevenRight(".").setFontColor(Color.WHITE));
+		                        tablePlanDescription.addCell(cell.cellGeneralSevenRight(".").setFontColor(Color.WHITE));
+		                        tablePlanDescription.addCell(cell.cellGeneralSevenCenter(".").setFontColor(Color.WHITE));
+		                        tablePlanDescription.addCell(cell.cellGeneralSevenRight(".").setFontColor(Color.WHITE));
+		                        tablePlanDescription.addCell(cell.cellGeneralSevenRight(".").setFontColor(Color.WHITE));
+		                    }
+	                	}else if("C_PRIMARY_OFFERING".equalsIgnoreCase(obj.getDISPFEEITEMGROUP())) {
+	                		if ("0.00".equalsIgnoreCase(obj.getCHGFEEWOTAX())) {
+	                			tablePlanDescription.addCell(cell.cellGeneralSevenLeft(obj.getDESC().toString()));
+		                        tablePlanDescription.addCell(cell.cellGeneralSevenRight(".").setFontColor(Color.WHITE));
+		                        tablePlanDescription.addCell(cell.cellGeneralSevenRight(".").setFontColor(Color.WHITE));
+		                        tablePlanDescription.addCell(cell.cellGeneralSevenRight(".").setFontColor(Color.WHITE));
+		                        tablePlanDescription.addCell(cell.cellGeneralSevenCenter(".").setFontColor(Color.WHITE));
+		                        tablePlanDescription.addCell(cell.cellGeneralSevenRight(".").setFontColor(Color.WHITE));
+		                        tablePlanDescription.addCell(cell.cellGeneralSevenRight(".").setFontColor(Color.WHITE));
+		                    }
+	                	}else if("C_SUPP_VOICE".equalsIgnoreCase(obj.getDISPFEEITEMGROUP())) {
+	                		if ("0.00".equalsIgnoreCase(obj.getCHGFEEWOTAX())) {
+	                			tablePlanDescription.addCell(cell.cellGeneralSevenLeft(obj.getDESC().toString()));
+		                        tablePlanDescription.addCell(cell.cellGeneralSevenRight(".").setFontColor(Color.WHITE));
+		                        tablePlanDescription.addCell(cell.cellGeneralSevenRight(".").setFontColor(Color.WHITE));
+		                        tablePlanDescription.addCell(cell.cellGeneralSevenRight(".").setFontColor(Color.WHITE));
+		                        tablePlanDescription.addCell(cell.cellGeneralSevenCenter(".").setFontColor(Color.WHITE));
+		                        tablePlanDescription.addCell(cell.cellGeneralSevenRight(".").setFontColor(Color.WHITE));
+		                        tablePlanDescription.addCell(cell.cellGeneralSevenRight(".").setFontColor(Color.WHITE));
+		                    }
+	                	}
+	                }
+            	}
+            }
+        }
+        Double tax = 0.0;
+		Double taxRifas = 0.0;
+		for (DETAILCHARGE taxObj : objBill.getBILLRUN().get(0).getACCTINFO().get(0).getDETAILCHARGE()) {
+			if(taxObj.getCHARGECODE().contains("C_TAX_IVA")) {
+				tax = tax + Double.valueOf(taxObj.getCHGFEEWOTAX());
+			}
+			if(taxObj.getCHARGECODE().contains("C_TAX_RAFFLE")) {
+				taxRifas = taxRifas + Double.valueOf(taxObj.getCHGFEEWOTAX());
+			}
+		}
+		if(taxRifas  > 0.0) {
+			String priceUnit = String.valueOf(taxRifas);
+			String[] completeDecimal = priceUnit.split("\\.");
+            priceUnit = completeDecimal[0] + "." + utils.spaceCero(completeDecimal[1], 4 - completeDecimal[1].length());
+            priceUnit = utils.formatAmountFour(utils.roundOutDecimal(Double.valueOf(priceUnit), 4));
+			description.add(new Description("5% Rifas y Premios ", "1", priceUnit, utils.formatAmount(utils.roundOutDecimal(taxRifas, 2)), "0.00", utils.formatAmount(utils.roundOutDecimal(taxRifas, 2)), exonerado?"(Ex)":"(G)"));
+			this.totalPrecioSinIva = this.totalPrecioSinIva + Double.valueOf(utils.formatAmount(utils.roundOutDecimal(taxRifas, 2)));
+		}
+        for (Description cellDescription : description) {
+        	String cant = cellDescription.getQuantityData();
+        	if(cant.contains(".")) {
+        		cant = cellDescription.getQuantityData();
+        	}else {
+        		cant = cellDescription.getQuantityData() + ".00";
+        	}
+            tablePlanDescription.addCell(cell.cellGeneralSevenLeft(cellDescription.getDescriptionData()));
+            tablePlanDescription.addCell(cell.cellGeneralSevenRight(cant));
+            tablePlanDescription.addCell(cell.cellGeneralSevenRight("$" + utils.space(cellDescription.getPriceData(), 25 - cellDescription.getPriceData().length() - (cellDescription.getPriceData().split("\\.")[0].length() - 1))));
+            tablePlanDescription.addCell(cell.cellGeneralSevenRight("$" + utils.space(cellDescription.getSubTotalData(), 18 - cellDescription.getSubTotalData().length() - (cellDescription.getSubTotalData().split("\\.")[0].length() - 1))));
+            tablePlanDescription.addCell(cell.cellGeneralSevenCenter("$" + utils.space(cellDescription.getDiscountData(), 35 - cellDescription.getDiscountData().length() - (cellDescription.getDiscountData().split("\\.")[0].length() - 1))));
+            tablePlanDescription.addCell(cell.cellGeneralSevenRight("$" + utils.space(cellDescription.getTotal(), 8 - cellDescription.getTotal().length() - (cellDescription.getTotal().split("\\.")[0].length() - 1))));
+            tablePlanDescription.addCell(cell.cellGeneralSevenRight(cellDescription.getType()).setBold().setFontColor(Color.BLACK));
+        }
+        //tablePlanDescription.setFixedPosition(InvoiceConstantListener.planGeneralNumberV, 420,
+        //        InvoiceConstantListener.marginWidthPlanTotalDescription);
+        tablePlanDescription.setMarginTop(205);
+        //tablePlanDescription.setMarginRight(InvoiceConstantListener.marginRightPlanDescription);
+        tablePlanDescription.setMarginLeft(InvoiceConstantListener.planGeneralNumberV);
+        tablePlanDescription.setWidth(InvoiceConstantListener.marginWidthPlanDescription);
+        //tablePlanDescription.setHeight(InvoiceConstantListener.marginWidthPlanDescription);
+        return tablePlanDescription;
+    }
+
+    public Table planTotalDescription(final BILLINFO objBill, final InvoiceUtils utils, final PlanTableDetail detail) {
+        float[] pointColumnWidths = {180F, 5F, 50F, 215F};
+        Double iva = 0.0;
+        Double taxRifas = 0.0;
+        Double taxRifasTotal = 0.0;
+        boolean exonerado = false;
+        if("E".equalsIgnoreCase(objBill.getBILLRUN().get(0).getACCTINFO().get(0).getACCTPROP().getTAXPOLICYTYPE())) {
+        	exonerado = true;
+        }
+        for (DETAILCHARGE taxObj : objBill.getBILLRUN().get(0).getACCTINFO().get(0).getDETAILCHARGE()) {
+            if (taxObj.getCHARGECODE().contains("C_TAX_IVA")) {
+                iva = utils.roundOutDecimal(iva + Double.valueOf(taxObj.getCHGFEEWOTAX()), 2);
+            }
+            if (taxObj.getCHARGECODE().contains("C_TAX_RAFFLE")) {
+                taxRifas = utils.roundOutDecimal(taxRifas + Double.valueOf(taxObj.getCHGFEEWOTAX()), 2);
+                taxRifasTotal = taxRifas;
+            }
+        }
+        Double tasaCambio = Double.valueOf(objBill.getBILLRUN().get(0).getBILLPROP().getEXCHANGERATE());
+        taxRifasTotal = taxRifasTotal * tasaCambio;
+        String valorNumeros = utils.formatAmount(utils.roundOutDecimal((((totalPrecioSinIva - descuento) + iva) * tasaCambio), 2));
+        String separador = Pattern.quote(".");
+        String[] numeroDecimal = valorNumeros.split(separador);
+        valorNumeros = utils.cantidadConLetra(numeroDecimal[0]);
+        Table tablePlanDescription = new Table(pointColumnWidths);
+        tablePlanDescription.addCell(cell.cellGeneralSevenLeft("Subtotal").setBold());
+        tablePlanDescription.addCell(cell.cellGeneralSevenRight("$"));
+        tablePlanDescription.addCell(cell.cellGeneralSevenRight(String.valueOf(utils.formatAmount(totalPrecioSinIva))));
+        tablePlanDescription.addCell(cell.cellGeneralSevenRight(" "));
+        tablePlanDescription.addCell(cell.cellGeneralSevenLeft("(-)Descuentos y Rebajas Otorgados"));
+        tablePlanDescription.addCell(cell.cellGeneralSevenRight("$"));
+        tablePlanDescription.addCell(cell.cellGeneralSevenRight(utils.formatAmount(utils.roundOutDecimal(descuento,2))));
+        tablePlanDescription.addCell(cell.cellGeneralSevenRight(" "));
+        tablePlanDescription.addCell(cell.cellGeneralSevenLeft("Valores Exentos"));
+        tablePlanDescription.addCell(cell.cellGeneralSevenRight("$"));
+        tablePlanDescription.addCell(cell.cellGeneralSevenRight(utils.formatAmount(utils.roundOutDecimal(detail.exento,2))));
+        tablePlanDescription.addCell(cell.cellGeneralSevenRight(" "));
+        tablePlanDescription.addCell(cell.cellGeneralSevenLeft("Valores Exonerados"));
+        tablePlanDescription.addCell(cell.cellGeneralSevenRight("$"));
+        tablePlanDescription.addCell(cell.cellGeneralSevenRight(exonerado?String.valueOf(utils.formatAmount(totalPrecioSinIva-utils.roundOutDecimal(detail.exento,2))):"0.00"));
+        tablePlanDescription.addCell(cell.cellGeneralSevenRight(" "));
+        tablePlanDescription.addCell(cell.cellGeneralSevenLeft("Valores Alicuota Tasa Cero"));
+        tablePlanDescription.addCell(cell.cellGeneralSevenRight("$"));
+        tablePlanDescription.addCell(cell.cellGeneralSevenRight("0.00"));
+        tablePlanDescription.addCell(cell.cellGeneralSevenRight(" "));
+        tablePlanDescription.addCell(cell.cellGeneralSevenLeft("Valores Gravables 15% ISV"));
+        tablePlanDescription.addCell(cell.cellGeneralSevenRight("$"));
+        tablePlanDescription.addCell(cell.cellGeneralSevenRight(exonerado?"0.00":String.valueOf(utils.formatAmount(utils.roundOutDecimal(totalPrecioSinIva - detail.exento - descuento,2)))));
+        tablePlanDescription.addCell(cell.cellGeneralSevenRight(" "));
+        tablePlanDescription.addCell(cell.cellGeneralSevenLeft("Impuesto Sobre Venta 15% sobre Valores Gravables"));
+        tablePlanDescription.addCell(cell.cellGeneralSevenRight("$"));
+        tablePlanDescription.addCell(cell.cellGeneralSevenRight(utils.formatAmount(utils.roundOutDecimal(iva,2))));
+        tablePlanDescription.addCell(cell.cellGeneralSevenRight(" "));
+        tablePlanDescription.addCell(cell.cellGeneralSevenLeft("Impuesto Sobre Venta Sobre Valores Alicuota Tasa Cero"));
+        tablePlanDescription.addCell(cell.cellGeneralSevenRight("$"));
+        tablePlanDescription.addCell(cell.cellGeneralSevenRight("0.00"));
+        tablePlanDescription.addCell(cell.cellGeneralSevenRight(" "));
+        tablePlanDescription.addCell(cell.cellGeneralSevenLeft("Total Facturado del mes").setBold());
+        tablePlanDescription.addCell(cell.cellGeneralSevenRight("$"));
+        tablePlanDescription.addCell(cell.cellGeneralSevenRight(utils.formatAmount(utils.roundOutDecimal((totalPrecioSinIva - descuento) + iva,2))));
+        tablePlanDescription.addCell(cell.cellGeneralSevenLeft("   Tasa de Cambio " + "L " + String.valueOf(objBill.getBILLRUN().get(0).getBILLPROP().getEXCHANGERATE())));
+        
+        tablePlanDescription.addCell(cell.cellGeneralSevenLeft("Total Facturado del mes en Lempiras ").setBold());
+        tablePlanDescription.addCell(cell.cellGeneralSevenRight("L"));
+        String totalLpsMes = String.valueOf(utils.decimalformatAmount(utils.roundOutDecimal((((totalPrecioSinIva - descuento) + iva) * tasaCambio), 2)));
+        if(totalLpsMes.split("\\.").length>1) {
+			if(totalLpsMes.split("\\.")[1].length() == 1){
+				totalLpsMes = totalLpsMes + "0";
+            }
+		}else {
+			totalLpsMes = totalLpsMes + ".00";
+		}
+        tablePlanDescription.addCell(cell.cellGeneralSevenRight(totalLpsMes));
+        tablePlanDescription.addCell(cell.cellGeneralSevenLeft("   " + valorNumeros + " Lempiras con " + numeroDecimal[1] + "/100"));
+        
+        if(cuotaEquipo && cuotaEquipoFinanciamiento) {
+        	if(countCuotaEquipo>1) {
+        		tablePlanDescription.addCell(cell.cellGeneralSevenLeft("Cuota Equipo"));
+        	}else {
+        		tablePlanDescription.addCell(cell.cellGeneralSevenLeft(code));
+        	}
+	        tablePlanDescription.addCell(cell.cellGeneralSevenRight("L"));
+	        tablePlanDescription.addCell(cell.cellGeneralSevenRight(String.valueOf(utils.decimalformatAmount(utils.roundOutDecimal((cuota * tasaCambio), 2)))));
+	        tablePlanDescription.addCell(cell.cellGeneralSevenRight(" "));
+	        
+	        tablePlanDescription.addCell(cell.cellGeneralSevenLeft(codeFinanciamiento));
+	        tablePlanDescription.addCell(cell.cellGeneralSevenRight("L"));
+	        tablePlanDescription.addCell(cell.cellGeneralSevenRight(String.valueOf(utils.decimalformatAmount(utils.roundOutDecimal((Double.valueOf(cuotaFinanciamiento) * tasaCambio), 2)))));
+	        tablePlanDescription.addCell(cell.cellGeneralSevenRight(" "));
+	        
+	        tablePlanDescription.addCell(cell.cellGeneralSevenLeft("-").setFontColor(Color.WHITE));
+	        tablePlanDescription.addCell(cell.cellGeneralSevenRight(" "));
+	        tablePlanDescription.addCell(cell.cellGeneralSevenRight(" "));
+	        tablePlanDescription.addCell(cell.cellGeneralSevenRight(" "));
+    	}else if(cuotaEquipo) {
+    		if(countCuotaEquipo>1) {
+        		tablePlanDescription.addCell(cell.cellGeneralSevenLeft("Cuota Equipo"));
+        	}else {
+        		tablePlanDescription.addCell(cell.cellGeneralSevenLeft(code));
+        	}
+	        tablePlanDescription.addCell(cell.cellGeneralSevenRight("L"));
+	        tablePlanDescription.addCell(cell.cellGeneralSevenRight(String.valueOf(utils.decimalformatAmount(utils.roundOutDecimal((cuota * tasaCambio), 2)))));
+	        tablePlanDescription.addCell(cell.cellGeneralSevenRight(" "));
+	        
+	        tablePlanDescription.addCell(cell.cellGeneralSevenLeft("-").setFontColor(Color.WHITE));
+	        tablePlanDescription.addCell(cell.cellGeneralSevenRight(" "));
+	        tablePlanDescription.addCell(cell.cellGeneralSevenRight(" "));
+	        tablePlanDescription.addCell(cell.cellGeneralSevenRight(" "));
+        }else if(cuotaEquipoFinanciamiento) {
+        	tablePlanDescription.addCell(cell.cellGeneralSevenLeft(codeFinanciamiento));
+	        tablePlanDescription.addCell(cell.cellGeneralSevenRight("L"));
+	        tablePlanDescription.addCell(cell.cellGeneralSevenRight(String.valueOf(utils.decimalformatAmount(utils.roundOutDecimal((Double.valueOf(cuotaFinanciamiento) * tasaCambio), 2)))));
+	        tablePlanDescription.addCell(cell.cellGeneralSevenRight(" "));
+	        
+	        tablePlanDescription.addCell(cell.cellGeneralSevenLeft("-").setFontColor(Color.WHITE));
+	        tablePlanDescription.addCell(cell.cellGeneralSevenRight(" "));
+	        tablePlanDescription.addCell(cell.cellGeneralSevenRight(" "));
+	        tablePlanDescription.addCell(cell.cellGeneralSevenRight(" "));
+        }else {
+	        tablePlanDescription.addCell(cell.cellGeneralSevenLeft("-").setFontColor(Color.WHITE));
+	        tablePlanDescription.addCell(cell.cellGeneralSevenRight(" "));
+	        tablePlanDescription.addCell(cell.cellGeneralSevenRight(" "));
+	        tablePlanDescription.addCell(cell.cellGeneralSevenRight(" "));
+        }
+        Double montoARCredit = 0.0;
+        tablePlanDescription.addCell(cell.cellGeneralSevenLeft("(-) Abonos del Periodo"));
+        tablePlanDescription.addCell(cell.cellGeneralSevenRight("L"));
+        Double abono = 0.0;
+        if (Double.valueOf(objBill.getBILLRUN().get(0).getACCTINFO().get(0).getCURBILL().getARCREDIT()) < 0 && Double.valueOf(objBill.getBILLRUN().get(0).getACCTINFO().get(0).getPREVBILL().getBALANCEFWD()) < 0) {
+	        if(Double.valueOf(objBill.getBILLRUN().get(0).getACCTINFO().get(0).getPREVBILL().getBALANCEFWD()) + (Double.valueOf(objBill.getBILLRUN().get(0).getACCTINFO().get(0).getCURBILL().getNEWCHARGE())) < 0) {
+	        	abono = utils.roundOutDecimal(Double.valueOf(objBill.getBILLRUN().get(0).getACCTINFO().get(0).getCURBILL().getNEWCHARGE()) * tasaCambio, 2);
+	            Double tt= totalPrecioSinIva - descuento;
+	            tt = tt + iva;
+	            tt = tt + cuota;
+	            tt = tt + Double.valueOf(cuotaFinanciamiento);
+	            tt = tt * tasaCambio;
+	            if(abono >= tt) {
+	            	abono = Double.valueOf(utils.formatAmount(utils.roundOutDecimal(tt,2)));
+	            }
+	            String abonoStr = String.valueOf(utils.decimalformatAmount(abono));
+	            if(abonoStr.split("\\.").length>1) {
+	    			if(abonoStr.split("\\.")[1].length() == 1){
+	    				abonoStr = abonoStr + "0";
+	                }
+	    		}else {
+	    			abonoStr = abonoStr + ".00";
+	    		}
+	            tablePlanDescription.addCell(cell.cellGeneralSevenRight(abonoStr));
+	            montoARCredit= (Double.valueOf(String.valueOf(objBill.getBILLRUN().get(0).getBILLPROP().getEXCHANGERATE())) * Double.valueOf(objBill.getBILLRUN().get(0).getACCTINFO().get(0).getCURBILL().getNEWCHARGE()));
+				montoARCredit = Double.valueOf(utils.formatAmount(utils.roundOutDecimal(montoARCredit,2)));
+        	}else {
+        		abono = 0.00;
+                tablePlanDescription.addCell(cell.cellGeneralSevenRight("0.00"));
+        	}
+        } else {
+            abono = 0.00;
+            tablePlanDescription.addCell(cell.cellGeneralSevenRight("0.00"));
+        }
+        tablePlanDescription.addCell(cell.cellGeneralSevenRight(" "));
+        
+        Double monto= (Double.valueOf(String.valueOf(objBill.getBILLRUN().get(0).getBILLPROP().getEXCHANGERATE())) * Double.valueOf(objBill.getBILLRUN().get(0).getACCTINFO().get(0).getCURBILL().getNEWCHARGE()));
+        monto = Double.valueOf(utils.formatAmount(utils.roundOutDecimal(monto,2)));
+        
+		this.totalAPagar = utils.decimalformatAmount(utils.roundOutDecimal(monto-montoARCredit, 2));
+        if(this.totalAPagar.split("\\.").length>1) {
+			if(this.totalAPagar.split("\\.")[1].length() == 1){
+                this.totalAPagar = this.totalAPagar + "0";
+            }
+		}else {
+			this.totalAPagar = this.totalAPagar + ".00";
+		}
+        if((monto-montoARCredit) < 0.0) {
+        	this.totalAPagar =  "0.00";
+        }
+        
+        tablePlanDescription.addCell(cell.cellGeneralSevenLeft("Total a pagar del mes").setBold());
+        tablePlanDescription.addCell(cell.cellGeneralSevenRight("L"));
+        tablePlanDescription.addCell(cell.cellGeneralSevenRight(totalAPagar));
+        tablePlanDescription.addCell(cell.cellGeneralSevenRight(" "));
+        int marginY = 0;
+        if(cuotaEquipo && cuotaEquipoFinanciamiento) {
+        	marginY = 130;
+    	}else if(cuotaEquipo) {
+    		marginY = 130;
+        }else if(cuotaEquipoFinanciamiento) {
+        	marginY = 130;
+        }else {
+        	marginY = 130;
+        }
+        
+        tablePlanDescription.setFixedPosition(40, marginY,
+                InvoiceConstantListener.marginWidthPlanTotalDescription);
+        tablePlanDescription.setMarginTop(0);
+        //tablePlanDescription.setMarginRight(InvoiceConstantListener.marginRightPlanDescription);
+        //tablePlanDescription.setMarginLeft(InvoiceConstantListener.planGeneralNumberV);
+        tablePlanDescription.setWidth(InvoiceConstantListener.marginWidthPlanDescription);
+        return tablePlanDescription;
+    }
+    
+    public Table planTotalDescriptionUnified(final BILLINFO objBill, final InvoiceUtils utils, final PlanTableDetail detail) {
+        float[] pointColumnWidths = {180F, 5F, 50F, 215F};
+        Double iva = 0.0;
+        Double taxRifas = 0.0;
+        Double taxRifasTotal = 0.0;
+        boolean exonerado = false;
+        if("E".equalsIgnoreCase(objBill.getBILLRUN().get(0).getACCTINFO().get(0).getACCTPROP().getTAXPOLICYTYPE())) {
+        	exonerado = true;
+        }
+        for (DETAILCHARGE taxObj : objBill.getBILLRUN().get(0).getACCTINFO().get(0).getDETAILCHARGE()) {
+            if (taxObj.getCHARGECODE().contains("C_TAX_IVA")) {
+                iva = utils.roundOutDecimal(iva + Double.valueOf(taxObj.getCHGFEEWOTAX()), 2);
+            }
+            if (taxObj.getCHARGECODE().contains("C_TAX_RAFFLE")) {
+                taxRifas = utils.roundOutDecimal(taxRifas + Double.valueOf(taxObj.getCHGFEEWOTAX()), 2);
+                taxRifasTotal = taxRifas;
+            }
+        }
+        Double tasaCambio = Double.valueOf(objBill.getBILLRUN().get(0).getBILLPROP().getEXCHANGERATE());
+        taxRifasTotal = taxRifasTotal * tasaCambio;
+        String valorNumeros = utils.formatAmount(utils.roundOutDecimal((((totalPrecioSinIva - descuento) + iva) * tasaCambio), 2));
+        String separador = Pattern.quote(".");
+        String[] numeroDecimal = valorNumeros.split(separador);
+        valorNumeros = utils.cantidadConLetra(numeroDecimal[0]);
+        Table tablePlanDescription = new Table(pointColumnWidths);
+        tablePlanDescription.addCell(cell.cellGeneralSevenLeft("Subtotal").setBold());
+        tablePlanDescription.addCell(cell.cellGeneralSevenRight("$"));
+        tablePlanDescription.addCell(cell.cellGeneralSevenRight(String.valueOf(utils.formatAmount(totalPrecioSinIva))));
+        tablePlanDescription.addCell(cell.cellGeneralSevenRight(" "));
+        tablePlanDescription.addCell(cell.cellGeneralSevenLeft("(-)Descuentos y Rebajas Otorgados"));
+        tablePlanDescription.addCell(cell.cellGeneralSevenRight("$"));
+        tablePlanDescription.addCell(cell.cellGeneralSevenRight(utils.formatAmount(utils.roundOutDecimal(descuento,2))));
+        tablePlanDescription.addCell(cell.cellGeneralSevenRight(" "));
+        tablePlanDescription.addCell(cell.cellGeneralSevenLeft("Valores Exentos"));
+        tablePlanDescription.addCell(cell.cellGeneralSevenRight("$"));
+        tablePlanDescription.addCell(cell.cellGeneralSevenRight(utils.formatAmount(utils.roundOutDecimal(detail.exento,2))));
+        tablePlanDescription.addCell(cell.cellGeneralSevenRight(" "));
+        tablePlanDescription.addCell(cell.cellGeneralSevenLeft("Valores Exonerados"));
+        tablePlanDescription.addCell(cell.cellGeneralSevenRight("$"));
+        tablePlanDescription.addCell(cell.cellGeneralSevenRight(exonerado?String.valueOf(utils.formatAmount(totalPrecioSinIva-utils.roundOutDecimal(detail.exento,2))):"0.00"));
+        tablePlanDescription.addCell(cell.cellGeneralSevenRight(" "));
+        tablePlanDescription.addCell(cell.cellGeneralSevenLeft("Valores Alicuota Tasa Cero"));
+        tablePlanDescription.addCell(cell.cellGeneralSevenRight("$"));
+        tablePlanDescription.addCell(cell.cellGeneralSevenRight("0.00"));
+        tablePlanDescription.addCell(cell.cellGeneralSevenRight(" "));
+        tablePlanDescription.addCell(cell.cellGeneralSevenLeft("Valores Gravables 15% ISV"));
+        tablePlanDescription.addCell(cell.cellGeneralSevenRight("$"));
+        tablePlanDescription.addCell(cell.cellGeneralSevenRight(exonerado?"0.00":String.valueOf(utils.formatAmount(utils.roundOutDecimal(totalPrecioSinIva - detail.exento - descuento,2)))));
+        tablePlanDescription.addCell(cell.cellGeneralSevenRight(" "));
+        tablePlanDescription.addCell(cell.cellGeneralSevenLeft("Impuesto Sobre Venta 15% sobre Valores Gravables"));
+        tablePlanDescription.addCell(cell.cellGeneralSevenRight("$"));
+        tablePlanDescription.addCell(cell.cellGeneralSevenRight(utils.formatAmount(utils.roundOutDecimal(iva,2))));
+        tablePlanDescription.addCell(cell.cellGeneralSevenRight(" "));
+        tablePlanDescription.addCell(cell.cellGeneralSevenLeft("Impuesto Sobre Venta Sobre Valores Alicuota Tasa Cero"));
+        tablePlanDescription.addCell(cell.cellGeneralSevenRight("$"));
+        tablePlanDescription.addCell(cell.cellGeneralSevenRight("0.00"));
+        tablePlanDescription.addCell(cell.cellGeneralSevenRight(" "));
+        tablePlanDescription.addCell(cell.cellGeneralSevenLeft("Total Facturado del mes").setBold());
+        tablePlanDescription.addCell(cell.cellGeneralSevenRight("$"));
+        tablePlanDescription.addCell(cell.cellGeneralSevenRight(utils.formatAmount(utils.roundOutDecimal((totalPrecioSinIva - descuento) + iva,2))));
+        tablePlanDescription.addCell(cell.cellGeneralSevenLeft("   Tasa de Cambio " + "L " + String.valueOf(objBill.getBILLRUN().get(0).getBILLPROP().getEXCHANGERATE())));
+        
+        tablePlanDescription.addCell(cell.cellGeneralSevenLeft("Total Facturado del mes en Lempiras ").setBold());
+        tablePlanDescription.addCell(cell.cellGeneralSevenRight("L"));
+        String totalLpsMes = String.valueOf(utils.decimalformatAmount(utils.roundOutDecimal((((totalPrecioSinIva - descuento) + iva) * tasaCambio), 2)));
+        if(totalLpsMes.split("\\.").length>1) {
+			if(totalLpsMes.split("\\.")[1].length() == 1){
+				totalLpsMes = totalLpsMes + "0";
+            }
+		}else {
+			totalLpsMes = totalLpsMes + ".00";
+		}
+        tablePlanDescription.addCell(cell.cellGeneralSevenRight(totalLpsMes));
+        tablePlanDescription.addCell(cell.cellGeneralSevenLeft("   " + valorNumeros + " Lempiras con " + numeroDecimal[1] + "/100"));
+        
+        if(cuotaEquipo) {
+    		
+            tablePlanDescription.addCell(cell.cellGeneralSevenLeft("Total de Cuota de Equipo (Cant "+countCuotaEquipo+")" ));
+	        tablePlanDescription.addCell(cell.cellGeneralSevenRight("L"));
+	        tablePlanDescription.addCell(cell.cellGeneralSevenRight(String.valueOf(utils.decimalformatAmount(utils.roundOutDecimal((cuota * tasaCambio), 2)))));
+	        tablePlanDescription.addCell(cell.cellGeneralSevenRight(" "));
+	        
+	        tablePlanDescription.addCell(cell.cellGeneralSevenLeft("-").setFontColor(Color.WHITE));
+	        tablePlanDescription.addCell(cell.cellGeneralSevenRight(" "));
+	        tablePlanDescription.addCell(cell.cellGeneralSevenRight(" "));
+	        tablePlanDescription.addCell(cell.cellGeneralSevenRight(" "));
+        }else {
+	        tablePlanDescription.addCell(cell.cellGeneralSevenLeft("-").setFontColor(Color.WHITE));
+	        tablePlanDescription.addCell(cell.cellGeneralSevenRight(" "));
+	        tablePlanDescription.addCell(cell.cellGeneralSevenRight(" "));
+	        tablePlanDescription.addCell(cell.cellGeneralSevenRight(" "));
+        }
+        Double montoARCredit = 0.0;
+        tablePlanDescription.addCell(cell.cellGeneralSevenLeft("(-) Abonos del Periodo"));
+        tablePlanDescription.addCell(cell.cellGeneralSevenRight("L"));
+        Double abono = 0.0;
+        if (Double.valueOf(objBill.getBILLRUN().get(0).getACCTINFO().get(0).getCURBILL().getARCREDIT()) < 0 && Double.valueOf(objBill.getBILLRUN().get(0).getACCTINFO().get(0).getPREVBILL().getBALANCEFWD()) < 0) {
+	        if(Double.valueOf(objBill.getBILLRUN().get(0).getACCTINFO().get(0).getPREVBILL().getBALANCEFWD()) + (Double.valueOf(objBill.getBILLRUN().get(0).getACCTINFO().get(0).getCURBILL().getNEWCHARGE())) < 0) {
+	        	abono = utils.roundOutDecimal(Double.valueOf(objBill.getBILLRUN().get(0).getACCTINFO().get(0).getCURBILL().getNEWCHARGE()) * tasaCambio, 2);
+	            Double tt= totalPrecioSinIva - descuento;
+	            tt = tt + iva;
+	            tt = tt + cuota;
+	            tt = tt * tasaCambio;
+	            if(abono >= tt) {
+	            	abono = Double.valueOf(utils.formatAmount(utils.roundOutDecimal(tt,2)));
+	            }
+	            String abonoStr = String.valueOf(utils.decimalformatAmount(abono));
+	            if(abonoStr.split("\\.").length>1) {
+	    			if(abonoStr.split("\\.")[1].length() == 1){
+	    				abonoStr = abonoStr + "0";
+	                }
+	    		}else {
+	    			abonoStr = abonoStr + ".00";
+	    		}
+	            tablePlanDescription.addCell(cell.cellGeneralSevenRight(abonoStr));
+	            montoARCredit= (Double.valueOf(String.valueOf(objBill.getBILLRUN().get(0).getBILLPROP().getEXCHANGERATE())) * Double.valueOf(objBill.getBILLRUN().get(0).getACCTINFO().get(0).getCURBILL().getNEWCHARGE()));
+				montoARCredit = Double.valueOf(utils.formatAmount(utils.roundOutDecimal(montoARCredit,2)));
+        	}else {
+        		abono = 0.00;
+                tablePlanDescription.addCell(cell.cellGeneralSevenRight("0.00"));
+        	}
+        } else {
+            abono = 0.00;
+            tablePlanDescription.addCell(cell.cellGeneralSevenRight("0.00"));
+        }
+        tablePlanDescription.addCell(cell.cellGeneralSevenRight(" "));
+        
+        Double monto= (Double.valueOf(String.valueOf(objBill.getBILLRUN().get(0).getBILLPROP().getEXCHANGERATE())) * Double.valueOf(objBill.getBILLRUN().get(0).getACCTINFO().get(0).getCURBILL().getNEWCHARGE()));
+        monto = Double.valueOf(utils.formatAmount(utils.roundOutDecimal(monto,2)));
+        
+		this.totalAPagar = utils.decimalformatAmount(utils.roundOutDecimal(monto-montoARCredit, 2));
+        if(this.totalAPagar.split("\\.").length>1) {
+			if(this.totalAPagar.split("\\.")[1].length() == 1){
+                this.totalAPagar = this.totalAPagar + "0";
+            }
+		}else {
+			this.totalAPagar = this.totalAPagar + ".00";
+		}
+        if((monto-montoARCredit) < 0.0) {
+        	this.totalAPagar =  "0.00";
+        }
+        
+        tablePlanDescription.addCell(cell.cellGeneralSevenLeft("Total a pagar del mes").setBold());
+        tablePlanDescription.addCell(cell.cellGeneralSevenRight("L"));
+        tablePlanDescription.addCell(cell.cellGeneralSevenRight(totalAPagar));
+        tablePlanDescription.addCell(cell.cellGeneralSevenRight(" "));
+        int marginY = 0;
+        if(cuotaEquipo && cuotaEquipoFinanciamiento) {
+        	marginY = 130;
+    	}else if(cuotaEquipo) {
+    		marginY = 130;
+        }else if(cuotaEquipoFinanciamiento) {
+        	marginY = 130;
+        }else {
+        	marginY = 130;
+        }
+        
+        tablePlanDescription.setFixedPosition(40, marginY,
+                InvoiceConstantListener.marginWidthPlanTotalDescription);
+        tablePlanDescription.setMarginTop(0);
+        tablePlanDescription.setWidth(InvoiceConstantListener.marginWidthPlanDescription);
+        return tablePlanDescription;
+    }
+
+    public Table planTotalSubDescription(String subTotalSum, String discountSum, String totalSum, final InvoiceUtils utils) {
+        float[] pointColumnWidths = {300F, 50F, 100F, 35F, 5F};
+        Table tablePlanDescription = new Table(pointColumnWidths);
+        tablePlanDescription.addCell(cell.cellGeneralSevenLeft("Total").setBold().setTextAlignment(TextAlignment.LEFT));
+        tablePlanDescription.addCell(cell.cellGeneralSevenRight(utils.space(subTotalSum, 18 - subTotalSum.length())).setBold());
+        tablePlanDescription.addCell(cell.cellGeneralSevenCenter(utils.space("$                                " + utils.formatAmount(descuento), 32 - ("$                                " + utils.formatAmount(descuento)).length())).setBold());
+        tablePlanDescription.addCell(cell.cellGeneralSevenRight(utils.space(totalSum, 8 - totalSum.length())).setBold());
+        tablePlanDescription.addCell(cell.cellGeneralSevenLeft("(T)").setFontColor(Color.WHITE));
+        //sub.addCell("");
+        int marginY = 0;
+        if(cuotaEquipo && cuotaEquipoFinanciamiento) {
+        	marginY = 280;
+    	}else if(cuotaEquipo) {
+    		marginY = 270;
+        }else if(cuotaEquipoFinanciamiento) {
+        	marginY = 270;
+        }else {
+        	marginY = 260;
+        }
+        tablePlanDescription.setFixedPosition(40, marginY, InvoiceConstantListener.paramWidthplanTotalSubDescription);
+        tablePlanDescription.setMarginTop(150);
+        //tablePlanDescription.setMarginRight(InvoiceConstantListener.marginRightPlanDescription);
+        //tablePlanDescription.setMarginLeft(InvoiceConstantListener.planGeneralNumberV);
+        tablePlanDescription.setWidth(InvoiceConstantListener.marginWidthPlanDescription);
+        return tablePlanDescription;
+    }
+    
+    public Table planSubTotalDescripUnified(final BILLINFO objBill, final InvoiceUtils utils) {
+        List<Description> description = new ArrayList<Description>();
+        float[] pointColumnWidths = {185F, 35F, 40F, 50F, 100F, 35F, 5F};
+        Table tablePlanDescription = new Table(pointColumnWidths);
+        tablePlanDescription.setTextAlignment(TextAlignment.CENTER);
+        tablePlanDescription.addCell(cell.cellDetail("Descripción")).setTextAlignment(TextAlignment.CENTER);
+        tablePlanDescription.addCell(cell.cellTitleTablePlan("Cantidad")).setTextAlignment(TextAlignment.CENTER);
+        tablePlanDescription.addCell(cell.cellTitleTablePlan("Precio(Unitario)")).setTextAlignment(TextAlignment.CENTER);
+        tablePlanDescription.addCell(cell.cellTitleTablePlan("Sub-Total")).setTextAlignment(TextAlignment.CENTER);
+        tablePlanDescription.addCell(cell.cellTitleTablePlan("Descuento y Rebajas\n" + "Otorgados")).setTextAlignment(TextAlignment.CENTER);
+        tablePlanDescription.addCell(cell.cellTitleTablePlan("Total")).setTextAlignment(TextAlignment.CENTER);
+        tablePlanDescription.addCell(cell.cellTitleTablePlan("")).setTextAlignment(TextAlignment.CENTER);
+
+        boolean exonerado = false;
+        if("E".equalsIgnoreCase(objBill.getBILLRUN().get(0).getACCTINFO().get(0).getACCTPROP().getTAXPOLICYTYPE())) {
+        	exonerado = true;
+        }
+        int cantDescuento = 0;  
+        Double tax = 0.0;
+        Double taxRifas = 0.0;
+        
+        for (DISPFEECATEGORY objDif : objBill.getBILLRUN().get(0).getACCTINFO().get(0).getBILLEDCHARGESUMM().getDISPFEECATEGORY()) {
+        	int cantidad= 0;
+            for (CATEGORYCHARGESUMM obj : objDif.getCATEGORYCHARGESUMM()) {
+            	
+            	if("0".equalsIgnoreCase(obj.getCHGFEEWOTAX())) {
+            		obj.setCHGFEEWOTAX("0.00");
+            	}
+            	
+            	if ("C_VOICE_FREE".equalsIgnoreCase(obj.getDISPFEEITEMGROUP())) {
+                	
+                    if ("0.00".equalsIgnoreCase(obj.getCHGFEEWOTAX())) {
+                    	String duraVolume = obj.getDURATIONVOLUME();
+                    	if(duraVolume.contains("Seconds")) {
+                    		duraVolume = duraVolume.replace("Seconds", "");
+                    		duraVolume = utils.formatAmount(utils.roundOutDecimal(Double.valueOf(duraVolume)/60, 2));
+                    		
+                    		String tiempoBase = String.valueOf(duraVolume);
+                            String [] tiempoSeparado = tiempoBase.split("\\.");
+                            long tiempoMinutos = 60 * Long.valueOf(tiempoSeparado[0]);
+                            tiempoMinutos = Long.valueOf(obj.getDURATIONVOLUME().replace("Seconds", "")) - tiempoMinutos;
+                            if (tiempoMinutos < 10) {
+                            	duraVolume = tiempoSeparado[0] + ".0" + tiempoMinutos;
+                            } else {
+                            	duraVolume = tiempoSeparado[0] + "." + utils.spaceCero(String.valueOf(tiempoMinutos), 2 - Integer.valueOf(String.valueOf(tiempoMinutos).length()));
+                            }
+                    	}else if (duraVolume.contains("Items")) {
+                    		duraVolume = duraVolume.replace("Items", "");
+                    	}else {
+                    		duraVolume = obj.getQUANTITY();
+                    	}           
+                    	cantidad = Integer.parseInt(duraVolume);
+                    }
+                }
+            	
+            	
+            	if(Double.valueOf(obj.getCHGFEEWOTAX()) > 0) {
+            	  cantidad = cantidad + Integer.parseInt(obj.getQUANTITY());
+            	}
+            	
+            	if(Double.valueOf(obj.getCHGFEEWOTAX()) < 0) {
+            	  descuento = descuento + Double.valueOf(obj.getCHGFEEWOTAX().replace("-", ""));
+            	  cantDescuento = cantDescuento + Integer.parseInt(obj.getQUANTITY());
+              	}
+              	
+            }
+
+        	if(objDif.getDISPFEECATEGORY().contains("C_VOICE_PLAN_SERVICE")) {
+        		Double total = Double.parseDouble(objDif.getCATEGORYCHARGESUMMSUBTOTAL().getCHGFEESUBTOTAL());
+        		Double totalUnit = total/cantidad;
+        		String[] completeDecimal = String.valueOf(totalUnit).split("\\.");
+                String  priceUnit = completeDecimal[0] + "." + utils.spaceCero(completeDecimal[1], 4 - completeDecimal[1].length());
+                priceUnit = utils.formatAmountFour(utils.roundOutDecimal(Double.valueOf(priceUnit), 4));
+                
+                this.totalPrecioSinIva = this.totalPrecioSinIva + total;
+        		description.add(new Description("Planes y servicios de Voz", String.valueOf(cantidad), priceUnit, utils.formatAmount(utils.roundOutDecimal(total,2)), "0.00", utils.formatAmount(utils.roundOutDecimal(total,2)), exonerado?"(Ex)":"(G)"));
+        	}
+        	
+        	if(objDif.getDISPFEECATEGORY().contains("C_SMS_SERVICES")) {
+        		Double total = Double.parseDouble(objDif.getCATEGORYCHARGESUMMSUBTOTAL().getCHGFEESUBTOTAL());
+        		Double totalUnit = total/cantidad;
+        		String[] completeDecimal = String.valueOf(totalUnit).split("\\.");
+                String  priceUnit = completeDecimal[0] + "." + utils.spaceCero(completeDecimal[1], 4 - completeDecimal[1].length());
+                priceUnit = utils.formatAmountFour(utils.roundOutDecimal(Double.valueOf(priceUnit), 4));
+                
+                this.totalPrecioSinIva = this.totalPrecioSinIva + total;
+        		description.add(new Description("Consumo de mensajeria y servicios", String.valueOf(cantidad), priceUnit, utils.formatAmount(utils.roundOutDecimal(total,2)), "0.00", utils.formatAmount(utils.roundOutDecimal(total,2)), exonerado?"(Ex)":"(G)"));
+        	}
+        	
+        	if(objDif.getDISPFEECATEGORY().contains("C_RAFFLES")) {
+        		       		
+          		for (DETAILCHARGE taxObj : objBill.getBILLRUN().get(0).getACCTINFO().get(0).getDETAILCHARGE()) {
+          			if(taxObj.getCHARGECODE().contains("C_TAX_IVA")) {
+          				tax = tax + Double.valueOf(taxObj.getCHGFEEWOTAX());
+          			}
+          			if(taxObj.getCHARGECODE().contains("C_TAX_RAFFLE")) {
+          				taxRifas = taxRifas + Double.valueOf(taxObj.getCHGFEEWOTAX());
+          			}
+          		}
+          		
+          		Double totalRifas = Double.valueOf(utils.formatAmount(utils.roundOutDecimal(taxRifas, 2)));
+          		Double total = Double.parseDouble(objDif.getCATEGORYCHARGESUMMSUBTOTAL().getCHGFEESUBTOTAL());		
+         		if(taxRifas  > 0.0) {
+         			total = total + totalRifas;
+         			cantidad = cantidad +1;
+         		}			
+            		Double totalUnit = total/cantidad;
+            		String[] completeDecimal = String.valueOf(totalUnit).split("\\.");
+                    String  priceUnit = completeDecimal[0] + "." + utils.spaceCero(completeDecimal[1], 4 - completeDecimal[1].length());
+                    priceUnit = utils.formatAmountFour(utils.roundOutDecimal(Double.valueOf(priceUnit), 4));
+         			
+         			description.add(new Description("Mensajitos Recibidos Rifas y Encuestas", String.valueOf(cantidad), priceUnit, utils.formatAmount(utils.roundOutDecimal(total,2)), "0.00", utils.formatAmount(utils.roundOutDecimal(total,2)), exonerado?"(Ex)":"(G)"));
+         			this.totalPrecioSinIva = this.totalPrecioSinIva + total;
+
+            
+        	}
+        	
+        	if(objDif.getDISPFEECATEGORY().contains("C_OTHER_SERVICES")) {
+        		Double total = Double.parseDouble(objDif.getCATEGORYCHARGESUMMSUBTOTAL().getCHGFEESUBTOTAL());
+        		Double totalUnit = total/cantidad;
+        		String[] completeDecimal = String.valueOf(totalUnit).split("\\.");
+                String  priceUnit = completeDecimal[0] + "." + utils.spaceCero(completeDecimal[1], 4 - completeDecimal[1].length());
+                priceUnit = utils.formatAmountFour(utils.roundOutDecimal(Double.valueOf(priceUnit), 4));
+                
+                this.totalPrecioSinIva = this.totalPrecioSinIva + total;
+        		description.add(new Description("Otros cargos y servicios Utilizados", String.valueOf(cantidad), priceUnit, utils.formatAmount(utils.roundOutDecimal(total,2)), "0.00", utils.formatAmount(utils.roundOutDecimal(total,2)), exonerado?"(Ex)":"(G)"));
+        	}
+        	
+        	if(objDif.getDISPFEECATEGORY().contains("C_OTHER_CHARGES")) {
+        		Double total = Double.parseDouble(objDif.getCATEGORYCHARGESUMMSUBTOTAL().getCHGFEESUBTOTAL());
+        		Double totalUnit = total/cantidad;
+        		String[] completeDecimal = String.valueOf(totalUnit).split("\\.");
+                String  priceUnit = completeDecimal[0] + "." + utils.spaceCero(completeDecimal[1], 4 - completeDecimal[1].length());
+                priceUnit = utils.formatAmountFour(utils.roundOutDecimal(Double.valueOf(priceUnit), 4));
+                
+                this.totalPrecioSinIva = this.totalPrecioSinIva + total;
+                exento = exento + total;
+        		description.add(new Description("Consumo Otros Cargos y Servicios Sin Impuesto", String.valueOf(cantidad), priceUnit, utils.formatAmount(utils.roundOutDecimal(total,2)), "0.00", utils.formatAmount(utils.roundOutDecimal(total,2)), "(E)"));
+        	}
+        	
+        	if(objDif.getDISPFEECATEGORY().contains("C_INT_PLANS_SERVICES")) {
+        		Double total = Double.parseDouble(objDif.getCATEGORYCHARGESUMMSUBTOTAL().getCHGFEESUBTOTAL());
+        		Double totalUnit = total/cantidad;
+        		String[] completeDecimal = String.valueOf(totalUnit).split("\\.");
+                String  priceUnit = completeDecimal[0] + "." + utils.spaceCero(completeDecimal[1], 4 - completeDecimal[1].length());
+                priceUnit = utils.formatAmountFour(utils.roundOutDecimal(Double.valueOf(priceUnit), 4));
+                
+                this.totalPrecioSinIva = this.totalPrecioSinIva + total;
+        		description.add(new Description("Planes y Servicios de Internet", String.valueOf(cantidad), priceUnit, utils.formatAmount(utils.roundOutDecimal(total,2)), "0.00", utils.formatAmount(utils.roundOutDecimal(total,2)), exonerado?"(Ex)":"(G)"));
+        	}
+        	
+        	if(objDif.getDISPFEECATEGORY().contains("C_SPEC_RENTAL")) {
+        		cuota = Double.valueOf(objDif.getCATEGORYCHARGESUMMSUBTOTAL().getCHGFEESUBTOTAL());
+        		cuotaEquipo =  true;
+        		countCuotaEquipo = cantidad;
+            }
+        }
+        String priceUnit = "0.0000";
+		if (cantDescuento > 0) {
+			Double totalUnit = descuento / cantDescuento;
+			String[] completeDecimal = String.valueOf(totalUnit).split("\\.");
+			priceUnit = completeDecimal[0] + "."
+					+ utils.spaceCero(completeDecimal[1], 4 - completeDecimal[1].length());
+			priceUnit = utils.formatAmountFour(utils.roundOutDecimal(Double.valueOf(priceUnit), 4));
+		}
+		if(descuento > 0) {
+          description.add(new Description("Rebajas y Descuentos otorgados", String.valueOf(cantDescuento), priceUnit,  "0.00", utils.formatAmount(utils.roundOutDecimal(descuento,2)), utils.formatAmount(utils.roundOutDecimal(descuento,2)), exonerado?"(Ex)":"(G)"));
+		}
+        for (Description cellDescription : description) {
+        	String cant = cellDescription.getQuantityData();
+        	if(cant.contains(".")) {
+        		cant = cellDescription.getQuantityData();
+        	}else {
+        		cant = cellDescription.getQuantityData() + ".00";
+        	}
+            tablePlanDescription.addCell(cell.cellGeneralSevenLeft(cellDescription.getDescriptionData()));
+            tablePlanDescription.addCell(cell.cellGeneralSevenRight(cant));
+            tablePlanDescription.addCell(cell.cellGeneralSevenRight("$" + utils.space(cellDescription.getPriceData(), 25 - cellDescription.getPriceData().length() - (cellDescription.getPriceData().split("\\.")[0].length() - 1))));
+            tablePlanDescription.addCell(cell.cellGeneralSevenRight("$" + utils.space(cellDescription.getSubTotalData(), 18 - cellDescription.getSubTotalData().length() - (cellDescription.getSubTotalData().split("\\.")[0].length() - 1))));
+            tablePlanDescription.addCell(cell.cellGeneralSevenCenter("$" + utils.space(cellDescription.getDiscountData(), 35 - cellDescription.getDiscountData().length() - (cellDescription.getDiscountData().split("\\.")[0].length() - 1))));
+            tablePlanDescription.addCell(cell.cellGeneralSevenRight("$" + utils.space(cellDescription.getTotal(), 12 - cellDescription.getTotal().length() - (cellDescription.getTotal().split("\\.")[0].length() - 1))));
+            tablePlanDescription.addCell(cell.cellGeneralSevenRight(cellDescription.getType()).setBold().setFontColor(Color.BLACK));
+        }
+      
+        tablePlanDescription.setMarginTop(205);
+        tablePlanDescription.setMarginLeft(InvoiceConstantListener.planGeneralNumberV);
+        tablePlanDescription.setWidth(InvoiceConstantListener.marginWidthPlanDescription);
+        return tablePlanDescription;
+    }
+
+    /**
+     * @return the totalPrecioSinIva
+     */
+    public final Double getTotalPrecioSinIva() {
+        return totalPrecioSinIva;
+    }
+
+    /**
+     * @param totalPrecioSinIva the totalPrecioSinIva to set
+     */
+    public final void setTotalPrecioSinIva(Double totalPrecioSinIva) {
+        this.totalPrecioSinIva = totalPrecioSinIva;
+    }
+
+    public Double getDescuento() {
+        return descuento;
+    }
+
+	/**
+	 * @return the cuota
+	 */
+	public final Double getCuota() {
+		return cuota;
+	}
+
+	/**
+	 * @param cuota the cuota to set
+	 */
+	public final void setCuota(Double cuota) {
+		this.cuota = cuota;
+	}
+
+	
+
+	/**
+	 * @return the volumeInit
+	 */
+	public final String getVolumeInit() {
+		return volumeInit;
+	}
+
+	/**
+	 * @param volumeInit the volumeInit to set
+	 */
+	public final void setVolumeInit(String volumeInit) {
+		this.volumeInit = volumeInit;
+	}
+
+	/**
+	 * @return the volumeEnd
+	 */
+	public final String getVolumeEnd() {
+		return volumeEnd;
+	}
+
+	/**
+	 * @param volumeEnd the volumeEnd to set
+	 */
+	public final void setVolumeEnd(String volumeEnd) {
+		this.volumeEnd = volumeEnd;
+	}
+
+	/**
+	 * @return the code
+	 */
+	public final String getCode() {
+		return code;
+	}
+
+	/**
+	 * @param code the code to set
+	 */
+	public final void setCode(String code) {
+		this.code = code;
+	}
+
+	/**
+	 * @return the totalAPagar
+	 */
+	public final String getTotalAPagar() {
+		return totalAPagar;
+	}
+
+	/**
+	 * @param totalAPagar the totalAPagar to set
+	 */
+	public final void setTotalAPagar(String totalAPagar) {
+		this.totalAPagar = totalAPagar;
+	}
+    
+    
+}

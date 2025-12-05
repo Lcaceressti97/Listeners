@@ -1,0 +1,336 @@
+{
+	"events": [{
+			"eventType": "ACTIVACION",
+			"connectionFactory": "jms/ActivacionesCF",
+			"ip": "192.168.159.46",
+			"queueDQ": "jms/ActivacionesDT",
+			"port": "7004",
+			"clientId":"ClientService",
+			"subs":"SubsClient"
+		},
+		{
+			"eventType": "CHANGE_NUMBER",
+			"connectionFactory": "jms/CambioNumeroCF",
+			"ip": "192.168.159.46",
+			"queueDQ": "jms/CambioNumeroDT",
+			"port": "7004",
+			"clientId":"ClientService",
+			"subs":"SubsClient"
+		},
+		{
+			"eventType": "CHANGE_SIMCARD",
+			"connectionFactory": "jms/CambioSimcardCF",
+			"ip": "192.168.159.46",
+			"queueDQ": "jms/CambioSimcardDT",
+			"port": "7004",
+			"clientId":"ClientService",
+			"subs":"SubsClient"
+		},
+		{
+			"eventType": "CANCELLATION",
+			"connectionFactory": "jms/CancelacionesCF",
+			"ip": "192.168.159.46",
+			"queueDQ": "jms/CancelacionesDT",
+			"port": "7004",
+			"clientId":"ClientService",
+			"subs":"SubsClient"
+		},
+		{
+			"eventType": "CUENTA_CLIENTE",
+			"connectionFactory": "jms/CuentaClienteCF",
+			"ip": "192.168.159.46",
+			"queueDQ": "jms/CuentaClienteDT",
+			"port": "7004",
+			"clientId":"ClientService",
+			"subs":"SubsClient"
+		},
+		{
+			"eventType": "CUENTA_SERVICIO",
+			"connectionFactory": "jms/CuentaServicioCF",
+			"ip": "192.168.159.46",
+			"queueDQ": "jms/CuentaServicioDT",
+			"port": "7004",
+			"clientId":"ClientService",
+			"subs":"SubsClient"
+		},
+		{
+			"eventType": "CUENTA_FACTURA",
+			"connectionFactory": "jms/CuentaFacturaCF",
+			"ip": "192.168.159.46",
+			"queueDQ": "jms/CuentaFacturaDT",
+			"port": "7004",
+			"clientId":"ClientService",
+			"subs":"SubsClient"
+		},
+		{
+			"eventType": "LIMPIEZA_LINEAS",
+			"connectionFactory": "jms/ReciclajeNumeroCF",
+			"ip": "192.168.159.46",
+			"queueDQ": "jms/ReciclajeNumeroDT",
+			"port": "7004",
+			"clientId":"ClientService",
+			"subs":"SubsClient"
+		},
+		{
+			"eventType": "ECOFACTURA",
+			"connectionFactory": "jms/EcofacturaCF",
+			"ip": "192.168.159.46",
+			"queueDQ": "jms/EcofacturaDT",
+			"port": "7004",
+			"clientId":"ClientService",
+			"subs":"SubsClient"
+		},
+		{
+			"eventType": "MODALIDAD_PAGO",
+			"connectionFactory": "jms/ModalidadPagoCF",
+			"ip": "192.168.159.46",
+			"queueDQ": "jms/ModalidadPagoDT",
+			"port": "7004",
+			"clientId":"ClientService",
+			"subs":"SubsClient"
+		},
+		{
+			"eventType": "APLICACION_PAGOS_CAJA",
+			"connectionFactory": "jms/PagosCajaCF",
+			"ip": "192.168.159.46",
+			"queueDQ": "jms/PagosCajaDT",
+			"port": "7004",
+			"clientId":"ClientService",
+			"subs":"SubsClient"
+		},
+		{
+			"eventType": "REVERSION_PAGOS_CAJA",
+			"connectionFactory": "jms/PagosCajaCF",
+			"ip": "192.168.159.46",
+			"queueDQ": "jms/PagosCajaDT",
+			"port": "7004",
+			"clientId":"ClientService",
+			"subs":"SubsClient"
+		},
+		{
+			"eventType": "APLICACION_PAGOS_DA",
+			"connectionFactory": "jms/DebitosAutomaticosCF",
+			"ip": "192.168.159.46",
+			"queueDQ": "jms/DebitosAutomaticosDT",
+			"port": "7004",
+			"clientId":"ClientService",
+			"subs":"SubsClient"
+		},
+		{
+			"eventType": "REVERSION_PAGOS_DA",
+			"connectionFactory": "jms/DebitosAutomaticosCF",
+			"ip": "192.168.159.46",
+			"queueDQ": "jms/DebitosAutomaticosDT",
+			"port": "7004",
+			"clientId":"ClientService",
+			"subs":"SubsClient"
+		},
+		{
+			"eventType": "APLICACION_PAGOS_BANCOS",
+			"connectionFactory": "jms/PagosBancoCF",
+			"ip": "192.168.159.46",
+			"queueDQ": "jms/PagosBancoDT",
+			"port": "7004",
+			"clientId":"ClientService",
+			"subs":"SubsClient"
+		},
+		{
+			"eventType": "REVERSION_PAGOS_BANCOS",
+			"connectionFactory": "jms/PagosBancoCF",
+			"ip": "192.168.159.46",
+			"queueDQ": "jms/PagosBancoDT",
+			"port": "7004",
+			"clientId":"ClientService",
+			"subs":"SubsClient"
+		},
+		{
+			"eventType": "ACTIVACION_DE_MENSAJITOS",
+			"connectionFactory": "jms/ServiciosAdicionalesCF",
+			"ip": "192.168.159.46",
+			"queueDQ": "jms/ServiciosAdicionalesDT",
+			"port": "7004",
+			"clientId":"ClientService",
+			"subs":"SubsClient"
+		},
+		{
+			"eventType": "ACTIVACION_MENSAJITOS_WEB",
+			"connectionFactory": "jms/ServiciosAdicionalesCF",
+			"ip": "192.168.159.46",
+			"queueDQ": "jms/ServiciosAdicionalesDT",
+			"port": "7004",
+			"clientId":"ClientService",
+			"subs":"SubsClient"
+		},
+		{
+			"eventType": "HABILITACION_BROADBAND",
+			"connectionFactory": "jms/ServiciosAdicionalesCF",
+			"ip": "192.168.159.46",
+			"queueDQ": "jms/ServiciosAdicionalesDT",
+			"port": "7004",
+			"clientId":"ClientService",
+			"subs":"SubsClient"
+		},
+		{
+			"eventType": "HABILITACION_DE_SERVICIO_3G",
+			"connectionFactory": "jms/ServiciosAdicionalesCF",
+			"ip": "192.168.159.46",
+			"queueDQ": "jms/ServiciosAdicionalesDT",
+			"port": "7004",
+			"clientId":"ClientService",
+			"subs":"SubsClient"
+		},
+		{
+			"eventType": "HABILITACION_LLAMADA_INTERNACIONAL",
+			"connectionFactory": "jms/ServiciosAdicionalesCF",
+			"ip": "192.168.159.46",
+			"queueDQ": "jms/ServiciosAdicionalesDT",
+			"port": "7004",
+			"clientId":"ClientService",
+			"subs":"SubsClient"
+		},
+		{
+			"eventType": "SERVICIO_DE_LLAMADA_EN_ESPERA",
+			"connectionFactory": "jms/ServiciosAdicionalesCF",
+			"ip": "192.168.159.46",
+			"queueDQ": "jms/ServiciosAdicionalesDT",
+			"port": "7004",
+			"clientId":"ClientService",
+			"subs":"SubsClient"
+		},
+		{
+			"eventType": "SERVICIOS_GPRS_INTERNET",
+			"connectionFactory": "jms/ServiciosAdicionalesCF",
+			"ip": "192.168.159.46",
+			"queueDQ": "jms/ServiciosAdicionalesDT",
+			"port": "7004",
+			"clientId":"ClientService",
+			"subs":"SubsClient"
+		},
+		{
+			"eventType": "CASILLA_DE_VOZ_BASICA_NEW",
+			"connectionFactory": "jms/ServiciosAdicionalesCF",
+			"ip": "192.168.159.46",
+			"queueDQ": "jms/ServiciosAdicionalesDT",
+			"port": "7004",
+			"clientId":"ClientService",
+			"subs":"SubsClient"
+		},
+		{
+			"eventType": "BLOQUEO_DE_ACCESO_A_DATOS",
+			"connectionFactory": "jms/ServiciosAdicionalesCF",
+			"ip": "192.168.159.46",
+			"queueDQ": "jms/ServiciosAdicionalesDT",
+			"port": "7004",
+			"clientId":"ClientService",
+			"subs":"SubsClient"
+		},
+		{
+			"eventType": "POR_EXTORSION",
+			"connectionFactory": "jms/Suspension_reactivacionCF",
+			"ip": "192.168.159.46",
+			"queueDQ": "jms/Suspension_reactivacionDT",
+			"port": "7004",
+			"clientId":"ClientService",
+			"subs":"SubsClient"
+		},
+		{
+			"eventType": "POR_ROBO",
+			"connectionFactory": "jms/Suspension_reactivacionCF",
+			"ip": "192.168.159.46",
+			"queueDQ": "jms/Suspension_reactivacionDT",
+			"port": "7004",
+			"clientId":"ClientService",
+			"subs":"SubsClient"
+		},
+		{
+			"eventType": "IMEI_BLOCK",
+			"connectionFactory": "jms/Suspension_reactivacionCF",
+			"ip": "192.168.159.46",
+			"queueDQ": "jms/Suspension_reactivacionDT",
+			"port": "7004",
+			"clientId":"ClientService",
+			"subs":"SubsClient"
+		},
+		{
+			"eventType": "IMEI_UNBLOCK",
+			"connectionFactory": "jms/Suspension_reactivacionCF",
+			"ip": "192.168.159.46",
+			"queueDQ": "jms/Suspension_reactivacionDT",
+			"port": "7004",
+			"clientId":"ClientService",
+			"subs":"SubsClient"
+		},
+		{
+			"eventType": "POR_MORA",
+			"connectionFactory": "jms/Suspension_reactivacionCF",
+			"ip": "192.168.159.46",
+			"queueDQ": "jms/Suspension_reactivacionDT",
+			"port": "7004",
+			"clientId":"ClientService",
+			"subs":"SubsClient"
+		},
+		{
+			"eventType": "POR_MORA_SIN_ENRUTAR",
+			"connectionFactory": "jms/Suspension_reactivacionCF",
+			"ip": "192.168.159.46",
+			"queueDQ": "jms/Suspension_reactivacionDT",
+			"port": "7004",
+			"clientId":"ClientService",
+			"subs":"SubsClient"
+		},
+		{
+			"eventType": "POR_BYPASS",
+			"connectionFactory": "jms/Suspension_reactivacionCF",
+			"ip": "192.168.159.46",
+			"queueDQ": "jms/Suspension_reactivacionDT",
+			"port": "7004",
+			"clientId":"ClientService",
+			"subs":"SubsClient"
+		},
+		{
+			"eventType": "POR_CHEQUE_RECHAZADO",
+			"connectionFactory": "jms/Suspension_reactivacionCF",
+			"ip": "192.168.159.46",
+			"queueDQ": "jms/Suspension_reactivacionDT",
+			"port": "7004",
+			"clientId":"ClientService",
+			"subs":"SubsClient"
+		},
+		{
+			"eventType": "POR_CONFIRMACION",
+			"connectionFactory": "jms/Suspension_reactivacionCF",
+			"ip": "192.168.159.46",
+			"queueDQ": "jms/Suspension_reactivacionDT",
+			"port": "7004",
+			"clientId":"ClientService",
+			"subs":"SubsClient"
+		},
+		{
+			"eventType": "POR_LIMITE_CREDITO",
+			"connectionFactory": "jms/Suspension_reactivacionCF",
+			"ip": "192.168.159.46",
+			"queueDQ": "jms/Suspension_reactivacionDT",
+			"port": "7004",
+			"clientId":"ClientService",
+			"subs":"SubsClient"
+		},
+		{
+			"eventType": "SIN_LLAMADA_SALIENTE",
+			"connectionFactory": "jms/Suspension_reactivacionCF",
+			"ip": "192.168.159.46",
+			"queueDQ": "jms/Suspension_reactivacionDT",
+			"port": "7004",
+			"clientId":"ClientService",
+			"subs":"SubsClient"
+		},
+		{
+			"eventType": "ACTIVATION_PREPAID",
+			"connectionFactory": "jms/simpleOrderCF",
+			"ip": "192.168.159.46",
+			"queueDQ": "jms/simpleOrderDT",
+			"port": "7004",
+			"clientId":"ClientService",
+			"subs":"SubsClient"
+		}
+	]
+}

@@ -1,0 +1,55 @@
+package hn.com.tigo.josm.orchestrator.driver.symphonica.model;
+
+/**
+ * ResponseEB.
+ *
+ * @author Yuny Rene Rodriguez Perez <mailto: yrodriguez@hightech-corp.com />
+ * @version 
+ * @see 
+ * @since 06-10-2022 11:39:47 AM 2022
+ */
+public class ResponseEB {
+
+	/** Attribute that determine code. */
+	private int code;
+	
+	/** Attribute that determine response. */
+	private String response;
+
+	/**
+	 * Gets the code.
+	 *
+	 * @return the code
+	 */
+	public int getCode() {
+		return code;
+	}
+
+	/**
+	 * Sets the code.
+	 *
+	 * @param code the new code
+	 */
+	public void setCode(int code) {
+		this.code = code;
+	}
+
+	/**
+	 * Gets the response.
+	 *
+	 * @return the response
+	 */
+	public String getResponse() {
+		return response;
+	}
+
+	/**
+	 * Sets the response.
+	 *
+	 * @param response the new response
+	 */
+	public void setResponse(String response) {
+		this.response = response;
+	}
+
+}

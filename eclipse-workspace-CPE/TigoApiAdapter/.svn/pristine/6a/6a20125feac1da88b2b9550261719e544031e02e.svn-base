@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../.resources/report.css" type="text/css"/><link rel="shortcut icon" href="../.resources/report.gif" type="image/gif"/><title>TigoApiQueryMockTask.java</title><link rel="stylesheet" href="../.resources/prettify.css" type="text/css"/><script type="text/javascript" src="../.resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../.sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">TigoApiAdapter</a> &gt; <a href="index.source.html" class="el_package">hn.com.tigo.josm.orchestrator.adapter.tigoapi.mock</a> &gt; <span class="el_source">TigoApiQueryMockTask.java</span></div><h1>TigoApiQueryMockTask.java</h1><pre class="source lang-java linenums">package hn.com.tigo.josm.orchestrator.adapter.tigoapi.mock;
+
+import hn.com.tigo.josm.common.adapter.config.MockTaskConfig;
+import hn.com.tigo.josm.common.adapter.dto.ParameterArray;
+import hn.com.tigo.josm.common.adapter.dto.ParameterType;
+import hn.com.tigo.josm.common.adapter.dto.TaskResponseType;
+import hn.com.tigo.josm.common.adapter.task.Task;
+import hn.com.tigo.josm.common.exceptions.AdapterException;
+import hn.com.tigo.josm.common.exceptions.enumerators.AdapterErrorCode;
+import hn.com.tigo.josm.orchestrator.adapter.tigoapi.TigoApiQueryTask;
+import hn.com.tigo.josm.tigoapi.core.TigoApiDriver;
+import javax.ejb.Stateless;
+import javax.jws.WebService;
+import org.apache.log4j.Logger;
+
+
+/**
+ * The class TigoApiQueryMockTask simulate an execution of TigoApiQueryTask.
+ * with delay time execution
+ *
+ * @author Laura Urrego, Hsabillon &lt;mailto:hsabillon@stefaninicolombia.com/&gt;, update ana.sorto
+ * @version 1.0.0
+ * @since 27-abr-2016
+ */
+@WebService
+@Stateless(mappedName = &quot;TigoApiQueryMockTask&quot;)
+<span class="fc" id="L27">public class TigoApiQueryMockTask extends TigoApiQueryTask implements Task {</span>
+
+	/** The Constant LOGGER. */
+<span class="fc" id="L30">	private static final transient Logger LOGGER = Logger.getLogger(TigoApiQueryMockTask.class);</span>
+
+	/**
+	 * Method main responsible to execute TigoApi task.
+	 *
+	 * @param driver the driver
+	 * @return TaskResponseType
+	 * @throws AdapterException the adapter exception
+	 */
+	@Override
+	protected TaskResponseType executeDriverTask(final TigoApiDriver driver) throws AdapterException {
+<span class="fc" id="L41">		final TaskResponseType response = new TaskResponseType();</span>
+		try {
+<span class="fc" id="L43">			final MockTaskConfig mockConfig = findMockTaskConfig(TigoApiQueryMockTask.class.getSimpleName());</span>
+<span class="pc bpc" id="L44" title="1 of 2 branches missed.">			if (mockConfig != null) {</span>
+<span class="fc" id="L45">				LOGGER.info(&quot;Executing mock task with delay of: &quot; + mockConfig.getTaskDelay());</span>
+<span class="fc" id="L46">				final long delay = mockConfig.getTaskDelay();</span>
+<span class="fc" id="L47">				Thread.sleep(delay);</span>
+			}
+<span class="fc" id="L49">			response.setResponseCode(0);</span>
+<span class="fc" id="L50">			response.setResponseDescription(&quot;Operation successfully.&quot;);</span>
+<span class="fc" id="L51">			ParameterArray array = new ParameterArray();</span>
+<span class="fc" id="L52">			ParameterType param1 = new ParameterType();</span>
+<span class="fc" id="L53">			param1.setName(&quot;MESSAGEQUERY&quot;);</span>
+<span class="fc" id="L54">			param1.setValue(&quot;This is a test message&quot;);</span>
+<span class="fc" id="L55">			array.getParameter().add(param1);</span>
+<span class="fc" id="L56">			response.setParameters(array);</span>
+<span class="pc" id="L57">		} catch (InterruptedException ex) {</span>
+<span class="nc" id="L58">			LOGGER.error(ex);</span>
+<span class="nc" id="L59">			throw new AdapterException(AdapterErrorCode.INTERNAL_EXECUTOR_ERROR, ex.getMessage(), ex);</span>
+		}
+
+<span class="fc" id="L62">		return response;</span>
+	}
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.eclemma.org/jacoco">JaCoCo</a> 0.7.1.201405082137</span></div></body></html>

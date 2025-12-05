@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../.resources/report.css" type="text/css"/><link rel="shortcut icon" href="../.resources/report.gif" type="image/gif"/><title>ApplyRechargeTask.java</title><link rel="stylesheet" href="../.resources/prettify.css" type="text/css"/><script type="text/javascript" src="../.resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../.sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">PretupsAdapter</a> &gt; <a href="index.source.html" class="el_package">hn.com.tigo.josm.orchestrator.adapter.pretups</a> &gt; <span class="el_source">ApplyRechargeTask.java</span></div><h1>ApplyRechargeTask.java</h1><pre class="source lang-java linenums">package hn.com.tigo.josm.orchestrator.adapter.pretups;
+
+import java.text.SimpleDateFormat;
+import java.util.Calendar;
+
+import hn.com.tigo.josm.common.adapter.AbstractAdapter;
+import hn.com.tigo.josm.common.adapter.AdapterValidationType;
+import hn.com.tigo.josm.common.adapter.dto.TaskRequestType;
+import hn.com.tigo.josm.common.adapter.dto.TaskResponseType;
+import hn.com.tigo.josm.common.adapter.task.AbstractTask;
+import hn.com.tigo.josm.common.adapter.task.Task;
+import hn.com.tigo.josm.common.exceptions.AdapterException;
+import hn.com.tigo.josm.orchestrator.adapter.constants.PretupsConstantsAdapter;
+import hn.com.tigo.josm.orchestrator.pretups.driver.core.PretupsDriver;
+import hn.com.tigo.josm.orchestrator.pretups.driver.operations.ApplyRechargeOperation;
+import hn.com.tigo.josm.orchestrator.pretups.driver.request.ApplyRechargeRequest;
+
+import javax.ejb.EJB;
+import javax.ejb.Stateless;
+import javax.jws.WebService;
+
+/**
+ * The Class ApplyRechargeTask is used to execute the method applyRechargeTask
+ * to send a recharges request to Pretups platform (PretupsDriver).
+ *
+ * @author erick.rapalo
+ * @version 1.0.0
+ * @since Aug 22, 2016
+ * 
+ */
+@WebService
+@Stateless(mappedName = &quot;ApplyRechargeTask&quot;)
+<span class="fc" id="L33">public class ApplyRechargeTask extends AbstractTask&lt;ApplyRechargeOperation, PretupsDriver&gt; implements Task {</span>
+
+	/** The adapter. */
+	@EJB
+	private PretupsAdapter adapter;
+
+	/* (non-Javadoc)
+	 * @see hn.com.tigo.josm.common.adapter.task.AbstractTask#getSingletonAdapter()
+	 */
+	@Override
+	protected AbstractAdapter&lt;PretupsDriver&gt; getSingletonAdapter() {
+<span class="fc" id="L44">		return adapter;</span>
+	}
+
+	/* (non-Javadoc)
+	 * @see hn.com.tigo.josm.common.adapter.task.AbstractTask#createRequest(hn.com.tigo.josm.common.adapter.dto.TaskRequestType)
+	 */
+	@Override
+	protected ApplyRechargeOperation createRequest(final TaskRequestType taskType) throws AdapterException {
+<span class="fc" id="L52">		final ApplyRechargeRequest requestApplyRecharge = new ApplyRechargeRequest();</span>
+
+<span class="fc" id="L54">		final String type = PretupsAdapter.getParameterValue(PretupsConstantsAdapter.ATTRIBUTE_TYPE, taskType);</span>
+<span class="fc" id="L55">		validateParameter(PretupsConstantsAdapter.ATTRIBUTE_TYPE, type, AdapterValidationType.ALFANUMERIC_EXTENDED,</span>
+				true);
+<span class="fc" id="L57">		printParameterValue(PretupsConstantsAdapter.ATTRIBUTE_TYPE, type);</span>
+<span class="fc" id="L58">		requestApplyRecharge.setType(type);</span>
+
+<span class="fc" id="L60">		final String extnwcode = PretupsAdapter.getParameterValue(PretupsConstantsAdapter.ATTRIBUTE_EXTNWCODE,</span>
+				taskType);
+<span class="fc" id="L62">		validateParameter(PretupsConstantsAdapter.ATTRIBUTE_EXTNWCODE, extnwcode,</span>
+				AdapterValidationType.ALFANUMERIC_EXTENDED, true);
+<span class="fc" id="L64">		printParameterValue(PretupsConstantsAdapter.ATTRIBUTE_EXTNWCODE, extnwcode);</span>
+<span class="fc" id="L65">		requestApplyRecharge.setExtnwCode(extnwcode);</span>
+
+<span class="fc" id="L67">		final String msisdn = PretupsAdapter.getParameterValue(PretupsConstantsAdapter.ATTRIBUTE_MSISDN, taskType);</span>
+<span class="fc" id="L68">		validateParameter(PretupsConstantsAdapter.ATTRIBUTE_MSISDN, msisdn, AdapterValidationType.NUMERIC, true);</span>
+<span class="fc" id="L69">		printParameterValue(PretupsConstantsAdapter.ATTRIBUTE_MSISDN, msisdn);</span>
+<span class="fc" id="L70">		requestApplyRecharge.setMsisdn(Integer.parseInt(msisdn));</span>
+
+<span class="fc" id="L72">		final String pin = PretupsAdapter.getParameterValue(PretupsConstantsAdapter.ATTRIBUTE_PIN, taskType);</span>
+<span class="fc" id="L73">		validateParameter(PretupsConstantsAdapter.ATTRIBUTE_PIN, pin, AdapterValidationType.ALFANUMERIC_ALL, false);</span>
+<span class="fc" id="L74">		printParameterValue(PretupsConstantsAdapter.ATTRIBUTE_PIN, pin);</span>
+<span class="fc" id="L75">		requestApplyRecharge.setPin(pin);</span>
+
+<span class="fc" id="L77">		final String loginId = PretupsAdapter.getParameterValue(PretupsConstantsAdapter.ATTRIBUTE_LOGINID, taskType);</span>
+<span class="fc" id="L78">		validateParameter(PretupsConstantsAdapter.ATTRIBUTE_LOGINID, loginId, AdapterValidationType.ALFANUMERIC_ALL,</span>
+				false);
+<span class="fc" id="L80">		printParameterValue(PretupsConstantsAdapter.ATTRIBUTE_LOGINID, loginId);</span>
+<span class="fc" id="L81">		requestApplyRecharge.setLoginId(loginId);</span>
+
+<span class="fc" id="L83">		final String password = PretupsAdapter.getParameterValue(PretupsConstantsAdapter.ATTRIBUTE_PASSWORD, taskType);</span>
+<span class="fc" id="L84">		validateParameter(PretupsConstantsAdapter.ATTRIBUTE_PASSWORD, password, AdapterValidationType.ALFANUMERIC_ALL,</span>
+				false);
+<span class="fc" id="L86">		printParameterValue(PretupsConstantsAdapter.ATTRIBUTE_PASSWORD, password);</span>
+<span class="fc" id="L87">		requestApplyRecharge.setPassword(password);</span>
+
+<span class="fc" id="L89">		final String extcode = PretupsAdapter.getParameterValue(PretupsConstantsAdapter.ATTRIBUTE_EXTCODE, taskType);</span>
+<span class="fc" id="L90">		validateParameter(PretupsConstantsAdapter.ATTRIBUTE_EXTCODE, extcode,</span>
+				AdapterValidationType.ALFANUMERIC_EXTENDED, true);
+<span class="fc" id="L92">		printParameterValue(PretupsConstantsAdapter.ATTRIBUTE_EXTCODE, extcode);</span>
+<span class="fc" id="L93">		requestApplyRecharge.setExtCode(extcode);</span>
+
+<span class="fc" id="L95">		final String extRefNum = PretupsAdapter.getParameterValue(PretupsConstantsAdapter.ATTRIBUTE_EXTREFNUM,</span>
+				taskType);
+<span class="fc" id="L97">		validateParameter(PretupsConstantsAdapter.ATTRIBUTE_EXTREFNUM, extRefNum,</span>
+				AdapterValidationType.ALFANUMERIC_EXTENDED, true);
+<span class="fc" id="L99">		printParameterValue(PretupsConstantsAdapter.ATTRIBUTE_EXTREFNUM, extRefNum);</span>
+<span class="fc" id="L100">		requestApplyRecharge.setExtRefNum(extRefNum);</span>
+
+<span class="fc" id="L102">		final String msisdn2 = PretupsAdapter.getParameterValue(PretupsConstantsAdapter.ATTRIBUTE_MSISDN2, taskType);</span>
+<span class="fc" id="L103">		validateParameter(PretupsConstantsAdapter.ATTRIBUTE_MSISDN2, msisdn2, AdapterValidationType.NUMERIC, true);</span>
+<span class="fc" id="L104">		printParameterValue(PretupsConstantsAdapter.ATTRIBUTE_MSISDN2, msisdn2);</span>
+<span class="fc" id="L105">		requestApplyRecharge.setMsisdn2(Integer.parseInt(msisdn2));</span>
+
+<span class="fc" id="L107">		final String amount = PretupsAdapter.getParameterValue(PretupsConstantsAdapter.ATTRIBUTE_AMOUNT, taskType);</span>
+<span class="fc" id="L108">		validateParameter(PretupsConstantsAdapter.ATTRIBUTE_AMOUNT, amount, AdapterValidationType.NUMERIC, true);</span>
+<span class="fc" id="L109">		printParameterValue(PretupsConstantsAdapter.ATTRIBUTE_AMOUNT, amount);</span>
+<span class="fc" id="L110">		requestApplyRecharge.setAmount(Integer.parseInt(amount));</span>
+
+<span class="fc" id="L112">		final String selector = PretupsAdapter.getParameterValue(PretupsConstantsAdapter.ATTRIBUTE_SELECTOR, taskType);</span>
+<span class="fc" id="L113">		validateParameter(PretupsConstantsAdapter.ATTRIBUTE_SELECTOR, selector, AdapterValidationType.ALFANUMERIC_ALL,</span>
+				false);
+<span class="fc" id="L115">		printParameterValue(PretupsConstantsAdapter.ATTRIBUTE_SELECTOR, selector);</span>
+<span class="fc" id="L116">		requestApplyRecharge.setSelector(selector);</span>
+
+<span class="fc" id="L118">		final String language1 = PretupsAdapter.getParameterValue(PretupsConstantsAdapter.ATTRIBUTE_LANGUAGE1,</span>
+				taskType);
+<span class="fc" id="L120">		validateParameter(PretupsConstantsAdapter.ATTRIBUTE_LANGUAGE1, language1, AdapterValidationType.ALFANUMERIC_ALL,</span>
+				false);
+<span class="fc" id="L122">		printParameterValue(PretupsConstantsAdapter.ATTRIBUTE_LANGUAGE1, language1);</span>
+<span class="fc" id="L123">		requestApplyRecharge.setLanguage1(language1);</span>
+
+<span class="fc" id="L125">		final String language2 = PretupsAdapter.getParameterValue(PretupsConstantsAdapter.ATTRIBUTE_LANGUAGE2,</span>
+				taskType);
+<span class="fc" id="L127">		validateParameter(PretupsConstantsAdapter.ATTRIBUTE_LANGUAGE2, language2, AdapterValidationType.ALFANUMERIC_ALL,</span>
+				false);
+<span class="fc" id="L129">		printParameterValue(PretupsConstantsAdapter.ATTRIBUTE_LANGUAGE2, language2);</span>
+<span class="fc" id="L130">		requestApplyRecharge.setLanguage2(language2);</span>
+
+<span class="fc" id="L132">		final SimpleDateFormat dateFormat = new SimpleDateFormat(PretupsConstantsAdapter.TRANSFER_DATE_FORMAT);</span>
+<span class="fc" id="L133">		requestApplyRecharge.setDate(dateFormat.format(Calendar.getInstance().getTime()));</span>
+
+<span class="fc" id="L135">		return new ApplyRechargeOperation(requestApplyRecharge);</span>
+
+	}
+
+	/* (non-Javadoc)
+	 * @see hn.com.tigo.josm.common.adapter.task.AbstractTask#executeDriverTask(java.lang.Object)
+	 */
+	@Override
+	protected TaskResponseType executeDriverTask(final PretupsDriver driver) throws AdapterException {
+<span class="fc" id="L144">		return driver.executeDriver(request);</span>
+	}
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.eclemma.org/jacoco">JaCoCo</a> 0.7.1.201405082137</span></div></body></html>

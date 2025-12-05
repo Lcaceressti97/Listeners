@@ -1,0 +1,11 @@
+hn\com\tigo\josm\tigomoneyconfiguration\utils\QueryFile.class
+hn\com\tigo\josm\tigomoneyconfiguration\database\WrongQueryExecutionException.class
+hn\com\tigo\josm\tigomoneyconfiguration\database\QueryManagerEntity.class
+hn\com\tigo\josm\tigomoneyconfiguration\database\QueryResultManager.class
+hn\com\tigo\josm\tigomoneyconfiguration\database\QueryData.class
+hn\com\tigo\josm\tigomoneyconfiguration\utils\ServiceUtils.class
+hn\com\tigo\josm\tigomoneyconfiguration\core\TigoMoneyConfigurationRequest.class
+hn\com\tigo\josm\tigomoneyconfiguration\database\QueryResult.class
+hn\com\tigo\josm\tigomoneyconfiguration\database\DataBaseQuery.class
+hn\com\tigo\josm\tigomoneyconfiguration\core\TigoMoneyConfiguration.class
+hn\com\tigo\josm\tigomoneyconfiguration\core\TigoMoneyConfigurationConstants.class

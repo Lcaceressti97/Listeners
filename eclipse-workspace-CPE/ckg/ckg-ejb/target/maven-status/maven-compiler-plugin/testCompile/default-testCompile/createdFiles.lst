@@ -1,0 +1,10 @@
+hn\com\tigo\josm\orchestrator\adapter\ckg\AbstractTest.class
+hn\com\tigo\josm\orchestrator\adapter\ckg\ConfigurationTest.class
+hn\com\tigo\josm\orchestrator\adapter\ckg\EjbContainerContext.class
+hn\com\tigo\josm\orchestrator\adapter\ckg\CkgGetTaskTest.class
+hn\com\tigo\josm\orchestrator\adapter\ckg\CkgGetKeyTaskTest.class
+hn\com\tigo\josm\orchestrator\adapter\ckg\CkgSetTaskTest.class
+hn\com\tigo\josm\orchestrator\adapter\ckg\CkgSetMockTaskTest.class
+hn\com\tigo\josm\orchestrator\adapter\ckg\CkgGetKeyMockTaskTest.class
+hn\com\tigo\josm\orchestrator\adapter\ckg\AllTest.class
+hn\com\tigo\josm\orchestrator\adapter\ckg\CkgGetMockTaskTest.class

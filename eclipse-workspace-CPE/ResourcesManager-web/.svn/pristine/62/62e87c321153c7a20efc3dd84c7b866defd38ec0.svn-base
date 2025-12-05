@@ -1,0 +1,126 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:rm="http://www.millicom.com/jsf/rm"
+	template="/layout/template.xhtml">
+
+	<ui:define name="body">
+		<rm:form id="formJobGroup">
+			<ui:define name="contentSection">
+				<rm:sectionForm idSection="sectionJobGroupForm"
+					idForm="formJobGroup" managedBean="jobSchedulingView"
+					header="#{msg[jobSchedulingView.actionForward.label]} #{msg.header_panel_jobGroup}">
+
+					<ui:decorate template="/layout/edit.xhtml">
+						<ui:define name="label">#{msg.label_common_name}</ui:define>
+						<p:inputText id="inputName"
+							value="#{jobSchedulingView.jobSchedulingImpl.jobGroup.name}"
+							onkeyup="acceptAlphanumericCharacters(this, event)">
+							<p:ajax partialSubmit="true" event="blur" />
+						</p:inputText>
+						<ui:param name="idField" value="inputName" />
+						<ui:param name="required" value="true" />
+					</ui:decorate>
+
+					<ui:decorate template="/layout/edit.xhtml">
+						<ui:define name="label">#{msg.label_jobGroup_executionType}</ui:define>
+						<h:selectOneMenu id="inputExecutionType" styleClass="select-edit"
+							value="#{jobSchedulingView.jobSchedulingImpl.jobGroup.executionType}">
+							<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+							<f:selectItems value="#{handlerEnumValues.executionType}"
+								var="executionType" itemValue="#{executionType}"
+								itemLabel="#{msg[executionType.label]}" />
+							<p:ajax partialSubmit="true" event="change" ajax="true"
+								update=":formJobGroup" />
+						</h:selectOneMenu>
+						<ui:param name="idField" value="inputExecutionType" />
+						<ui:param name="required" value="true" />
+					</ui:decorate>
+
+					<ui:decorate template="/layout/edit.xhtml">
+						<ui:define name="label">#{msg.label_jobGroup_plannedStartDate}</ui:define>
+						<p:calendar id="inputPlannedStartDate" readonlyInput="true"
+							value="#{jobSchedulingView.jobSchedulingImpl.jobGroup.plannedStartDate}"
+							pattern="dd/MM/yyyy HH:mm:ss"
+							mindate="#{jobSchedulingView.jobSchedulingImpl.minDate}"
+							timeZone="#{sessionScope.TIME_ZONE}">
+							<f:convertDateTime pattern="dd/MM/yyyy HH:mm:ss"
+								timeZone="#{sessionScope.TIME_ZONE}" />
+							<p:ajax partialSubmit="true" event="blur" />
+						</p:calendar>
+						<ui:param name="idField" value="inputPlannedStartDate" />
+						<ui:param name="required" value="false" />
+					</ui:decorate>
+
+					<ui:decorate template="/layout/edit.xhtml">
+						<ui:define name="label">#{msg.label_jobGroup_plannedEndDate}</ui:define>
+						<p:calendar id="inputPlannedEndDate" readonlyInput="true"
+							value="#{jobSchedulingView.jobSchedulingImpl.jobGroup.plannedEndDate}"
+							pattern="dd/MM/yyyy HH:mm:ss"
+							timeZone="#{sessionScope.TIME_ZONE}"
+							mindate="#{jobSchedulingView.jobSchedulingImpl.minDate}">
+							<f:convertDateTime pattern="dd/MM/yyyy HH:mm:ss"
+								timeZone="#{sessionScope.TIME_ZONE}" />
+							<p:ajax partialSubmit="true" event="blur" />
+						</p:calendar>
+						<ui:param name="idField" value="inputPlannedEndDate" />
+						<ui:param name="required" value="false" />
+					</ui:decorate>
+
+					<ui:decorate template="/layout/edit.xhtml">
+						<ui:define name="label">#{msg.label_jobGroup_measureTime}</ui:define>
+						<h:selectOneMenu id="inputMeasureTime" styleClass="select-edit"
+							value="#{jobSchedulingView.jobSchedulingImpl.jobGroup.measureTime}"
+							disabled="#{jobSchedulingView.jobSchedulingImpl.jobGroup.executionType != handlerEnumValues.executionType[1]}">
+							<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+							<f:selectItems value="#{handlerEnumValues.measureTime}"
+								var="measureTime" itemValue="#{measureTime}"
+								itemLabel="#{msg[measureTime.label]}" />
+						</h:selectOneMenu>
+						<ui:param name="idField" value="inputMeasureTime" />
+						<ui:param name="required"
+							value="#{jobSchedulingView.jobSchedulingImpl.jobGroup.executionType == handlerEnumValues.executionType[1]}" />
+					</ui:decorate>
+
+					<ui:decorate template="/layout/edit.xhtml">
+						<ui:define name="label">#{msg.label_jobGroup_timeValue}</ui:define>
+						<p:inputText id="inputTimeValue"
+							value="#{jobSchedulingView.jobSchedulingImpl.jobGroup.timeValue}"
+							disabled="#{jobSchedulingView.jobSchedulingImpl.jobGroup.executionType != handlerEnumValues.executionType[1]}"
+							onkeyup="acceptOnlyNumbers(this)">
+							<p:ajax partialSubmit="true" event="blur" />
+						</p:inputText>
+						<ui:param name="idField" value="inputTimeValue" />
+						<ui:param name="required"
+							value="#{jobSchedulingView.jobSchedulingImpl.jobGroup.executionType == handlerEnumValues.executionType[1]}" />
+					</ui:decorate>
+
+					<ui:decorate template="/layout/edit.xhtml">
+						<ui:define name="label">#{msg.label_jobGroup_cron}</ui:define>
+						<p:inputText id="inputCron"
+							value="#{jobSchedulingView.jobSchedulingImpl.jobGroup.cron}"
+							disabled="#{jobSchedulingView.jobSchedulingImpl.jobGroup.executionType != handlerEnumValues.executionType[2]}">
+							<p:ajax partialSubmit="true" event="blur" />
+						</p:inputText>
+						<ui:param name="idField" value="inputCron" />
+						<ui:param name="required"
+							value="#{jobSchedulingView.jobSchedulingImpl.jobGroup.executionType == handlerEnumValues.executionType[2]}" />
+					</ui:decorate>
+
+				</rm:sectionForm>
+
+				<rm:sectionActions render="formJobGroup" idForm="formJobGroup"
+					managedBean="jobSchedulingView" showButtonCreate="false"
+					showButtonEdit="false" showButtonClear="false"
+					showButtonDelete="false" showButtonSearch="false"
+					idBlock="sectionJobGroupForm" />
+
+			</ui:define>
+		</rm:form>
+	</ui:define>
+</ui:composition>

@@ -1,0 +1,51 @@
+package hn.com.tigo.josm.orchestrator.pretups.test;
+
+import java.util.UUID;
+
+import javax.ejb.embeddable.EJBContainer;
+
+import org.apache.log4j.Logger;
+
+import hn.com.tigo.josm.common.adapter.task.Task;
+import hn.com.tigo.josm.orchestrator.adapter.pretups.PretupsAdapter;
+
+
+/**
+ * AbstractTest.
+ *
+ * @author Yuny Rene Rodriguez Perez <mailto: yrperez@stefanini.com />
+ * @version 
+ * @see 
+ * @since 08-09-2018 08:10:53 AM 2018
+ */
+public class AbstractTest {
+
+	
+	/** Attribute that determine a Constant of LOGGER. */
+	protected static final Logger LOGGER = Logger.getLogger(AbstractTest.class);
+
+	/** Attribute that determine container. */
+	protected static EJBContainer container;
+
+	/** Attribute that determine task. */
+	protected Task task;
+
+	/** Attribute that determine zeroBalanceAdapter. */
+	protected PretupsAdapter pretupsAdapter;
+
+
+	/**
+	 * Instantiates a new abstract test.
+	 *
+	 * @param jndi
+	 *            the jndi
+	 * @throws Exception
+	 *             the exception
+	 */
+	public AbstractTest(final String jndi) throws Exception {
+		container = EjbContainerContext.INSTANCE.getContainer();
+		pretupsAdapter = (PretupsAdapter) container.getContext().lookup(
+				"java:global/PretupsAdapter/PretupsAdapter!hn.com.tigo.josm.orchestrator.adapter.pretups.PretupsAdapter");
+		task = (Task) container.getContext().lookup(jndi);
+	}
+}

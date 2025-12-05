@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<n1:config
+	xmlns:n1="http://www.bea.com/ns/wlevs/config/application">
+	<jms-adapter>
+		<name>tigoSportsf-jms-inboundDQ</name>
+		<jndi-provider-url>t3://127.0.0.1:7001</jndi-provider-url>
+		<jndi-factory>weblogic.jndi.WLInitialContextFactory</jndi-factory>
+		<connection-jndi-name>jms/cbsScratchcardSportsCF</connection-jndi-name>
+		<destination-jndi-name>jms/cbsScratchcardSportsDQ</destination-jndi-name>
+		<session-transacted>false</session-transacted>
+		<concurrent-consumers>3</concurrent-consumers>
+	</jms-adapter>
+	<jms-adapter>
+		<name>tigoSportsf-jms-inboundRQ</name>
+		<jndi-provider-url>t3://127.0.0.1:7001</jndi-provider-url>
+		<jndi-factory>weblogic.jndi.WLInitialContextFactory</jndi-factory>
+		<connection-jndi-name>jms/cbsScratchcardSportsCF</connection-jndi-name>
+		<destination-jndi-name>jms/cbsScratchcardSportsRQ</destination-jndi-name>
+		<session-transacted>false</session-transacted>
+		<concurrent-consumers>3</concurrent-consumers>
+	</jms-adapter>
+	
+		<jms-adapter>
+		<name>tigoSportsf-jms-outboundDQ</name>
+		<jndi-provider-url>t3://127.0.0.1:7001</jndi-provider-url>
+		<jndi-factory>weblogic.jndi.WLInitialContextFactory</jndi-factory>
+		<connection-jndi-name>jms/cbsScratchcardSportsCF</connection-jndi-name>
+		<destination-jndi-name>jms/cbsScratchcardSportsDQ</destination-jndi-name>
+		<session-transacted>false</session-transacted>
+		<concurrent-consumers>3</concurrent-consumers>
+	</jms-adapter>
+	<jms-adapter>
+		<name>tigoSportsf-jms-outboundRQ</name>
+		<jndi-provider-url>t3://127.0.0.1:7001</jndi-provider-url>
+		<jndi-factory>weblogic.jndi.WLInitialContextFactory</jndi-factory>
+		<connection-jndi-name>jms/cbsScratchcardSportsCF</connection-jndi-name>
+		<destination-jndi-name>jms/cbsScratchcardSportsRQ</destination-jndi-name>
+		<session-transacted>false</session-transacted>
+		<concurrent-consumers>3</concurrent-consumers>
+	</jms-adapter>
+
+	<processor>
+		<name>tigoSportsForwarderProcessor</name>
+		<rules>
+			<query id="tigoSportsGeneral" active="true">
+        <![CDATA[ select asf.eventType, asf.channelId, asf.orderType, asf.productId, asf.subscriberId, asf.date, asf.transactionId, asf.additionalsParams from tigoSportsForwarderInputChannel [now] as asf ]]>
+			</query>
+		</rules>
+	</processor>
+	<channel>
+		<name>tigoSportsForwarderOutputChannel</name>
+		<selector>tigoSportsGeneral</selector>
+	</channel>
+</n1:config>

@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../.resources/report.css" type="text/css"/><link rel="shortcut icon" href="../.resources/report.gif" type="image/gif"/><title>GeneralConsumerInfoType.java</title><link rel="stylesheet" href="../.resources/prettify.css" type="text/css"/><script type="text/javascript" src="../.resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../.sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">TigoApiDriver</a> &gt; <a href="index.source.html" class="el_package">com.tigo.xmlns.requestheader.v3</a> &gt; <span class="el_source">GeneralConsumerInfoType.java</span></div><h1>GeneralConsumerInfoType.java</h1><pre class="source lang-java linenums">
+package com.tigo.xmlns.requestheader.v3;
+
+import javax.xml.bind.annotation.XmlAccessType;
+import javax.xml.bind.annotation.XmlAccessorType;
+import javax.xml.bind.annotation.XmlElement;
+import javax.xml.bind.annotation.XmlType;
+
+
+/**
+ * &lt;p&gt;Java class for GeneralConsumerInfoType complex type.
+ * 
+ * &lt;p&gt;The following schema fragment specifies the expected content contained within this class.
+ * 
+ * &lt;pre&gt;
+ * &amp;lt;complexType name=&quot;GeneralConsumerInfoType&quot;&gt;
+ *   &amp;lt;complexContent&gt;
+ *     &amp;lt;restriction base=&quot;{http://www.w3.org/2001/XMLSchema}anyType&quot;&gt;
+ *       &amp;lt;sequence&gt;
+ *         &amp;lt;element name=&quot;consumerID&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot;/&gt;
+ *         &amp;lt;element name=&quot;transactionID&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot;/&gt;
+ *         &amp;lt;element name=&quot;country&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot;/&gt;
+ *         &amp;lt;element name=&quot;correlationID&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot;/&gt;
+ *       &amp;lt;/sequence&gt;
+ *     &amp;lt;/restriction&gt;
+ *   &amp;lt;/complexContent&gt;
+ * &amp;lt;/complexType&gt;
+ * &lt;/pre&gt;
+ * 
+ * 
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = &quot;GeneralConsumerInfoType&quot;, propOrder = {
+    &quot;consumerID&quot;,
+    &quot;transactionID&quot;,
+    &quot;country&quot;,
+    &quot;correlationID&quot;
+})
+<span class="fc" id="L39">public class GeneralConsumerInfoType {</span>
+
+    @XmlElement(required = true)
+    protected String consumerID;
+    @XmlElement(required = true)
+    protected String transactionID;
+    @XmlElement(required = true)
+    protected String country;
+    @XmlElement(required = true)
+    protected String correlationID;
+
+    /**
+     * Gets the value of the consumerID property.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getConsumerID() {
+<span class="nc" id="L59">        return consumerID;</span>
+    }
+
+    /**
+     * Sets the value of the consumerID property.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setConsumerID(String value) {
+<span class="fc" id="L71">        this.consumerID = value;</span>
+<span class="fc" id="L72">    }</span>
+
+    /**
+     * Gets the value of the transactionID property.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getTransactionID() {
+<span class="nc" id="L83">        return transactionID;</span>
+    }
+
+    /**
+     * Sets the value of the transactionID property.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setTransactionID(String value) {
+<span class="fc" id="L95">        this.transactionID = value;</span>
+<span class="fc" id="L96">    }</span>
+
+    /**
+     * Gets the value of the country property.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getCountry() {
+<span class="nc" id="L107">        return country;</span>
+    }
+
+    /**
+     * Sets the value of the country property.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setCountry(String value) {
+<span class="fc" id="L119">        this.country = value;</span>
+<span class="fc" id="L120">    }</span>
+
+    /**
+     * Gets the value of the correlationID property.
+     * 
+     * @return
+     *     possible object is
+     *     {@link String }
+     *     
+     */
+    public String getCorrelationID() {
+<span class="nc" id="L131">        return correlationID;</span>
+    }
+
+    /**
+     * Sets the value of the correlationID property.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link String }
+     *     
+     */
+    public void setCorrelationID(String value) {
+<span class="fc" id="L143">        this.correlationID = value;</span>
+<span class="fc" id="L144">    }</span>
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.eclemma.org/jacoco">JaCoCo</a> 0.7.1.201405082137</span></div></body></html>

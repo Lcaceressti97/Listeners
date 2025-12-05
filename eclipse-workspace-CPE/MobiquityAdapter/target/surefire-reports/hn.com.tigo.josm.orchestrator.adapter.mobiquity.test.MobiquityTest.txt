@@ -1,0 +1,56 @@
+-------------------------------------------------------------------------------
+Test set: hn.com.tigo.josm.orchestrator.adapter.mobiquity.test.MobiquityTest
+-------------------------------------------------------------------------------
+Tests run: 13, Failures: 0, Errors: 13, Skipped: 0, Time elapsed: 5.904 sec <<< FAILURE! - in hn.com.tigo.josm.orchestrator.adapter.mobiquity.test.MobiquityTest
+executeTaskReverse(hn.com.tigo.josm.orchestrator.adapter.mobiquity.test.AdapterTest)  Time elapsed: 0.013 sec  <<< ERROR!
+java.lang.NullPointerException: null
+	at hn.com.tigo.josm.orchestrator.adapter.mobiquity.test.AdapterTest.<init>(AdapterTest.java:72)
+
+executeTaskMock(hn.com.tigo.josm.orchestrator.adapter.mobiquity.test.AdapterTest)  Time elapsed: 0 sec  <<< ERROR!
+java.lang.NullPointerException: null
+	at hn.com.tigo.josm.orchestrator.adapter.mobiquity.test.AdapterTest.<init>(AdapterTest.java:72)
+
+executeTaskMerchantPaymentOk(hn.com.tigo.josm.orchestrator.adapter.mobiquity.test.AdapterTest)  Time elapsed: 0 sec  <<< ERROR!
+java.lang.NullPointerException: null
+	at hn.com.tigo.josm.orchestrator.adapter.mobiquity.test.AdapterTest.<init>(AdapterTest.java:72)
+
+executeTaskCashInMsisdn1Bad(hn.com.tigo.josm.orchestrator.adapter.mobiquity.test.AdapterTest)  Time elapsed: 0 sec  <<< ERROR!
+java.lang.NullPointerException: null
+	at hn.com.tigo.josm.orchestrator.adapter.mobiquity.test.AdapterTest.<init>(AdapterTest.java:72)
+
+executeTaskCashInMsisdn2Bad(hn.com.tigo.josm.orchestrator.adapter.mobiquity.test.AdapterTest)  Time elapsed: 0 sec  <<< ERROR!
+java.lang.NullPointerException: null
+	at hn.com.tigo.josm.orchestrator.adapter.mobiquity.test.AdapterTest.<init>(AdapterTest.java:72)
+
+executeTaskCashInMsisdn3Bad(hn.com.tigo.josm.orchestrator.adapter.mobiquity.test.AdapterTest)  Time elapsed: 0 sec  <<< ERROR!
+java.lang.NullPointerException: null
+	at hn.com.tigo.josm.orchestrator.adapter.mobiquity.test.AdapterTest.<init>(AdapterTest.java:72)
+
+executeTaskMerchantPaymentFault(hn.com.tigo.josm.orchestrator.adapter.mobiquity.test.AdapterTest)  Time elapsed: 0.001 sec  <<< ERROR!
+java.lang.NullPointerException: null
+	at hn.com.tigo.josm.orchestrator.adapter.mobiquity.test.AdapterTest.<init>(AdapterTest.java:72)
+
+executeTaskReverseNoLang(hn.com.tigo.josm.orchestrator.adapter.mobiquity.test.AdapterTest)  Time elapsed: 0 sec  <<< ERROR!
+java.lang.NullPointerException: null
+	at hn.com.tigo.josm.orchestrator.adapter.mobiquity.test.AdapterTest.<init>(AdapterTest.java:72)
+
+pruebasDeClases(hn.com.tigo.josm.orchestrator.adapter.mobiquity.test.AdapterTest)  Time elapsed: 0 sec  <<< ERROR!
+java.lang.NullPointerException: null
+	at hn.com.tigo.josm.orchestrator.adapter.mobiquity.test.AdapterTest.<init>(AdapterTest.java:72)
+
+executeTaskCashIn(hn.com.tigo.josm.orchestrator.adapter.mobiquity.test.AdapterTest)  Time elapsed: 0.001 sec  <<< ERROR!
+java.lang.NullPointerException: null
+	at hn.com.tigo.josm.orchestrator.adapter.mobiquity.test.AdapterTest.<init>(AdapterTest.java:72)
+
+executeTaskCusReg(hn.com.tigo.josm.orchestrator.adapter.mobiquity.test.AdapterTest)  Time elapsed: 0.001 sec  <<< ERROR!
+java.lang.NullPointerException: null
+	at hn.com.tigo.josm.orchestrator.adapter.mobiquity.test.AdapterTest.<init>(AdapterTest.java:72)
+
+executeTaskCashInAmountBad(hn.com.tigo.josm.orchestrator.adapter.mobiquity.test.AdapterTest)  Time elapsed: 0.001 sec  <<< ERROR!
+java.lang.NullPointerException: null
+	at hn.com.tigo.josm.orchestrator.adapter.mobiquity.test.AdapterTest.<init>(AdapterTest.java:72)
+
+executeTaskMerchantPaymentLess(hn.com.tigo.josm.orchestrator.adapter.mobiquity.test.AdapterTest)  Time elapsed: 0.005 sec  <<< ERROR!
+java.lang.NullPointerException: null
+	at hn.com.tigo.josm.orchestrator.adapter.mobiquity.test.AdapterTest.<init>(AdapterTest.java:72)
+

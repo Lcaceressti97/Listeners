@@ -1,0 +1,193 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:rm="http://www.millicom.com/jsf/rm"
+	template="/layout/template.xhtml">
+
+	<ui:define name="body">
+
+		<rm:form id="formAdminMaterial">
+
+			<ui:define name="contentSection">
+
+				<rm:sectionFormTable idSection="sectionAdminMaterial"
+					managedBean="adminMaterialView"
+					header="#{msg.header_panel_adminMaterials}"
+					render="tableAdminMaterial" table="tableAdminMaterial"
+					idForm="formAdminMaterial"
+					dataModel="#{adminMaterialView.adminMaterialImpl.materialList}">
+
+					<p:dataTable rowKey="#{data.id}" rowKeyVar="rkv"
+						id="tableAdminMaterial"
+						value="#{adminMaterialView.adminMaterialImpl.materialList.resultList}"
+						var="data" editable="true" editMode="cell" height="350px"
+						rows="#{adminMaterialView.adminMaterialImpl.materialList.pageSize + 1}">
+
+						<p:column style="width:16px;text-align:center">
+							<h:selectBooleanCheckbox value="#{data.selected}"
+								rendered="#{!data.isLastTable}">
+								<p:ajax event="change" update=":formAdminMaterial:buttonDelete"
+									ajax="true" />
+							</h:selectBooleanCheckbox>
+						</p:column>
+
+						<p:column headerText="#{msg.label_material_code}">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputCode" value="#{data.code}" />
+									<p:message id="msgCode" for="outputCode" />
+								</f:facet>
+								<f:facet name="input">
+									<h:outputText id="outputCode2" value="#{data.code}"
+										rendered="#{!data.isLastTable}" />
+									<p:inputText id="inputCode" value="#{data.code}"
+										style="width:50%" maxlength="20" size="20"
+										rendered="#{data.isLastTable}">
+										<p:ajax partialSubmit="true" event="blur" />
+									</p:inputText>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+
+						<p:column headerText="#{msg.label_common_name}">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputName" value="#{data.name}" />
+									<p:message id="msgName" for="outputName" />
+								</f:facet>
+								<f:facet name="input">
+									<h:outputText id="outputName2" value="#{data.name}"
+										rendered="#{!data.isLastTable}" />
+									<p:inputText id="inputName" value="#{data.name}"
+										style="width:50%" maxlength="64" size="20"
+										rendered="#{data.isLastTable}">
+										<p:ajax partialSubmit="true" event="blur" />
+									</p:inputText>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+
+						<p:column headerText="#{msg.label_common_key}">
+							<h:outputText id="outputKey" value="#{data.key}" />
+						</p:column>
+
+
+						<p:column headerText="#{msg.label_common_description}">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputDescription"
+										value="#{data.description}" />
+									<p:message id="msgDescription" for="outputDescription" />
+								</f:facet>
+								<f:facet name="input">
+									<p:inputText id="inputDescription" value="#{data.description}"
+										style="width:50%" maxlength="100" size="100">
+										<p:ajax partialSubmit="true" event="blur" />
+									</p:inputText>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+
+						<p:column headerText="#{msg.label_common_type}">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputType" value="#{msg[data.type.label]}" />
+									<p:message id="msgTaskType" for="outputType" />
+								</f:facet>
+								<f:facet name="input">
+									<h:selectOneMenu id="inputType" value="#{data.type}">
+
+										<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+										<f:selectItems value="#{handlerEnumValues.enumMaterialType}"
+											var="status" itemValue="#{status}"
+											itemLabel="#{msg[status.label]}" />
+										<p:ajax partialSubmit="true" event="blur" />
+									</h:selectOneMenu>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+
+						<p:column headerText="#{msg.label_material_measure}">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputMeasure"
+										value="#{msg[data.measure.label]}" />
+									<p:message id="msgMeasure" for="outputMeasure" />
+								</f:facet>
+								<f:facet name="input">
+									<h:selectOneMenu id="inputMeasure" value="#{data.measure}">
+
+										<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+										<f:selectItems value="#{handlerEnumValues.enumMeasure}"
+											var="measure" itemValue="#{measure}"
+											itemLabel="#{msg[measure.label]}" />
+										<p:ajax partialSubmit="true" event="blur" />
+									</h:selectOneMenu>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+
+						<p:column
+							headerText="#{msg.label_material_material_type_category}">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputTypeCategory"
+										value="#{msg[data.materialTypeCategory.materialTypeCategory]}" />
+									<p:message id="msgTypeCategory" for="outputTypeCategory" />
+								</f:facet>
+								<f:facet name="input">
+									<h:selectOneMenu id="inputTypeCategory"
+										value="#{data.materialTypeCategory}">
+										<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+										<f:selectItems
+											value="#{handlerEnumValues.materialTypeCategory}"
+											var="category" itemValue="#{category}"
+											itemLabel="#{msg[category.materialTypeCategory]}" />
+										<p:ajax partialSubmit="true" event="blur" />
+									</h:selectOneMenu>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+
+						<p:column headerText="#{msg.label_common_status}">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputStatus"
+										value="#{msg[data.status.label]}" />
+									<p:message id="msgStatus" for="outputStatus" />
+								</f:facet>
+								<f:facet name="input">
+									<h:outputText id="inputStatus"
+										value="#{msg[data.status.label]}"
+										rendered="#{!data.isLastTable or adminMaterialView.adminMaterialImpl.materialList.exclusiveInsertionActivaded}" />
+									<h:selectOneMenu id="status" value="#{data.status}"
+										rendered="#{data.isLastTable and adminMaterialView.adminMaterialImpl.materialList.exclusiveInsertionActivaded}">
+										<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+										<f:selectItems value="#{handlerEnumValues.status}"
+											var="status" itemValue="#{status}"
+											itemLabel="#{msg[status.label]}" />
+										<p:ajax partialSubmit="true" event="blur" />
+									</h:selectOneMenu>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+
+						<rm:columnEmpty />
+
+					</p:dataTable>
+				</rm:sectionFormTable>
+				<rm:sectionActions render="formAdminMaterial,tableAdminMaterial"
+					dataModel="#{adminMaterialView.adminMaterialImpl.materialList}"
+					idForm="formAdminMaterial" idBlock="sectionAdminMaterial"
+					managedBean="adminMaterialView" showButtonCreate="false"
+					showButtonEdit="false" showButtonBack="false"
+					showButtonImport="true" />
+			</ui:define>
+		</rm:form>
+	</ui:define>
+</ui:composition>

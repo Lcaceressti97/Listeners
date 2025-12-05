@@ -1,0 +1,94 @@
+package hn.com.tigo.josm.orchestrator.adapter.tertio.driver.util;
+
+import java.io.Serializable;
+
+import hn.com.tigo.josm.orchestrator.adapter.tertio.driver.entity.ModifiedServices;
+import hn.com.tigo.josm.orchestrator.adapter.tertio.driver.request.ServiceChangeOperationRequest;
+
+/**
+ * ModifiedServicesUtil this class has the methods for generating Activation request from the object.
+ *
+ * @author Yuny Rene Rodriguez Perez <mailto: yrperez@stefanini.com />
+ * @version 1.0.0
+ * @see 
+ * @since 05-23-2019 02:28:29 PM 2019
+ */
+public class ModifiedServicesUtil implements Serializable {
+
+	/** Attribute that determine a Constant of serialVersionUID. */
+	private static final long serialVersionUID = 1L;
+
+	/**
+	 * Gets the modified services.
+	 *
+	 * @param request the request
+	 * @return the modified services
+	 */
+	public static String getModifiedServices(final ServiceChangeOperationRequest request) {
+		final StringBuilder xmlCommand = new StringBuilder(TertioConstantsDriver.HEADER_REQUEST);
+		xmlCommand.append(TertioConstantsDriver.BODY_REQUEST);
+		String xServices = null;
+		
+		if(request.getServiceRequestResponse().getServiceRequest().getsOData().getServiceOrderRequests()
+				.getRequest().getServiceChangeRequest().getModifiedServices() != null) {
+		xServices = "<ModifiedServices>"
+				+ getServiceDescriptionModified(request.getServiceRequestResponse().getServiceRequest().getsOData()
+						.getServiceOrderRequests().getRequest().getServiceChangeRequest().getModifiedServices())
+				+ "</ModifiedServices>";
+		}
+		return String
+				.format(xmlCommand.toString(),
+						request.getServiceRequestResponse().getServiceRequest().getServiceOrderType(),
+						request.getServiceRequestResponse().getServiceRequest().getTransactionId(),
+						ActionRequestUtil.getApplicationKeyList(request.getServiceRequestResponse().getServiceRequest()
+								.getApplicationKeys().getApplicationKey()),
+						request.getServiceRequestResponse().getServiceRequest().getPriority(),
+						request.getServiceRequestResponse().getServiceRequest().getSuspendSeq(),
+						request.getServiceRequestResponse().getServiceRequest().getRecovery(),
+						request.getServiceRequestResponse().getServiceRequest().getRegionName(),
+						request.getServiceRequestResponse().getServiceRequest().getReceivedTimestamp(),
+						request.getServiceRequestResponse().getServiceRequest().getsOData().getServiceOrderRequests()
+								.getNumberOfRecords(),
+						request.getServiceRequestResponse().getServiceRequest().getsOData().getServiceOrderRequests()
+								.getRequest().getOrderType(),
+						request.getServiceRequestResponse().getServiceRequest().getsOData().getServiceOrderRequests()
+								.getRequest().getTransactionId(),
+						request.getServiceRequestResponse().getServiceRequest().getsOData().getServiceOrderRequests()
+								.getRequest().getSequenceNumber(),
+						ActionRequestUtil.getApplicationKeyValuesList(
+								request.getServiceRequestResponse().getServiceRequest().getsOData()
+										.getServiceOrderRequests().getRequest().getApplicationKeyValues().getkey()),
+						request.getServiceRequestResponse().getServiceRequest().getsOData().getServiceOrderRequests()
+								.getRequest().getServiceChangeRequest().getAlternateSubscriberKey(),
+						request.getServiceRequestResponse().getServiceRequest().getsOData().getServiceOrderRequests()
+								.getRequest().getServiceChangeRequest().getOperation(),
+						request.getServiceRequestResponse().getServiceRequest().getsOData().getServiceOrderRequests()
+								.getRequest().getServiceChangeRequest().getSubscriberKey(),
+						request.getServiceRequestResponse().getServiceRequest().getsOData().getServiceOrderRequests()
+								.getRequest().getServiceChangeRequest().getRefresh(),
+						xServices);
+
+	}
+
+	/**
+	 * Gets the service description modified.
+	 *
+	 * @param modifiedServices the modified services
+	 * @return the service description modified
+	 */
+	public static StringBuilder getServiceDescriptionModified(final ModifiedServices modifiedServices) {
+
+		StringBuilder parameters = new StringBuilder();
+		for (int i = 0; i < modifiedServices.getServiceDescription().size(); i++) {
+			parameters.append(" <ServiceDescription ServiceTag=\""
+					+ modifiedServices.getServiceDescription().get(i).getServiceTag() + "\"" +" Delete=\""
+					+ modifiedServices.getServiceDescription().get(i).getDelete()+ "\"" + ">"
+					+ RequiredServiceUtil.getParameterDesc(modifiedServices.getServiceDescription(), i) + ""
+					+ RequiredServiceUtil.getPersonalisation(modifiedServices.getServiceDescription(), i)
+					+ " </ServiceDescription>");
+		}
+
+		return parameters;
+
+	}
+}

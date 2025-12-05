@@ -1,0 +1,338 @@
+package hn.com.tigo.josm.common.configuration.implementation;
+
+import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.math.BigDecimal;
+import java.util.List;
+import java.util.Properties;
+
+import javax.annotation.Resource;
+import javax.ejb.EJB;
+import javax.ejb.EJBContext;
+import javax.ejb.LocalBean;
+import javax.ejb.Stateless;
+import javax.ejb.TransactionManagement;
+import javax.ejb.TransactionManagementType;
+import javax.xml.bind.JAXBException;
+
+import org.apache.log4j.Logger;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+
+import hn.com.tigo.josm.common.configuration.dto.ResponseJOSM;
+import hn.com.tigo.josm.common.configuration.entities.ConfigurationEntity;
+import hn.com.tigo.josm.common.configuration.utils.ConfigurationConstants;
+import hn.com.tigo.josm.common.configuration.utils.ConfigurationEnum;
+import hn.com.tigo.josm.common.configuration.utils.ConfigurationQueries;
+import hn.com.tigo.josm.common.configuration.utils.ConfigurationUtils;
+import hn.com.tigo.josm.common.exceptions.ConfigurationException;
+import hn.com.tigo.josm.persistence.core.ServiceSession;
+import hn.com.tigo.josm.persistence.core.SessionBase;
+import hn.com.tigo.josm.persistence.exception.PersistenceException;
+
+/**
+ * The class ConfigurationImpl contains the logic of the web services that gets
+ * and persist from file and from Data Base the configuration from other
+ * components.
+ *
+ * @author Gary Gonzalez Zepeda <mailto:ggzepeda@stefanini.com/>
+ * @version 1.0.0
+ * @since Mar 21, 2017
+ */
+@Stateless
+@LocalBean
+@TransactionManagement(TransactionManagementType.CONTAINER)
+public class ConfigurationImpl {
+
+	/**
+	 * This attribute will store an instance of log4j for ConfigurationJosm class.
+	 */
+	private static final transient Logger LOGGER = Logger.getLogger(ConfigurationImpl.class);
+
+	/** The properties object containing values loaded from properties file. */
+	private static Properties properties;
+
+	/** Attribute that determine the service session. */
+	@EJB
+	private ServiceSession serviceSession;
+
+	/** The context of the transaction. */
+	@Resource
+	private EJBContext context;
+
+	/** the session base. */
+	private List<SessionBase> sessionBaseList;
+
+	/** Attribute that determine properties file object reference. */
+	private File file;
+
+	static {
+		InputStream config = null;
+		try {
+			config = new FileInputStream(new File(ConfigurationConstants.PROPERTIES_PATH));
+			properties = new Properties();
+			properties.load(config);
+		} catch (IOException e) {
+			LOGGER.error(e);
+			throw new ExceptionInInitializerError(e);
+		} finally {
+			if (config != null) {
+				try {
+					config.close();
+				} catch (IOException e) {
+					LOGGER.error(e);
+					throw new ExceptionInInitializerError(e);
+				}
+			}
+		}
+	}
+
+	/**
+	 * Instantiates a new configuration implementation.
+	 */
+	public ConfigurationImpl() {
+	}
+
+	/**
+	 * Gets the current configuration of the component form Data Base.
+	 *
+	 * @param fileName
+	 *            the file name of the configuration of the component.
+	 * @return the current configuration response.
+	 * @throws ConfigurationException
+	 *             the configuration exception
+	 */
+	public String getCurrentConfiguration(String fileName) throws ConfigurationException {
+
+		ConfigurationUtils.validateField(ConfigurationConstants.FILE_NAME, fileName);
+
+		SessionBase sessionBase = null;
+		String response = "";
+		final Object[] params = { fileName };
+
+		try {
+
+			sessionBase = serviceSession.getSessionBase(ConfigurationConstants.PARTITION_FILE);
+
+			final ConfigurationEntity configurationEntity = new ConfigurationEntity(sessionBase);
+			final List<ConfigurationEntity> configurationList = configurationEntity.executeSelectStatement(ConfigurationQueries.GET_CONFIGURATION,
+					params);
+
+			if (configurationList.isEmpty()) {
+				LOGGER.error(ConfigurationEnum.GET_MSG_MISSING.getMessage());
+				throw new ConfigurationException(ConfigurationEnum.GET_MSG_MISSING.getMessage(),
+						ConfigurationEnum.GET_MSG_MISSING.getMessageDetail());
+			} else {
+				response = configurationList.get(0).getFileConfiguration();
+				LOGGER.info("The file configuration was successfully loaded.");
+			}
+
+		} catch (PersistenceException e) {
+			LOGGER.error(e.getMessage(), e);
+			throw new ConfigurationException(ConfigurationEnum.DB_ERROR_MSG.getMessage(), e.getMessage(), e);
+		} finally {
+			this.closeSession(sessionBase);
+		}
+
+		return response;
+
+	}
+
+	/**
+	 * Persist the configuration of a component in Data Base.
+	 *
+	 * @param fileName
+	 *            the file name of the configuration
+	 * @param fileConfiguration
+	 *            the file configuration in a JSON format.
+	 * @return the string response of the method.
+	 * @throws ConfigurationException
+	 *             the configuration exception
+	 */
+	public String persistConfiguration(String fileName, String fileConfiguration, String token) throws ConfigurationException {
+
+		String Token = "eyJhbGciOiJIUzI1NiJ9.eyJqdGkiOiIxIiwiaWF0IjoxNTIyNzAwNDA4LCJzdWIiOiIxOCIsImlzcyI6InJvb3QiLCJleHAiOjE1MjI3MDQwMDh9.RIvxfAsd-KzqjRWGlkPjU0F7dVCjdQ3v5_J2d-_L9x8";
+		System.out.println(Token);
+		System.out.println(token);
+		System.out.println(fileName);
+		System.out.println(fileConfiguration);
+		/*if (token.equals(Token)) {
+			
+		ConfigurationUtils.validateField(ConfigurationConstants.FILE_NAME, fileName);
+		ConfigurationUtils.validateField(ConfigurationConstants.FILE_CONFIG, fileConfiguration);
+		
+		String response = "";
+		this.sessionBaseList = null;
+
+		try {
+
+			LOGGER.info("File Configuration: " + fileConfiguration);
+			final ObjectMapper mapper = new ObjectMapper();
+			mapper.readTree(fileConfiguration);
+
+			this.sessionBaseList = this.serviceSession.getSessionBaseList(ConfigurationConstants.PARTITION_FILE);
+
+			boolean isFirst = true;
+			BigDecimal idGenerated = null;
+
+			final Object[] params = { fileName, fileConfiguration };
+
+			for (SessionBase sessionBase : this.sessionBaseList) {
+				if (isFirst) {
+					isFirst = false;
+					final ConfigurationEntity configurationEntity = new ConfigurationEntity(sessionBase);
+					idGenerated = (BigDecimal) configurationEntity
+							.executeInsertStatement(ConfigurationQueries.PERSIST_CONFIGURATION_WITHOUT_ID, params)
+							.get(0);
+				} else {
+					final Object[] paramsInsert = ConfigurationUtils.buildParameters(params, idGenerated);
+					final ConfigurationEntity configurationEntity = new ConfigurationEntity(sessionBase);
+					configurationEntity.executeInsertStatement(ConfigurationQueries.PERSIST_CONFIGURATION_WITH_ID,
+							paramsInsert);
+				}
+			}
+
+			response = ConfigurationEnum.PERSIST_MSG.getMessageDetail();
+
+			LOGGER.info(ConfigurationEnum.PERSIST_MSG.getMessageDetail());
+
+		} catch (PersistenceException e) {
+			LOGGER.error(e.getMessage(), e);
+			this.context.setRollbackOnly();
+			throw new ConfigurationException(ConfigurationEnum.DB_ERROR_MSG.getMessage(), e.getMessage(), e);
+		} catch (IOException e1) {
+			LOGGER.error(e1.getMessage(), e1);
+			throw new ConfigurationException(ConfigurationEnum.JSON_MSG_ERROR.getMessage(),
+					ConfigurationEnum.JSON_MSG_ERROR.getMessageDetail());
+
+		} finally {
+			this.closeSessionBase();
+		}
+
+		return response;
+		}*/
+		return null;
+	}
+
+	/**
+	 * Gets the configuration from file of a component and cast the configuration
+	 * object to JOSM Response.
+	 *
+	 * @param canonicalName
+	 *            the canonical name of the file
+	 * @return the configuration wrapped to a JOSM response.
+	 * @throws JAXBException
+	 *             the JAXB exception
+	 * @throws IOException
+	 *             Signals that an I/O exception has occurred.
+	 * @deprecated method should not be used in future implementations.
+	 */
+	@Deprecated
+	public ResponseJOSM getConfiguration(final String canonicalName) throws JAXBException {
+
+		LOGGER.info("Process starts loading configuration data " + canonicalName);
+
+		final String canonical = canonicalName.replaceAll(ConfigurationConstants.PACKAGE_BASE, "");
+		final String directory = canonical.replace(".", File.separator);
+
+		final StringBuffer absolutePath = new StringBuffer();
+		absolutePath.append(properties.getProperty(ConfigurationConstants.ROUTE));
+		absolutePath.append(directory);
+		absolutePath.append(".xml");
+
+		this.file = new File(absolutePath.toString());
+
+		LOGGER.info("Find Process loading configuration data " + canonicalName + " exist " + this.file.exists());
+
+		return ConfigurationUtils.getDtoResponseJosm(this.file);
+	}
+
+	/**
+	 * Gets the file from the server and sends the byte array.
+	 *
+	 * @param path
+	 *            the path from server
+	 * @return the byte array from system
+	 */
+	public byte[] getFileFromSystem(String path) {
+		final ByteArrayOutputStream out = new ByteArrayOutputStream();
+		final byte[] buffer = new byte[1024];
+		FileInputStream stream = null;
+
+		try {
+
+			stream = new FileInputStream(path);
+
+			int index = 0;
+			while ((index = stream.read(buffer)) != -1) {
+				out.write(buffer, 0, index);
+			}
+
+		} catch (IOException e) {
+			LOGGER.error(e.getMessage(), e);
+		} finally {
+			try {
+				if (stream != null) {
+					stream.close();
+				}
+			} catch (IOException e) {
+				LOGGER.error(e.getMessage(), e);
+			}
+		}
+
+		return out.toByteArray();
+	}
+
+	/**
+	 * Close the session from Data Base.
+	 *
+	 * @param session
+	 *            the session from Oracle data base.
+	 * @throws ConfigurationException
+	 *             the configuration exception
+	 */
+	private void closeSession(final SessionBase session) throws ConfigurationException {
+		try {
+			if (session != null) {
+				session.close();
+			}
+		} catch (PersistenceException e) {
+			LOGGER.error(e.getMessage(), e);
+			throw new ConfigurationException(e.getMessage(), e);
+		}
+	}
+
+	/**
+	 * Closes all the sessionBaseList that are not null.
+	 * 
+	 * @throws ConfigurationException
+	 *             the promotionException
+	 */
+	private void closeSessionBase() throws ConfigurationException {
+		if (this.sessionBaseList != null) {
+			this.closeSession();
+		}
+	}
+
+	/**
+	 * Close session.
+	 * 
+	 * @throws ConfigurationException
+	 */
+	private void closeSession() throws ConfigurationException {
+		try {
+			for (SessionBase sessionBase : this.sessionBaseList) {
+				if (sessionBase != null) {
+					sessionBase.close();
+				}
+			}
+		} catch (PersistenceException e) {
+			LOGGER.error(e.getMessage(), e);
+			throw new ConfigurationException(e.getMessage(), e);
+		}
+	}
+
+}

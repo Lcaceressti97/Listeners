@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../.resources/report.css" type="text/css"/><link rel="shortcut icon" href="../.resources/report.gif" type="image/gif"/><title>RnpGetInformationTask.java</title><link rel="stylesheet" href="../.resources/prettify.css" type="text/css"/><script type="text/javascript" src="../.resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../.sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">rnp-adapter</a> &gt; <a href="index.source.html" class="el_package">hn.com.tigo.josm.orchestrator.adapter.rnp.tasks</a> &gt; <span class="el_source">RnpGetInformationTask.java</span></div><h1>RnpGetInformationTask.java</h1><pre class="source lang-java linenums">package hn.com.tigo.josm.orchestrator.adapter.rnp.tasks;
+
+import java.util.concurrent.ExecutorService;
+
+import javax.ejb.EJB;
+import javax.ejb.Stateless;
+import javax.jws.WebService;
+
+import org.apache.log4j.Logger;
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
+
+import hn.com.tigo.josm.common.adapter.AbstractAdapter;
+import hn.com.tigo.josm.common.adapter.AdapterConstants;
+import hn.com.tigo.josm.common.adapter.AdapterValidationType;
+import hn.com.tigo.josm.common.adapter.dto.ParameterArray;
+import hn.com.tigo.josm.common.adapter.dto.ParameterType;
+import hn.com.tigo.josm.common.adapter.dto.TaskRequestType;
+import hn.com.tigo.josm.common.adapter.dto.TaskResponseType;
+import hn.com.tigo.josm.common.adapter.task.AbstractTask;
+import hn.com.tigo.josm.common.adapter.task.Task;
+import hn.com.tigo.josm.common.adapter.task.TaskExecutor;
+import hn.com.tigo.josm.common.exceptions.AdapterException;
+import hn.com.tigo.josm.common.exceptions.enumerators.AdapterErrorCode;
+import hn.com.tigo.josm.orchestrator.adapter.rnp.RNPDriver;
+import hn.com.tigo.josm.orchestrator.adapter.rnp.RnpAdapter;
+import hn.com.tigo.josm.orchestrator.adapter.rnp.constants.RnpAdapterConstants;
+import hn.com.tigo.josm.orchestrator.adapter.rnp.dto.RnpInformation;
+
+/**
+ * The RnpGetInformationTask is a bean that expose a service responsible to get
+ * information from RNP platform sending the ID_NUMBER parameter.
+ * 
+ * @author Andres Felipe Hinestroza &lt;mailto:afhinestroza@stefanini.com /&gt;
+ * @version 1.0
+ * @since 22/05/2019
+ */
+@WebService
+@Stateless(mappedName = &quot;RnpGetInformationTask&quot;)
+<span class="fc" id="L43">public class RnpGetInformationTask extends AbstractTask&lt;String, RNPDriver&gt; implements Task {</span>
+
+	/**
+	 * Attribute that determine the value of LOGGER.
+	 */
+<span class="fc" id="L48">	private static final Logger LOGGER = Logger.getLogger(RnpGetInformationTask.class);</span>
+	
+	/**
+	 * Attribute that determine the singleton adapter injected.
+	 */
+	@EJB
+	private RnpAdapter adapter;
+	
+	/**
+	 * Method responsible for obtaining a singleton instance that manages the
+	 * adapter.
+	 * 
+	 * @return the RNPDriver singleton instance
+	 */
+	@Override
+	protected AbstractAdapter&lt;RNPDriver&gt; getSingletonAdapter() {
+<span class="fc" id="L64">		return adapter;</span>
+	}
+
+	/**
+	 * Method responsible to execute RnpGetInformationTas.
+	 *
+	 * @param taskType
+	 *            the request type instance for communication with the
+	 *            implementation tasks
+	 * @return the task response type
+	 * @throws AdapterException
+	 *             the {@link AdapterException} it's throw by the method when it
+	 *             catch the await termination of the {@link ExecutorService} or
+	 *             when the thread of the {@link TaskExecutor} it is interrupted or
+	 *             if the task it's which throws the exception:
+	 * @see AdapterException
+	 * @see TaskExecutor
+	 */
+	@Override
+	protected TaskResponseType executeDriverTask(RNPDriver driver) throws AdapterException {
+<span class="fc" id="L84">		final RnpInformation rnpInformation = driver.getRnpInformation(request);</span>
+<span class="pc bpc" id="L85" title="1 of 4 branches missed.">		if(!rnpInformation.getErrorCode().equals(RnpAdapterConstants.ERROR_CODE_SUCCESS) || !rnpInformation.getErrorOccured().equals(RnpAdapterConstants.ERROR_OCURRED)) {</span>
+<span class="fc" id="L86">			LOGGER.error(rnpInformation.getErrorText());</span>
+<span class="fc" id="L87">			throw new AdapterException(AdapterErrorCode.PLATFORM_ERROR, rnpInformation.getErrorText());</span>
+		}
+<span class="fc" id="L89">		return generateResponse(rnpInformation, driver.getObjectFactoryCache().getObjectMapper());</span>
+	}
+
+	/**
+	 * Method responsible to create the request for RNP service.
+	 *
+	 * @return the request task as String.
+	 */
+	@Override
+	protected String createRequest(TaskRequestType taskType) throws AdapterException {
+<span class="fc" id="L99">		final String jsonString = RnpAdapter.getParameterValue(RnpAdapterConstants.JSON_PARAM, taskType);</span>
+<span class="fc" id="L100">		printParameterValue(RnpAdapterConstants.JSON_PARAM, jsonString);</span>
+<span class="fc" id="L101">		validateParameter(RnpAdapterConstants.JSON_PARAM, jsonString, AdapterValidationType.ALL, true);</span>
+<span class="fc" id="L102">		validateJson(jsonString);</span>
+<span class="fc" id="L103">		final JSONObject json = new JSONObject(jsonString);</span>
+<span class="fc" id="L104">		final String idNumber = json.getString(RnpAdapterConstants.ID_NUMBER_PARAM);</span>
+<span class="fc" id="L105">		validateParameter(RnpAdapterConstants.ID_NUMBER_PARAM, idNumber, AdapterValidationType.NUMERIC, true);</span>
+		
+<span class="fc" id="L107">		return idNumber;</span>
+	}
+	
+	/**
+	 * Method responsible to validate any json input.
+	 * 
+	 * @param jsonString
+	 * @throws AdapterException
+	 */
+	private void validateJson(final String jsonString) throws AdapterException {
+		try {
+<span class="fc" id="L118">			new JSONObject(jsonString);</span>
+<span class="fc" id="L119">		} catch (JSONException e) {</span>
+<span class="fc" id="L120">			LOGGER.error(e.getMessage(), e);</span>
+<span class="fc" id="L121">			throw new AdapterException(AdapterErrorCode.PARAMETERS_ERROR, e.getMessage());</span>
+<span class="fc" id="L122">		}</span>
+<span class="fc" id="L123">	}</span>
+	
+	/**
+	 * Method responsible to create the TaskResponseType.
+	 * 
+	 * @param rnpInformation
+	 * @param objectMapper
+	 * @return
+	 * @throws AdapterException
+	 */
+	private TaskResponseType generateResponse(final RnpInformation rnpInformation, final ObjectMapper objectMapper) throws AdapterException {
+<span class="fc" id="L134">		TaskResponseType responseType = new TaskResponseType();</span>
+<span class="fc" id="L135">		responseType.setResponseCode(AdapterConstants.ZERO);</span>
+<span class="fc" id="L136">		responseType.setResponseDescription(&quot;Operation Success&quot;);</span>
+		
+<span class="fc" id="L138">		final ParameterType parameterType = new ParameterType();</span>
+<span class="fc" id="L139">		parameterType.setName(RnpAdapterConstants.JSON_RESPONSE);</span>
+				
+		try {
+<span class="fc" id="L142">			final String jsonResponse = objectMapper.writeValueAsString(rnpInformation);</span>
+<span class="fc" id="L143">			parameterType.setValue(jsonResponse);</span>
+<span class="nc" id="L144">		} catch (JsonProcessingException e) {</span>
+<span class="nc" id="L145">			LOGGER.error(e.getMessage(), e);</span>
+<span class="nc" id="L146">			throw new AdapterException(AdapterErrorCode.INTERNAL_EXECUTOR_ERROR, e.getMessage());</span>
+<span class="fc" id="L147">		}</span>
+		
+<span class="fc" id="L149">		final ParameterArray parameterArray = new ParameterArray();</span>
+<span class="fc" id="L150">		parameterArray.getParameter().add(parameterType);</span>
+<span class="fc" id="L151">		responseType.setParameters(parameterArray);</span>
+		
+<span class="fc" id="L153">		return responseType;</span>
+	}
+	
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.eclemma.org/jacoco">JaCoCo</a> 0.7.1.201405082137</span></div></body></html>

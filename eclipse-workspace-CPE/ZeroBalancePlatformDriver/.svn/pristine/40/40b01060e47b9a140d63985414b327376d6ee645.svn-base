@@ -1,0 +1,892 @@
+package hn.com.tigo.josm.orchestrator.adapter.zbp;
+
+import hn.com.tigo.josm.common.adapter.dto.ParameterArray;
+import hn.com.tigo.josm.common.adapter.dto.TaskResponseType;
+import hn.com.tigo.josm.common.exceptions.AdapterException;
+import hn.com.tigo.josm.common.exceptions.enumerators.AdapterErrorCode;
+import hn.com.tigo.josm.orchestrator.driver.constants.ChangeNumberRequest;
+import hn.com.tigo.josm.orchestrator.driver.constants.ConstantsDriver;
+import hn.com.tigo.josm.orchestrator.driver.constants.CheckDefaultRequest;
+import hn.com.tigo.josm.orchestrator.driver.constants.GetActiveLoansRequest;
+import hn.com.tigo.josm.orchestrator.driver.constants.GetActiveLoansChargesRequest;
+import hn.com.tigo.josm.orchestrator.driver.constants.GetPaidLoansRequest;
+import hn.com.tigo.josm.orchestrator.driver.constants.GetPaidLoansChargesRequest;
+import hn.com.tigo.josm.orchestrator.driver.constants.GetAllScoringRequest;
+import hn.com.tigo.josm.orchestrator.driver.constants.GetTotalDebtRequest;
+import hn.com.tigo.josm.orchestrator.driver.constants.RegisterDefaultScoringRequest;
+import hn.com.tigo.josm.orchestrator.driver.constants.RegisterLoanRequest;
+import hn.com.tigo.josm.orchestrator.driver.constants.CancelLoanRequest;
+import hn.com.tigo.josm.orchestrator.driver.constants.RegisterLoanRecoveryRequest;
+import hn.com.tigo.josm.orchestrator.driver.constants.CancelLoanRecoveryRequest;
+import hn.com.tigo.josm.orchestrator.driver.constants.GetFamiliesRequest;
+import hn.com.tigo.josm.orchestrator.driver.constants.RecycleSubscriberRequest;
+
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.net.HttpURLConnection;
+import java.net.InetAddress;
+import java.net.MalformedURLException;
+import java.net.URL;
+import java.util.ArrayList;
+
+import org.apache.log4j.Logger;
+import org.json.simple.parser.ParseException;
+
+/**
+ * The Class ZeroBalancePlatformDriver is a Driver Project which contains
+ * objects based on REST Webservices consumption on methods that query and makes
+ * transactions to the TIGOTEPRESTA DB in relation with all Prestamitos'
+ * products.
+ * 
+ * @author Leonardo Vijil
+ * @version 1.0
+ * @since 11/05/2016
+ */
+public class ZeroBalancePlatformDriver {
+	/** The Constant LOGGER. */
+	private static final transient Logger LOGGER = Logger.getLogger(ZeroBalancePlatformDriver.class);
+	private static String endpoint = null;
+	/**
+	 * Instantiates a new ZeroBalancePlatform driver.
+	 * 
+	 * @param username
+	 *            the username for Header property On SoapHeader in Http
+	 *            request.
+	 * @throws AdapterException
+	 * @throws MalformedURLException
+	 */
+	public ZeroBalancePlatformDriver() throws AdapterException {
+	
+	}
+
+	/**
+	 * Execute process transaction by port CheckDefault.
+	 * 
+	 * @param _request
+	 *            the CheckDefaultRequest
+	 * @return the TaskResponseType
+	 * @throws AdapterException
+	 * @throws IOException
+	 * @throws ParseException
+	 */
+	public TaskResponseType CheckDefault(final CheckDefaultRequest _request) throws AdapterException {
+		String type = null;
+		ArrayList<String> parameters = null;
+		TaskResponseType response = null;
+		HttpURLConnection conn = null;
+		try {
+			type = ConstantsDriver.TYPE_CHECKDEFAULT;
+			parameters = new ArrayList<String>();
+			response = new TaskResponseType();
+			parameters.add(_request.getMSISDN());
+			//parameters.add(_request.getFAMILY());
+			String finalUrl = buildURL(type, ConstantsDriver.ATTRIBUTE_QUERY, ConstantsDriver.ATTRIBUTE_NORMAL, parameters);
+			if (finalUrl == null) {
+				throw new AdapterException(AdapterErrorCode.PLATFORM_ERROR, type+ConstantsDriver.MSG_ENDPOINT_NULL);
+			}
+			URL url = new URL(finalUrl);
+			conn = (HttpURLConnection) url.openConnection();
+			conn.setRequestMethod(ConstantsDriver.REQUEST_GET);
+			conn.setRequestProperty(ConstantsDriver.ACCEPT, ConstantsDriver.APP_JSON);
+			response = GenerateResponse(conn, type);
+			if (response == null) {
+				throw new AdapterException(AdapterErrorCode.PLATFORM_ERROR, type+ConstantsDriver.MSG_ERROR_EXECUTE_SERVICE);
+			}
+		}catch (MalformedURLException e) {
+			LOGGER.error(type + e.getMessage());
+			throw new AdapterException(AdapterErrorCode.PLATFORM_ERROR, e.getMessage(), e);
+		}catch (IOException e) {
+			LOGGER.error(type + e.getMessage());
+			throw new AdapterException(AdapterErrorCode.PLATFORM_ERROR, e.getMessage(), e);
+		}finally{
+			if(conn!=null){
+				conn.disconnect();
+			}
+		}
+		return response;
+	}
+
+	/**
+	 * Execute process transaction by port GetActiveLoans.
+	 * 
+	 * @param _request
+	 *            the GetActiveLoansRequest
+	 * @return the TaskResponseType
+	 * @throws AdapterException
+	 * @throws IOException
+	 * @throws ParseException
+	 */
+	public TaskResponseType GetActiveLoans(final GetActiveLoansRequest _request) throws AdapterException {
+		String type = null;
+		ArrayList<String> parameters = null;
+		TaskResponseType response = null;
+		HttpURLConnection conn = null;
+		try {
+			type = ConstantsDriver.TYPE_GETACTIVELOANBYCLIENT;
+			parameters = new ArrayList<String>();
+			response = new TaskResponseType();
+			parameters.add(_request.getMSISDN());
+			String finalUrl = buildURL(type, ConstantsDriver.ATTRIBUTE_QUERY, ConstantsDriver.ATTRIBUTE_NORMAL, parameters);
+			if (finalUrl == null) {
+				throw new AdapterException(AdapterErrorCode.PLATFORM_ERROR, type+ConstantsDriver.MSG_ENDPOINT_NULL);
+			}
+			URL url = new URL(finalUrl);
+			conn = (HttpURLConnection) url.openConnection();
+			conn.setRequestMethod(ConstantsDriver.REQUEST_GET);
+			conn.setRequestProperty(ConstantsDriver.ACCEPT, ConstantsDriver.APP_JSON);
+			response = GenerateResponse(conn, type);
+			if (response == null) {
+				throw new AdapterException(AdapterErrorCode.PLATFORM_ERROR, type+ConstantsDriver.MSG_ERROR_EXECUTE_SERVICE);
+			}
+		}catch (MalformedURLException e) {
+			LOGGER.error(type + e.getMessage());
+			throw new AdapterException(AdapterErrorCode.PLATFORM_ERROR, e.getMessage(), e);
+		}catch (IOException e) {
+			LOGGER.error(type + e.getMessage());
+			throw new AdapterException(AdapterErrorCode.PLATFORM_ERROR, e.getMessage(), e);
+		}finally{
+			if(conn!=null){
+				conn.disconnect();
+			}
+		}
+		return response;
+	}
+	/**
+	 * Execute process transaction by port GetActiveLoansCharges.
+	 * 
+	 * @param _request
+	 *            the GetActiveLoansChargesRequest
+	 * @return the TaskResponseType
+	 * @throws AdapterException
+	 * @throws IOException
+	 * @throws ParseException
+	 */
+	public TaskResponseType GetActiveLoansCharges(final GetActiveLoansChargesRequest _request) throws AdapterException {
+		String type = null;
+		ArrayList<String> parameters = null;
+		TaskResponseType response = null;
+		HttpURLConnection conn = null;
+		try {
+			type = ConstantsDriver.TYPE_GETACTIVELOANDETAILSBYCLIENT;
+			parameters = new ArrayList<String>();
+			response = new TaskResponseType();
+			parameters.add(_request.getMSISDN());
+			String finalUrl = buildURL(type, ConstantsDriver.ATTRIBUTE_QUERY, ConstantsDriver.ATTRIBUTE_NORMAL, parameters);
+			if (finalUrl == null) {
+				throw new AdapterException(AdapterErrorCode.PLATFORM_ERROR, type+ConstantsDriver.MSG_ENDPOINT_NULL);
+			}
+			URL url = new URL(finalUrl);
+			conn = (HttpURLConnection) url.openConnection();
+			conn.setRequestMethod(ConstantsDriver.REQUEST_GET);
+			conn.setRequestProperty(ConstantsDriver.ACCEPT, ConstantsDriver.APP_JSON);
+			response = GenerateResponse(conn, type);
+			if (response == null) {
+				throw new AdapterException(AdapterErrorCode.PLATFORM_ERROR, type+ConstantsDriver.MSG_ERROR_EXECUTE_SERVICE);
+			}
+		}catch (MalformedURLException e) {
+			LOGGER.error(type + e.getMessage());
+			throw new AdapterException(AdapterErrorCode.PLATFORM_ERROR, e.getMessage(), e);
+		}catch (IOException e) {
+			LOGGER.error(type + e.getMessage());
+			throw new AdapterException(AdapterErrorCode.PLATFORM_ERROR, e.getMessage(), e);
+		}finally{
+			if(conn!=null){
+				conn.disconnect();
+			}
+		}
+		return response;
+	}
+	
+	/**
+	 * Execute process transaction by port GetLOGGER.error(e.getErrorCode() + e.toString());PaidLoans.
+	 * 
+	 * @param _request
+	 *            the GetPaidLoansRequest
+	 * @return the TaskResponseType
+	 * @throws AdapterException
+	 * @throws IOException
+	 * @throws ParseException
+	 */
+	public TaskResponseType GetPaidLoans(final GetPaidLoansRequest _request) throws AdapterException {
+		String type = null;
+		ArrayList<String> parameters = null;
+		TaskResponseType response = null;
+		HttpURLConnection conn = null;
+		try {
+			type = ConstantsDriver.TYPE_GETPAIDLOANBYCLIENT;
+			parameters = new ArrayList<String>();
+			response = new TaskResponseType();
+			parameters.add(_request.getMSISDN());
+			String finalUrl = buildURL(type, ConstantsDriver.ATTRIBUTE_QUERY, ConstantsDriver.ATTRIBUTE_NORMAL, parameters);
+			if (finalUrl == null) {
+				throw new AdapterException(AdapterErrorCode.PLATFORM_ERROR, type+ConstantsDriver.MSG_ENDPOINT_NULL);
+			}
+			URL url = new URL(finalUrl);
+			conn = (HttpURLConnection) url.openConnection();
+			conn.setRequestMethod(ConstantsDriver.REQUEST_GET);
+			conn.setRequestProperty(ConstantsDriver.ACCEPT, ConstantsDriver.APP_JSON);
+			response = GenerateResponse(conn, type);
+			if (response == null) {
+				throw new AdapterException(AdapterErrorCode.PLATFORM_ERROR, type+ConstantsDriver.MSG_ERROR_EXECUTE_SERVICE);
+			}
+		}catch (MalformedURLException e) {
+			LOGGER.error(type + e.getMessage());
+			throw new AdapterException(AdapterErrorCode.PLATFORM_ERROR, e.getMessage(), e);
+		}catch (IOException e) {
+			LOGGER.error(type + e.getMessage());
+			throw new AdapterException(AdapterErrorCode.PLATFORM_ERROR, e.getMessage(), e);
+		}finally{
+			if(conn!=null){
+				conn.disconnect();
+			}
+		}
+		return response;
+	}
+	/**
+	 * Execute process transaction by port GetPaidLoansCharges.
+	 * 
+	 * @param _request
+	 *            the GetPaidLoansChargesRequest
+	 * @return the TaskResponseType
+	 * @throws AdapterException
+	 * @throws IOException
+	 * @throws ParseException
+	 */
+	public TaskResponseType GetPaidLoansCharges(final GetPaidLoansChargesRequest _request) throws AdapterException {
+		String type = null;
+		ArrayList<String> parameters = null;
+		TaskResponseType response = null;
+		HttpURLConnection conn = null;
+		try {
+			type = ConstantsDriver.TYPE_GETPAIDLOANDETAILSBYCLIENT;
+			parameters = new ArrayList<String>();
+			response = new TaskResponseType();
+			parameters.add(_request.getMSISDN());
+			String finalUrl = buildURL(type, ConstantsDriver.ATTRIBUTE_QUERY, ConstantsDriver.ATTRIBUTE_NORMAL, parameters);
+			if (finalUrl == null) {
+				throw new AdapterException(AdapterErrorCode.PLATFORM_ERROR, type+ConstantsDriver.MSG_ENDPOINT_NULL);
+			}
+			URL url = new URL(finalUrl);
+			conn = (HttpURLConnection) url.openConnection();
+			conn.setRequestMethod(ConstantsDriver.REQUEST_GET);
+			conn.setRequestProperty(ConstantsDriver.ACCEPT, ConstantsDriver.APP_JSON);
+			response = GenerateResponse(conn, type);
+			if (response == null) {
+				throw new AdapterException(AdapterErrorCode.PLATFORM_ERROR, type+ConstantsDriver.MSG_ERROR_EXECUTE_SERVICE);
+			}
+		}catch (MalformedURLException e) {
+			LOGGER.error(type + e.getMessage());
+			throw new AdapterException(AdapterErrorCode.PLATFORM_ERROR, e.getMessage(), e);
+		}catch (IOException e) {
+			LOGGER.error(type + e.getMessage());
+			throw new AdapterException(AdapterErrorCode.PLATFORM_ERROR, e.getMessage(), e);
+		}finally{
+			if(conn!=null){
+				conn.disconnect();
+			}
+		}
+		return response;
+	}
+	/**
+	 * Execute process transaction by port GetAllScoring.
+	 * 
+	 * @param _request
+	 *            the GetAllScoringRequest
+	 * @return the TaskResponseType
+	 * @throws AdapterException
+	 * @throws IOException
+	 * @throws ParseException
+	 */
+	public TaskResponseType GetAllScoring(final GetAllScoringRequest _request) throws AdapterException {
+		String type = null;
+		ArrayList<String> parameters = null;
+		TaskResponseType response = null;
+		HttpURLConnection conn = null;
+		try {
+			type = ConstantsDriver.TYPE_GETSCORING;
+			parameters = new ArrayList<String>();
+			response = new TaskResponseType();
+			parameters.add(_request.getMSISDN());
+			String finalUrl = buildURL(type, ConstantsDriver.ATTRIBUTE_QUERY, ConstantsDriver.ATTRIBUTE_NORMAL, parameters);
+			if (finalUrl == null) {
+				throw new AdapterException(AdapterErrorCode.PLATFORM_ERROR, type+ConstantsDriver.MSG_ENDPOINT_NULL);
+			}
+			URL url = new URL(finalUrl);
+			conn = (HttpURLConnection) url.openConnection();
+			conn.setRequestMethod(ConstantsDriver.REQUEST_GET);
+			conn.setRequestProperty(ConstantsDriver.ACCEPT, ConstantsDriver.APP_JSON);
+			response = GenerateResponse(conn, type);
+			if (response == null) {
+				throw new AdapterException(AdapterErrorCode.PLATFORM_ERROR, type+ConstantsDriver.MSG_ERROR_EXECUTE_SERVICE);
+			}
+		}catch (MalformedURLException e) {
+			LOGGER.error(type + e.getMessage());
+			throw new AdapterException(AdapterErrorCode.PLATFORM_ERROR, e.getMessage(), e);
+		}catch (IOException e) {
+			LOGGER.error(type + e.getMessage());
+			throw new AdapterException(AdapterErrorCode.PLATFORM_ERROR, e.getMessage(), e);
+		}finally{
+			if(conn!=null){
+				conn.disconnect();
+			}
+		}
+		return response;
+	}
+
+	/**
+	 * Execute process transaction by port GetTotalDebt.
+	 * 
+	 * @param _request
+	 *            the GetTotalDebtRequest
+	 * @return the TaskResponseType
+	 * @throws AdapterException
+	 * @throws IOException
+	 * @throws ParseException
+	 */
+	public TaskResponseType GetTotalDebt(final GetTotalDebtRequest _request) throws AdapterException {
+		String type = null;
+		ArrayList<String> parameters = null;
+		TaskResponseType response = null;
+		HttpURLConnection conn = null;
+		try {
+			type = ConstantsDriver.TYPE_GETTOTALDEBT;
+			parameters = new ArrayList<String>();
+			response = new TaskResponseType();
+			parameters.add(_request.getMSISDN());
+			String finalUrl = buildURL(type, ConstantsDriver.ATTRIBUTE_QUERY, ConstantsDriver.ATTRIBUTE_NORMAL, parameters);
+			if (finalUrl == null) {
+				throw new AdapterException(AdapterErrorCode.PLATFORM_ERROR, type+ConstantsDriver.MSG_ENDPOINT_NULL);
+			}
+			URL url = new URL(finalUrl);
+			conn = (HttpURLConnection) url.openConnection();
+			conn.setRequestMethod(ConstantsDriver.REQUEST_GET);
+			conn.setRequestProperty(ConstantsDriver.ACCEPT, ConstantsDriver.APP_JSON);
+			response = GenerateResponse(conn, type);
+			if (response == null) {
+				throw new AdapterException(AdapterErrorCode.PLATFORM_ERROR, type+ConstantsDriver.MSG_ERROR_EXECUTE_SERVICE);
+			}
+		}catch (MalformedURLException e) {
+			LOGGER.error(type + e.getMessage());
+			throw new AdapterException(AdapterErrorCode.PLATFORM_ERROR, e.getMessage(), e);
+		}catch (IOException e) {
+			LOGGER.error(type + e.getMessage());
+			throw new AdapterException(AdapterErrorCode.PLATFORM_ERROR, e.getMessage(), e);
+		}finally{
+			if(conn!=null){
+				conn.disconnect();
+			}
+		}
+		return response;
+	}
+
+	/**
+	 * Execute process transaction by port RegisterLoan.
+	 * 
+	 * @param _request
+	 *            the RegisterLoanRequest
+	 * @return the TaskResponseType
+	 * @throws AdapterException
+	 * @throws IOException
+	 * @throws ParseException
+	 */
+	public TaskResponseType RegisterLoan(final RegisterLoanRequest _request) throws AdapterException {
+		String type = null;
+		ArrayList<String> parameters = null;
+		TaskResponseType response = null;
+		HttpURLConnection conn = null;
+		try {
+			type = ConstantsDriver.TYPE_REGISTERLOAN;
+			parameters = new ArrayList<String>();
+			response = new TaskResponseType();
+			Double totalDebt = 0.0;
+			String amount = _request.getAMOUNT();
+			String comission = _request.getCOMMISSION();
+			totalDebt = Double.parseDouble(amount) + Double.parseDouble(comission);
+			parameters.add(ConstantsDriver.REQUEST_PARAM_MSISDN + _request.getMSISDN());
+			parameters.add(ConstantsDriver.REQUEST_PARAM_AMOUNT + amount);
+			parameters.add(ConstantsDriver.REQUEST_PARAM_COMISSION + comission);
+			parameters.add(ConstantsDriver.REQUEST_PARAM_TOTALDEBT + totalDebt);
+			parameters.add(ConstantsDriver.REQUEST_PARAM_STATUS);
+			parameters.add(ConstantsDriver.REQUEST_PARAM_TOTALDUE + totalDebt);
+			parameters.add(ConstantsDriver.REQUEST_PARAM_PRODUCTID + _request.getPRODUCT());
+			parameters.add(ConstantsDriver.REQUEST_PARAM_FAMILYID + _request.getFAMILY());
+			parameters.add(ConstantsDriver.REQUEST_PARAM_TRANSACTIONID + _request.getID_TRASACTION());
+			//parameters.add(ConstantsDriver.REQUEST_PARAM_SCORINGTYPE + _request.getSCORINGTYPE());
+			String finalUrl = buildURL(type, ConstantsDriver.ATTRIBUTE_TRANSACTION, ConstantsDriver.ATTRIBUTE_PARAM_STRING, parameters);
+			if (finalUrl == null) {
+				throw new AdapterException(AdapterErrorCode.PLATFORM_ERROR, type+ConstantsDriver.MSG_ENDPOINT_NULL);
+			}
+			URL url = new URL(finalUrl);
+			conn = (HttpURLConnection) url.openConnection();
+			conn.setRequestMethod(ConstantsDriver.REQUEST_POST);
+			conn.setRequestProperty(ConstantsDriver.ACCEPT, ConstantsDriver.APP_JSON);
+			response = GenerateResponse(conn, type);
+			if (response == null) {
+				throw new AdapterException(AdapterErrorCode.PLATFORM_ERROR, type+ConstantsDriver.MSG_ERROR_EXECUTE_SERVICE);
+			}
+		}catch (MalformedURLException e) {
+			LOGGER.error(type + e.getMessage());
+			throw new AdapterException(AdapterErrorCode.PLATFORM_ERROR, e.getMessage(), e);
+		}catch (IOException e) {
+			LOGGER.error(type + e.getMessage());
+			throw new AdapterException(AdapterErrorCode.PLATFORM_ERROR, e.getMessage(), e);
+		}finally{
+			if(conn!=null){
+				conn.disconnect();
+			}
+		}
+		return response;
+	}
+
+	/**
+	 * Execute process transaction by port CancelLoan.
+	 * 
+	 * @param _request
+	 *            the CancelLoanRequest
+	 * @return the TaskResponseType
+	 * @throws AdapterException
+	 * @throws IOException
+	 * @throws ParseException
+	 */
+	public TaskResponseType CancelLoan(final CancelLoanRequest _request) throws AdapterException {
+		String type = null;
+		ArrayList<String> parameters = null;
+		TaskResponseType response = null;
+		HttpURLConnection conn = null;
+		try {
+			type = ConstantsDriver.TYPE_CANCELLOAN;
+			parameters = new ArrayList<String>();
+			response = new TaskResponseType();
+			parameters.add(_request.getMSISDN());
+			parameters.add(_request.getID_PRESTAMO());
+			parameters.add(_request.getID_TRASACTION()==null?"0":_request.getID_TRASACTION());
+			String finalUrl = buildURL(type, ConstantsDriver.ATTRIBUTE_TRANSACTION, ConstantsDriver.ATTRIBUTE_NORMAL, parameters);
+			if (finalUrl == null) {
+				throw new AdapterException(AdapterErrorCode.PLATFORM_ERROR, type+ConstantsDriver.MSG_ENDPOINT_NULL);
+			}
+			URL url = new URL(finalUrl);
+			conn = (HttpURLConnection) url.openConnection();
+			conn.setRequestMethod(ConstantsDriver.REQUEST_DELETE);
+			conn.setRequestProperty(ConstantsDriver.ACCEPT, ConstantsDriver.APP_JSON);
+			response = GenerateResponse(conn, type);
+			if (response == null) {
+				throw new AdapterException(AdapterErrorCode.PLATFORM_ERROR, type+ConstantsDriver.MSG_ERROR_EXECUTE_SERVICE);
+			}
+		}catch (MalformedURLException e) {
+			LOGGER.error(type + e.getMessage());
+			throw new AdapterException(AdapterErrorCode.PLATFORM_ERROR, e.getMessage(), e);
+		}catch (IOException e) {
+			LOGGER.error(type + e.getMessage());
+			throw new AdapterException(AdapterErrorCode.PLATFORM_ERROR, e.getMessage(), e);
+		}finally{
+			if(conn!=null){
+				conn.disconnect();
+			}
+		}
+		return response;
+	}
+
+	/**
+	 * Execute process transaction by port RegisterLoanRecovery.
+	 * 
+	 * @param _request
+	 *            the RegisterLoanRecoveryRequest
+	 * @return the TaskResponseType
+	 * @throws AdapterException
+	 * @throws IOException
+	 * @throws ParseException
+	 */
+	public TaskResponseType RegisterLoanRecovery(final RegisterLoanRecoveryRequest _request) throws AdapterException {
+		String type = null;
+		ArrayList<String> parameters = null;
+		TaskResponseType response = null;
+		HttpURLConnection conn = null;
+		try {
+			type = ConstantsDriver.TYPE_REGISTERLOANRECOVERY;
+			parameters = new ArrayList<String>();
+			response = new TaskResponseType();
+			parameters.add(ConstantsDriver.REQUEST_PARAM_LOANID + _request.getID_PRESTAMO());
+			parameters.add(ConstantsDriver.REQUEST_PARAM_MSISDN + _request.getMSISDN());
+			parameters.add(ConstantsDriver.REQUEST_PARAM_CHARGETYPE + _request.getCHARTYPE());
+			parameters.add(ConstantsDriver.REQUEST_PARAM_AMOUNT + _request.getAMOUNT());
+			parameters.add(ConstantsDriver.REQUEST_PARAM_TOTALDEBT + _request.getDEBT());
+			parameters.add(ConstantsDriver.REQUEST_PARAM_CHARGEAMOUNT + _request.getCHARGE_AMOUNT());
+			parameters.add(ConstantsDriver.REQUEST_PARAM_FAMILYID + _request.getFAMILY());
+			parameters.add(ConstantsDriver.REQUEST_PARAM_TRANSACTIONID + _request.getID_TRASACTION());
+			//parameters.add(ConstantsDriver.REQUEST_PARAM_SCORINGTYPE + _request.getSCORINGTYPE());
+			String finalUrl = buildURL(type, ConstantsDriver.ATTRIBUTE_TRANSACTION, ConstantsDriver.ATTRIBUTE_PARAM_STRING, parameters);
+			if (finalUrl == null) {
+				throw new AdapterException(AdapterErrorCode.PLATFORM_ERROR, type+ConstantsDriver.MSG_ENDPOINT_NULL);
+			}
+			URL url = new URL(finalUrl);
+			conn = (HttpURLConnection) url.openConnection();
+			conn.setRequestMethod(ConstantsDriver.REQUEST_POST);
+			conn.setRequestProperty(ConstantsDriver.ACCEPT, ConstantsDriver.APP_JSON);
+			response = GenerateResponse(conn, type);
+			if (response == null) {
+				throw new AdapterException(AdapterErrorCode.PLATFORM_ERROR, type+ConstantsDriver.MSG_ERROR_EXECUTE_SERVICE);
+			}
+		}catch (MalformedURLException e) {
+			LOGGER.error(type + e.getMessage());
+			throw new AdapterException(AdapterErrorCode.PLATFORM_ERROR, e.getMessage(), e);
+		}catch (IOException e) {
+			LOGGER.error(type + e.getMessage());
+			throw new AdapterException(AdapterErrorCode.PLATFORM_ERROR, e.getMessage(), e);
+		}finally{
+			if(conn!=null){
+				conn.disconnect();
+			}
+		}
+		return response;
+	}
+
+	/**
+	 * Execute process transaction by port CancelLoanRecovery.
+	 * 
+	 * @param _request
+	 *            the CancelLoanRecoveryRequest
+	 * @return the TaskResponseType
+	 * @throws AdapterException
+	 * @throws IOException
+	 * @throws ParseException
+	 */
+	public TaskResponseType CancelLoanRecovery(final CancelLoanRecoveryRequest _request) throws AdapterException {
+		String type = null;
+		ArrayList<String> parameters = null;
+		TaskResponseType response = null;
+		HttpURLConnection conn = null;
+		try {
+			type = ConstantsDriver.TYPE_CANCELLOANRECOVERY;
+			parameters = new ArrayList<String>();
+			response = new TaskResponseType();
+			parameters.add(_request.getMSISDN());
+			parameters.add(_request.getID_RECOVERY());
+			parameters.add(_request.getID_TRASACTION()==null?"0":_request.getID_TRASACTION());
+			String finalUrl = buildURL(type, ConstantsDriver.ATTRIBUTE_TRANSACTION, ConstantsDriver.ATTRIBUTE_NORMAL, parameters);
+			if (finalUrl == null) {
+				throw new AdapterException(AdapterErrorCode.PLATFORM_ERROR, type+ConstantsDriver.MSG_ENDPOINT_NULL);
+			}
+			URL url = new URL(finalUrl);
+			conn = (HttpURLConnection) url.openConnection();
+			conn.setRequestMethod(ConstantsDriver.REQUEST_DELETE);
+			conn.setRequestProperty(ConstantsDriver.ACCEPT, ConstantsDriver.APP_JSON);
+			response = GenerateResponse(conn, type);
+			if (response == null) {
+				throw new AdapterException(AdapterErrorCode.PLATFORM_ERROR, type+ConstantsDriver.MSG_ERROR_EXECUTE_SERVICE);
+			}
+		}catch (MalformedURLException e) {
+			LOGGER.error(type + e.getMessage());
+			throw new AdapterException(AdapterErrorCode.PLATFORM_ERROR, e.getMessage(), e);
+		}catch (IOException e) {
+			LOGGER.error(type + e.getMessage());
+			throw new AdapterException(AdapterErrorCode.PLATFORM_ERROR, e.getMessage(), e);
+		}finally{
+			if(conn!=null){
+				conn.disconnect();
+			}
+		}
+		return response;
+	}
+
+	/**
+	 * Execute process transaction by port CancelLoanRecovery.
+	 * 
+	 * @param _request
+	 *            the CancelLoanRecoveryRequest
+	 * @return the TaskResponseType
+	 * @throws AdapterException
+	 * @throws IOException
+	 * @throws ParseException
+	 */
+	public TaskResponseType GetFamilies(final GetFamiliesRequest _request) throws AdapterException {
+		String type = null;
+		ArrayList<String> parameters = null;
+		TaskResponseType response = null;
+		HttpURLConnection conn = null;
+		try {
+			type = ConstantsDriver.TYPE_GETFAMILIES;
+			parameters = new ArrayList<String>();
+			response = new TaskResponseType();
+			String finalUrl = buildURL(type, ConstantsDriver.ATTRIBUTE_QUERY, ConstantsDriver.ATTRIBUTE_NORMAL, parameters);
+			if (finalUrl == null) {
+				throw new AdapterException(AdapterErrorCode.PLATFORM_ERROR, type+ConstantsDriver.MSG_ENDPOINT_NULL);
+			}
+			URL url = new URL(finalUrl);
+			conn = (HttpURLConnection) url.openConnection();
+			conn.setRequestMethod(ConstantsDriver.REQUEST_GET);
+			conn.setRequestProperty(ConstantsDriver.ACCEPT, ConstantsDriver.APP_JSON);
+			response = GenerateResponse(conn, type);
+			if (response == null) {
+				throw new AdapterException(AdapterErrorCode.PLATFORM_ERROR, type+ConstantsDriver.MSG_ERROR_EXECUTE_SERVICE);
+			}
+		}catch (MalformedURLException e) {
+			LOGGER.error(type + e.getMessage());
+			throw new AdapterException(AdapterErrorCode.PLATFORM_ERROR, e.getMessage(), e);
+		}catch (IOException e) {
+			LOGGER.error(type + e.getMessage());
+			throw new AdapterException(AdapterErrorCode.PLATFORM_ERROR, e.getMessage(), e);
+		}finally{
+			if(conn!=null){
+				conn.disconnect();
+			}
+		}
+		return response;
+	}
+	/**
+	 * Execute process transaction by port RecycleSubscriber.
+	 * 
+	 * @param _request
+	 *            the RecycleSubscriberRequest
+	 * @return the TaskResponseType
+	 * @throws AdapterException
+	 * @throws IOException
+	 * @throws ParseException
+	 */
+	public TaskResponseType RecycleSubscriber(final RecycleSubscriberRequest _request) throws AdapterException {
+		String type = null;
+		ArrayList<String> parameters = null;
+		TaskResponseType response = null;
+		HttpURLConnection conn = null;
+		try {
+			type = ConstantsDriver.TYPE_RECYCLESUBSCRIBER;
+			parameters = new ArrayList<String>();
+			response = new TaskResponseType();
+			parameters.add(_request.getMSISDN());
+			String finalUrl = buildURL(type, ConstantsDriver.ATTRIBUTE_TRANSACTION, ConstantsDriver.ATTRIBUTE_NORMAL, parameters);
+			if (finalUrl == null) {
+				throw new AdapterException(AdapterErrorCode.PLATFORM_ERROR, type+ConstantsDriver.MSG_ENDPOINT_NULL);
+			}
+			URL url = new URL(finalUrl);
+			conn = (HttpURLConnection) url.openConnection();
+			conn.setRequestMethod(ConstantsDriver.REQUEST_POST);
+			conn.setRequestProperty(ConstantsDriver.ACCEPT, ConstantsDriver.APP_JSON);
+			response = GenerateResponse(conn, type);
+			if (response == null) {
+				throw new AdapterException(AdapterErrorCode.PLATFORM_ERROR, type+ConstantsDriver.MSG_ERROR_EXECUTE_SERVICE);
+			}
+		}catch (MalformedURLException e) {
+			LOGGER.error(type + e.getMessage());
+			throw new AdapterException(AdapterErrorCode.PLATFORM_ERROR, e.getMessage(), e);
+		}catch (IOException e) {
+			LOGGER.error(type + e.getMessage());
+			throw new AdapterException(AdapterErrorCode.PLATFORM_ERROR, e.getMessage(), e);
+		}finally{
+			if(conn!=null){
+				conn.disconnect();
+			}
+		}
+		return response;
+	}
+	/**
+	 * Execute process transaction by port ChangeNumber.
+	 * @param _request
+	 * @return TaskResponseType
+	 * @throws AdapterException
+	 */
+	public TaskResponseType changeNumber(ChangeNumberRequest _request) throws AdapterException {
+		String type = null;
+		ArrayList<String> parameters = null;
+		TaskResponseType response = null;
+		HttpURLConnection conn = null;
+		try {
+			type = ConstantsDriver.TYPE_CHANGE_NUMBER;
+			parameters = new ArrayList<String>();
+			response = new TaskResponseType();
+			parameters.add(_request.getMsisdnOld());
+			parameters.add(_request.getMsisdnNew());
+			String finalUrl = buildURL(type, ConstantsDriver.ATTRIBUTE_TRANSACTION, ConstantsDriver.ATTRIBUTE_NORMAL, parameters);
+			if (finalUrl == null) {
+				throw new AdapterException(AdapterErrorCode.PLATFORM_ERROR, type+ConstantsDriver.MSG_ENDPOINT_NULL);
+			}
+			URL url = new URL(finalUrl);
+			conn = (HttpURLConnection) url.openConnection();
+			conn.setRequestMethod(ConstantsDriver.REQUEST_POST);
+			conn.setRequestProperty(ConstantsDriver.ACCEPT, ConstantsDriver.APP_JSON);
+			response = GenerateResponse(conn, type);
+			if (response == null) {
+				throw new AdapterException(AdapterErrorCode.PLATFORM_ERROR, type+ConstantsDriver.MSG_ERROR_EXECUTE_SERVICE);
+			}
+		}catch (MalformedURLException e) {
+			LOGGER.error(type + e.getMessage());
+			throw new AdapterException(AdapterErrorCode.PLATFORM_ERROR, e.getMessage(), e);
+		}catch (IOException e) {
+			LOGGER.error(type + e.getMessage());
+			throw new AdapterException(AdapterErrorCode.PLATFORM_ERROR, e.getMessage(), e);
+		}finally{
+			if(conn!=null){
+				conn.disconnect();
+			}
+		}
+		return response;
+	}
+	/**
+	 * Execute process transaction by port RegisterDefaultScoring.
+	 * @param _request
+	 * @return TaskResponseType
+	 * @throws AdapterException
+	 */
+	public TaskResponseType RegisterDefaultScoringRequest(RegisterDefaultScoringRequest _request) throws AdapterException{
+		String type = null;
+		ArrayList<String> parameters = null;
+		TaskResponseType response = null;
+		HttpURLConnection conn = null;
+		try {
+			type = ConstantsDriver.TYPE_REGISTERDEFAULTSCORING;
+			parameters = new ArrayList<String>();
+			response = new TaskResponseType();
+			parameters.add(_request.getMSISDN());
+			String finalUrl = buildURL(type, ConstantsDriver.ATTRIBUTE_TRANSACTION, ConstantsDriver.ATTRIBUTE_NORMAL, parameters);
+			if (finalUrl == null) {
+				throw new AdapterException(AdapterErrorCode.PLATFORM_ERROR, type+ConstantsDriver.MSG_ENDPOINT_NULL);
+			}
+			URL url = new URL(finalUrl);
+			conn = (HttpURLConnection) url.openConnection();
+			conn.setRequestMethod(ConstantsDriver.REQUEST_POST);
+			conn.setRequestProperty(ConstantsDriver.ACCEPT, ConstantsDriver.APP_JSON);
+			response = GenerateResponse(conn, type);
+			if (response == null) {
+				throw new AdapterException(AdapterErrorCode.PLATFORM_ERROR, type+ConstantsDriver.MSG_ERROR_EXECUTE_SERVICE);
+			}
+		}catch (MalformedURLException e) {
+			LOGGER.error(type + e.getMessage());
+			throw new AdapterException(AdapterErrorCode.PLATFORM_ERROR, e.getMessage(), e);
+		}catch (IOException e) {
+			LOGGER.error(type + e.getMessage());
+			throw new AdapterException(AdapterErrorCode.PLATFORM_ERROR, e.getMessage(), e);
+		}finally{
+			if(conn!=null){
+				conn.disconnect();
+			}
+		}
+		return response;
+	}
+
+	/**
+	 * Creates the response.
+	 * 
+	 * @param responseCode
+	 *            the response code
+	 * @param responseDescription
+	 *            the response description
+	 * @param param
+	 *            the buildParameterArray
+	 * @return the task response type
+	 */
+	private TaskResponseType createResponse(final int responseCode, final String responseDescription, final ParameterArray arrayparam) {
+		final TaskResponseType response = new TaskResponseType();
+		response.setResponseCode(responseCode);
+		response.setResponseDescription(responseDescription);
+		response.setParameters(arrayparam);
+		return response;
+	}
+
+	/**
+	 * Builds the REST URL according to its type and parameters
+	 * 
+	 * @param type
+	 *            the url type
+	 * @param action
+	 *            the action to execute
+	 * @param format
+	 *            url parms format
+	 * @param parameters
+	 *            list of parameters
+	 * @return the task response type
+	 */
+	private String buildURL(String type, String action, String format, ArrayList<String> parameters) {
+		String finalUrl = null, params = "";
+		int i = 0, size = 0;
+		try {
+			finalUrl = getEndpoint();
+			if (finalUrl == null || finalUrl == "") {
+				return null;
+			}
+			finalUrl = finalUrl.replace(ConstantsDriver.REPLACE_IP, InetAddress.getLocalHost().getHostAddress());
+			finalUrl = finalUrl.replace(ConstantsDriver.REPLACE_METHOD, type);
+			finalUrl = finalUrl.replace(ConstantsDriver.REPLACE_ACTION, action);
+			size = parameters.size();
+			if (size > 0) {
+				if(format.equals(ConstantsDriver.ATTRIBUTE_NORMAL)){
+					params = ConstantsDriver.SEPARADOR_NORMAL;
+					for (i = 0; i < size; i++) {
+						params = params + parameters.get(i).toString();
+						if (i + 1 != size){
+							params = params + ConstantsDriver.SEPARADOR_NORMAL;
+						}
+					}
+				}else{
+					params = ConstantsDriver.SEPARADOR_PARAM_STRING;
+					for (i = 0; i < size; i++) {
+						params = params + parameters.get(i).toString();
+						if (i + 1 != size){
+							params = params + ConstantsDriver.SEPARADOR_PARAM_STRING2;
+						}
+					}
+				}
+			}
+			finalUrl = finalUrl.replace(ConstantsDriver.REPLACE_PARAMETERS, params);
+
+		} catch (Exception e) {
+			finalUrl = null;
+			LOGGER.error(e.toString());
+		}
+		return finalUrl;
+	}
+
+	/**
+	 * Executes the service call and parses the response.
+	 * 
+	 * @param conn
+	 *            HttpURLConnection to the service
+	 * @param type
+	 *            the type representing the service being called
+	 * @return TaskResponseType.
+	 */
+	private TaskResponseType GenerateResponse(HttpURLConnection conn, String type) throws AdapterException {
+		TaskResponseType response = new TaskResponseType();
+		response = null;
+		ParseResult pr = new ParseResult();
+		ParameterArray finalArrayParam = new ParameterArray();
+		try {
+			BufferedReader br;
+			if(conn.getResponseCode()==200){
+				br = new BufferedReader(new InputStreamReader((conn.getInputStream())));
+			}else{
+				br = new BufferedReader(new InputStreamReader((conn.getErrorStream())));
+			}
+			pr = GenericResponse.parseJson(type, br);
+			finalArrayParam = pr.getArrayParam();
+			if (pr.getSuccess_result()) {
+				if(type.equals(ConstantsDriver.TYPE_GETSCORING) && finalArrayParam == null){
+					response = createResponse(ConstantsDriver.CODE_SUCCESS, pr.getMessage(), finalArrayParam);
+				}else if(type.equals(ConstantsDriver.TYPE_GETTOTALDEBT) && finalArrayParam == null){
+					response = createResponse(ConstantsDriver.CODE_SUCCESS, pr.getMessage(), finalArrayParam);
+				}else{
+					response = createResponse(ConstantsDriver.CODE_SUCCESS, ConstantsDriver.ATTRIBUTE_SUCCESS, finalArrayParam);
+				}
+			} else {
+				throw new AdapterException(AdapterErrorCode.PLATFORM_ERROR, pr.getMessage());
+			}
+		} catch(AdapterException e){
+			LOGGER.error(type + e.getMessage());
+			throw new AdapterException(AdapterErrorCode.PLATFORM_ERROR, e.getMessage(), e);
+		} catch (IOException e) {
+			LOGGER.error(type + e.getMessage());
+			throw new AdapterException(AdapterErrorCode.PLATFORM_ERROR, e.getMessage(), e);
+		}
+		return response;
+	}
+	/** 
+	 * Set EndPoint the config file
+	 * */
+	public static void setEndpoint(String ep) {
+		endpoint = ep;
+	}
+	/** 
+	 * get EndPoint to set the config file
+	 * */
+	public String getEndpoint() {
+		return endpoint;
+	}
+}

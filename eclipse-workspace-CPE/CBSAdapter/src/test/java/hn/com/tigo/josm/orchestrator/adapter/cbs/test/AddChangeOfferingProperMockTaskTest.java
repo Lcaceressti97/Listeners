@@ -1,0 +1,44 @@
+package hn.com.tigo.josm.orchestrator.adapter.cbs.test;
+
+import org.junit.Test;
+
+import hn.com.tigo.josm.common.adapter.dto.ParameterArray;
+import hn.com.tigo.josm.common.adapter.dto.ParameterType;
+import hn.com.tigo.josm.common.adapter.dto.TaskRequestType;
+import hn.com.tigo.josm.common.exceptions.AdapterException;
+import hn.com.tigo.josm.orchestrator.adapter.cbs.CbsAdapterConstants;
+
+public class AddChangeOfferingProperMockTaskTest extends AbstractTest {
+
+	public AddChangeOfferingProperMockTaskTest() throws Exception {
+		super("java:global/CBSAdapter/AddChangeOfferingProperMockTask!hn.com.tigo.josm.common.adapter.task.Task");
+	}
+
+	@Test
+	public void testA() throws AdapterException {
+		task.executeTask(geTaskRequestType());
+	}
+
+	public TaskRequestType geTaskRequestType() {
+		final ParameterArray parameters = new ParameterArray();
+		final ParameterType subprimaryIdentity = getParameterType(CbsAdapterConstants.SUBPRIMARY_IDENTITY_PARAM,
+				AdapterTest.subscriber);
+		parameters.getParameter().add(subprimaryIdentity);
+		final ParameterType offeringId = getParameterType(CbsAdapterConstants.OFFERING_ID_PARAM,
+				AdapterTest.suplementaryOfferingId);
+		parameters.getParameter().add(offeringId);
+		final ParameterType purchaseSeq = getParameterType(CbsAdapterConstants.PURCHASE_SEQ_PARAM,
+				AdapterTest.offeringPurchase);
+		parameters.getParameter().add(purchaseSeq);
+
+		parameters.getParameter().add(getParameterType("Product#1_PP#1_PropCode", AdapterTest.propCode + "2"));
+		parameters.getParameter().add(getParameterType("Product#1_PP#1_PropType", AdapterTest.propType));
+		parameters.getParameter().add(getParameterType("Product#1_PP#1_PropValue", AdapterTest.propValue));
+
+		final TaskRequestType taskRequestType = new TaskRequestType();
+		taskRequestType.setParameters(parameters);
+		taskRequestType.setTransactionId(transactionId);
+
+		return taskRequestType;
+	}
+}

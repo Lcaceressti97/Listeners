@@ -1,0 +1,7 @@
+
+squid:S00116"\Rename this field "_httpResponseCode" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(£Ï†·üÿÿÿÿHıíRMINORZ
+CODE_SMELL
+—squid:S00116 "cRename this field "_httpResponseDescription" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(©™š›şÿÿÿÿHşíRMINORZ
+CODE_SMELL
+squid:S00116""YRename this field "_resultMessage" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ûÙşıÿÿÿÿHÿíRMINORZ
+CODE_SMELL

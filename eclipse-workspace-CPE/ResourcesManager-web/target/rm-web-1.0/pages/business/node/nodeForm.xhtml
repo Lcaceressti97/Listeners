@@ -1,0 +1,147 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core" xmlns:h="http://java.sun.com/jsf/html" xmlns:p="http://primefaces.org/ui"
+	xmlns:rm="http://www.millicom.com/jsf/rm" template="/layout/template.xhtml">
+
+	<ui:define name="body">
+		<rm:form id="formNodeAction">
+			<ui:define name="contentSection">
+				<rm:sectionForm idSection="sectionNodeForm" idForm="formNodeAction" managedBean="adminNodeView"
+					header="#{msg[adminNodeView.actionForward.label]} #{msg.header_panel_admin_node}">
+
+					<h:panelGrid columns="3">
+
+						<ui:decorate template="/layout/edit.xhtml">
+							<ui:define name="label">#{msg.label_common_name}</ui:define>
+							<p:inputText id="name" value="#{adminNodeView.adminNodeImpl.node.name}"
+								onkeyup="acceptAlphanumericCharacters(this, event)" />
+							<ui:param name="idField" value="name" />
+							<ui:param name="required" value="true" />
+						</ui:decorate>
+
+						<ui:decorate template="/layout/edit.xhtml">
+							<ui:define name="label">#{msg.label_latitude}</ui:define>
+							<p:inputText id="latitude" maxlength="9" value="#{adminNodeView.adminNodeImpl.node.latitude}" />
+							<ui:param name="idField" value="latitude" />
+							<ui:param name="required" value="true" />
+						</ui:decorate>
+
+						<ui:decorate template="/layout/edit.xhtml">
+							<ui:define name="label">#{msg.label_operative_state}</ui:define>
+							<h:selectOneMenu id="opstate" value="#{adminNodeView.adminNodeImpl.nodeEventHistory.operativeState}">
+								<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+								<f:selectItems value="#{adminNodeView.adminNodeImpl.operativeStateList}" var="opstate" itemValue="#{opstate}"
+									itemLabel="#{opstate.name}" />
+								<f:converter converterId="entityConverter" />
+								<p:ajax partialSubmit="true" event="blur" />
+							</h:selectOneMenu>
+							<ui:param name="idField" value="opstate" />
+							<ui:param name="required" value="true" />
+						</ui:decorate>
+
+						<ui:decorate template="/layout/edit.xhtml">
+							<ui:define name="label">#{msg.label_longitude}</ui:define>
+							<p:inputText id="longitude" maxlength="9" value="#{adminNodeView.adminNodeImpl.node.longitude}" />
+							<ui:param name="idField" value="longitude" />
+							<ui:param name="required" value="true" />
+						</ui:decorate>
+
+						<ui:decorate template="/layout/edit.xhtml">
+							<ui:define name="label">#{msg.label_region}</ui:define>
+							<h:selectOneMenu id="region" value="#{adminNodeView.adminNodeImpl.node.region}">
+								<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+								<f:selectItems value="#{adminNodeView.adminNodeImpl.regionList}" var="region" itemValue="#{region}"
+									itemLabel="#{region.name}" />
+								<f:converter converterId="entityConverter" />
+								<p:ajax partialSubmit="true" event="blur" />
+								<p:ajax listener="#{adminNodeView.adminNodeImpl.onDistrictChange}" update="district" />
+							</h:selectOneMenu>
+							<ui:param name="idField" value="region" />
+							<ui:param name="required" value="true" />
+						</ui:decorate>
+
+						<ui:decorate template="/layout/edit.xhtml">
+							<ui:define name="label">#{msg.label_cause}</ui:define>
+							<h:selectOneMenu id="cause" value="#{adminNodeView.adminNodeImpl.nodeEventHistory.cause}">
+								<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+								<f:selectItems value="#{adminNodeView.adminNodeImpl.eventCauseList}" var="cause" itemValue="#{cause}"
+									itemLabel="#{cause.name}" />
+								<f:converter converterId="entityConverter" />
+								<p:ajax partialSubmit="true" event="blur" />
+							</h:selectOneMenu>
+							<ui:param name="idField" value="cause" />
+							<ui:param name="required" value="true" />
+						</ui:decorate>
+
+						<ui:decorate template="/layout/edit.xhtml">
+							<ui:define name="label">#{msg.label_common_district}</ui:define>
+							<h:selectOneMenu id="district" value="#{adminNodeView.adminNodeImpl.node.district}">
+								<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+								<f:selectItems value="#{adminNodeView.adminNodeImpl.districtList}" var="district" itemValue="#{district}"
+									itemLabel="#{district.name}" />
+								<f:converter converterId="entityConverter" />
+								<p:ajax partialSubmit="true" event="blur" />
+							</h:selectOneMenu>
+							<ui:param name="idField" value="district" />
+							<ui:param name="required" value="true" />
+						</ui:decorate>
+
+						<ui:decorate template="/layout/edit.xhtml">
+							<ui:define name="label">#{msg.label_city}</ui:define>
+							<p:inputText id="city" value="#{adminNodeView.adminNodeImpl.node.city}"
+								onkeyup="acceptAlphanumericCharacters(this, event)" />
+							<ui:param name="idField" value="city" />
+							<ui:param name="required" value="false" />
+						</ui:decorate>
+
+						<ui:decorate template="/layout/edit.xhtml">
+							<ui:define name="label">#{msg.label_resolution_time}</ui:define>
+							<p:inputText id="resoltime" maxlength="9" value="#{adminNodeView.adminNodeImpl.nodeEventHistory.resolutionTime}"
+								onkeyup="$(this).val($(this).val().replace(/[^0-9]/g, ''));" />
+							<ui:param name="idField" value="resoltime" />
+							<ui:param name="required" value="true" />
+						</ui:decorate>
+
+						<ui:decorate template="/layout/edit.xhtml">
+							<ui:define name="label">#{msg.label_street}</ui:define>
+							<p:inputText id="street" value="#{adminNodeView.adminNodeImpl.node.street}"
+								onkeyup="acceptAlphanumericCharacters(this, event)" />
+							<ui:param name="idField" value="street" />
+							<ui:param name="required" value="false" />
+						</ui:decorate>
+
+						<ui:decorate template="/layout/edit.xhtml">
+							<ui:define name="label">#{msg.label_is_dangerous}</ui:define>
+							<p:selectBooleanCheckbox value="#{adminNodeView.adminNodeImpl.isDangerous}" />
+							<ui:param name="idField" value="street" />
+							<ui:param name="required" value="false" />
+						</ui:decorate>
+
+						<ui:decorate template="/layout/edit.xhtml">
+							<ui:define name="label">#{msg.label_is_digital}</ui:define>
+							<p:selectBooleanCheckbox value="#{adminNodeView.adminNodeImpl.isDigital}" />
+							<ui:param name="idField" value="street" />
+							<ui:param name="required" value="false" />
+						</ui:decorate>
+
+						<ui:decorate template="/layout/edit.xhtml">
+							<ui:define name="label">#{msg.label_is_down}</ui:define>
+							<p:selectBooleanCheckbox value="#{adminNodeView.adminNodeImpl.isDown}" />
+							<ui:param name="idField" value="street" />
+							<ui:param name="required" value="false" />
+						</ui:decorate>
+
+					</h:panelGrid>
+
+				</rm:sectionForm>
+
+				<rm:sectionActions render="formNodeAction" idForm="formNodeAction" managedBean="adminNodeView"
+					showButtonCreate="false" showButtonEdit="false" showButtonClear="false" showButtonDelete="false"
+					showButtonSearch="false" idBlock="sectionNodeForm" />
+
+			</ui:define>
+		</rm:form>
+	</ui:define>
+</ui:composition>

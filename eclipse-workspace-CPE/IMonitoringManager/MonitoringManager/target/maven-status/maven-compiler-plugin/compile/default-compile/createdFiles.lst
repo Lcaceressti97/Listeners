@@ -1,0 +1,4 @@
+hn\com\tigo\josm\monitor\listener\NotificationListenerImpl.class
+hn\com\tigo\josm\monitor\listener\cache\NotificationListenerCacheManager.class
+hn\com\tigo\josm\monitor\jmx\MonitoringManagerExternal.class
+hn\com\tigo\josm\monitor\jmx\MonitoringManager.class

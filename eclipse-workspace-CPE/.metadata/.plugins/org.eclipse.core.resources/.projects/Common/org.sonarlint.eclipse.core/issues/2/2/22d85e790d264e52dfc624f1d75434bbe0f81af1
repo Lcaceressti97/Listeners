@@ -1,0 +1,14 @@
+
+ squid:S1488˜"lImmediately return this expression instead of assigning it to the temporary variable "xmlGregorianCalendar".(›­¸øÿÿÿÿHûÌRMINORZ
+CODE_SMELL
+Psquid:S2326‚"A is not used in the method.(³ñÎ›şÿÿÿÿHÍRMAJORZ
+CODE_SMELL
+msquid:S2142‰"FEither re-interrupt this method or rethrow the "InterruptedException".(÷•ŒxHüÌRMAJORZBUG
+…squid:S00116:"QRename this field "LOGGER" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Ë•ÒÜûÿÿÿÿHşÌRMINORZ
+CODE_SMELL
+zsquid:S3027ö"FPut single-quotes around '_' to use the faster "indexOf(char)" method.(Úô¸ùÿÿÿÿHÿÌRMAJORZ
+CODE_SMELL
+Œsquid:S2293x"YReplace the type specification in this constructor call with the diamond operator ("<>").( ÉèîûÿÿÿÿH€ÍRMINORZ
+CODE_SMELL
+csquid:S2065:"0Remove the "transient" modifier from this field.(Ë•ÒÜûÿÿÿÿHıÌRMINORZ
+CODE_SMELL

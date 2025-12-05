@@ -1,0 +1,9 @@
+hn\com\tigo\josm\orchestrator\adapter\amsys\AmsysLogRecargaTask.class
+hn\com\tigo\josm\orchestrator\adapter\amsys\AmsysGetTagTask.class
+hn\com\tigo\josm\orchestrator\adapter\amsys\AmsysAdapter.class
+hn\com\tigo\josm\orchestrator\adapter\amsys\util\AmsysAdapterUtils.class
+hn\com\tigo\josm\orchestrator\adapter\amsys\AmsysGetInactiveNumberByMSISDNTask.class
+hn\com\tigo\josm\orchestrator\adapter\amsys\constants\AmsysConstantsAdapter.class
+hn\com\tigo\josm\orchestrator\adapter\amsys\AmsysLowProcessTask.class
+hn\com\tigo\josm\orchestrator\adapter\amsys\AmsysNotificationTask.class
+hn\com\tigo\josm\orchestrator\adapter\amsys\AmsysGetContractsTask.class

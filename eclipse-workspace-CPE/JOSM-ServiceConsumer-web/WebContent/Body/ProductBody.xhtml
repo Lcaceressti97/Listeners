@@ -1,0 +1,474 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:p="http://primefaces.org/ui">
+
+<h:inputHidden id="_staticProductFamilyId"
+	value="#{productBean.setStaticProductFamilyObject(isStaticProduct,staticProductFamily)}" />
+
+<p:commandButton id="_showPMPanelGridProduct"
+	icon="#{txt['icons.plus']}" process="@this"
+	update="#{parentForm}:_dataProductPanel
+                     formJosm:_growlJOSM"
+	actionListener="#{productBean.showPanel()}"
+	rendered="#{productBean.isStaticProductFamily}" />
+
+<p:outputPanel id="_dataProductPanel">
+	<h:panelGroup id="_dataProductPanelGroup">
+		<h:panelGrid styleClass="panelGrid"
+			rendered="#{productBean.showPMPanel}" columns="1">
+			<h:panelGrid id="_dataProduct" styleClass="panelGrid" columns="2">
+				<h:inputHidden />
+				<h:inputHidden id="_idProductVal" value="#{productBean.idProduct}" />
+
+				<h:outputText id="_nameProductTxt" value="#{txt['product.name']}"
+					style="float:left;" />
+
+				<p:inputText id="_nameProduct" value="#{productBean.name}"
+					required="true" label="#{txt['product.name']}">
+					<f:validateLength minimum="1" maximum="50" />
+				</p:inputText>
+
+				<h:outputText id="_idPFamilyTxt"
+					value="#{txt['generic.productFamily']}" style="float:left;" />
+
+				<p:selectOneMenu id="_productFamilyList"
+					label="#{txt['generic.productFamily']}"
+					value="#{productBean.productFamilySelected}"
+					panelStyle="width:440px" converter="productFamilyConverter"
+					effect="fade" var="t" style="width:160px" filter="true"
+					filterMatchMode="startsWith"
+					disabled="#{productBean.isStaticProductFamily}">
+					<f:selectItems value="#{productBean.productsFamilys}"
+						var="productFamilyItem"
+						itemLabel="#{productFamilyItem.nameProductFamily}"
+						itemValue="#{productFamilyItem}" />
+					<p:column>
+						<h:outputText value="#{t.idProductFamily}" />
+					</p:column>
+					<p:column>
+						<h:outputText value="#{t.nameProductFamily}" />
+					</p:column>
+				</p:selectOneMenu>
+
+				<h:outputText id="_descriptionProductTxt"
+					value="#{txt['product.description']}" style="float:left;" />
+
+				<p:inputText id="_descriptionProductVal"
+					value="#{productBean.description}"
+					label="#{txt['product.description']}">
+					<f:validateLength minimum="0" maximum="200" />
+				</p:inputText>
+
+			</h:panelGrid>
+
+			<h:panelGrid columns="3" styleClass="panelGrid">
+				<p:commandButton styleClass="panelButton"
+					actionListener="#{productBean.saveProduct()}"
+					process="@this,
+                                  _idProductVal,
+                                  _nameProduct,
+                                  _productFamilyList,
+                                  _descriptionProductVal"
+					id="_saveproduct" icon="#{txt['icons.save']}"
+					update="
+                                  #{parentForm}:_idProductVal
+                                  #{parentForm}:_nameProduct
+                                  #{parentForm}:_productFamilyList
+                                  #{parentForm}:_descriptionProductVal
+                                  #{parentForm}:_dataProduct
+                                  #{parentForm}:_productTable                                                                                                                                                                   
+                                  #{parentForm}:accordionPanel:_staticProductId
+                                  #{parentForm}:accordionPanel:_dataPPPanel
+                                  #{parentForm}:accordionPanel:_productParamTable
+                                  #{parentForm}:accordionPanel:_staticProductIdPM
+                                  #{parentForm}:accordionPanel:_dataPMPanel
+                                  #{parentForm}:accordionPanel:_productMessageTable
+                                  #{parentForm}:accordionPanel:_staticProductIdPPI
+                                  #{parentForm}:accordionPanel:_dataPPIPanel
+                                  #{parentForm}:accordionPanel:_productPolicyInstanceTable
+                                  formJosm:_growlJOSM "
+					oncomplete="PF('_productTableWidget').clearSelection();
+                                  PF('_policyAllOrNotFilterMenu').select($('.ui-radiobutton-box').first());
+                                  PF('_policyInstanceOrderTypeFilter').selectValue('');
+                                  PF('_productParamOTFilter').selectValue('');
+                                  PF('_productParamIsAdditionalFilter').select($('.ui-radiobutton-box').first());
+                                  PF('_productTableWidget').clearFilters();
+                                  PF('_productParamTableWidget').clearFilters();
+                                  PF('_productMessageTableWidget').clearFilters();
+                                  PF('_productPolicyInstanceTableWidget').clearFilters();                                  
+                                  PF('accordeonProduct').unselect(0);
+                                  PF('accordeonProduct').unselect(1);
+                                  PF('accordeonProduct').unselect(2);
+                                  PF('_productBlockUIAccordeonWV').show();
+                                  "
+					disabled="#{not productBean.authorizations.contains(txt['authorization.create'])}" />
+
+				<p:commandButton icon="#{txt['icons.refresh']}"
+					styleClass="panelButton"
+					update="
+                                     #{parentForm}:_idProductVal
+                                     #{parentForm}:_nameProduct
+                                     #{parentForm}:_productFamilyList
+                                     #{parentForm}:_descriptionProductVal
+                                     #{parentForm}:_dataProduct
+                                     #{parentForm}:_productTable                                                                                                                                                                   
+                                     #{parentForm}:accordionPanel:_staticProductId
+                                     #{parentForm}:accordionPanel:_dataPPPanel
+                                     #{parentForm}:accordionPanel:_productParamTable
+                                     #{parentForm}:accordionPanel:_staticProductIdPM
+                                     #{parentForm}:accordionPanel:_dataPMPanel
+                                     #{parentForm}:accordionPanel:_productMessageTable
+                                     #{parentForm}:accordionPanel:_staticProductIdPPI
+                                     #{parentForm}:accordionPanel:_dataPPIPanel
+                                     #{parentForm}:accordionPanel:_productPolicyInstanceTable                                 
+                                     formJosm:_growlJOSM "
+					actionListener="#{productBean.refreshProductBean(isStaticProduct, 'refresh')}"
+					process="@this,_productFamilyList" id="_refreshproductByFamily"
+					disabled="#{not productBean.authorizations.contains(txt['authorization.clear'])}"
+					oncomplete="PF('_productTableWidget').clearSelection();
+                                     PF('_policyAllOrNotFilterMenu').select($('.ui-radiobutton-box').first());
+                                     PF('_policyInstanceOrderTypeFilter').selectValue('');
+                                     PF('_productParamOTFilter').selectValue('');
+                                     PF('_productParamIsAdditionalFilter').select($('.ui-radiobutton-box').first());
+                                     PF('_productTableWidget').clearFilters();
+                                     PF('_productParamTableWidget').clearFilters();
+                                     PF('_productMessageTableWidget').clearFilters();
+                                     PF('_productPolicyInstanceTableWidget').clearFilters();
+                                     PF('accordeonProduct').unselect(0);
+                                     PF('accordeonProduct').unselect(1);
+                                     PF('accordeonProduct').unselect(2);
+                                     PF('_productBlockUIAccordeonWV').show();
+                                     ">
+					<p:resetInput
+						target="#{parentForm}:_dataProduct
+                                      #{parentForm}:accordionPanel:_dataPMPanel
+                                      #{parentForm}:accordionPanel:dataMessage
+                                      #{parentForm}:accordionPanel:_dataPolicy
+                                      #{parentForm}:accordionPanel:_dataPolicyInstance
+                                      #{parentForm}:accordionPanel:_dataPPIPanel
+                                      #{parentForm}:accordionPanel:_dataParam
+                                      #{parentForm}:accordionPanel:_dataPPPanel" />
+				</p:commandButton>
+
+				<p:tooltip id="_saveProductTooltip" for="_saveproduct"
+					value="#{txt['tooltip.save']}" trackMouse="true" />
+				<p:tooltip id="_searchProductTooltip" for="_refreshproductByFamily"
+					value="#{txt['tooltip.refresh']}" trackMouse="true" />
+
+			</h:panelGrid>
+		</h:panelGrid>
+
+	</h:panelGroup>
+</p:outputPanel>
+
+<p:dataTable id="_productTable" var="product"
+	value="#{productBean.products}"
+	filteredValue="#{productBean.filteredProducts}" styleClass="wrapTable"
+	paginator="true" rows="5"
+	paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+	rowsPerPageTemplate="5,10,15" paginatorPosition="bottom"
+	emptyMessage="#{txt['emptyTbl']}" widgetVar="_productTableWidget"
+	filterDelay="1000" selectionMode="single"
+	selection="#{productBean.selectedProductFromTable}"
+	rowKey="#{product.idProduct}">
+
+	<f:facet name="header">
+		<h:outputLabel value="#{txt['product.Title']}" />
+	</f:facet>
+	<p:ajax event="rowSelect"
+		oncomplete="
+                PF('_policyAllOrNotFilterMenu').select($('.ui-radiobutton-box').first());
+                PF('_policyInstanceOrderTypeFilter').selectValue('');
+                PF('_productParamOTFilter').selectValue('');
+                PF('_productParamIsAdditionalFilter').select($('.ui-radiobutton-box').first());
+                PF('_productParamTableWidget').clearFilters();
+                PF('_productMessageTableWidget').clearFilters();
+                PF('_productPolicyInstanceTableWidget').clearFilters();
+                PF('_productBlockUIAccordeonWV').hide();"
+		update="#{parentForm}:accordionPanel:_staticProductId
+                #{parentForm}:accordionPanel:_dataPPPanel
+                #{parentForm}:accordionPanel:_productParamTable
+                #{parentForm}:accordionPanel:_staticProductIdPM
+                #{parentForm}:accordionPanel:_dataPMPanel
+                #{parentForm}:accordionPanel:_productMessageTable 
+                #{parentForm}:accordionPanel:_staticProductIdPPI
+                #{parentForm}:accordionPanel:_dataPPIPanel
+                #{parentForm}:accordionPanel:_productPolicyInstanceTable
+                formJosm:_growlJOSM  
+                "
+		resetValues="true" />
+
+	<p:column filterBy="#{product.idProduct}" filterMatchMode="exact"
+		headerText="#{txt['product.Id']}" styleClass="columnStyle"
+		sortBy="#{product.idProduct}" resizable="false">
+		<h:outputText value="#{product.idProduct}" />
+	</p:column>
+
+	<p:column filterBy="#{product.nameProduct}" filterMatchMode="contains"
+		headerText="#{txt['product.name']}" styleClass="columnStyle"
+		sortBy="#{product.nameProduct}" resizable="false">
+		<h:outputText value="#{product.nameProduct}" />
+	</p:column>
+
+	<p:column filterBy="#{product.descriptionProduct}"
+		filterMatchMode="contains" headerText="#{txt['product.description']}"
+		styleClass="columnStyle" sortBy="#{product.descriptionProduct}"
+		resizable="false">
+		<h:outputText value="#{product.descriptionProduct}" />
+	</p:column>
+
+	<p:column filterBy="#{product.idProductFamily}" filterMatchMode="exact"
+		headerText="#{txt['generic.idProductFamily']}"
+		styleClass="columnStyle" sortBy="#{product.idProductFamily}"
+		resizable="false">
+		<h:outputText value="#{product.idProductFamily}" />
+	</p:column>
+
+	<p:column headerText="#{txt['generic.nameProductFamily']}"
+		filterBy="#{product.nameProductFamily}" filterMatchMode="contains"
+		styleClass="columnStyle" sortBy="#{product.nameProductFamily}"
+		resizable="false">
+		<h:outputText value="#{product.nameProductFamily}" />
+	</p:column>
+
+	<p:column styleClass="columnStyle">
+		<p:commandButton icon="#{txt['icons.pencil']}"
+			actionListener="#{productBean.updateProductDetail(product)}"
+			process="@this" id="_editproducts" immediate="true"
+			update="
+                #{parentForm}:_dataProductPanel
+                formJosm:_growlJOSM"
+			disabled="#{not productBean.authorizations.contains(txt['authorization.edit'])}">
+			<p:resetInput target="#{parentForm}:_dataProduct" />
+		</p:commandButton>
+		<p:commandButton icon="#{txt['icons.close']}" immediate="true"
+			process="@this" onclick="PF('_ConfirmDeleteproductWidget').show()"
+			id="_delete"
+			disabled="#{not productBean.authorizations.contains(txt['authorization.delete'])}">
+			<f:setPropertyActionListener value="#{product.idProduct}"
+				target="#{productBean.idProductDelete}" />
+			<p:resetInput target="#{parentForm}:_dataProduct" />
+		</p:commandButton>
+		<p:commandButton icon="#{txt['icons.export']}" immediate="true"
+			process="@this" onclick="PF('_productExportDialogWidget').show()"
+			actionListener="#{productBean.loadOrderTypes(product.idProductFamily)}"
+			id="_exportProductTbl" rendered="#{rollManager.canExport}"
+			update="#{parentForm}:_productOrderTypeOrderType
+                             formJosm:_growlJOSM">
+			<f:setPropertyActionListener value="#{product.idProduct}"
+				target="#{productBean.idProductToExport}" />
+
+		</p:commandButton>
+
+		<p:commandButton icon="#{txt['icons.clone']}" immediate="true"
+			process="@this" onclick="PF('_productCloneDialogWidget').show()"
+			id="_cloneProductTbl"
+			rendered="#{productBean.authorizations.contains(txt['authorization.execute'])}"
+			update="#{parentForm}:_productOrderTypeOrderType
+                             formJosm:_growlJOSM">
+			<f:setPropertyActionListener value="#{product.idProduct}"
+				target="#{productBean.idProductToClone}" />
+		</p:commandButton>
+
+		<p:tooltip id="_cloneProductTooltip" for="_cloneProductTbl"
+			value="#{txt['tooltip.clone']}" trackMouse="true" />
+		<p:tooltip id="_deleteProductTooltip" for="_delete"
+			value="#{txt['tooltip.delete']}" trackMouse="true" />
+		<p:tooltip id="_editProductTooltip" for="_editproducts"
+			value="#{txt['tooltip.edit']}" trackMouse="true" />
+		<p:tooltip id="_exportProductTooltip" for="_exportProductTbl"
+			value="#{txt['tooltip.export']}" trackMouse="true" />
+
+	</p:column>
+
+</p:dataTable>
+
+<p:accordionPanel multiple="true" id="accordionPanel" activeIndex="-1"
+	widgetVar="accordeonProduct" style="float: left;width:100%">
+	<p:tab title="#{txt['pParam.Title']}" id="tab1">
+		<ui:include src="/Body/ProductParamBody.xhtml">
+			<ui:param name="isStaticProduct" value="true" />
+			<ui:param name="staticProduct"
+				value="#{productBean.selectedProductFromTable}" />
+			<ui:param name="parentForm" value="#{parentForm}:accordionPanel" />
+			<ui:param name="u" value="#{productBean.currentUser}" />
+			<ui:param name="sid" value="#{productBean.currentTransactionId}" />
+		</ui:include>
+	</p:tab>
+	<p:tab title="#{txt['pMessage.Title']}" id="tab2">
+		<ui:include src="/Body/ProductMessageBody.xhtml">
+			<ui:param name="isStaticProduct" value="true" />
+			<ui:param name="staticProduct"
+				value="#{productBean.selectedProductFromTable}" />
+			<ui:param name="parentForm" value="#{parentForm}:accordionPanel" />
+			<ui:param name="u" value="#{productBean.currentUser}" />
+			<ui:param name="sid" value="#{productBean.currentTransactionId}" />
+		</ui:include>
+	</p:tab>
+	<p:tab title="#{txt['productPolicyInstance.Title']}" id="tab3">
+		<ui:include src="/Body/productPolicyInstanceBody.xhtml">
+			<ui:param name="isStaticProduct" value="true" />
+			<ui:param name="staticProduct"
+				value="#{productBean.selectedProductFromTable}" />
+			<ui:param name="parentForm" value="#{parentForm}:accordionPanel" />
+			<ui:param name="u" value="#{productBean.currentUser}" />
+			<ui:param name="sid" value="#{productBean.currentTransactionId}" />
+		</ui:include>
+	</p:tab>
+
+</p:accordionPanel>
+<p:blockUI id="_productBlockUIAccordeon" blocked="true"
+	widgetVar="_productBlockUIAccordeonWV"
+	block="#{parentForm}:accordionPanel" />
+<p:confirmDialog id="_ConfirmDeleteproduct"
+	widgetVar="_ConfirmDeleteproductWidget" global="true" showEffect="fade"
+	hideEffect="fade" closable="false" header="#{txt['confirmDel.header']}"
+	message="#{txt['confirmDel.message']}">
+
+	<p:commandButton value="#{txt['confirmDel.yes']}" immediate="true"
+		process="@this" actionListener="#{productBean.deleteProduct()}"
+		styleClass="ui-confirmdialog-yes" icon="fa fa-check"
+		oncomplete="PF('_ConfirmDeleteproductWidget').hide();
+                         PF('_policyAllOrNotFilterMenu').select($('.ui-radiobutton-box').first());
+                         PF('_policyInstanceOrderTypeFilter').selectValue('');
+                         PF('_productParamOTFilter').selectValue('');
+                         PF('_productParamIsAdditionalFilter').select($('.ui-radiobutton-box').first());
+                         PF('_productTableWidget').clearSelection();
+                         PF('_productTableWidget').clearFilters();
+                         PF('_productParamTableWidget').clearFilters();
+                         PF('_productMessageTableWidget').clearFilters();
+                         PF('_productPolicyInstanceTableWidget').clearFilters();"
+		onsuccess="PF('_ConfirmDeleteproductWidget').hide();
+                         PF('_policyAllOrNotFilterMenu').select($('.ui-radiobutton-box').first());
+                         PF('_policyInstanceOrderTypeFilter').selectValue('');
+                         PF('_productParamOTFilter').selectValue('');
+                         PF('_productParamIsAdditionalFilter').select($('.ui-radiobutton-box').first());
+                         PF('_productTableWidget').clearSelection();
+                         PF('_productTableWidget').clearFilters();
+                         PF('_productParamTableWidget').clearFilters();
+                         PF('_productMessageTableWidget').clearFilters();
+                         PF('_productPolicyInstanceTableWidget').clearFilters();"
+		style="margin-left: 70px;"
+		update="		                 
+                         #{parentForm}:_idProductVal
+                         #{parentForm}:_nameProduct
+                         #{parentForm}:_productFamilyList
+                         #{parentForm}:_descriptionProductVal
+                         #{parentForm}:_dataProduct
+                         #{parentForm}:_productTable                                                                                                                                                                   
+                         #{parentForm}:accordionPanel:_staticProductId
+                         #{parentForm}:accordionPanel:_dataPPPanel
+                         #{parentForm}:accordionPanel:_productParamTable
+                         #{parentForm}:accordionPanel:_staticProductIdPM
+                         #{parentForm}:accordionPanel:_dataPMPanel
+                         #{parentForm}:accordionPanel:_productMessageTable
+                         #{parentForm}:accordionPanel:_staticProductIdPPI
+                         #{parentForm}:accordionPanel:_dataPPIPanel
+                         #{parentForm}:accordionPanel:_productPolicyInstanceTable
+                         formJosm:_growlJOSM " />
+	<p:commandButton value="#{txt['confirmDel.no']}" process="@this"
+		styleClass="ui-confirmdialog-no" icon="fa fa-close"
+		oncomplete="PF('_ConfirmDeleteproductWidget').hide()"
+		onsuccess="PF('_ConfirmDeleteproductWidget').hide()" />
+</p:confirmDialog>
+
+<p:dialog id="_productExportDialog"
+	widgetVar="_productExportDialogWidget" draggable="false"
+	resizable="true" closable="true" modal="true"
+	header="#{txt['product.export']}">
+
+	<p:ajax event="close" listener="#{productBean.cleanOrdertype()}"
+		update="#{parentForm}:_productExportDialog" />
+
+	<h:panelGroup id="_productOrderTypePGroup">
+		<h:panelGrid id="_productOrderTypePGrid" styleClass="panelGrid"
+			columns="3">
+
+			<h:outputText id="_selectOTProduct"
+				value="#{txt['product.orderType']}" style="float:left;" />
+
+			<p:selectOneMenu id="_productOrderTypeOrderType"
+				value="#{productBean.selectedOrderType}" effect="fade">
+
+				<f:selectItems value="#{productBean.orderTypes}" />
+			</p:selectOneMenu>
+
+			<p:commandButton styleClass="panelButton"
+				actionListener="#{productBean.executeExport()}"
+				process="@this,
+                                  _productOrderTypeOrderType"
+				id="_exportProduct" icon="#{txt['icons.export']}"
+				update=" formJosm:_growlJOSM"
+				oncomplete="PF('_productExportDialogWidget').hide();"
+				disabled="#{not productBean.authorizations.contains(txt['authorization.edit'])}" />
+			<p:tooltip id="_exportProductDialogToolTip" for="_exportProduct"
+				value="#{txt['tooltip.export']}" trackMouse="true" />
+
+		</h:panelGrid>
+
+	</h:panelGroup>
+</p:dialog>
+
+<p:dialog id="_productCloneDialog" widgetVar="_productCloneDialogWidget"
+	draggable="false" resizable="false" closable="true" modal="true"
+	header="#{txt['product.clone']}">
+
+	<p:ajax event="close"
+		update="#{parentForm}:_productCloneDialog #{parentForm}:_nameProductClone #{parentForm}:_descriptionProductClone" />
+
+	<h:panelGroup id="_productClonePGroup">
+		<h:panelGrid id="_productClonePGrid" styleClass="panelGrid"
+			columns="2">
+
+			<h:outputText id="_ProductCloneName" value="#{txt['product.name']}"
+				style="float:left;" />
+
+			<p:inputText id="_nameProductClone"
+				value="#{productBean.nameProductClone}" required="true"
+				label="#{txt['product.name']}">
+				<f:validateLength minimum="1" maximum="50" />
+			</p:inputText>
+
+			<h:outputText id="_ProductCloneDescription"
+				value="#{txt['product.description']}" style="float:left;" />
+
+			<p:inputText id="_descriptionProductClone"
+				value="#{productBean.descriptionClone}"
+				label="#{txt['product.description']}">
+				<f:validateLength minimum="0" maximum="200" />
+			</p:inputText>
+
+			<h:inputHidden />
+
+			<p:commandButton styleClass="panelButton" style="float:right;"
+				actionListener="#{productBean.cloneProdut()}"
+				process="@this, _nameProductClone, _descriptionProductClone"
+				id="_btnCloneProduct" value="#{txt['product.clone.btn']}"
+				update="formJosm:_growlJOSM"
+				oncomplete="PF('_productCloneDialogWidget').hide();"
+				disabled="#{not productBean.authorizations.contains(txt['authorization.edit'])}" />
+			<p:tooltip id="_exportCloneDialogToolTip" for="_btnCloneProduct"
+				value="#{txt['tooltip.clone']}" trackMouse="true" />
+
+		</h:panelGrid>
+
+	</h:panelGroup>
+</p:dialog>
+
+<SCRIPT type="text/javascript">
+	function blockProductPanels(val, parentForm) {
+		document.getElementById(parentForm + ":accordionPanel:tab1")
+				.setAttribute("disabled", val)
+		document.getElementById(parentForm + ":accordionPanel:tab1")
+				.setAttribute("disabled", val)
+		document.getElementById(parentForm + ":accordionPanel:tab1")
+				.setAttribute("disabled", val)
+	}
+</SCRIPT>
+
+</html>

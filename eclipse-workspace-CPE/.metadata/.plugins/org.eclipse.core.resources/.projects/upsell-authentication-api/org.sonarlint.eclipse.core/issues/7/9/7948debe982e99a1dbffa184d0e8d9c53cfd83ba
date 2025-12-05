@@ -1,0 +1,31 @@
+
+_squid:S1135F"2Complete the task associated to this TODO comment.(ÏêıHØÍRINFOZ
+CODE_SMELL
+xsquid:S2147n"ECombine this catch with the one at line 104, which has the same body.(³úÙ³ÿÿÿÿÿHÛÍRMINORZ
+CODE_SMELL
+dsquid:S1135i"2Complete the task associated to this TODO comment.(ÕÌ®şÿÿÿÿHßÍRINFOZ
+CODE_SMELL
+dsquid:S1135x"2Complete the task associated to this TODO comment.(ûÉåËÿÿÿÿÿHàÍRINFOZ
+CODE_SMELL
+osquid:S1141&"5Extract this nested try block into a separate method.(¡»¢üùÿÿÿÿ8ÑÕİˆç-HõÎRMAJORZ
+CODE_SMELL
+dsquid:S1135l"2Complete the task associated to this TODO comment.(ÕÌ®şÿÿÿÿHŞÍRINFOZ
+CODE_SMELL
+dsquid:S1135o"2Complete the task associated to this TODO comment.(ÕÌ®şÿÿÿÿHİÍRINFOZ
+CODE_SMELL
+–squid:S4165d"iRemove this useless assignment; "isRealValid" already holds the assigned value along all execution paths.(ı”Š	HÖÍRMAJORZ
+CODE_SMELL
+lsquid:S1854d"?Remove this useless assignment to local variable "isRealValid".(ı”Š	HÙÍRMAJORZ
+CODE_SMELL
+xsquid:S2147k"ECombine this catch with the one at line 104, which has the same body.(Èñı¥şÿÿÿÿHÚÍRMINORZ
+CODE_SMELL
+osquid:S11412"5Extract this nested try block into a separate method.(¡»¢üùÿÿÿÿ8ÑÕİˆç-HöÎRMAJORZ
+CODE_SMELL
+dsquid:S1135X"2Complete the task associated to this TODO comment.(ë¯ƒüøÿÿÿÿHÜÍRINFOZ
+CODE_SMELL
+_squid:S1481;",Remove this unused "isValid" local variable.(˜²¬´üÿÿÿÿHáÍRMINORZ
+CODE_SMELL
+csquid:S1481`"0Remove this unused "isRealValid" local variable.(ñŒŒàüÿÿÿÿHâÍRMINORZ
+CODE_SMELL
+ysquid:S2147-"DCombine this catch with the one at line 42, which has the same body.(”ı¾8÷ÅØˆç-HôÎRMINORZ
+CODE_SMELL

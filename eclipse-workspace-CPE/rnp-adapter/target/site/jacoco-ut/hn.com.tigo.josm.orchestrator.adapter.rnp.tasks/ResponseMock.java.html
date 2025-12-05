@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../.resources/report.css" type="text/css"/><link rel="shortcut icon" href="../.resources/report.gif" type="image/gif"/><title>ResponseMock.java</title><link rel="stylesheet" href="../.resources/prettify.css" type="text/css"/><script type="text/javascript" src="../.resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../.sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">rnp-adapter</a> &gt; <a href="index.source.html" class="el_package">hn.com.tigo.josm.orchestrator.adapter.rnp.tasks</a> &gt; <span class="el_source">ResponseMock.java</span></div><h1>ResponseMock.java</h1><pre class="source lang-java linenums">package hn.com.tigo.josm.orchestrator.adapter.rnp.tasks;
+
+import org.apache.log4j.Logger;
+
+import hn.com.tigo.josm.common.adapter.config.MockTaskConfig;
+import hn.com.tigo.josm.common.adapter.dto.ParameterArray;
+import hn.com.tigo.josm.common.adapter.dto.ParameterType;
+import hn.com.tigo.josm.common.adapter.dto.TaskResponseType;
+import hn.com.tigo.josm.common.exceptions.AdapterException;
+import hn.com.tigo.josm.common.exceptions.enumerators.AdapterErrorCode;
+import hn.com.tigo.josm.orchestrator.adapter.rnp.constants.RnpAdapterConstants;
+
+
+/**
+ * The Class ResponseMock generates responses for mock task classes.
+ * 
+ * @author Andres Felipe Hinestroza &lt;mailto:afhinestroza@stefanini.com /&gt;
+ * @version 1.0
+ * @since 22/05/2019
+ */
+public final class ResponseMock {
+	
+	/** The Constant LOGGER. */
+<span class="fc" id="L24">	private static final Logger LOGGER = Logger.getLogger(ResponseMock.class);</span>
+	
+	/**
+	 * Attribute that determine the value of JSON_OUT.
+	 */
+	private static final String JSON_OUT = &quot;{\&quot;idNumber\&quot;:\&quot;0801198716839\&quot;,\&quot;firstName\&quot;:\&quot;JESUS\&quot;,\&quot;middleName\&quot;:\&quot;RIGOBERTO\&quot;,\&quot;firstLastName\&quot;:\&quot;ESTRADA\&quot;,\&quot;secondLastName\&quot;:\&quot;URRUTIA\&quot;,\&quot;birthdayDate\&quot;:\&quot;1987-08-22T00:00:00-06:00\&quot;,\&quot;gender\&quot;:\&quot;1\&quot;,\&quot;token\&quot;:\&quot;16891338\&quot;,\&quot;errorCode\&quot;:\&quot;SUCCESS\&quot;,\&quot;errorText\&quot;:\&quot;Consulta exitosa\&quot;,\&quot;errorOccured\&quot;:\&quot;0\&quot;}&quot;;
+	
+	/**
+	 * Instantiates a new response mock.
+	 */
+<span class="nc" id="L34">	private ResponseMock() {</span>
+		
+<span class="nc" id="L36">	}</span>
+
+	/**
+	 * This method generates the simulated response for all tasks.
+	 * 
+	 * @param mockConfig
+	 *			Configuration needed for the mock response.
+	 * @return TaskResponseType
+	 * 			Response given by the executed task.
+	 * @throws AdapterException 
+	 * 			Thrown by InterruptedException: If any thread has interrupted the current thread.
+	 */
+	public static TaskResponseType responseMock(final MockTaskConfig mockConfig) throws AdapterException {
+<span class="fc" id="L49">		TaskResponseType response = null;	</span>
+		try {
+<span class="pc bpc" id="L51" title="1 of 2 branches missed.">			if (mockConfig != null) {</span>
+<span class="fc" id="L52">				LOGGER.info(&quot;Executing mock task with delay of: &quot; + mockConfig.getTaskDelay());</span>
+<span class="fc" id="L53">				final long delay = mockConfig.getTaskDelay();</span>
+<span class="fc" id="L54">				Thread.sleep(delay);</span>
+			}
+<span class="fc" id="L56">			response = new TaskResponseType();</span>
+<span class="fc" id="L57">			response.setResponseCode(0);</span>
+<span class="fc" id="L58">			response.setResponseDescription(&quot;SUCCESS&quot;);</span>
+<span class="fc" id="L59">			final ParameterArray parameterArray = new ParameterArray();</span>
+<span class="fc" id="L60">			final ParameterType parameterType = new ParameterType();</span>
+<span class="fc" id="L61">			parameterType.setName(RnpAdapterConstants.JSON_RESPONSE);</span>
+<span class="fc" id="L62">			parameterType.setValue(JSON_OUT);</span>
+<span class="fc" id="L63">			parameterArray.getParameter().add(parameterType);</span>
+<span class="fc" id="L64">			response.setParameters(parameterArray);</span>
+<span class="nc" id="L65">		} catch (InterruptedException e) {</span>
+<span class="nc" id="L66">			LOGGER.warn(e.getMessage(), e);</span>
+<span class="nc" id="L67">			Thread.currentThread().interrupt();</span>
+<span class="nc" id="L68">			throw new AdapterException(AdapterErrorCode.INTERNAL_EXECUTOR_ERROR, e.getMessage(), e);</span>
+<span class="fc" id="L69">		}</span>
+<span class="fc" id="L70">		return response;</span>
+	}
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.eclemma.org/jacoco">JaCoCo</a> 0.7.1.201405082137</span></div></body></html>

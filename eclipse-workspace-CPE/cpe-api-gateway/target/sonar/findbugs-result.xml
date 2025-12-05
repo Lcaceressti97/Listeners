@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<BugCollection version="2.0.3" sequence="0" timestamp="1559601989269" analysisTimestamp="1559602025971" release="">
+  <Project>
+    <Jar>C:\Users\yunir\eclipse-workspace\cpe-api-gateway\target\classes\hn\com\tigo\josm\gateway\services\rest\ComplexOrderRest.class</Jar>
+    <Jar>C:\Users\yunir\eclipse-workspace\cpe-api-gateway\target\classes\hn\com\tigo\josm\gateway\services\rest\dto\JsonSchemaDTO.class</Jar>
+    <Jar>C:\Users\yunir\eclipse-workspace\cpe-api-gateway\target\classes\hn\com\tigo\josm\gateway\services\rest\PurchaseProductRest.class</Jar>
+    <Jar>C:\Users\yunir\eclipse-workspace\cpe-api-gateway\target\classes\hn\com\tigo\josm\gateway\services\rest\DeactivateProductRest.class</Jar>
+    <Jar>C:\Users\yunir\eclipse-workspace\cpe-api-gateway\target\classes\hn\com\tigo\josm\gateway\services\rest\AbstractComplexOrderRest.class</Jar>
+    <Jar>C:\Users\yunir\eclipse-workspace\cpe-api-gateway\target\classes\hn\com\tigo\josm\gateway\services\rest\SellProductRest.class</Jar>
+    <Jar>C:\Users\yunir\eclipse-workspace\cpe-api-gateway\target\classes\hn\com\tigo\josm\gateway\services\rest\cache\JsonSchemaLoader.class</Jar>
+    <Jar>C:\Users\yunir\eclipse-workspace\cpe-api-gateway\target\classes\hn\com\tigo\josm\gateway\services\rest\ActivateProductRest.class</Jar>
+    <Jar>C:\Users\yunir\eclipse-workspace\cpe-api-gateway\target\classes\hn\com\tigo\josm\gateway\services\rest\TransferProductRest.class</Jar>
+    <Jar>C:\Users\yunir\eclipse-workspace\cpe-api-gateway\target\classes\hn\com\tigo\josm\gateway\services\rest\LoanProductRest.class</Jar>
+    <Jar>C:\Users\yunir\eclipse-workspace\cpe-api-gateway\target\classes\hn\com\tigo\josm\gateway\services\rest\OrderRest.class</Jar>
+    <AuxClasspathEntry>C:\Users\yunir\eclipse-workspace\cpe-api-gateway\target\classes</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\yunir\.m2\repository\junit\junit\4.11\junit-4.11.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\yunir\.m2\repository\org\hamcrest\hamcrest-core\1.3\hamcrest-core-1.3.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\yunir\.m2\repository\javax\javaee-api\7.0\javaee-api-7.0.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\yunir\.m2\repository\com\sun\mail\javax.mail\1.5.0\javax.mail-1.5.0.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\yunir\.m2\repository\javax\activation\activation\1.1\activation-1.1.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\yunir\.m2\repository\com\google\code\gson\gson\1.7.1\gson-1.7.1.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\yunir\.m2\repository\log4j\log4j\1.2.17\log4j-1.2.17.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\yunir\.m2\repository\javax\javaee-web-api\7.0\javaee-web-api-7.0.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\yunir\.m2\repository\hn\com\tigo\josm\Common\2.0.1\Common-2.0.1.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\yunir\.m2\repository\org\apache\httpcomponents\httpclient\4.3.5\httpclient-4.3.5.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\yunir\.m2\repository\org\apache\httpcomponents\httpcore\4.3.2\httpcore-4.3.2.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\yunir\.m2\repository\commons-logging\commons-logging\1.1.3\commons-logging-1.1.3.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\yunir\.m2\repository\commons-codec\commons-codec\1.6\commons-codec-1.6.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\yunir\.m2\repository\org\glassfish\javax.json\1.0.4\javax.json-1.0.4.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\yunir\.m2\repository\com\fasterxml\jackson\core\jackson-core\2.8.10\jackson-core-2.8.10.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\yunir\.m2\repository\com\fasterxml\jackson\core\jackson-databind\2.8.10\jackson-databind-2.8.10.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\yunir\.m2\repository\com\fasterxml\jackson\core\jackson-annotations\2.8.10\jackson-annotations-2.8.10.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\yunir\.m2\repository\com\fasterxml\jackson\dataformat\jackson-dataformat-xml\2.8.10\jackson-dataformat-xml-2.8.10.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\yunir\.m2\repository\com\fasterxml\jackson\module\jackson-module-jaxb-annotations\2.8.10\jackson-module-jaxb-annotations-2.8.10.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\yunir\.m2\repository\org\codehaus\woodstox\stax2-api\3.1.4\stax2-api-3.1.4.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\yunir\.m2\repository\com\fasterxml\woodstox\woodstox-core\5.0.3\woodstox-core-5.0.3.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\yunir\.m2\repository\hn\com\tigo\josm\Common-xsd\1.0.0\Common-xsd-1.0.0.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\yunir\.m2\repository\com\sun\jersey\jersey-server\1.17.1\jersey-server-1.17.1.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\yunir\.m2\repository\asm\asm\3.1\asm-3.1.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\yunir\.m2\repository\com\sun\jersey\jersey-core\1.17.1\jersey-core-1.17.1.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\yunir\.m2\repository\com\sun\jersey\jersey-client\1.17.1\jersey-client-1.17.1.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\yunir\.m2\repository\com\sun\jersey\jersey-json\1.17.1\jersey-json-1.17.1.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\yunir\.m2\repository\org\codehaus\jettison\jettison\1.1\jettison-1.1.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\yunir\.m2\repository\com\sun\xml\bind\jaxb-impl\2.2.3-1\jaxb-impl-2.2.3-1.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\yunir\.m2\repository\javax\xml\bind\jaxb-api\2.2.2\jaxb-api-2.2.2.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\yunir\.m2\repository\javax\xml\stream\stax-api\1.0-2\stax-api-1.0-2.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\yunir\.m2\repository\org\codehaus\jackson\jackson-core-asl\1.9.2\jackson-core-asl-1.9.2.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\yunir\.m2\repository\org\codehaus\jackson\jackson-mapper-asl\1.9.2\jackson-mapper-asl-1.9.2.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\yunir\.m2\repository\org\codehaus\jackson\jackson-jaxrs\1.9.2\jackson-jaxrs-1.9.2.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\yunir\.m2\repository\org\codehaus\jackson\jackson-xc\1.9.2\jackson-xc-1.9.2.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\yunir\.m2\repository\com\sun\jersey\contribs\jersey-multipart\1.17.1\jersey-multipart-1.17.1.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\yunir\.m2\repository\org\jvnet\mimepull\1.6\mimepull-1.6.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\yunir\.m2\repository\org\jmock\jmock-junit4\2.6.0\jmock-junit4-2.6.0.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\yunir\.m2\repository\org\jmock\jmock\2.6.0\jmock-2.6.0.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\yunir\.m2\repository\org\hamcrest\hamcrest-library\1.1\hamcrest-library-1.1.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\yunir\.m2\repository\junit\junit-dep\4.4\junit-dep-4.4.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\yunir\.m2\repository\com\fasterxml\jackson\module\jackson-module-jsonSchema\2.9.9\jackson-module-jsonSchema-2.9.9.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\yunir\.m2\repository\javax\validation\validation-api\1.1.0.Final\validation-api-1.1.0.Final.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\yunir\.m2\repository\com\github\fge\json-schema-validator\2.2.6\json-schema-validator-2.2.6.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\yunir\.m2\repository\com\google\code\findbugs\jsr305\3.0.0\jsr305-3.0.0.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\yunir\.m2\repository\joda-time\joda-time\2.3\joda-time-2.3.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\yunir\.m2\repository\com\googlecode\libphonenumber\libphonenumber\6.2\libphonenumber-6.2.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\yunir\.m2\repository\javax\mail\mailapi\1.4.3\mailapi-1.4.3.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\yunir\.m2\repository\net\sf\jopt-simple\jopt-simple\4.6\jopt-simple-4.6.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\yunir\.m2\repository\com\github\fge\jackson-coreutils\1.8\jackson-coreutils-1.8.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\yunir\.m2\repository\com\github\fge\msg-simple\1.1\msg-simple-1.1.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\yunir\.m2\repository\com\github\fge\btf\1.2\btf-1.2.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\yunir\.m2\repository\com\google\guava\guava\16.0.1\guava-16.0.1.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\yunir\.m2\repository\com\github\fge\json-schema-core\1.2.5\json-schema-core-1.2.5.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\yunir\.m2\repository\com\github\fge\uri-template\0.9\uri-template-0.9.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\yunir\.m2\repository\org\mozilla\rhino\1.7R4\rhino-1.7R4.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\yunir\eclipse-workspace\cpe-api-gateway\target\sonar\findbugs\annotations.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\yunir\eclipse-workspace\cpe-api-gateway\target\sonar\findbugs\jsr305.jar</AuxClasspathEntry>
+    <SrcDir>C:\Users\yunir\eclipse-workspace\cpe-api-gateway\WebContent</SrcDir>
+    <SrcDir>C:\Users\yunir\eclipse-workspace\cpe-api-gateway\src\main\java</SrcDir>
+    <WrkDir>C:\Users\yunir\eclipse-workspace\cpe-api-gateway\target</WrkDir>
+  </Project>
+  <BugInstance type="DM_DEFAULT_ENCODING" priority="1" abbrev="Dm" category="I18N" instanceHash="840265117293ed010af654fdd49d823b" instanceOccurrenceNum="0" instanceOccurrenceMax="0" rank="19">
+    <ShortMessage>Reliance on default encoding</ShortMessage>
+    <LongMessage>Found reliance on default encoding in hn.com.tigo.josm.gateway.services.rest.cache.JsonSchemaLoader.getFileResouces(String): new String(byte[])</LongMessage>
+    <Class classname="hn.com.tigo.josm.gateway.services.rest.cache.JsonSchemaLoader" primary="true">
+      <SourceLine classname="hn.com.tigo.josm.gateway.services.rest.cache.JsonSchemaLoader" start="21" end="94" sourcefile="JsonSchemaLoader.java" sourcepath="hn/com/tigo/josm/gateway/services/rest/cache/JsonSchemaLoader.java" relSourcepath="src\main\java\hn\com\tigo\josm\gateway\services\rest\cache\JsonSchemaLoader.java">
+        <Message>At JsonSchemaLoader.java:[lines 21-94]</Message>
+      </SourceLine>
+      <Message>In class hn.com.tigo.josm.gateway.services.rest.cache.JsonSchemaLoader</Message>
+    </Class>
+    <Method classname="hn.com.tigo.josm.gateway.services.rest.cache.JsonSchemaLoader" name="getFileResouces" signature="(Ljava/lang/String;)Ljava/lang/String;" isStatic="true" primary="true">
+      <SourceLine classname="hn.com.tigo.josm.gateway.services.rest.cache.JsonSchemaLoader" start="93" end="94" startBytecode="0" endBytecode="97" sourcefile="JsonSchemaLoader.java" sourcepath="hn/com/tigo/josm/gateway/services/rest/cache/JsonSchemaLoader.java" relSourcepath="src\main\java\hn\com\tigo\josm\gateway\services\rest\cache\JsonSchemaLoader.java"/>
+      <Message>In method hn.com.tigo.josm.gateway.services.rest.cache.JsonSchemaLoader.getFileResouces(String)</Message>
+    </Method>
+    <Method classname="java.lang.String" name="&lt;init&gt;" signature="([B)V" isStatic="false" role="METHOD_CALLED">
+      <SourceLine classname="java.lang.String" start="556" end="557" startBytecode="0" endBytecode="36" sourcefile="String.java" sourcepath="java/lang/String.java"/>
+      <Message>Called method new String(byte[])</Message>
+    </Method>
+    <SourceLine classname="hn.com.tigo.josm.gateway.services.rest.cache.JsonSchemaLoader" primary="true" start="94" end="94" startBytecode="38" endBytecode="38" sourcefile="JsonSchemaLoader.java" sourcepath="hn/com/tigo/josm/gateway/services/rest/cache/JsonSchemaLoader.java" relSourcepath="src\main\java\hn\com\tigo\josm\gateway\services\rest\cache\JsonSchemaLoader.java">
+      <Message>At JsonSchemaLoader.java:[line 94]</Message>
+    </SourceLine>
+  </BugInstance>
+  <BugCategory category="I18N">
+    <Description>Internationalization</Description>
+  </BugCategory>
+  <BugPattern type="DM_DEFAULT_ENCODING" abbrev="Dm" category="I18N">
+    <ShortDescription>Reliance on default encoding</ShortDescription>
+    <Details><![CDATA[
+
+<p> Found a call to a method which will perform a byte to String (or String to byte) conversion, and will assume that the default platform encoding is suitable. This will cause the application behaviour to vary between platforms. Use an alternative API and specify a charset name or Charset object explicitly.  </p>
+
+      ]]></Details>
+  </BugPattern>
+  <BugCode abbrev="Dm">
+    <Description>Dubious method used</Description>
+  </BugCode>
+  <Errors errors="0" missingClasses="0"></Errors>
+  <FindBugsSummary timestamp="Mon, 3 Jun 2019 16:46:29 -0600" total_classes="11" referenced_classes="44" total_bugs="1" total_size="111" num_packages="3" vm_version="24.80-b11" cpu_seconds="9.62" clock_seconds="3.26" peak_mbytes="633.75" alloc_mbytes="2713.00" gc_seconds="0.03" priority_1="1">
+    <FileStats path="hn/com/tigo/josm/gateway/services/rest/AbstractComplexOrderRest.java" bugCount="0" size="15"/>
+    <FileStats path="hn/com/tigo/josm/gateway/services/rest/ActivateProductRest.java" bugCount="0" size="8"/>
+    <FileStats path="hn/com/tigo/josm/gateway/services/rest/ComplexOrderRest.java" bugCount="0" size="2"/>
+    <FileStats path="hn/com/tigo/josm/gateway/services/rest/DeactivateProductRest.java" bugCount="0" size="8"/>
+    <FileStats path="hn/com/tigo/josm/gateway/services/rest/LoanProductRest.java" bugCount="0" size="8"/>
+    <FileStats path="hn/com/tigo/josm/gateway/services/rest/OrderRest.java" bugCount="0" size="2"/>
+    <FileStats path="hn/com/tigo/josm/gateway/services/rest/PurchaseProductRest.java" bugCount="0" size="8"/>
+    <FileStats path="hn/com/tigo/josm/gateway/services/rest/SellProductRest.java" bugCount="0" size="8"/>
+    <FileStats path="hn/com/tigo/josm/gateway/services/rest/TransferProductRest.java" bugCount="0" size="8"/>
+    <FileStats path="hn/com/tigo/josm/gateway/services/rest/cache/JsonSchemaLoader.java" bugCount="1" size="29" bugHash="e833b3ee0ddc13df3ee4abf7cac2eb98"/>
+    <FileStats path="hn/com/tigo/josm/gateway/services/rest/dto/JsonSchemaDTO.java" bugCount="0" size="15"/>
+    <PackageStats package="hn.com.tigo.josm.gateway.services.rest" total_bugs="0" total_types="9" total_size="67">
+      <ClassStats class="hn.com.tigo.josm.gateway.services.rest.AbstractComplexOrderRest" sourceFile="AbstractComplexOrderRest.java" interface="false" size="15" bugs="0"/>
+      <ClassStats class="hn.com.tigo.josm.gateway.services.rest.ActivateProductRest" sourceFile="ActivateProductRest.java" interface="false" size="8" bugs="0"/>
+      <ClassStats class="hn.com.tigo.josm.gateway.services.rest.ComplexOrderRest" sourceFile="ComplexOrderRest.java" interface="true" size="2" bugs="0"/>
+      <ClassStats class="hn.com.tigo.josm.gateway.services.rest.DeactivateProductRest" sourceFile="DeactivateProductRest.java" interface="false" size="8" bugs="0"/>
+      <ClassStats class="hn.com.tigo.josm.gateway.services.rest.LoanProductRest" sourceFile="LoanProductRest.java" interface="false" size="8" bugs="0"/>
+      <ClassStats class="hn.com.tigo.josm.gateway.services.rest.OrderRest" sourceFile="OrderRest.java" interface="true" size="2" bugs="0"/>
+      <ClassStats class="hn.com.tigo.josm.gateway.services.rest.PurchaseProductRest" sourceFile="PurchaseProductRest.java" interface="false" size="8" bugs="0"/>
+      <ClassStats class="hn.com.tigo.josm.gateway.services.rest.SellProductRest" sourceFile="SellProductRest.java" interface="false" size="8" bugs="0"/>
+      <ClassStats class="hn.com.tigo.josm.gateway.services.rest.TransferProductRest" sourceFile="TransferProductRest.java" interface="false" size="8" bugs="0"/>
+    </PackageStats>
+    <PackageStats package="hn.com.tigo.josm.gateway.services.rest.cache" total_bugs="1" total_types="1" total_size="29" priority_1="1">
+      <ClassStats class="hn.com.tigo.josm.gateway.services.rest.cache.JsonSchemaLoader" sourceFile="JsonSchemaLoader.java" interface="false" size="29" bugs="1" priority_1="1"/>
+    </PackageStats>
+    <PackageStats package="hn.com.tigo.josm.gateway.services.rest.dto" total_bugs="0" total_types="1" total_size="15">
+      <ClassStats class="hn.com.tigo.josm.gateway.services.rest.dto.JsonSchemaDTO" sourceFile="JsonSchemaDTO.java" interface="false" size="15" bugs="0"/>
+    </PackageStats>
+    <FindBugsProfile>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.ClassInfoAnalysisEngine" totalMilliseconds="398" invocations="441" avgMicrosecondsPerInvocation="903" maxMicrosecondsPerInvocation="46726" standardDeviationMircosecondsPerInvocation="2688"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.ClassDataAnalysisEngine" totalMilliseconds="283" invocations="473" avgMicrosecondsPerInvocation="599" maxMicrosecondsPerInvocation="20675" standardDeviationMircosecondsPerInvocation="976"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FieldItemSummary" totalMilliseconds="170" invocations="44" avgMicrosecondsPerInvocation="3878" maxMicrosecondsPerInvocation="30245" standardDeviationMircosecondsPerInvocation="7630"/>
+      <ClassProfile name="edu.umd.cs.findbugs.OpcodeStack$JumpInfoFactory" totalMilliseconds="126" invocations="104" avgMicrosecondsPerInvocation="1216" maxMicrosecondsPerInvocation="21805" standardDeviationMircosecondsPerInvocation="2255"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.JavaClassAnalysisEngine" totalMilliseconds="73" invocations="161" avgMicrosecondsPerInvocation="458" maxMicrosecondsPerInvocation="17628" standardDeviationMircosecondsPerInvocation="1617"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.ExplicitSerialization" totalMilliseconds="62" invocations="44" avgMicrosecondsPerInvocation="1409" maxMicrosecondsPerInvocation="34659" standardDeviationMircosecondsPerInvocation="5808"/>
+      <ClassProfile name="com.mebigfatguy.fbcontrib.collect.CollectMethodsReturningImmutableCollections" totalMilliseconds="58" invocations="44" avgMicrosecondsPerInvocation="1320" maxMicrosecondsPerInvocation="40360" standardDeviationMircosecondsPerInvocation="5999"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.NoteDirectlyRelevantTypeQualifiers" totalMilliseconds="47" invocations="44" avgMicrosecondsPerInvocation="1071" maxMicrosecondsPerInvocation="7000" standardDeviationMircosecondsPerInvocation="1818"/>
+      <ClassProfile name="edu.umd.cs.findbugs.util.TopologicalSort" totalMilliseconds="41" invocations="410" avgMicrosecondsPerInvocation="102" maxMicrosecondsPerInvocation="8155" standardDeviationMircosecondsPerInvocation="420"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.MethodGenFactory" totalMilliseconds="40" invocations="27" avgMicrosecondsPerInvocation="1488" maxMicrosecondsPerInvocation="36069" standardDeviationMircosecondsPerInvocation="6784"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FunctionsThatMightBeMistakenForProcedures" totalMilliseconds="39" invocations="44" avgMicrosecondsPerInvocation="891" maxMicrosecondsPerInvocation="12504" standardDeviationMircosecondsPerInvocation="2163"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.BuildObligationPolicyDatabase" totalMilliseconds="31" invocations="44" avgMicrosecondsPerInvocation="721" maxMicrosecondsPerInvocation="5351" standardDeviationMircosecondsPerInvocation="1063"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.OverridingEqualsNotSymmetrical" totalMilliseconds="30" invocations="44" avgMicrosecondsPerInvocation="701" maxMicrosecondsPerInvocation="7604" standardDeviationMircosecondsPerInvocation="1380"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.TypeDataflowFactory" totalMilliseconds="29" invocations="27" avgMicrosecondsPerInvocation="1075" maxMicrosecondsPerInvocation="14181" standardDeviationMircosecondsPerInvocation="2621"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.CalledMethods" totalMilliseconds="29" invocations="44" avgMicrosecondsPerInvocation="659" maxMicrosecondsPerInvocation="5011" standardDeviationMircosecondsPerInvocation="1282"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.ValueNumberDataflowFactory" totalMilliseconds="26" invocations="27" avgMicrosecondsPerInvocation="972" maxMicrosecondsPerInvocation="14416" standardDeviationMircosecondsPerInvocation="2651"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.CFGFactory" totalMilliseconds="26" invocations="25" avgMicrosecondsPerInvocation="1040" maxMicrosecondsPerInvocation="16517" standardDeviationMircosecondsPerInvocation="3175"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.IsNullValueDataflowFactory" totalMilliseconds="23" invocations="25" avgMicrosecondsPerInvocation="942" maxMicrosecondsPerInvocation="8910" standardDeviationMircosecondsPerInvocation="1707"/>
+      <ClassProfile name="com.mebigfatguy.fbcontrib.collect.CollectStatistics" totalMilliseconds="20" invocations="44" avgMicrosecondsPerInvocation="461" maxMicrosecondsPerInvocation="4913" standardDeviationMircosecondsPerInvocation="952"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.impl.ZipCodeBaseFactory" totalMilliseconds="18" invocations="72" avgMicrosecondsPerInvocation="253" maxMicrosecondsPerInvocation="516" standardDeviationMircosecondsPerInvocation="86"/>
+    </FindBugsProfile>
+  </FindBugsSummary>
+  <ClassFeatures></ClassFeatures>
+  <History></History>
+</BugCollection>

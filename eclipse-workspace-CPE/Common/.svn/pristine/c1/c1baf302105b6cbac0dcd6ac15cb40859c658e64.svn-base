@@ -1,0 +1,26 @@
+package hn.com.tigo.josm.common.adapter;
+
+/**
+ * The interface Adapter contains the <Usage of this class> for Common project.
+ *
+ * @author 
+ * @version 1.0.0
+ * @since Sep 1, 2017
+ */
+public interface Adapter {
+
+	/**
+	 * Gets the pool drivers free list size.
+	 *
+	 * @return the pool drivers free list size
+	 */
+	public int getPoolDriversFreeListSize();
+
+	/**
+	 * Gets the drivers pool size.
+	 *
+	 * @return the drivers pool size
+	 */
+	public int getDriversPoolSize();
+
+}

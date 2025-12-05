@@ -1,0 +1,125 @@
+package hn.com.tigo.josm.common.adapter.config;
+
+/**
+ * The DriverConfig is a DTO that contains the information for general driver configuration.
+ *
+ * @author Andres Felipe Hinestroza <mailto:afhinestroza@stefanini.com />
+ * @version 1.0.0
+ * @since 18/04/2017 09:47:06 AM
+ */
+public class DriverConfig {
+
+	/** Attribute that determine endPoint. */
+	private String endPoint;
+	
+	/** Attribute that determine requestTimeOut. */
+	private int requestTimeOut;
+	
+	/** Attribute that determine userName. */
+	private String userName;
+	
+	/** Attribute that determine password. */
+	private String password;
+	
+	/** Attribute that determine connectTimeOut. */
+	private int connectTimeOut;
+	
+	/**
+	 * Construct method that instantiates a new driver configuration.
+	 */
+	public DriverConfig(){
+		
+	}
+
+	/**
+	 * Method responsible to gets the end point.
+	 *
+	 * @return the end point
+	 */
+	public String getEndPoint() {
+		return endPoint;
+	}
+
+	/**
+	 * Method responsible to sets the end point.
+	 *
+	 * @param endPoint the new end point
+	 */
+	public void setEndPoint(String endPoint) {
+		this.endPoint = endPoint;
+	}
+
+	/**
+	 * Method responsible to gets the request time out.
+	 *
+	 * @return the request time out
+	 */
+	public int getRequestTimeOut() {
+		return requestTimeOut;
+	}
+
+	/**
+	 * Method responsible to sets the request time out.
+	 *
+	 * @param requestTimeOut the new request time out
+	 */
+	public void setRequestTimeOut(final int requestTimeOut) {
+		this.requestTimeOut = requestTimeOut;
+	}
+
+	/**
+	 * Method responsible to gets the user name.
+	 *
+	 * @return the user name
+	 */
+	public String getUserName() {
+		return userName;
+	}
+
+	/**
+	 * Method responsible to sets the user name.
+	 *
+	 * @param userName the new user name
+	 */
+	public void setUserName(String userName) {
+		this.userName = userName;
+	}
+
+	/**
+	 * Method responsible to gets the password.
+	 *
+	 * @return the password
+	 */
+	public String getPassword() {
+		return password;
+	}
+
+	/**
+	 * Method responsible to sets the password.
+	 *
+	 * @param password the new password
+	 */
+	public void setPassword(String password) {
+		this.password = password;
+	}
+
+	/**
+	 * Method responsible to gets the connect time out.
+	 *
+	 * @return the connect time out
+	 */
+	public int getConnectTimeOut() {
+		return connectTimeOut;
+	}
+
+	/**
+	 * Method responsible to sets the connect time out.
+	 *
+	 * @param connectTimeOut the new connect time out
+	 */
+	public void setConnectTimeOut(final int connectTimeOut) {
+		this.connectTimeOut = connectTimeOut;
+	}
+	
+	
+}

@@ -1,0 +1,155 @@
+
+package hn.com.tigo.josm.orchestrator.driver.symphonica.model;
+
+import javax.annotation.Generated;
+import com.google.gson.annotations.Expose;
+import com.google.gson.annotations.SerializedName;
+
+@Generated("jsonschema2pojo")
+public class User {
+
+    @SerializedName("id")
+    @Expose
+    private Integer id;
+    @SerializedName("name")
+    @Expose
+    private String name;
+    @SerializedName("lastname")
+    @Expose
+    private String lastname;
+    @SerializedName("username")
+    @Expose
+    private String username;
+    @SerializedName("email")
+    @Expose
+    private String email;
+    @SerializedName("idLenguaje")
+    @Expose
+    private Integer idLenguaje;
+    @SerializedName("idSector")
+    @Expose
+    private Integer idSector;
+    @SerializedName("status")
+    @Expose
+    private String status;
+    @SerializedName("isRoot")
+    @Expose
+    private Integer isRoot;
+    @SerializedName("isSuperAdmin")
+    @Expose
+    private Integer isSuperAdmin;
+    @SerializedName("isAdmin")
+    @Expose
+    private Integer isAdmin;
+    @SerializedName("simultaneousConn")
+    @Expose
+    private Integer simultaneousConn;
+    @SerializedName("idDefaultOrganization")
+    @Expose
+    private Integer idDefaultOrganization;
+
+    public Integer getId() {
+        return id;
+    }
+
+    public void setId(Integer id) {
+        this.id = id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public String getLastname() {
+        return lastname;
+    }
+
+    public void setLastname(String lastname) {
+        this.lastname = lastname;
+    }
+
+    public String getUsername() {
+        return username;
+    }
+
+    public void setUsername(String username) {
+        this.username = username;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public Integer getIdLenguaje() {
+        return idLenguaje;
+    }
+
+    public void setIdLenguaje(Integer idLenguaje) {
+        this.idLenguaje = idLenguaje;
+    }
+
+    public Integer getIdSector() {
+        return idSector;
+    }
+
+    public void setIdSector(Integer idSector) {
+        this.idSector = idSector;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
+    public Integer getIsRoot() {
+        return isRoot;
+    }
+
+    public void setIsRoot(Integer isRoot) {
+        this.isRoot = isRoot;
+    }
+
+    public Integer getIsSuperAdmin() {
+        return isSuperAdmin;
+    }
+
+    public void setIsSuperAdmin(Integer isSuperAdmin) {
+        this.isSuperAdmin = isSuperAdmin;
+    }
+
+    public Integer getIsAdmin() {
+        return isAdmin;
+    }
+
+    public void setIsAdmin(Integer isAdmin) {
+        this.isAdmin = isAdmin;
+    }
+
+    public Integer getSimultaneousConn() {
+        return simultaneousConn;
+    }
+
+    public void setSimultaneousConn(Integer simultaneousConn) {
+        this.simultaneousConn = simultaneousConn;
+    }
+
+    public Integer getIdDefaultOrganization() {
+        return idDefaultOrganization;
+    }
+
+    public void setIdDefaultOrganization(Integer idDefaultOrganization) {
+        this.idDefaultOrganization = idDefaultOrganization;
+    }
+
+}

@@ -1,0 +1,153 @@
+package hn.com.tigo.ocep.outbound;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
+
+import com.bea.wlevs.adapters.jms.JmsAdapter;
+import com.bea.wlevs.ede.api.EventRejectedException;
+import com.bea.wlevs.ede.api.StreamSink;
+import com.tigo.josm.gateway.services.order.additionalparameterdto.v1.AdditionalParameters;
+import com.tigo.josm.gateway.services.order.additionalparameterdto.v1.Parameter;
+import com.tigo.josm.gateway.services.order.simpleorderrequest.v1.SimpleOrderRequest;
+import com.tigo.josm.gateway.services.order.simpleorderrequest.v1.TransferProduct;
+import com.tigo.josm.gateway.services.order.simpleorderrequest.v1.TransferProductResponse;
+
+import hn.com.tigo.ocep.client.simpleordercontroller.SimpleOrderController;
+import hn.com.tigo.ocep.event.CBSOcepEvent;
+import hn.com.tigo.ocep.exception.NotificationEngineException;
+import hn.com.tigo.ocep.util.Constants;
+import hn.com.tigo.ocep.util.PropertiesLoader;
+
+import org.apache.commons.logging.Log;
+import org.apache.commons.logging.LogFactory;
+
+/**
+ * The Class RecargasTigoMoneyInOutbound.
+ *
+ * @author Joseph Cooper
+ * @version 1.0.0
+ * @since Jan 16, 2018
+ */
+public class RecargasTigoMoneyInOutbound extends SimpleOrderController<TransferProduct, TransferProductResponse> implements StreamSink {
+
+    /** The Constant LOGGER. */
+    private static final Log LOGGER = LogFactory.getFactory().getInstance(RecargasTigoMoneyInOutbound.class);
+	
+	/** The connect timeout. */
+	private int connectTimeout;
+	
+	/** The read timeout. */
+	private int readTimeout;
+    
+    /** The properties loader. */
+    protected PropertiesLoader propertiesLoader;
+    
+    /** The queue. */
+    protected JmsAdapter queue;
+
+    /**
+     * Instantiates a new recargas tigo money in outbound.
+     */
+    public RecargasTigoMoneyInOutbound() {
+        super();
+        this.propertiesLoader = PropertiesLoader.getInstance();
+        this.endPointService = propertiesLoader.getProperty(PropertiesLoader.EXECUTE_ORDER);
+        this.connectTimeout = propertiesLoader.getPropertyInt(PropertiesLoader.CONNECTION_TIMEOUT);
+        this.readTimeout =   propertiesLoader.getPropertyInt(PropertiesLoader.READ_TIMEOUT);
+    }
+
+    /* (non-Javadoc)
+     * @see com.bea.wlevs.ede.api.StreamSink#onInsertEvent(java.lang.Object)
+     */
+    @Override
+    public void onInsertEvent(Object object) throws EventRejectedException {
+    	CBSOcepEvent event = (CBSOcepEvent) object;
+    	TransferProduct request = new TransferProduct();
+        AdditionalParameters additionalParameters = new AdditionalParameters();
+        SimpleOrderRequest simpleOrderRequest = new SimpleOrderRequest();
+        simpleOrderRequest.setChannelId(Constants.CHANNEL_ID);
+        simpleOrderRequest.setSubscriberId(event.getSubscriberNumber());
+        final int productId = propertiesLoader.getPropertyInt(PropertiesLoader.PRODUCT_ID);
+        simpleOrderRequest.setProductId(productId);
+        simpleOrderRequest.setQuantity(Constants.QUANTITY);
+        String transactionId = String.format("NE-%s", UUID.randomUUID().toString());
+        simpleOrderRequest.setExternalTransacionId(transactionId);
+        simpleOrderRequest.setComment(Constants.COMMENT_CPE);
+        
+        String serviceType = event.getAttributeValue("SERVICE_TYPE") == null?Constants.EMPTY:event.getAttributeValue("SERVICE_TYPE");
+        String txnId = event.getAttributeValue("TXN_ID") == null?Constants.EMPTY:event.getAttributeValue("TXN_ID");
+        String sender = event.getAttributeValue("SENDER_MSISDN") == null?Constants.EMPTY:event.getAttributeValue("SENDER_MSISDN");
+        String amount = event.getAttributeValue("RechargeAmount") == null?Constants.EMPTY:event.getAttributeValue("RechargeAmount");
+
+        LOGGER.info("Evento Recarga Tigo Money procesado (TXN_ID="+txnId+" ExternalTransactionId="+transactionId+")");
+
+        additionalParameters.getParameter().add(createParameterValue(Constants.PRODUCT_EVENT_ID_TOKEN, propertiesLoader.getProperty(PropertiesLoader.PRODUCT_EVENT_ID)));
+		additionalParameters.getParameter().add(createParameterValue(Constants.SERVICE_TYPE_TOKEN, serviceType));
+		additionalParameters.getParameter().add(createParameterValue(Constants.TXN_ID_TOKEN, txnId));
+		additionalParameters.getParameter().add(createParameterValue(Constants.SENDER_MSISDN_TOKEN, sender));
+		additionalParameters.getParameter().add(createParameterValue(Constants.AMOUNT_TOKEN, amount));
+        
+        simpleOrderRequest.setAdditionalParameters(additionalParameters);
+		request.setSimpleOrderRequest(simpleOrderRequest);
+		try{
+	        String requestStr = createGeneralRequest(request);
+	        this.invoke(requestStr);
+		} catch (NotificationEngineException e) {
+			LOGGER.error(e.getMessage(), e);
+		}
+    }
+    
+	/**
+	 * Creates a parameter value.
+	 *
+	 * @param name the parameter name.
+	 * @param value the parameter value.
+	 * @return the additional parameters
+	 */
+	private static Parameter createParameterValue(final String name, final String value) {
+		Parameter parameter = new Parameter();
+		parameter.setKey(name);
+		parameter.setValue(value);
+		return parameter;
+	}
+
+	/* (non-Javadoc)
+	 * @see hn.com.tigo.ne.common.controller.EventWSClientController#invoke(java.lang.String)
+	 */
+	@Override
+	public String invoke(String xmlRequest) throws NotificationEngineException {
+		return super.invokeService(xmlRequest, Constants.EMPTY);
+	}
+
+	/* (non-Javadoc)
+	 * @see hn.com.tigo.ne.common.controller.EventWSClientController#setHttpProperties()
+	 */
+	@Override
+	public void setHttpProperties() {
+		Map<String, String> headers = new HashMap<String, String>();
+		headers.put(Constants.SOCKET_TIMEOUT_PROPERTY, String.valueOf(readTimeout));
+		headers.put(Constants.CONNECTION_TIMEOUT_PROPERTY, String.valueOf(connectTimeout));
+		headers.put(Constants.CONTENT_TYPE_PROPERTY, Constants.CONTENT_TYPE_PROPERTY_VALUE);
+		headers.put(Constants.CONNECTION_PROPERTY, Constants.CONNECTION_PROPERTY_VALUE);
+		this._httpProperties = headers;
+	}
+	
+    /**
+     * Gets the queue.
+     *
+     * @return the queue
+     */
+    public JmsAdapter getQueue() {
+        return queue;
+    }
+
+    /**
+     * Sets the queue.
+     *
+     * @param queue the new queue
+     */
+    public void setQueue(JmsAdapter queue) {
+        this.queue = queue;
+    }
+}

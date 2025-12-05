@@ -1,0 +1,11 @@
+{
+	"SubAccessCode": {
+		"PrimaryIdentity": "59189929"
+	},
+	"AddSubIdentity": [
+		{
+			"SubIdentityType": "1",
+			"SubIdentity": "59189929_MSISDN"
+		}
+	]
+}

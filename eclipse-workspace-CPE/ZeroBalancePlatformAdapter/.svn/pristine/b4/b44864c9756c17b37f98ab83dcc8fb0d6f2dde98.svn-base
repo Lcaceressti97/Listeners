@@ -1,0 +1,57 @@
+package hn.com.tigo.josm.orchestrator.adapter.zbp;
+
+import hn.com.tigo.josm.common.adapter.AbstractAdapter;
+import hn.com.tigo.josm.common.adapter.dto.TaskRequestType;
+import hn.com.tigo.josm.common.adapter.dto.TaskResponseType;
+import hn.com.tigo.josm.common.adapter.task.AbstractTask;
+import hn.com.tigo.josm.common.adapter.task.Task;
+import hn.com.tigo.josm.common.configuration.dto.TaskMockDelayType;
+import hn.com.tigo.josm.common.exceptions.AdapterException;
+import hn.com.tigo.josm.common.exceptions.enumerators.AdapterErrorCode;
+import hn.com.tigo.josm.orchestrator.driver.constants.RegisterDefaultScoringRequest;
+
+import javax.ejb.EJB;
+import javax.ejb.Stateless;
+import javax.jws.WebService;
+
+/**
+ * ZeroBalancePlatformRegisterDefaultScoringMockTask.
+ *
+ * @author Leonardo Vijil <mailto:lvijil@hngsystems.com />
+ * @since 14/03/2016
+ */
+@WebService
+@Stateless(mappedName="ZeroBalancePlatformRegisterDefaultScoringMockTask")
+public class ZeroBalancePlatformRegisterDefaultScoringMockTask extends AbstractTask<RegisterDefaultScoringRequest, ZeroBalancePlatformDriver> implements Task{
+	
+	/** The zbp adapter. */
+	@EJB
+	private ZeroBalancePlatformAdapter zbPlatformAdapter;
+	
+	ZeroBalancePlatformRegisterDefaultScoringTask request;
+	/**
+	 * Instantiates a new ZeroBalancePlatformRegisterDefaultScoringMockTask.
+	 */
+	public ZeroBalancePlatformRegisterDefaultScoringMockTask(){
+		super();
+		request = new ZeroBalancePlatformRegisterDefaultScoringTask();
+	}
+	@Override
+	protected AbstractAdapter<ZeroBalancePlatformDriver> getSingletonAdapter() {
+		return zbPlatformAdapter;
+	}
+	@Override
+	protected TaskResponseType executeDriverTask(ZeroBalancePlatformDriver driver)throws AdapterException {
+		try {
+			final TaskMockDelayType dType = findByTaskName(ZeroBalancePlatformRegisterDefaultScoringMockTask.class.getSimpleName());
+			Thread.sleep(dType.getTaskDelay());
+		} catch (Exception ex) {
+			throw new AdapterException(AdapterErrorCode.INTERNAL_EXECUTOR_ERROR, ex.getMessage(), ex);
+		}
+		return ResponseMock.responseMock();
+	}
+	@Override
+	protected RegisterDefaultScoringRequest createRequest(TaskRequestType taskType)throws AdapterException {
+		return request.createRequest(taskType);
+	}
+}

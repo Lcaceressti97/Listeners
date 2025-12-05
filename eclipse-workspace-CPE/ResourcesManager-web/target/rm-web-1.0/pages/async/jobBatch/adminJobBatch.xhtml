@@ -1,0 +1,116 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:rm="http://www.millicom.com/jsf/rm"
+	template="/layout/template.xhtml">
+
+	<ui:define name="body">
+		<rm:form id="formJobBatch">
+			<ui:define name="contentSection">
+				<rm:sectionFormTable idSection="sectionJobBatch"
+					idForm="formJobBatch" managedBean="adminJobBatchView"
+					header="#{msg.header_panel_adminJobs}" render="tableJobBatch"
+					table="tableJobBatch"
+					dataModel="#{adminJobBatchView.adminJobBatchImpl.jobBatchList}">
+
+					<p:dataTable rowKey="#{data.id}" rowKeyVar="rkv"
+						id="tableJobBatch" rowStyleClass="table"
+						value="#{adminJobBatchView.adminJobBatchImpl.jobBatchList.resultList}" var="data"
+						editable="true" editMode="cell" height="350px"
+						rows="#{adminJobBatchView.adminJobBatchImpl.jobBatchList.pageSize + 1}">
+
+						<p:column style="width:16px;text-align:center">
+							<h:selectBooleanCheckbox value="#{data.selected}"
+								rendered="#{!data.isLastTable}">
+								<p:ajax event="change" update=":formJobBatch:buttonDelete"
+									ajax="true" />
+							</h:selectBooleanCheckbox>
+						</p:column>
+
+						<p:column headerText="#{msg.label_jobBatch_group}">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputGroup" value="#{data.jobGroup.name}" />
+									<p:message id="msgGroup" for="outputGroup" />
+								</f:facet>
+								<f:facet name="input">
+									<p:inputText id="inputGroup" value="#{data.jobGroup.name}"
+										style="width:50%"
+										readonly="#{!data.isLastTable}">
+										<p:ajax partialSubmit="true" event="blur" />
+									</p:inputText>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+						
+						<p:column headerText="#{msg.label_jobBatch_job}">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputJob" value="#{data.job.name}" />
+									<p:message id="msgJob" for="outputJob" />
+								</f:facet>
+								<f:facet name="input">
+									<p:inputText id="inputJob" value="#{data.job.name}"
+										style="width:50%"
+										readonly="#{!data.isLastTable}">
+										<p:ajax partialSubmit="true" event="blur" />
+									</p:inputText>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+
+						<p:column headerText="#{msg.label_common_status}">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputStatus"
+										value="#{msg[data.status.label]}" />
+									<p:message id="msgStatus" for="outputStatus" />
+								</f:facet>
+								<f:facet name="input">
+									<h:selectOneMenu id="status" value="#{data.status}"
+										rendered="#{data.isLastTable and adminJobBatchView.adminJobBatchImpl.jobBatchList.exclusiveInsertionActivaded}">
+										<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+										<f:selectItems value="#{handlerEnumValues.status}"
+											var="status" itemValue="#{status}"
+											itemLabel="#{msg[status.label]}" />
+										<p:ajax partialSubmit="true" event="blur" />
+									</h:selectOneMenu>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+
+						<p:column styleClass="actions">
+							<p:commandLink id="linkJobParams"
+								value="#{msg.label_link_parameters}"
+								oncomplete="PF('adminJobParams').show();"
+								rendered="#{!data.isLastTable}"
+								actionListener="#{adminJobParameterView.initJobParams}"
+								update=":dialogAdminJobParams">
+								<f:attribute name="jobBatch" value="#{data}" />
+								<p:ajax event="click" partialSubmit="true" />
+							</p:commandLink>
+						</p:column>
+
+						<rm:columnEmpty />
+
+					</p:dataTable>
+				</rm:sectionFormTable>
+
+				<rm:sectionActions render="formJobBatch,tableJobBatch"
+					dataModel="#{adminJobBatchView.adminJobBatchImpl.jobBatchList}"
+					idForm="formJobBatch" managedBean="adminJobBatchView"
+					showButtonSave ="false"	showButtonCreate="false" 
+					showButtonEdit="false" showButtonBack="false" 
+					idBlock="sectionJobBatch"/>
+			</ui:define>
+		</rm:form>
+		<ui:include src="/pages/async/jobBatch/adminJobParams.xhtml">
+			<ui:param name="render" value=":formJobBatch:messages" />
+		</ui:include>
+	</ui:define>
+</ui:composition>

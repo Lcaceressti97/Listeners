@@ -1,0 +1,13 @@
+
+rsquid:UselessImportCheck"0Remove this unused import 'java.util.ArrayList'.(÷‰îƒ8ôäŒÈ‘.H‘ñRMINORZ
+CODE_SMELL
+squid:UselessImportCheck
+"LRemove this unused import 'hn.com.tigo.ne.common.nevents.ScratchCardsEvent'.(ÔÛÀÙ8ôäŒÈ‘.HñRMINORZ
+CODE_SMELL
+squid:UselessImportCheck"GRemove this unused import 'hn.com.tigo.ne.common.utils.RechargeAmount'.(…¡ıÿÿÿÿ8ôäŒÈ‘.HñRMINORZ
+CODE_SMELL
+rsquid:UselessImportCheck"+Remove this unused import 'java.util.List'.(Õë±Äøÿÿÿÿ8ôäŒÈ‘.HñRMINORZ
+CODE_SMELL
+r
+squid:S106!"9Replace this use of System.out or System.err by a logger.(¨îò‘üÿÿÿÿ8ıŠŠÉ‘.HÂñRMAJORZ
+CODE_SMELL

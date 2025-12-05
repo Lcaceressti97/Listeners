@@ -1,0 +1,7 @@
+
+„squid:S1149"VReplace the synchronized class "Hashtable" by an unsynchronized one such as "HashMap".(ŒÙ±ÛHßÙRMAJORZ
+CODE_SMELL
+csquid:S1191"5Use classes from the Java API instead of Sun classes.(•„Ò‚HàÙRMAJORZ
+CODE_SMELL
+‡squid:S2293"YReplace the type specification in this constructor call with the diamond operator ("<>").(ŒÙ±ÛHáÙRMINORZ
+CODE_SMELL

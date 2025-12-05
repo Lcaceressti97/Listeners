@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SOAP-ENV:Envelope
+	xmlns:SOAP-ENV="http://schemas.xmlsoap.org/soap/envelope/">
+	<SOAP-ENV:Header />
+	<SOAP-ENV:Body>
+		<ns4:ChangeSubStatusRequestMsg
+			xmlns:ns0="http://www.huawei.com/bme/cbsinterface/cbscommon"
+			xmlns:ns2="http://www.huawei.com/bme/cbsinterface/bccommon"
+			xmlns:ns4="http://www.huawei.com/bme/cbsinterface/bcservices">
+			<RequestHeader>
+				<ns0:Version>1</ns0:Version>
+				<ns0:BusinessCode>1</ns0:BusinessCode>
+				<ns0:MessageSeq>095655510</ns0:MessageSeq>
+				<ns0:OwnershipInfo>
+					<ns0:BEID>101</ns0:BEID>
+					<ns0:BRID>101</ns0:BRID>
+				</ns0:OwnershipInfo>
+				<ns0:AccessSecurity>
+					<ns0:LoginSystemCode>102</ns0:LoginSystemCode>
+					<ns0:Password>xyYSFeOUi5DagegPuCQmUQ==</ns0:Password>
+					<ns0:RemoteIP>10.0.2.229</ns0:RemoteIP>
+				</ns0:AccessSecurity>
+				<ns0:OperatorInfo>
+					<ns0:OperatorID>101</ns0:OperatorID>
+					<ns0:ChannelID>1</ns0:ChannelID>
+				</ns0:OperatorInfo>
+				<ns0:TimeFormat>
+					<ns0:TimeType>1</ns0:TimeType>
+					<ns0:TimeZoneID>1</ns0:TimeZoneID>
+				</ns0:TimeFormat>
+			</RequestHeader>
+			<ChangeSubStatusRequest>
+				<ns4:SubAccessCode>
+					<ns2:SubscriberKey>96049412</ns2:SubscriberKey>
+				</ns4:SubAccessCode>
+				<ns4:OldStatus>2</ns4:OldStatus>
+				<ns4:NewStatus>2</ns4:NewStatus>
+			</ChangeSubStatusRequest>
+		</ns4:ChangeSubStatusRequestMsg>
+	</SOAP-ENV:Body>
+</SOAP-ENV:Envelope>

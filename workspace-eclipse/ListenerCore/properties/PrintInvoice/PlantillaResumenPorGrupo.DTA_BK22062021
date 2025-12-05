@@ -1,0 +1,15 @@
+$XLP ENV=CELTEL,END;
+1  REPLACE
+   %s
+   %s
+   %s
+   %s
+-
+0  Planes:
+%s
+%s
+1
+          F1
+%s
+%s
+

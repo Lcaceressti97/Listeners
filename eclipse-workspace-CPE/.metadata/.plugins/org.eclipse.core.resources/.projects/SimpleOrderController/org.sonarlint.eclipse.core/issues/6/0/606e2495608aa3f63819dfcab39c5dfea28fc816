@@ -1,0 +1,11 @@
+
+‹squid:S00116&"WRename this field "_jaxbContext" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¼¾é–ıÿÿÿÿHîRMINORZ
+CODE_SMELL
+•squid:S00116)"aRename this field "_soapConnectionFactory" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(úïï”øÿÿÿÿHîRMINORZ
+CODE_SMELL
+squid:S00116/"ZRename this field "_initialContext" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(çà¼»ÿÿÿÿÿHîRMINORZ
+CODE_SMELL
+‹squid:S30082"XRename this field "_contextCache" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(·ù‡ïıÿÿÿÿHŒîRMINORZ
+CODE_SMELL
+‰squid:S00116,"ZRename this field "_messageFactory" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(÷Ğ±HîRMINORZ
+CODE_SMELL

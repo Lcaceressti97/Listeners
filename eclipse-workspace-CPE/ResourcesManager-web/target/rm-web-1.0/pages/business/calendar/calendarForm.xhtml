@@ -1,0 +1,139 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:rm="http://www.millicom.com/jsf/rm"
+	template="/layout/template.xhtml">
+
+	<ui:define name="body">
+		<rm:form id="formCalendarActions">
+			<ui:define name="contentSection">
+				<rm:sectionForm idSection="sectionCalendarForm"
+					idForm="formCalendarActions" managedBean="adminCalendarView"
+					header="#{msg[adminCalendarView.actionForward.label]} #{msg.header_panel_calendar}">
+
+					<h:panelGrid columns="1">
+
+						<ui:decorate template="/layout/edit.xhtml">
+							<ui:define name="label">#{msg.label_common_name}</ui:define>
+							<p:inputText id="name"
+								value="#{adminCalendarView.adminCalendarImpl.calendar.name}"
+								onkeyup="acceptAlphanumericCharacters(this, event)"
+								readonly="#{!adminCalendarView.adminCalendarImpl.calendar.base}">
+								<p:ajax partialSubmit="true" event="blur" />
+							</p:inputText>
+							<ui:param name="idField" value="name" />
+							<ui:param name="required" value="true" />
+						</ui:decorate>
+
+						<h:panelGrid columns="2" cellpadding="10">
+							<p:selectBooleanCheckbox
+								disabled="#{!adminCalendarView.adminCalendarImpl.calendar.base}"
+								value="#{adminCalendarView.adminCalendarImpl.calendar.useCalendarTimeZone}" />
+							<h:outputText value="#{msg.label_use_calendar_time_zone}" />
+						</h:panelGrid>
+
+						<h:panelGrid id="intervalFilter"
+							rendered="#{adminCalendarView.adminCalendarImpl.calendar.base}">
+							<br />
+							<p:outputLabel value="#{msg.label_calendar_time_intervals}" />
+
+							<ui:decorate template="/layout/edit.xhtml">
+								<ui:define name="label">#{msg.label_day}</ui:define>
+								<h:selectOneMenu id="day"
+									value="#{adminCalendarView.adminCalendarImpl.intervalCalendar.startDay}">
+									<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+									<f:selectItems value="#{handlerEnumValues.day}" var="day"
+										itemValue="#{day}" itemLabel="#{msg[day.label]}" />
+								</h:selectOneMenu>
+								<ui:param name="idField" value="day" />
+								<ui:param name="required" value="true" />
+							</ui:decorate>
+
+
+							<ui:decorate template="/layout/edit.xhtml">
+								<ui:define name="label">#{msg.label_startTime}</ui:define>
+								<p:calendar id="startTime" pattern="HH:mm" timeOnly="true"
+									value="#{adminCalendarView.adminCalendarImpl.intervalCalendar.timeIntervalStart}" />
+								<ui:param name="idField" value="startTime" />
+								<ui:param name="required" value="true" />
+							</ui:decorate>
+
+							<ui:decorate template="/layout/edit.xhtml">
+								<ui:define name="label">#{msg.label_finishTime}</ui:define>
+								<p:calendar id="finishTime" pattern="HH:mm" timeOnly="true"
+									value="#{adminCalendarView.adminCalendarImpl.intervalCalendar.timeIntervalFinish}" />
+								<ui:param name="idField" value="finishTime" />
+								<ui:param name="required" value="true" />
+							</ui:decorate>
+
+							<ui:decorate template="/layout/edit.xhtml">
+								<ui:define name="label">#{msg.label_type}</ui:define>
+								<h:selectOneMenu id="work"
+									value="#{adminCalendarView.adminCalendarImpl.intervalCalendar.type}">
+									<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+									<f:selectItems value="#{handlerEnumValues.intervalType}"
+										var="interval" itemValue="#{interval}"
+										itemLabel="#{msg[interval.label]}" />
+								</h:selectOneMenu>
+								<ui:param name="idField" value="work" />
+								<ui:param name="required" value="true" />
+							</ui:decorate>
+
+
+							<br />
+
+							<p:commandButton value="#{msg.label_add_time_interval}"
+								action="#{adminCalendarView.addInterval}"
+								update="intervalList intervalFilter formCalendarActions" />
+							<br />
+
+							<p:dataTable
+								value="#{adminCalendarView.adminCalendarImpl.calendarIntervalList}"
+								id="intervalList" var="interval">
+								<p:column headerText="#{msg.label_day}">
+									<h:outputText value="#{msg[interval.startDay.label]}" />
+								</p:column>
+								<p:column headerText="#{msg.label_startTime}">
+									<p:calendar value="#{interval.timeIntervalStart}"
+										disabled="true" pattern="HH:mm" timeOnly="true">
+										<p:ajax partialSubmit="true" event="blur" />
+									</p:calendar>
+								</p:column>
+								<p:column headerText="#{msg.label_finishTime}">
+									<p:calendar pattern="HH:mm" timeOnly="true"
+										value="#{interval.timeIntervalFinish}" disabled="true">
+										<p:ajax partialSubmit="true" event="blur" />
+									</p:calendar>
+								</p:column>
+								<p:column headerText="#{msg.label_type}">
+									<h:outputText value="#{msg[interval.type.label]}" />
+								</p:column>
+								<p:column>
+									<p:commandButton id="iconOnly" update="intervalList"
+										icon="ui-icon-trash"
+										action="#{adminCalendarView.adminCalendarImpl.deleteInterval}">
+										<f:setPropertyActionListener target="#{adminCalendarView.adminCalendarImpl.indexIntervalValue}" value="#{interval.index}" />
+
+									</p:commandButton>
+								</p:column>
+							</p:dataTable>
+						</h:panelGrid>
+					</h:panelGrid>
+				</rm:sectionForm>
+
+				<rm:sectionActions render="formCalendarActions"
+					idForm="formCalendarActions" managedBean="adminCalendarView"
+					showButtonCreate="false" showButtonEdit="false"
+					showButtonClear="false" showButtonDelete="false"
+					showButtonSearch="false" idBlock="sectionCalendarForm"
+					disabledSave="#{empty adminCalendarView.adminCalendarImpl.calendarIntervalList or !adminCalendarView.adminCalendarImpl.calendar.base}" />
+
+			</ui:define>
+		</rm:form>
+	</ui:define>
+</ui:composition>

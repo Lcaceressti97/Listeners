@@ -1,0 +1,93 @@
+package hn.com.tigo.josm.orchestrator.adapter.amsys;
+
+import java.io.IOException;
+
+import javax.ejb.EJB;
+import javax.ejb.Stateless;
+import javax.jws.WebService;
+
+import org.apache.log4j.Logger;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+
+import hn.com.tigo.amsys.core.AmsysDriver;
+import hn.com.tigo.amsys.manager.dto.AmsysAdapterConfigType;
+import hn.com.tigo.amsys.operations.AmsysNotificationOperation;
+import hn.com.tigo.amsys.util.AmsysNotificationRequest;
+import hn.com.tigo.josm.common.adapter.AbstractAdapter;
+import hn.com.tigo.josm.common.adapter.AdapterValidationType;
+import hn.com.tigo.josm.common.adapter.dto.TaskRequestType;
+import hn.com.tigo.josm.common.adapter.dto.TaskResponseType;
+import hn.com.tigo.josm.common.adapter.task.AbstractTask;
+import hn.com.tigo.josm.common.adapter.task.Task;
+import hn.com.tigo.josm.common.cache.ObjectFactoryCache;
+import hn.com.tigo.josm.common.exceptions.AdapterException;
+import hn.com.tigo.josm.common.exceptions.enumerators.AdapterErrorCode;
+import hn.com.tigo.josm.orchestrator.adapter.amsys.constants.AmsysConstantsAdapter;
+
+/**
+ * This class makes use of the AmsysNotificationOperation class 
+ * to create response from the Amsys adapter.
+ *
+ * @author Gary Gonzalez Zepeda <mailto:ggzepeda@stefanini.com />
+ * @version 1.2.0
+ * @see
+ * @since 10/05/2018 04:47:24 PM 2018
+ */
+@WebService
+@Stateless(mappedName = "AmsysNotificationTask")
+public class AmsysNotificationTask extends AbstractTask<AmsysNotificationOperation, AmsysDriver, AmsysAdapterConfigType>
+		implements Task {
+
+	/** The Constant LOGGER. */
+	protected static final transient Logger LOGGER = Logger.getLogger(AmsysNotificationTask.class);
+
+	/** The object factory cache. */
+	protected static ObjectFactoryCache objectFactoryCache = ObjectFactoryCache.getInstance();
+
+	/** Attribute that determine adapter. */
+	@EJB
+	AmsysAdapter adapter;
+
+	
+	
+	/* (non-Javadoc)
+	 * @see hn.com.tigo.josm.common.adapter.task.AbstractTask#getSingletonAdapter()
+	 */
+	@Override
+	protected AbstractAdapter<AmsysDriver, AmsysAdapterConfigType> getSingletonAdapter() {
+		return adapter;
+	}
+
+	
+	/* (non-Javadoc)
+	 * @see hn.com.tigo.josm.common.adapter.task.AbstractTask#executeDriverTask(java.lang.Object)
+	 */
+	@Override
+	protected TaskResponseType executeDriverTask(AmsysDriver driver) throws AdapterException {
+		return driver.execute(_request);
+	}
+
+	
+	/* (non-Javadoc)
+	 * @see hn.com.tigo.josm.common.adapter.task.AbstractTask#createRequest(hn.com.tigo.josm.common.adapter.dto.TaskRequestType)
+	 */
+	@Override
+	protected AmsysNotificationOperation createRequest(TaskRequestType taskType) throws AdapterException {
+		final String json = AmsysAdapter.getParameterValue(AmsysConstantsAdapter.JSON, taskType);
+		printParameterValue(AmsysConstantsAdapter.JSON, json);
+		validateParameter(AmsysConstantsAdapter.JSON, json, AdapterValidationType.ALFANUMERIC_ALL, true);
+
+		AmsysNotificationRequest request = null;
+		try {
+			final ObjectMapper mapper = objectFactoryCache.getObjectMapper();
+			request = mapper.readValue(json, AmsysNotificationRequest.class);
+		} catch (IOException e) {
+			LOGGER.error(e.getMessage(), e);
+			throw new AdapterException(AdapterErrorCode.PLATFORM_ERROR, e.getMessage(), e);
+		}
+
+		return new AmsysNotificationOperation(request);
+	}
+
+}

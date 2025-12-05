@@ -1,0 +1,12 @@
+hn\com\tigo\josm\orchestrator\adapter\ms\task\GetSubscriberProfilesMsTask.class
+hn\com\tigo\josm\orchestrator\adapter\ms\task\GetAtributesByProfileTask.class
+hn\com\tigo\josm\orchestrator\adapter\ms\task\GetSubscriberMsTask.class
+hn\com\tigo\josm\orchestrator\adapter\ms\task\CreateSubscriberProfileMsTak.class
+hn\com\tigo\josm\orchestrator\adapter\ms\task\GetAttributeTask.class
+hn\com\tigo\josm\orchestrator\adapter\ms\task\GetAttributesValuesTask.class
+hn\com\tigo\josm\orchestrator\adapter\ms\CpeMasterStatusAdapter.class
+hn\com\tigo\josm\orchestrator\adapter\ms\task\CreateSubscriberMsTask.class
+hn\com\tigo\josm\orchestrator\adapter\ms\jmx\CpeMasterStatusManagerMXBean.class
+hn\com\tigo\josm\orchestrator\adapter\ms\task\ChangeStateMsTask.class
+hn\com\tigo\josm\orchestrator\adapter\ms\task\ChangeNumberMsTask.class
+hn\com\tigo\josm\orchestrator\adapter\ms\jmx\ICpeMasterStatusMXBean.class

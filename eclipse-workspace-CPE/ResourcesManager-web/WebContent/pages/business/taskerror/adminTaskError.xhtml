@@ -1,0 +1,118 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:rm="http://www.millicom.com/jsf/rm"
+	template="/layout/template.xhtml">
+
+	<ui:define name="body">
+		<rm:form id="formTaskError">
+			<ui:define name="contentSection">
+				<rm:sectionFormTable idSection="sectionTaskError"
+					idForm="formTaskError" managedBean="adminTaskErrorView"
+					header="#{msg.header_panel_adminTaskError}" render="tableTaskError"
+					table="tableTaskError"
+					dataModel="#{adminTaskErrorView.adminTaskErrorImpl.taskErrorList}">
+
+					<p:dataTable rowKey="#{data.id}" rowKeyVar="rkv"
+						id="tableTaskError"
+						value="#{adminTaskErrorView.adminTaskErrorImpl.taskErrorList.resultList}"
+						var="data" editable="true" editMode="cell" height="350px"
+						rows="#{adminTaskErrorView.adminTaskErrorImpl.taskErrorList.pageSize + 1}">
+
+						<p:column headerText="#{msg.label_common_taskNumber}">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputTaskNumber" value="#{data.taskNumber}" />
+									<p:message id="msgTaskNumber" for="outputTaskNumber" />
+								</f:facet>
+								<f:facet name="input">
+									<p:inputText id="inputTaskNumber" value="#{data.taskNumber}"
+										style="width:50%" readonly="#{!data.isLastTable}">
+										<p:ajax partialSubmit="true" event="blur" />
+									</p:inputText>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+						
+						<p:column headerText="#{msg.label_common_statusError}">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputStatusError"
+										value="#{msg[data.statusError.label]}" />
+									<p:message id="msgStatusError" for="outputStatusError" />
+								</f:facet>
+								<f:facet name="input">
+									<h:selectOneMenu id="statusError" value="#{data.statusError}">
+										<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+										<f:selectItems value="#{handlerEnumValues.taskErrorStatus}"
+											var="statusError" itemValue="#{statusError}"
+											itemLabel="#{msg[statusError.label]}" />
+										<p:ajax partialSubmit="true" event="blur" />
+									</h:selectOneMenu>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+						
+						<p:column headerText="#{msg.label_common_errorDate}">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputErrorDate" value="#{data.errorDate}" />
+									<p:message id="msgErrorDate" for="outputErrorDate" />
+								</f:facet>
+								<f:facet name="input">
+									<p:inputText id="inputErrorDate" value="#{data.errorDate}" 
+										readonly="#{!data.isLastTable}" >
+										<p:ajax partialSubmit="true" event="blur" />
+									</p:inputText>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+						
+						<p:column headerText="#{msg.label_common_callId}">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputCallId" value="#{data.callId}" />
+									<p:message id="msgCallId" for="outputCallId" />
+								</f:facet>
+								<f:facet name="input">
+									<p:inputText id="inputCallId" value="#{data.callId}" 
+										readonly="#{!data.isLastTable}" >
+										<p:ajax partialSubmit="true" event="blur" />
+									</p:inputText>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+						
+						<p:column styleClass="actions">
+							<p:commandButton id="linkViewDetail" icon="ui-icon-search"
+								oncomplete="PF('viewDetail').show();" 
+								rendered="#{!data.isLastTable}"
+								actionListener="#{adminTaskErrorView.viewDetail}"
+								update=":dialogViewDetail"
+								title="#{msg.title_common_viewDetail}">
+								<f:attribute name="taskError" value="#{data}" />
+								<p:ajax event="click" partialSubmit="true" />
+							</p:commandButton>
+						</p:column>
+												
+						<rm:columnEmpty />
+
+					</p:dataTable>
+				</rm:sectionFormTable>
+
+				<rm:sectionActions render="formTaskError,tableTaskError"
+					dataModel="#{adminTaskErrorView.adminTaskErrorImpl.taskErrorList}"
+					idForm="formTaskError" managedBean="adminTaskErrorView"
+					showButtonCreate="false" showButtonEdit="false"
+					showButtonBack="false"  idBlock="sectionTaskError"
+					showButtonDelete="false"/>
+			</ui:define>
+		</rm:form>
+		<ui:include src="/pages/business/taskerror/viewDetailTaskError.xhtml"/>
+	</ui:define>
+</ui:composition>

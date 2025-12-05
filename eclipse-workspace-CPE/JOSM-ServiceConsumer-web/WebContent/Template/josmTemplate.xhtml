@@ -1,0 +1,65 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:p="http://primefaces.org/ui">
+
+<h:head>
+	<h:outputStylesheet name="/css/principal-style.css" />
+	<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<meta http-equiv="pragma" content="no-cache" />
+	<meta http-equiv="cache-control" content="no-cache" />
+	<meta http-equiv="expires" content="0" />
+	<meta content='text/html; charset=UTF-8' http-equiv="Content-Type" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+</h:head>
+<h:body>
+	<h:form id="formJosm">
+		<p:growl id="_growlJOSM" showDetail="true" life="#{txt['growl.life']}" />
+		<p:fieldset legend="#{txt['workSpace.title']}"
+			style="margin-bottom:20px">
+			<h:panelGrid columns="3" cellpadding="5">
+				<p:selectOneMenu id="_workSpaceSelect" style="float: left;"
+					value="#{rollManager.workSpace}" required="true"
+					label="#{txt['generic.workSpace']}">
+					<f:selectItem itemLabel="#{txt['generic.EmptySelection']}"
+						itemValue="#{null}" noSelectionOption="true" />
+					<f:selectItems value="#{rollManager.labelList}" />
+				</p:selectOneMenu>
+				<p:commandButton id="_irBtn" value="Ir"
+					process="@this, _workSpaceSelect"
+					action="#{rollManager.reLoadAllWorkSpace}" update="@form" />
+				<h:outputText value="#{rollManager.workSpaceLabel}"
+					style="float: left;" />
+				<h:inputHidden value="" />
+				<h:inputHidden value="" />
+				<h:outputText value="#{rollManager.errorLabel}"
+					style="float: left;color: red" />
+				<h:inputHidden value="" />
+				<h:inputHidden value="" />
+				<h:outputText value="#{rollManager.errorRollLabel}"
+					style="float: left;color: red" />
+				<h:inputHidden value="" />
+				<h:inputHidden value="" />
+				<h:outputText value="#{rollManager.partitionErrorLabel}"
+					style="float: left;color: red" />
+			</h:panelGrid>
+
+		</p:fieldset>
+
+		<ui:insert name="bodyJosm"></ui:insert>
+
+	</h:form>
+	<p:ajaxStatus onstart="PF('_statusDialog').show()"
+		onsuccess="PF('_statusDialog').hide()" rendered="true" />
+
+	<p:dialog widgetVar="_statusDialog" modal="true" draggable="false"
+		closable="false" resizable="false" showHeader="false" rendered="true">
+		<p:graphicImage name="/img/loading.gif" />
+	</p:dialog>
+</h:body>
+</html>

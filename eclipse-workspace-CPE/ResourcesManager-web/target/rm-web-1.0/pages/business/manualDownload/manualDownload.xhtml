@@ -1,0 +1,630 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:rm="http://www.millicom.com/jsf/rm"
+	template="/layout/template.xhtml">
+
+	<ui:define name="body">
+
+		<rm:form id="formManualDownload">
+
+			<ui:define name="contentSection">
+
+				<script>
+					function controlNumbertag(e) {
+						tecla = (document.all) ? e.keyCode : e.which;
+						if (tecla == 8)
+							return true;
+						else if (tecla == 0 || tecla == 9)
+							return true;
+						patron = /[0-9\s]/;
+						te = String.fromCharCode(tecla);
+						return patron.test(te);
+					}
+				</script>
+				<p:panel header="#{msg.label_actionMenu_manualDownload}">
+
+					<p:spacer height="10" />
+
+					<p:panel header="#{msg.label_manualDownload_technicianInformation}">
+						<h:panelGrid columns="2">
+
+							<ui:decorate template="/layout/edit.xhtml">
+								<ui:define name="label">#{msg.label_technician}</ui:define>
+								<p:selectOneMenu id="technician" style="width:165px;"
+									value="#{adminManualDownloadController.technicianSelected}">
+									<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+									<f:selectItems
+										value="#{adminManualDownloadController.technicianList}"
+										var="technician" itemValue="#{technician}"
+										itemLabel="#{technician.name}" />
+									<f:converter converterId="entityConverter" />
+									<p:ajax
+										listener="#{adminManualDownloadController.onTechncianChange}"
+										update="formManualDownload" />
+								</p:selectOneMenu>
+								<ui:param name="idField" value="technician" />
+								<ui:param name="required" value="true" />
+							</ui:decorate>
+						</h:panelGrid>
+					</p:panel>
+
+
+					<p:panel header="#{msg.label_manualDownload_workOrderIformation}">
+						<h:panelGrid columns="3">
+
+							<ui:decorate template="/layout/edit.xhtml">
+								<ui:define name="label">#{msg.label_manualDownload_workOrderCode}</ui:define>
+								<p:inputText style="width:165px;" id="woCode" maxlength="64"
+									value="#{adminManualDownloadController.task.callId}">
+									<p:ajax partialSubmit="true" event="blur" />
+								</p:inputText>
+								<ui:param name="idField" value="woCode" />
+								<ui:param name="required" value="true" />
+							</ui:decorate>
+
+							<p:commandButton id="buttonSearchWO" onstart="showBlockUI();"
+								oncomplete="hideBlockUI();"
+								disabled="#{adminManualDownloadController.newWorkOrder}"
+								value="#{msg.label_manualDownload_searchWo}"
+								title="#{msg.label_manualDownload_searchWo}"
+								action="#{adminManualDownloadController.searchWorkOrder}"
+								style="font-weight: normal; margin-right:4px;"
+								update="formManualDownload">
+							</p:commandButton>
+
+							<h:panelGrid style="margin: 0 auto;" cellpadding="5" columns="2">
+								<p:selectBooleanCheckbox
+									value="#{adminManualDownloadController.newWorkOrder}">
+									<p:ajax update="formManualDownload" event="change"
+										listener="#{adminManualDownloadController.onNewOrderSelected}" />
+								</p:selectBooleanCheckbox>
+								<h:outputText value="#{msg.label_manualDownload_newWO}" />
+							</h:panelGrid>
+
+
+						</h:panelGrid>
+
+
+						<p:panel>
+							<h:panelGrid columns="3">
+
+								<ui:decorate template="/layout/edit.xhtml">
+									<ui:define name="label">#{msg.label_manualDownload_registrationType}</ui:define>
+									<p:selectOneMenu id="registrationType" style="width:165px;"
+										disabled="#{!adminManualDownloadController.newWorkOrder}"
+										value="#{adminManualDownloadController.task.resgitrationType}">
+										<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+										<f:selectItems
+											value="#{handlerEnumValues.enumWorkOrderRegistrationType}"
+											var="registrationType" itemValue="#{registrationType}"
+											itemLabel="#{msg[registrationType.label]}" />
+										<p:ajax partialSubmit="true" event="change"
+											update="registrationType" />
+									</p:selectOneMenu>
+									<ui:param name="idField" value="registrationType" />
+									<ui:param name="required" value="true" />
+								</ui:decorate>
+
+								<ui:decorate template="/layout/edit.xhtml">
+									<ui:define name="label">#{msg.label_manualDownload_customerCode}</ui:define>
+									<p:inputText style="width=150px" id="customerCode"
+										maxlength="30"
+										disabled="#{!adminManualDownloadController.newWorkOrder}"
+										value="#{adminManualDownloadController.task.mcCustomerCode}">
+										<p:ajax partialSubmit="true" event="blur" />
+									</p:inputText>
+									<ui:param name="idField" value="customerCode" />
+									<ui:param name="required" value="true" />
+								</ui:decorate>
+
+								<ui:decorate template="/layout/edit.xhtml">
+									<ui:define name="label">#{msg.label_manualDownload_customerName}</ui:define>
+									<p:inputText style="width=150px" id="customerName"
+										maxlength="255"
+										disabled="#{!adminManualDownloadController.newWorkOrder}"
+										value="#{adminManualDownloadController.task.customer}">
+										<p:ajax partialSubmit="true" event="blur" />
+									</p:inputText>
+									<ui:param name="idField" value="customerName" />
+									<ui:param name="required" value="true" />
+								</ui:decorate>
+
+								<ui:decorate template="/layout/edit.xhtml">
+									<ui:define name="label">#{msg.label_manualDownload_execution_date}</ui:define>
+									<p:calendar id="taskExecutionDate"
+										timeZone="#{sessionScope.TIME_ZONE}"
+										placeholder="dd/MM/yyyy HH24:mm:ss"
+										disabled="#{!adminManualDownloadController.newWorkOrder}"
+										value="#{adminManualDownloadController.task.openDate}"
+										pattern="dd/MM/yyyy HH:mm:ss" readonlyInput="true">
+										<p:ajax partialSubmit="true" event="blur" />
+										<f:convertDateTime pattern="dd/MM/yyyy HH:mm:ss" />
+									</p:calendar>
+									<ui:param name="idField" value="taskExecutionDate" />
+									<ui:param name="required" value="true" />
+								</ui:decorate>
+
+								<ui:decorate template="/layout/display.xhtml">
+									<ui:define name="label">#{msg.label_task_type_category}</ui:define>
+
+									<p:selectOneMenu id="taskTypeCategory" style="width:165px;"
+										disabled="#{!adminManualDownloadController.newWorkOrder}"
+										value="#{adminManualDownloadController.task.taskTypeCategory}">
+										<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+										<f:selectItems
+											value="#{adminManualDownloadController.taskTypeCategoryList}"
+											var="typesCategory" itemValue="#{typesCategory}"
+											itemLabel="#{typesCategory.name}" />
+										<f:converter converterId="entityConverter" />
+										<p:ajax partialSubmit="true" event="blur" />
+										<p:ajax
+											listener="#{adminManualDownloadController.onCategoryChange}"
+											update="taskTypeList" />
+									</p:selectOneMenu>
+									<ui:param name="idField" value="taskTypeCategory" />
+									<ui:param name="required" value="true" />
+								</ui:decorate>
+
+								<h:panelGroup id="taskTypeList">
+									<ui:decorate template="/layout/edit.xhtml">
+										<ui:define name="label">#{msg.label_manualDownload_workOrder_type}</ui:define>
+										<p:selectOneMenu id="taskType" style="width:165px;"
+											disabled="#{!adminManualDownloadController.newWorkOrder}"
+											value="#{adminManualDownloadController.task.taskType}">
+											<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+											<f:selectItems
+												value="#{adminManualDownloadController.taskTypelList}"
+												var="taskType" itemValue="#{taskType}"
+												itemLabel="#{taskType.name}" />
+											<f:converter converterId="entityConverter" />
+											<p:ajax partialSubmit="true" event="change"
+												update="taskTypeList" />
+										</p:selectOneMenu>
+										<ui:param name="idField" value="taskType" />
+										<ui:param name="required" value="true" />
+									</ui:decorate>
+								</h:panelGroup>
+
+								<ui:decorate template="/layout/display.xhtml">
+									<ui:define name="label">#{msg.label_manualDownload_workOrder_customSeal}</ui:define>
+									<p:inputText style="width=150px" id="customSeal"
+										maxlength="255"
+										disabled="#{!adminManualDownloadController.newWorkOrder}"
+										value="#{adminManualDownloadController.task.customSeal}">
+										<p:ajax partialSubmit="true" event="blur" />
+									</p:inputText>
+									<ui:param name="idField" value="customSeal" />
+								</ui:decorate>
+
+								<ui:decorate template="/layout/display.xhtml">
+									<ui:define name="label">#{msg.label_manualDownload_workOrder_coilCode1}</ui:define>
+									<p:inputText style="width=150px" id="coilCode1" maxlength="255"
+										disabled="#{!adminManualDownloadController.newWorkOrder}"
+										value="#{adminManualDownloadController.task.coilCode1}">
+										<p:ajax partialSubmit="true" event="blur" />
+									</p:inputText>
+									<ui:param name="idField" value="coilCode1" />
+								</ui:decorate>
+
+								<ui:decorate template="/layout/display.xhtml">
+									<ui:define name="label">#{msg.label_manualDownload_workOrder_coilCode2}</ui:define>
+									<p:inputText style="width=150px" id="coilCode2" maxlength="255"
+										disabled="#{!adminManualDownloadController.newWorkOrder}"
+										value="#{adminManualDownloadController.task.coilCode2}">
+										<p:ajax partialSubmit="true" event="blur" />
+									</p:inputText>
+									<ui:param name="idField" value="coilCode2" />
+								</ui:decorate>
+
+								<ui:decorate template="/layout/edit.xhtml">
+									<ui:define name="label">#{msg.label_manualDownload_workOrder_duration}</ui:define>
+									<p:inputText style="width=150px" id="duration"
+										validatorMessage="#{msg.message_error_manualDownload_invalidQauntity}"
+										disabled="#{!adminManualDownloadController.newWorkOrder}"
+										onkeypress="return controlNumbertag(event);" maxlength="6"
+										value="#{adminManualDownloadController.task.duration}">
+										<f:validateLongRange minimum="1" maximum="999999999" />
+										<p:ajax partialSubmit="true" event="blur" />
+									</p:inputText>
+									<ui:param name="idField" value="duration" />
+									<ui:param name="required" value="true" />
+								</ui:decorate>
+
+							</h:panelGrid>
+						</p:panel>
+						<p:commandButton id="clean" onstart="showBlockUI();"
+							value="#{msg.label_common_clear}"
+							title="#{msg.label_common_clear}"
+							action="#{adminManualDownloadController.clear}"
+							update=":formManualDownload" oncomplete="hideBlockUI();"
+							style="margin-right:20px;">
+							<f:attribute name="currentManagedBean"
+								value="adminManualDownloadController" />
+						</p:commandButton>
+					</p:panel>
+				</p:panel>
+
+
+				<p:spacer height="5" />
+
+				<p:fieldset legend="#{msg.label_common_detail}" id="details">
+
+					<rm:sectionFormTableNoPager idSection="sectionManualDownload"
+						idForm="formManualDownload"
+						managedBean="adminManualDownloadController"
+						header="#{msg.header_manualDownload_warehouseMaterial}"
+						render="tableWarehouseMaterial" table="tableWarehouseMaterial"
+						dataModel="#{adminManualDownloadController.manualDownloadMaterialList}">
+
+
+						<p:dataTable var="data" height="350px" rowKeyVar="rkv"
+							id="tableWarehouseMaterial" widgetVar="tableWarehouseMaterial"
+							value="#{adminManualDownloadController.manualDownloadMaterialList.resultList}"
+							rows="10" emptyMessage="#{msg.label_common_noData}"
+							rowIndexVar="rowIndex" rowKey="#{data.id}"
+							selection="#{adminManualDownloadController.manualDownloadMaterialList.listSelected}"
+							paginator="true" rowsPerPageTemplate="10,50,100"
+							rowStyleClass="#{data.invalidAvalaible ? 'invalidRow' : null}"
+							paginatorPosition="bottom" paginatorAlwaysVisible="true"
+							currentPageReportTemplate="#{msg.label_common_page} {currentPage} #{msg.label_common_page_of} {totalPages} - {totalRecords} #{msg.label_common_page_total}"
+							paginatorTemplate="{FirstPageLink} {PreviousPageLink} {RowsPerPageDropdown} {NextPageLink} {LastPageLink} {CurrentPageReport}"
+							sortMode="single">
+
+							<p:ajax event="sort"
+								listener="#{adminManualDownloadController.manualDownloadMaterialList.onSort}" />
+
+							<p:column styleClass="selectColumn" selectionMode="multiple" />
+
+							<p:column headerText="#{msg.label_material_code}"
+								styleClass="codeColumn" sortBy="#{data.code}"
+								filterBy="#{data.code}" filterMatchMode="contains"
+								filterMaxLength="20" filterStyleClass="filterColumnHeader">
+								<h:outputText styleClass="textfield" value="#{data.code}" />
+							</p:column>
+
+							<p:column headerText="#{msg.label_common_name}"
+								styleClass="nameColumn" sortBy="#{data.name}"
+								filterBy="#{data.name}" filterMatchMode="contains"
+								filterMaxLength="64" filterStyleClass="filterColumnHeader">
+								<h:outputText styleClass="textfield" value="#{data.name}" />
+							</p:column>
+
+
+							<p:column headerText="#{msg.label_common_description}"
+								sortBy="#{data.description}" styleClass="dscColumn"
+								filterBy="#{data.description}" filterMaxLength="100"
+								filterMatchMode="contains" filterStyleClass="filterColumnHeader">
+								<h:outputText styleClass="textfield" value="#{data.description}" />
+							</p:column>
+
+							<p:column headerText="#{msg.label_common_type}"
+								styleClass="typeColumn" sortBy="#{data.type}"
+								filterBy="#{data.type.label}" filterMatchMode="in"
+								filterStyleClass="filterColumnHeader">
+								<f:facet name="filter">
+
+									<p:selectCheckboxMenu label="#{msg.label_common_noSelection}"
+										onchange="PF('tableWarehouseMaterial').filter()"
+										value="#{adminManualDownloadController.manualDownloadMaterialList.selectedItems}"
+										panelStyleClass="checkboxMenuPanelStyle">
+										<f:selectItems value="#{handlerEnumValues.enumMaterialType}"
+											var="cws" itemLabel="#{msg[cws.label]}"
+											itemValue="#{cws.label}" />
+										<p:ajax event="toggleSelect"
+											oncomplete="PF('tableWarehouseMaterial').filter()" />
+									</p:selectCheckboxMenu>
+								</f:facet>
+								<h:outputText value="#{msg[data.type.label]}" />
+							</p:column>
+
+							<p:column headerText="#{msg.label_material_serial}"
+								styleClass="serialColumn" filterBy="#{data.serial}"
+								filterMaxLength="30" filterMatchMode="contains"
+								filterStyleClass="filterColumnHeader">
+								<h:outputText styleClass="textfield" value="#{data.serial}" />
+							</p:column>
+
+							<p:column headerText="#{msg.label_material_quantity}"
+								styleClass="availableColumn">
+								<h:outputText value="#{data.available}" styleClass="number">
+									<f:convertNumber integerOnly="true" groupingUsed="false"
+										type="number" maxFractionDigits="0" minFractionDigits="0" />
+								</h:outputText>
+							</p:column>
+
+
+							<p:column headerText="#{msg.label_manualDownload_consumption}"
+								styleClass="availableColumn" id="selectedStatus1"
+								sortBy="#{data.selectedStatusToFilter}">
+
+								<p:inputText id="inputQuantity" value="#{data.quantity}"
+									onkeypress="return controlNumbertag(event);"
+									rendered="#{data.type eq 'NO_SERIAL'}"
+									styleClass="number textFieldInCell" maxlength="6"
+									tabindex="#{rowIndex + 100}">
+									<f:convertNumber integerOnly="true" groupingUsed="false"
+										type="number" maxFractionDigits="0" minFractionDigits="0" />
+									<f:validateLongRange minimum="0" maximum="999999999" />
+									<p:ajax partialSubmit="true" event="blur" />
+								</p:inputText>
+
+								<h:outputText rendered="#{data.type eq 'SERIAL'}"
+									styleClass="number textFieldInCell" />
+							</p:column>
+
+						</p:dataTable>
+
+						<p:blockUI id="tableWarehouseBlockUI"
+							widgetVar="tableWarehouseBlockUI" block="tableWarehouseMaterial"
+							trigger="tableWarehouseMaterial">
+
+							<h:panelGroup>
+								<h:graphicImage value="img/ajax-loader.gif"
+									style="vertical-align: middle;" />
+							</h:panelGroup>
+
+						</p:blockUI>
+
+					</rm:sectionFormTableNoPager>
+
+
+					<p:spacer height="5" />
+
+					<rm:sectionFormTableNoDataFromEntity
+						idSection="sectionManualDownloadLabors"
+						idForm="formManualDownload"
+						managedBean="adminManualDownloadController"
+						header="#{msg.header_manualDownload_labors}" render="tableLabors"
+						table="tableLabors"
+						dataModel="#{adminManualDownloadController.manualDownloadLaborList}">
+
+
+
+						<p:dataTable rowKey="#{data.id}" rowKeyVar="rkv" id="tableLabors"
+							value="#{adminManualDownloadController.manualDownloadLaborList.resultList}"
+							var="data" editable="true" editMode="cell" height="350px"
+							emptyMessage="#{msg.label_common_noData}"
+							rows="#{adminManualDownloadController.manualDownloadLaborList.pageSize}">
+
+
+							<p:column style="width:16px;text-align:center">
+								<h:selectBooleanCheckbox value="#{data.selected}">
+									<p:ajax event="change" process="@form"
+										update=":formManualDownload"
+										listener="#{adminManualDownloadController.onLaborSelected}" />
+									<f:attribute name="laborSelectedKey" value="#{data}" />
+								</h:selectBooleanCheckbox>
+							</p:column>
+
+							<p:column
+								headerText="#{msg.label_manualDownload_workOrder_laborkey}">
+								<h:outputText style="width:50px; word-break: break-word;"
+									value="#{data.id}" />
+							</p:column>
+
+							<p:column
+								headerText="#{msg.label_manualDownload_workOrder_laborCode}">
+								<h:outputText style="width:50px; word-break: break-word;"
+									value="#{data.laborType.code}" />
+							</p:column>
+
+							<p:column headerText="#{msg.label_common_name}">
+								<h:outputText value="#{data.laborType.name}" />
+							</p:column>
+
+							<p:column headerText="#{msg.label_wo_type}">
+								<h:outputText style="width:50px; word-break: break-word;"
+									value="#{data.task.taskType.name}" />
+							</p:column>
+
+							<p:column headerText="#{msg.label_common_status}">
+								<h:outputText style="width:50px; word-break: break-word;"
+									value="#{data.status}" />
+							</p:column>
+
+							<p:column headerText="#{msg.label_labor_quantity}">
+								<p:cellEditor>
+									<f:facet name="output">
+										<h:outputText id="outputQuantity" value="#{data.quantity}" />
+										<p:message id="msgQuantity" for="outputQuantity" />
+									</f:facet>
+									<f:facet name="input">
+										<p:inputText id="inputQuantity" value="#{data.quantity}"
+											onkeypress="return controlNumbertag(event);"
+											style="width:50%" maxlength="6">
+											<f:validateLongRange minimum="0" maximum="999999999" />
+											<p:ajax partialSubmit="true" event="blur" />
+										</p:inputText>
+									</f:facet>
+								</p:cellEditor>
+							</p:column>
+
+							<p:column headerText="#{msg.label_common_actions}"
+								style="text-align:center">
+								<p:commandLink id="linkEditLabor"
+									title="#{msg.label_common_edit}"
+									action="#{adminManualDownloadController.initEditLabor}"
+									update=":dialogCreateEditLabor,:formCreateEditLabor"
+									disabled="#{data.isNew == null or !data.isNew}"
+									style="margin-right:20px;">
+									<h:graphicImage value="img/edit.gif" />
+									<f:setPropertyActionListener value="#{data}"
+										target="#{adminManualDownloadController.laborSelected}" />
+								</p:commandLink>
+
+								<p:commandLink id="linkDeleteLabor"
+									title="#{msg.label_common_delete}"
+									action="#{adminManualDownloadController.initDeleteLabor}"
+									disabled="#{data.isNew == null or !data.isNew}"
+									style="margin-right:20px;">
+									<h:graphicImage value="img/delete.png" />
+									<f:setPropertyActionListener value="#{data}"
+										target="#{adminManualDownloadController.laborSelected}" />
+								</p:commandLink>
+							</p:column>
+
+						</p:dataTable>
+
+					</rm:sectionFormTableNoDataFromEntity>
+
+					<p:commandButton id="addLabor" onstart="showBlockUI();"
+						value="#{msg.label_manualDownload_addLabor}"
+						title="#{msg.label_manualDownload_addLabor}"
+						action="#{adminManualDownloadController.initAddLabor}"
+						update=":formCreateEditLabor,:formManualDownload"
+						oncomplete="hideBlockUI();" style="margin-right:20px;">
+						<f:attribute name="currentManagedBean"
+							value="adminManualDownloadController" />
+					</p:commandButton>
+
+				</p:fieldset>
+
+				<p:commandButton id="consume" onstart="showBlockUI();"
+					value="#{msg.label_manualDownload_consume}"
+					title="#{msg.label_manualDownload_consume}"
+					action="#{adminManualDownloadController.consume}"
+					update=":formManualDownload" oncomplete="hideBlockUI();"
+					style="margin-right:20px;" process="@form">
+					<f:attribute name="currentManagedBean"
+						value="adminManualDownloadController" />
+				</p:commandButton>
+
+			</ui:define>
+
+		</rm:form>
+
+
+		<p:dialog id="dialogCreateEditLabor" resizable="false"
+			closable="false"
+			header="#{((adminManualDownloadController.isEditLabor == true) ? msg.label_manualDownload_editLabor_header : msg.label_manualDownload_addLabor_header)}"
+			widgetVar="createEditLabor" modal="true">
+
+			<h:form id="formCreateEditLabor">
+				<p:messages id="messages" closable="true" globalOnly="false" />
+				<p:panel>
+					<h:panelGrid columns="2">
+
+
+						<ui:decorate template="/layout/edit.xhtml">
+							<ui:define name="label">#{msg.label_actionMenu_adminLaborType}</ui:define>
+							<p:selectOneMenu id="laborType" style="width:165px;"
+								value="#{adminManualDownloadController.laborSelected.laborType}">
+								<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+								<f:selectItems
+									value="#{adminManualDownloadController.laborTypeList}"
+									var="laborType" itemValue="#{laborType}"
+									itemLabel="#{laborType.name}" />
+								<f:converter converterId="entityConverter" />
+							</p:selectOneMenu>
+							<ui:param name="idField" value="laborType" />
+							<ui:param name="required" value="true" />
+						</ui:decorate>
+
+						<ui:decorate template="/layout/display.xhtml">
+							<ui:define name="label">#{msg.label_provider}</ui:define>
+							<p:inputText style="width=150px" id="provider" disabled="true"
+								value="#{adminManualDownloadController.technicianSelected.provider.name}" />
+							<ui:param name="idField" value="provider" />
+						</ui:decorate>
+
+						<ui:decorate template="/layout/display.xhtml">
+							<ui:define name="label">#{msg.label_technician}</ui:define>
+							<p:inputText style="width=150px" id="laborTechnician"
+								disabled="true"
+								value="#{adminManualDownloadController.technicianSelected.name}" />
+							<ui:param name="idField" value="laborTechnician" />
+						</ui:decorate>
+
+
+						<ui:decorate template="/layout/display.xhtml">
+							<ui:define name="label">#{msg.label_manualDownload_addLabor_WO}</ui:define>
+							<p:inputText style="width=150px" id="wO" disabled="true"
+								value="#{adminManualDownloadController.task.callId}" />
+							<ui:param name="idField" value="wO" />
+						</ui:decorate>
+
+						<ui:decorate template="/layout/edit.xhtml">
+							<ui:define name="label">#{msg.label_labor_quantity}</ui:define>
+							<p:inputText style="width=150px" id="laborQuantity"
+								value="#{adminManualDownloadController.laborSelected.quantity}"
+								onkeypress="return controlNumbertag(event);" maxlength="6">
+								<f:validateLongRange minimum="0" maximum="999999999" />
+							</p:inputText>
+							<ui:param name="idField" value="laborQuantity" />
+							<ui:param name="required" value="true" />
+						</ui:decorate>
+
+
+					</h:panelGrid>
+
+				</p:panel>
+
+				<h:panelGrid columns="2">
+
+					<p:commandButton value="#{msg.label_common_cancel}"
+						styleClass="ui-confirmdialog-no" process="@this"
+						actionListener="#{adminManualDownloadController.cancelModal}"
+						oncomplete="PF('createEditLabor').hide();"
+						update=":formManualDownload">
+					</p:commandButton>
+
+					<p:commandButton
+						rendered="#{!adminManualDownloadController.isEditLabor}"
+						value="#{msg.label_common_save}" process="@form"
+						actionListener="#{adminManualDownloadController.addLabor}"
+						update=":formCreateEditLabor,:formManualDownload">
+					</p:commandButton>
+
+
+					<p:commandButton
+						rendered="#{adminManualDownloadController.isEditLabor}"
+						value="#{msg.label_common_edit}" process="@form"
+						actionListener="#{adminManualDownloadController.editLabor}"
+						update=":formCreateEditLabor,:formManualDownload">
+					</p:commandButton>
+				</h:panelGrid>
+
+			</h:form>
+		</p:dialog>
+
+		<p:dialog id="dialogConfirm" modal="true" resizable="false"
+			header="#{msg.header_dialog_confirmation}" widgetVar="modalConfirm">
+
+
+			<h:form id="dialogConfirmForm">
+
+				<p:panel style="margin-bottom:10px;">
+					<h:outputText value="#{msg.message_confirmation_delete}"
+						style="font-weight: bold;" />
+
+				</p:panel>
+
+				<h:panelGrid columns="2">
+
+					<p:commandButton value="#{msg.label_common_yes}"
+						styleClass="ui-confirmdialog-yes" icon="ui-icon-check"
+						actionListener="#{adminManualDownloadController.deleteLabor}"
+						update=":formManualDownload">
+					</p:commandButton>
+
+					<p:commandButton value="#{msg.label_common_no}"
+						styleClass="ui-confirmdialog-no" icon="ui-icon-close"
+						actionListener="#{adminManualDownloadController.cancelModal}"
+						inmediate="true" oncomplete="PF('modalConfirm').hide();"
+						update=":formManualDownload">
+					</p:commandButton>
+
+				</h:panelGrid>
+			</h:form>
+		</p:dialog>
+
+	</ui:define>
+
+</ui:composition>

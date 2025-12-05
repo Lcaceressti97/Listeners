@@ -1,0 +1,11 @@
+hn\tigo\resources\emailservice\package-info.class
+hn\tigo\resources\emailservice\SendMessage.class
+hn\tigo\resources\emailservice\SendMessageResponse.class
+hn\tigo\resources\emailservice\AttachmentsDTO.class
+hn\tigo\resources\emailservice\SentDTO.class
+hn\tigo\resources\emailservice\EmailService.class
+hn\tigo\resources\emailservice\ObjectFactory.class
+hn\tigo\resources\emailservice\ToDto.class
+hn\tigo\resources\emailservice\EmailService_Service.class
+hn\tigo\resources\emailservice\AttachmentDto.class
+hn\tigo\resources\emailservice\GeneralResponse.class

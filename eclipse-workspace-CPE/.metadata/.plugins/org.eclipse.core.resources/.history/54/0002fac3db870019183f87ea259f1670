@@ -1,0 +1,9 @@
+package hn.com.tigo.cpe.siebel.adapter.test;
+
+public class SiebelGetSimcardInfoTaskTest extends SiebelAbstractTest{
+
+	public SiebelGetSimcardInfoTaskTest() throws Exception {
+		super("");
+	}
+
+}

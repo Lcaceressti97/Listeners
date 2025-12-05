@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema version="1.0" targetNamespace="http://tigo.com/enterprise/amsysLowProcess/lowProcessService/v1/schema" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:sch="http://tigo.com/enterprise/amsysLowProcess/lowProcessService/v1/schema" xmlns:bsc="http://tigo.com/commons/basicRequest/v1/schema" xmlns:cmn="http://tigo.com/commons/generalResponse/v1/schema" xmlns:rsc="http://tigo.com/commons/resources/additional/v1/schema">
+
+	<xsd:import namespace="http://tigo.com/commons/basicRequest/v1/schema" schemaLocation="http://192.168.161.61:8003/enterprise/amsysLowProcess/lowProcessService/v1?SCHEMA%2FTigoBusiness%2FXSD%2Fcommons%2FBasicRequest_schema"/>
+	<xsd:import namespace="http://tigo.com/commons/generalResponse/v1/schema" schemaLocation="http://192.168.161.61:8003/enterprise/amsysLowProcess/lowProcessService/v1?SCHEMA%2FTigoBusiness%2FXSD%2Fcommons%2FBasicGeneralResponse_schema"/>
+	<xsd:import namespace="http://tigo.com/commons/resources/additional/v1/schema" schemaLocation="http://192.168.161.61:8003/enterprise/amsysLowProcess/lowProcessService/v1?SCHEMA%2FTigoBusiness%2FXSD%2Fcommons%2Fresources%2FBasicAdditional_schema"/>
+
+	<xsd:element name="BasicAmsyslowProcessRequest" type="sch:BasicAmsyslowProcessRequestType"/>
+	<xsd:complexType name="BasicAmsyslowProcessRequestType">
+		<xsd:sequence>
+			<xsd:element ref="bsc:basicRequest"/>
+			<xsd:element name="subscriberNumber" type="xsd:string" minOccurs="1"/>
+			<xsd:element ref="rsc:additionals" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+
+	<xsd:element name="BasicAmsyslowProcessResponse" type="sch:BasicAmsyslowProcessResponseType"/>
+	<xsd:complexType name="BasicAmsyslowProcessResponseType">
+		<xsd:sequence>
+			<xsd:element name="generalResponse" type="cmn:GeneralResponse_type" minOccurs="1"/>
+			<xsd:element ref="rsc:additionals" minOccurs="0"/>
+		</xsd:sequence>
+	</xsd:complexType>
+
+</xsd:schema>

@@ -1,0 +1,13 @@
+hn\com\tigo\josm\orchestrator\adapter\kannel\util\HttpConnector.class
+hn\com\tigo\josm\orchestrator\adapter\kannel\KannelAdapter.class
+hn\com\tigo\josm\orchestrator\adapter\kannel\driver\KannelResponse.class
+hn\com\tigo\josm\orchestrator\adapter\kannel\KannelSendSMSMockTask.class
+hn\com\tigo\josm\orchestrator\adapter\kannel\driver\KannelConfigurationPrestamito.class
+hn\com\tigo\josm\orchestrator\adapter\kannel\KannelSendSMSPrestamitoTask.class
+hn\com\tigo\josm\orchestrator\adapter\kannel\driver\InstanceType.class
+hn\com\tigo\josm\orchestrator\adapter\kannel\driver\KannelDriver.class
+hn\com\tigo\josm\orchestrator\adapter\kannel\driver\KannelRequest.class
+hn\com\tigo\josm\orchestrator\adapter\kannel\KannelAdapterConstants.class
+hn\com\tigo\josm\orchestrator\adapter\kannel\KannelSendSMSTask.class
+hn\com\tigo\josm\orchestrator\adapter\kannel\driver\KannelAdapterConfiguration.class
+hn\com\tigo\josm\orchestrator\adapter\kannel\KannelSendSMSPrestamitoMockTask.class

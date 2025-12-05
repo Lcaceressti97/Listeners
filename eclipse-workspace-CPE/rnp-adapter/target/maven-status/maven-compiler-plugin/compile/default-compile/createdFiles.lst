@@ -1,0 +1,5 @@
+hn\com\tigo\josm\orchestrator\adapter\rnp\constants\RnpAdapterConstants.class
+hn\com\tigo\josm\orchestrator\adapter\rnp\tasks\ResponseMock.class
+hn\com\tigo\josm\orchestrator\adapter\rnp\RnpAdapter.class
+hn\com\tigo\josm\orchestrator\adapter\rnp\tasks\RnpGetInformationTask.class
+hn\com\tigo\josm\orchestrator\adapter\rnp\tasks\RnpGetInformationMockTask.class

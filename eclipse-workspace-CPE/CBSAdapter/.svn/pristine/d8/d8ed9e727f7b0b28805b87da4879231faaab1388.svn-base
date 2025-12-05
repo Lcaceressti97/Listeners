@@ -1,0 +1,21 @@
+{
+	"SubGroupAccessCode": {
+		"SubGroupKey": "e78222aa-3894-43c4-92c1-a649ffe3410c",
+		"SubGroupCode": null
+	},
+	"GroupMember": {
+		"SubClass": null,
+		"SubAccessCode": {
+			"PrimaryIdentity": "79742606",
+			"SubscriberKey": null
+		},
+		"SubGrpMember": null,
+		"SubInfo": null
+	},
+	"PaymentRelation": null,
+	"GroupMemberOffering": [],
+	"EffectiveTime": {
+		"Mode": "I",
+		"Time": null
+	}
+}

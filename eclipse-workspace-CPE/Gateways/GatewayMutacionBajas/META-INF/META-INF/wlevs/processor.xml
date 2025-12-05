@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wlevs:config xmlns:wlevs="http://www.bea.com/ns/wlevs/config/application">
+ <jms-adapter>
+    <name>mutaciondq-jms-outbound-adapter</name>
+    <jndi-provider-url>t3://${queue.url}</jndi-provider-url>
+    <jndi-factory>weblogic.jndi.WLInitialContextFactory</jndi-factory>
+    <connection-jndi-name>jms/mutacionCF</connection-jndi-name>
+    <destination-jndi-name>jms/mutacionDQ</destination-jndi-name>
+    <session-transacted>false</session-transacted>
+    <work-manager>wmGateways</work-manager>
+  </jms-adapter>
+</wlevs:config>

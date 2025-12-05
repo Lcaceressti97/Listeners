@@ -1,0 +1,21 @@
+{
+	"name": "invoice",
+	"executionBlockCount": 2000,
+	"corePoolSize": 100,
+	"maximumPoolSize": 200,
+	"keepAliveTime": 200,
+	"threadSleep": 1000,
+	"connectionsPerHostLocalMin": 4,
+	"connectionsPerHostLocalMax": 4,
+	"connectionsPerHostRemoteMin": 2,
+	"connectionsPerHostRemoteMax": 4,
+	"maxRequestsPerConnectionLocal": 32768,
+	"maxRequestsPerConnectionRemote": 2000,
+	"hostnames": ["192.168.140.161", "192.168.140.162"],
+	"username": "PD9vHpThdZ4abNwF+S+MUw==",
+	"password": "u3LwDMVYfnjFGwqHzr4ZdA==",
+	"port": 9042,
+	"keyspaces": ["invoice"],
+	"policyLocalDc": "dc1",
+	"policyUsedHostsPerRemoteDc": 2
+}

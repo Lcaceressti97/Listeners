@@ -1,0 +1,8 @@
+hn\com\tigo\josm\gateway\test\ComplexOrderTest.class
+hn\com\tigo\josm\gateway\test\EjbContainerContext.class
+hn\com\tigo\josm\gateway\test\SimpleOrderTest.class
+hn\com\tigo\josm\gateway\test\RawSoapClient.class
+hn\com\tigo\josm\gateway\test\AllTests.class
+hn\com\tigo\josm\gateway\test\AbstractTest.class
+hn\com\tigo\josm\gateway\test\PuginLoaderTest.class
+hn\com\tigo\josm\gateway\test\UserResponseTest.class

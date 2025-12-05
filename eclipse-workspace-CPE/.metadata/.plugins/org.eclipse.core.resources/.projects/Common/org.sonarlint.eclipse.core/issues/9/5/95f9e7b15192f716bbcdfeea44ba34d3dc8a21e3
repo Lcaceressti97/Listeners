@@ -1,0 +1,17 @@
+
+ˆsquid:S2293•"YReplace the type specification in this constructor call with the diamond operator ("<>").(Ú²ˆÙHªRMINORZ
+CODE_SMELL
+squid:S2293ñ"YReplace the type specification in this constructor call with the diamond operator ("<>").(«æ­ıÿÿÿÿÿHªRMINORZ
+CODE_SMELL
+ˆsquid:S2293„"YReplace the type specification in this constructor call with the diamond operator ("<>").(Ú²ˆÙHŒªRMINORZ
+CODE_SMELL
+‡squid:S2293m"YReplace the type specification in this constructor call with the diamond operator ("<>").(éó®íHŠªRMINORZ
+CODE_SMELL
+|squid:S1192®"KDefine a constant instead of duplicating this literal " into JMX:" 3 times.(ê‘©HªRCRITICALZ
+CODE_SMELL
+zsquid:S3027‚"FPut single-quotes around '_' to use the faster "indexOf(char)" method.(Úô¸ùÿÿÿÿH‹ªRMAJORZ
+CODE_SMELL
+csquid:S2065D"0Remove the "transient" modifier from this field.(êª¾õıÿÿÿÿHªRMINORZ
+CODE_SMELL
+}squid:S4201ğ"IRemove this unnecessary null check; "instanceof" returns false for nulls.(îà•‰şÿÿÿÿH‰ªRMINORZ
+CODE_SMELL

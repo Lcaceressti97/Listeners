@@ -1,0 +1,10 @@
+com.huawei.bme.cbsinterface.arservices
+com.huawei.bme.cbsinterface.bbcommon
+com.huawei.bme.cbsinterface.bbservices
+com.huawei.bme.cbsinterface.bccommon
+com.huawei.bme.cbsinterface.bcservices
+com.huawei.bme.cbsinterface.cbscommon
+com.huawei.cbs.ar.wsservice.arcommon
+hn.com.tigo.josm.cbs
+hn.com.tigo.josm.monitor.jmx
+hn.com.tigo.josm.orchestrator.adapter.cbs

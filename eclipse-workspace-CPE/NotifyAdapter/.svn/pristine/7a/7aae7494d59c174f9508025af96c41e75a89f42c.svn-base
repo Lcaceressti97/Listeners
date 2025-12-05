@@ -1,0 +1,51 @@
+package hn.com.tigo.josm.orchestrator.adapter.notify;
+
+import javax.ejb.ConcurrencyManagement;
+import javax.ejb.ConcurrencyManagementType;
+import javax.ejb.DependsOn;
+import javax.ejb.Singleton;
+import javax.ejb.Startup;
+
+import org.apache.log4j.Logger;
+
+import hn.com.tigo.josm.common.adapter.AbstractAdapter;
+import hn.com.tigo.josm.common.exceptions.AdapterException;
+import hn.com.tigo.josm.orchestrator.adapter.driver.NotifyDriver;
+
+/**
+ * The Class NotifyAdapter class singleton is a class used to manage the
+ * configuration for attributes Throughput and TimeOut for tasks in
+ * NotifyAdapter .This attributes come from ConfigurationJosm service from
+ * NotifyAdapter.xml. Also create a Driver's Pool to manage the maintenance
+ * threads execution and monitoring. .
+ * 
+ * @author Jhon Cortes <mailto:jcortesg@stefaninicolombia.com />
+ * @version 1.0
+ * @since 9/04/2015 09:59:39 AM 2015
+ */
+@Singleton
+@Startup
+@DependsOn("MonitoringManager")
+@ConcurrencyManagement(ConcurrencyManagementType.BEAN)
+public class NotifyAdapter extends AbstractAdapter<NotifyDriver> {
+
+	/** Attribute that determine log. */
+	private static final transient Logger LOGGER = Logger.getLogger(NotifyAdapter.class);
+
+	/**
+	 * Instantiates a new Notify adapter and creates a NotifyAdapterMonitor
+	 * instance. Also loads the configuration and initializes a driver.
+	 */
+	public NotifyAdapter() {
+		LOGGER.info("Init NotifyAdapter Singleton");
+	}
+	
+	/* (non-Javadoc)
+	 * @see hn.com.tigo.josm.common.adapter.AbstractAdapter#createDriver()
+	 */
+	@Override
+	public NotifyDriver createDriver() throws AdapterException {
+		return new NotifyDriver(super.getConfigurationType());
+	}
+
+}

@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="hn.com.tigo.josm.tigoapi.driver.test.AllTest" time="3.06" tests="19" errors="0" skipped="0" failures="1">
+  <properties>
+    <property name="java.runtime.name" value="Java(TM) SE Runtime Environment"/>
+    <property name="sun.boot.library.path" value="C:\Program Files\Java\jdk1.7.0_51\jre\bin"/>
+    <property name="java.vm.version" value="24.51-b03"/>
+    <property name="java.vm.vendor" value="Oracle Corporation"/>
+    <property name="java.vendor.url" value="http://java.oracle.com/"/>
+    <property name="path.separator" value=";"/>
+    <property name="guice.disable.misplaced.annotation.check" value="true"/>
+    <property name="java.vm.name" value="Java HotSpot(TM) Client VM"/>
+    <property name="file.encoding.pkg" value="sun.io"/>
+    <property name="user.script" value=""/>
+    <property name="user.country" value="HN"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="sun.os.patch.level" value=""/>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+    <property name="user.dir" value="C:\Projects\Nexus2\TigoApiDriver"/>
+    <property name="java.runtime.version" value="1.7.0_51-b13"/>
+    <property name="java.awt.graphicsenv" value="sun.awt.Win32GraphicsEnvironment"/>
+    <property name="java.endorsed.dirs" value="C:\Program Files\Java\jdk1.7.0_51\jre\lib\endorsed"/>
+    <property name="os.arch" value="x86"/>
+    <property name="java.io.tmpdir" value="C:\Users\CENTEC\AppData\Local\Temp\"/>
+    <property name="line.separator" value="&#10;"/>
+    <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+    <property name="user.variant" value=""/>
+    <property name="os.name" value="Windows 8"/>
+    <property name="classworlds.conf" value="C:\Projects\Nexus2\.metadata\.plugins\org.eclipse.m2e.launching\launches\m2conf1619995056206054872.tmp"/>
+    <property name="sun.jnu.encoding" value="Cp1252"/>
+    <property name="java.library.path" value="C:\Program Files\Java\jdk1.7.0_51\bin;C:\WINDOWS\Sun\Java\bin;C:\WINDOWS\system32;C:\WINDOWS;C:/Program Files/Java/jdk1.8.0_91/bin/../jre/bin/server;C:/Program Files/Java/jdk1.8.0_91/bin/../jre/bin;C:/Program Files/Java/jdk1.8.0_91/bin/../jre/lib/amd64;C:\Program Files\Java\jdk1.8.0_91\bin;C:\ProgramData\Oracle\Java\javapath;C:\oraclexe\app\oracle\product\11.2.0\server\bin;C:\app\CENTEC\product\11.2.0\client_1\bin;C:\app\CENTEC\product\11.2.0\client_3;E:\app\CENTEC\product\11.2.0\client_2;E:\app\CENTEC\product\11.2.0\client_1;D:\app\CENTEC\product\11.2.0\client_1;C:\Program Files (x86)\Intel\iCLS Client\;C:\Program Files\Intel\iCLS Client\;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\Program Files (x86)\Intel\Intel(R) Management Engine Components\DAL;C:\Program Files\Intel\Intel(R) Management Engine Components\DAL;C:\Program Files (x86)\Intel\Intel(R) Management Engine Components\IPT;C:\Program Files\Intel\Intel(R) Management Engine Components\IPT;c:\Program Files (x86)\ATI Technologies\ATI.ACE\Core-Static;C:\Program Files\TortoiseSVN\bin;C:\Program Files (x86)\GTK2-Runtime\bin;C:\Program Files (x86)\Brackets\command;C:\maven\apache-maven-3.3.9\bin;C:\Program Files (x86)\PuTTY\;C:\Program Files\Git\cmd;C:\Program Files\nodejs\;C:\maven\apache-maven-3.3.9\bin;C:\Program Files\Dell\Dell Data Protection\Drivers\TSS\bin\;C:\Program Files\Intel\WiFi\bin\;C:\Program Files\Common Files\Intel\WirelessCommon\;C:\WINDOWS\System32\OpenSSH\;C:\Users\CENTEC\AppData\Local\Microsoft\WindowsApps;;C:\development\Eclipse CPE;;."/>
+    <property name="java.specification.name" value="Java Platform API Specification"/>
+    <property name="java.class.version" value="51.0"/>
+    <property name="sun.management.compiler" value="HotSpot Client Compiler"/>
+    <property name="os.version" value="6.2"/>
+    <property name="user.home" value="C:\Users\CENTEC"/>
+    <property name="user.timezone" value="America/Regina"/>
+    <property name="java.awt.printerjob" value="sun.awt.windows.WPrinterJob"/>
+    <property name="java.specification.version" value="1.7"/>
+    <property name="file.encoding" value="Cp1252"/>
+    <property name="user.name" value="CENTEC"/>
+    <property name="java.class.path" value="/C:/development/Eclipse CPE/plugins/org.eclipse.m2e.maven.runtime_1.5.0.20140605-2032/jars/plexus-classworlds-2.5.1.jar"/>
+    <property name="org.slf4j.simpleLogger.defaultLogLevel" value="info"/>
+    <property name="java.vm.specification.version" value="1.7"/>
+    <property name="sun.arch.data.model" value="32"/>
+    <property name="java.home" value="C:\Program Files\Java\jdk1.7.0_51\jre"/>
+    <property name="sun.java.command" value="org.codehaus.plexus.classworlds.launcher.Launcher -B install"/>
+    <property name="java.specification.vendor" value="Oracle Corporation"/>
+    <property name="user.language" value="en"/>
+    <property name="awt.toolkit" value="sun.awt.windows.WToolkit"/>
+    <property name="java.vm.info" value="mixed mode, sharing"/>
+    <property name="java.version" value="1.7.0_51"/>
+    <property name="java.ext.dirs" value="C:\Program Files\Java\jdk1.7.0_51\jre\lib\ext;C:\WINDOWS\Sun\Java\lib\ext"/>
+    <property name="sun.boot.class.path" value="C:\Program Files\Java\jdk1.7.0_51\jre\lib\resources.jar;C:\Program Files\Java\jdk1.7.0_51\jre\lib\rt.jar;C:\Program Files\Java\jdk1.7.0_51\jre\lib\sunrsasign.jar;C:\Program Files\Java\jdk1.7.0_51\jre\lib\jsse.jar;C:\Program Files\Java\jdk1.7.0_51\jre\lib\jce.jar;C:\Program Files\Java\jdk1.7.0_51\jre\lib\charsets.jar;C:\Program Files\Java\jdk1.7.0_51\jre\lib\jfr.jar;C:\Program Files\Java\jdk1.7.0_51\jre\classes"/>
+    <property name="java.vendor" value="Oracle Corporation"/>
+    <property name="maven.home" value="C:\Projects\Nexus2\TigoApiDriver\EMBEDDED"/>
+    <property name="file.separator" value="\"/>
+    <property name="java.vendor.url.bug" value="http://bugreport.sun.com/bugreport/"/>
+    <property name="sun.cpu.endian" value="little"/>
+    <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
+    <property name="sun.desktop" value="windows"/>
+    <property name="user.region" value="us"/>
+    <property name="sun.cpu.isalist" value="pentium_pro+mmx pentium_pro pentium+mmx pentium i486 i386 i86"/>
+  </properties>
+  <testcase name="constantsDriverUtil" classname="hn.com.tigo.josm.tigoapi.driver.test.TagTriggerTest" time="0.049"/>
+  <testcase name="constantsDriver" classname="hn.com.tigo.josm.tigoapi.driver.test.TagTriggerTest" time="0"/>
+  <testcase name="tagAndTrigerSuccess" classname="hn.com.tigo.josm.tigoapi.driver.test.TagTriggerTest" time="0.921"/>
+  <testcase name="badRequestError2" classname="hn.com.tigo.josm.tigoapi.driver.test.TagTriggerTest" time="0.028"/>
+  <testcase name="constantsTest" classname="hn.com.tigo.josm.tigoapi.driver.test.TagTriggerTest" time="0"/>
+  <testcase name="badRequestError" classname="hn.com.tigo.josm.tigoapi.driver.test.TagTriggerTest" time="0.04"/>
+  <testcase name="callsubClass" classname="hn.com.tigo.josm.tigoapi.driver.test.RuleExecuterTest" time="0"/>
+  <testcase name="rulesExecuterSuccess" classname="hn.com.tigo.josm.tigoapi.driver.test.RuleExecuterTest" time="1.14">
+    <failure type="java.lang.AssertionError:">java.lang.AssertionError: null
+	at org.junit.Assert.fail(Assert.java:86)
+	at org.junit.Assert.assertTrue(Assert.java:41)
+	at org.junit.Assert.assertTrue(Assert.java:52)
+	at hn.com.tigo.josm.tigoapi.driver.test.RuleExecuterTest.rulesExecuterSuccess(RuleExecuterTest.java:89)
+</failure>
+    <system-out><![CDATA[2018 Nov 20 14:15:03,661 (hn.com.tigo.josm.common.configuration.implementation.ConfigurationImpl:294) - Process starts loading configuration data hn.com.tigo.persistence.partitions.TigoApi
+2018 Nov 20 14:15:03,662 (hn.com.tigo.josm.common.configuration.implementation.ConfigurationImpl:306) - Find Process loading configuration data hn.com.tigo.persistence.partitions.TigoApi exist true
+2018 Nov 20 14:15:03,903 (hn.com.tigo.josm.common.configuration.implementation.ConfigurationImpl:294) - Process starts loading configuration data hn.com.tigo.persistence.config.TigoApi
+2018 Nov 20 14:15:03,903 (hn.com.tigo.josm.common.configuration.implementation.ConfigurationImpl:306) - Find Process loading configuration data hn.com.tigo.persistence.config.TigoApi exist true
+2018 Nov 20 14:15:04,658 (hn.com.tigo.josm.persistence.core.EntityBase:337) - The sentence has been executed: SELECT * FROM RULES r, RULES_MAPPING m WHERE r.RULE_ID = m.RULE_ID AND r.ACTIVE = 1 AND m.ACTIVE = 1  AND m.PROJECT_ID = ? AND m.COMPONENT_ID = ?
+2018 Nov 20 14:15:04,678 (hn.com.tigo.josm.tigoapi.rulesengine.RulesEngineExecuter:211) - Getting Rules Records...
+2018 Nov 20 14:15:04,679 (hn.com.tigo.josm.common.configuration.implementation.ConfigurationImpl:294) - Process starts loading configuration data hn.com.tigo.persistence.config.null
+2018 Nov 20 14:15:04,679 (hn.com.tigo.josm.common.configuration.implementation.ConfigurationImpl:306) - Find Process loading configuration data hn.com.tigo.persistence.config.null exist false
+2018 Nov 20 14:15:04,796 (hn.com.tigo.josm.persistence.util.PersistenceConfigurationUtil:58) - Failed to obtain the configurations of the persistence project, file name null
+2018 Nov 20 14:15:04,797 (hn.com.tigo.josm.tigoapi.rulesengine.RulesEngineExecuter:179) - hn.com.tigo.josm.persistence.exception.PersistenceException: JNDI not found jdbc/tigomoney
+2018 Nov 20 14:15:04,800 (hn.com.tigo.josm.tigoapi.rulesengine.RulesEngineExecuter:224) - java.lang.NullPointerException
+2018 Nov 20 14:15:04,800 (hn.com.tigo.josm.tigoapi.rulesengine.RulesEngineExecuter:135) - java.lang.NullPointerException
+2018 Nov 20 14:15:04,801 (hn.com.tigo.josm.tigoapi.operations.RulesExecuterOperation:68) - java.lang.String cannot be cast to java.lang.Number
+java.lang.ClassCastException: java.lang.String cannot be cast to java.lang.Number
+	at hn.com.tigo.josm.tigoapi.rulesengine.operators.EqualToNumOperator.execute(EqualToNumOperator.java:1)
+	at hn.com.tigo.josm.tigoapi.rulesengine.RulesEngineExecuter.execute(RulesEngineExecuter.java:146)
+	at hn.com.tigo.josm.tigoapi.operations.RulesExecuterOperation.rulesEngine(RulesExecuterOperation.java:115)
+	at hn.com.tigo.josm.tigoapi.operations.RulesExecuterOperation.execute(RulesExecuterOperation.java:61)
+	at hn.com.tigo.josm.tigoapi.core.TigoApiDriver.executeDriver(TigoApiDriver.java:109)
+	at hn.com.tigo.josm.tigoapi.driver.test.RuleExecuterTest.rulesExecuterSuccess(RuleExecuterTest.java:87)
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:57)
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.lang.reflect.Method.invoke(Method.java:606)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:50)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:47)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:325)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:78)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:57)
+	at org.junit.runners.ParentRunner$3.run(ParentRunner.java:290)
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:71)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:288)
+	at org.junit.runners.ParentRunner.access$000(ParentRunner.java:58)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:268)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:363)
+	at org.junit.runners.Suite.runChild(Suite.java:128)
+	at org.junit.runners.Suite.runChild(Suite.java:27)
+	at org.junit.runners.ParentRunner$3.run(ParentRunner.java:290)
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:71)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:288)
+	at org.junit.runners.ParentRunner.access$000(ParentRunner.java:58)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:268)
+	at org.junit.internal.runners.statements.RunAfters.evaluate(RunAfters.java:27)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:363)
+	at org.apache.maven.surefire.junit4.JUnit4Provider.execute(JUnit4Provider.java:264)
+	at org.apache.maven.surefire.junit4.JUnit4Provider.executeTestSet(JUnit4Provider.java:153)
+	at org.apache.maven.surefire.junit4.JUnit4Provider.invoke(JUnit4Provider.java:124)
+	at org.apache.maven.surefire.booter.ForkedBooter.invokeProviderInSameClassLoader(ForkedBooter.java:200)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:153)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:103)
+UNPROCESSED TRANSACTION
+]]></system-out>
+  </testcase>
+  <testcase name="constantsTest" classname="hn.com.tigo.josm.tigoapi.driver.test.RuleExecuterTest" time="0"/>
+  <testcase name="badRequestError" classname="hn.com.tigo.josm.tigoapi.driver.test.RuleExecuterTest" time="0.024"/>
+  <testcase name="goToMarketSuccess" classname="hn.com.tigo.josm.tigoapi.driver.test.GotoMarketTest" time="0.126"/>
+  <testcase name="constantsTest" classname="hn.com.tigo.josm.tigoapi.driver.test.GotoMarketTest" time="0.001"/>
+  <testcase name="success" classname="hn.com.tigo.josm.tigoapi.driver.test.GetOnTheBalanceTest" time="0.165"/>
+  <testcase name="badRequest" classname="hn.com.tigo.josm.tigoapi.driver.test.GetOnTheBalanceTest" time="0.02"/>
+  <testcase name="error" classname="hn.com.tigo.josm.tigoapi.driver.test.GetOnTheBalanceTest" time="0.352"/>
+  <testcase name="constantsTest" classname="hn.com.tigo.josm.tigoapi.driver.test.GetOnTheBalanceTest" time="0.001"/>
+  <testcase name="success" classname="hn.com.tigo.josm.tigoapi.driver.test.GetOnTheFlyTest" time="0.144"/>
+  <testcase name="error" classname="hn.com.tigo.josm.tigoapi.driver.test.GetOnTheFlyTest" time="0.048"/>
+  <testcase name="constantsTest" classname="hn.com.tigo.josm.tigoapi.driver.test.GetOnTheFlyTest" time="0.001"/>
+</testsuite>

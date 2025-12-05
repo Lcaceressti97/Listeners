@@ -1,0 +1,44 @@
+{
+	"agentsConfiguration": [{
+			"name": "AgentScratchCardsRecargas",
+			"paramsConfiguration": {
+					"channelID": "31",				
+					"productID": "601",				
+					"serviceType": "SCRATCHCARD",
+					"url": "http://192.168.159.13:7004/TagAndTrigger/TagAndTriggerService"
+				}
+		}, {
+			"name": "AgentAsteriscoDarCPE",
+			"paramsConfiguration": {
+					"channelID": "31",				
+					"productID": "605",				
+					"serviceType": "",
+					"url": "http://192.168.159.13:7004/TagAndTrigger/TagAndTriggerService"
+				}
+		},{
+			"name": "SuperRecargaCPEAgent",
+			"paramsConfiguration": {
+					"channelID": "",				
+					"productID": "600",				
+					"serviceType": "",
+					"url": "http://192.168.159.13:7004/TagAndTrigger/TagAndTriggerService"
+				}
+		},  {
+			"name": "AgentDataLowConsume80",
+			"paramsConfiguration": {
+					"channelID": "31",				
+					"productID": "880",				
+					"serviceType": "80Event",
+					"url": "http://192.168.159.13:7004/TagAndTrigger/TagAndTriggerService"
+				}
+		},{
+			"name": "AgentDataLowConsume100",
+			"paramsConfiguration": {
+					"channelID": "31",				
+					"productID": "800",				
+					"serviceType": "100Event",
+					"url": "http://192.168.159.13:7004/TagAndTrigger/TagAndTriggerService"
+				}
+		}
+	]
+}

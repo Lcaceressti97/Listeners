@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:rm="http://www.millicom.com/jsf/rm">
+
+	<p:dialog id="dialogFileUpload" resizable="false"
+		position="center,center" header="#{msg.header_panel_fileUpload}"
+		widgetVar="fileUpload" modal="true" width="550" height="250"
+		style="text-align:center; word-break: break-word;">
+
+		<p:ajax event="close" update="formFileUpload" />
+
+		<rm:form id="formFileUpload" enctype="multipart/form-data">
+			<ui:define name="contentSection">
+
+				<p:panel style="margin-bottom:10px;">
+					<p:fileUpload fileUploadListener="#{fileUploadView.upload}"
+						mode="advanced" dragDropSupport="false" multiple="false"
+						update="buttonViewDetailErrors, messages" sizeLimit="350000"
+						fileLimit="1" allowTypes="/(\.|\/)(xls|txt|csv|xlsx)$/" />
+				</p:panel>
+
+				<h:panelGroup>
+					<h:commandButton id="buttonViewDetailErrors"
+						action="#{fileUploadView.fileUploadImpl.generateFileErrors}"
+						value="#{msg.label_fileUpload_viewDetailErrors}"
+						disabled="#{not fileUploadView.fileUploadImpl.enableDownloadFileErrors}" />
+				</h:panelGroup>
+
+			</ui:define>
+
+		</rm:form>
+
+	</p:dialog>
+
+</ui:composition>

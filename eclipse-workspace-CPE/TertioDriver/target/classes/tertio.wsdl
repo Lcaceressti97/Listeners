@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:tns="http://www.evolving.com/wsdl/sa/provisioning/ServiceRequestImpl" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:ns0="http://www.evolving.com/wsdl/sa/v1/types" name="Untitled" targetNamespace="http://www.evolving.com/wsdl/sa/provisioning/ServiceRequestImpl">
+   <wsdl:types>
+      <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="http://www.evolving.com/wsdl/sa/v1/types" elementFormDefault="qualified" attributeFormDefault="unqualified">
+         <xs:complexType name="ServiceRequest">
+            <xs:sequence>
+               <xs:element name="ServiceOrderType" type="xs:string"/>
+               <xs:element name="TransactionId" type="xs:string" minOccurs="0"/>
+               <xs:element name="ApplicationKeys">
+                  <xs:complexType>
+                     <xs:sequence>
+                        <xs:element name="ApplicationKey" minOccurs="0" maxOccurs="unbounded">
+                           <xs:complexType>
+                              <xs:sequence>
+                                 <xs:element name="Name" type="xs:string"/>
+                                 <xs:element name="Value" type="xs:string"/>
+                              </xs:sequence>
+                           </xs:complexType>
+                        </xs:element>
+                     </xs:sequence>
+                  </xs:complexType>
+               </xs:element>
+               <xs:element name="Priority" type="xs:int" minOccurs="0"/>
+               <xs:element name="SuspendSeq" type="xs:boolean" minOccurs="0"/>
+               <xs:element name="Recovery" type="xs:boolean" minOccurs="0"/>
+               <xs:element name="RegionName" type="xs:string" minOccurs="0"/>
+               <xs:element name="ReceivedTimestamp" type="xs:dateTime" minOccurs="0"/>
+               <xs:element name="SOData" type="xs:anyType"/>
+            </xs:sequence>
+         </xs:complexType>
+         <xs:complexType name="ServiceRequestAcknowledgement">
+            <xs:sequence>
+               <xs:element name="TransactionId" type="xs:string"/>
+            </xs:sequence>
+         </xs:complexType>
+         <xs:complexType name="ServiceResponse">
+            <xs:sequence>
+               <xs:element name="TransactionId" type="xs:string"/>
+               <xs:element name="SOResult" type="xs:int"/>
+               <xs:element name="SOResponseData" type="xs:anyType"/>
+            </xs:sequence>
+         </xs:complexType>
+         <xs:complexType name="ServiceResponseAcknowledgement">
+            <xs:sequence>
+               <xs:element name="TransactionId" type="xs:string"/>
+            </xs:sequence>
+         </xs:complexType>
+         <xs:complexType name="ServiceRequestAsync">
+            <xs:sequence>
+               <xs:element name="ServiceRequest" type="ns0:ServiceRequest"/>
+               <xs:element name="EndpointURL" type="xs:string"/>
+            </xs:sequence>
+         </xs:complexType>
+         <xs:complexType name="ServiceRequestFault">
+            <xs:sequence>
+               <xs:element name="TransactionId" form="unqualified" type="xs:string"/>
+               <xs:element name="Code" form="unqualified" type="xs:string"/>
+               <xs:element name="Description" form="unqualified" type="xs:string"/>
+            </xs:sequence>
+         </xs:complexType>
+         <xs:complexType name="ServiceResponseFault">
+            <xs:sequence>
+               <xs:element name="TransactionId" form="unqualified" type="xs:string"/>
+               <xs:element name="Code" form="unqualified" type="xs:string"/>
+               <xs:element name="Description" form="unqualified" type="xs:string"/>
+            </xs:sequence>
+         </xs:complexType>
+      </xs:schema>
+   </wsdl:types>
+   <wsdl:message name="ServiceRequest">
+      <wsdl:part name="ServiceRequest" type="ns0:ServiceRequest"/>
+   </wsdl:message>
+   <wsdl:message name="ServiceRequestAcknowledgement">
+      <wsdl:part name="ServiceRequestAcknowledgement" type="ns0:ServiceRequestAcknowledgement"/>
+   </wsdl:message>
+   <wsdl:message name="ServiceRequestFault">
+      <wsdl:part name="ServiceRequestFault" type="ns0:ServiceRequestFault"/>
+   </wsdl:message>
+   <wsdl:message name="ServiceResponse">
+      <wsdl:part name="ServiceResponse" type="ns0:ServiceResponse"/>
+   </wsdl:message>
+   <wsdl:message name="ServiceResponseAcknowledgement">
+      <wsdl:part name="ServiceResponseAcknowledgement" type="ns0:ServiceResponseAcknowledgement"/>
+   </wsdl:message>
+   <wsdl:message name="ServiceResponseFault">
+      <wsdl:part name="ServiceResponseFault" type="ns0:ServiceResponseFault"/>
+   </wsdl:message>
+   <wsdl:message name="ServiceRequestAsync">
+      <wsdl:part name="ServiceRequestAsync" type="ns0:ServiceRequestAsync"/>
+   </wsdl:message>
+   <wsdl:portType name="ServiceRequestPort">
+      <wsdl:operation name="ServiceRequest">
+         <wsdl:input name="ServiceRequestAsync" message="tns:ServiceRequestAsync"/>
+         <wsdl:output name="ServiceRequestAcknowledgement" message="tns:ServiceRequestAcknowledgement"/>
+         <wsdl:fault name="ServiceRequestFault" message="tns:ServiceRequestFault"/>
+      </wsdl:operation>
+   </wsdl:portType>
+   <wsdl:portType name="ServiceResponsePort">
+      <wsdl:operation name="ServiceResponse">
+         <wsdl:input name="ServiceResponse" message="tns:ServiceResponse"/>
+         <wsdl:output name="ServiceResponseAcknowledgement" message="tns:ServiceResponseAcknowledgement"/>
+         <wsdl:fault name="ServiceResponseFault" message="tns:ServiceResponseFault"/>
+      </wsdl:operation>
+   </wsdl:portType>
+   <wsdl:portType name="ServiceRequestResponsePort">
+      <wsdl:operation name="ServiceRequestResponse">
+         <wsdl:input name="ServiceRequest" message="tns:ServiceRequest"/>
+         <wsdl:output name="ServiceResponse" message="tns:ServiceResponse"/>
+         <wsdl:fault name="ServiceRequestFault" message="tns:ServiceRequestFault"/>
+      </wsdl:operation>
+   </wsdl:portType>
+   <wsdl:binding name="ServiceRequestBinding" type="tns:ServiceRequestPort">
+      <soap:binding style="rpc" transport="http://schemas.xmlsoap.org/soap/http"/>
+      <wsdl:operation name="ServiceRequest">
+         <soap:operation style="rpc" soapAction="/ProvisioningRequest" soapActionRequired="true"/>
+         <wsdl:input name="ServiceRequestAsync">
+            <soap:body use="literal" namespace="http://InputMessageNamespace" parts="ServiceRequestAsync"/>
+         </wsdl:input>
+         <wsdl:output name="ServiceRequestAcknowledgement">
+            <soap:body use="literal" namespace="http://OutputMessageNamespace" parts="ServiceRequestAcknowledgement"/>
+         </wsdl:output>
+         <wsdl:fault name="ServiceRequestFault">
+            <soap:fault use="literal" namespace="http://FaultMessageNamespace" name="ServiceRequestFault"/>
+         </wsdl:fault>
+      </wsdl:operation>
+   </wsdl:binding>
+   <wsdl:binding name="ServiceResponseBinding" type="tns:ServiceResponsePort">
+      <soap:binding style="rpc" transport="http://schemas.xmlsoap.org/soap/http"/>
+      <wsdl:operation name="ServiceResponse">
+         <soap:operation style="rpc" soapAction="/ProvisioningResponse" soapActionRequired="true"/>
+         <wsdl:input name="ServiceResponse">
+            <soap:body use="literal" namespace="http://InputMessageNamespace" parts="ServiceResponse"/>
+         </wsdl:input>
+         <wsdl:output name="ServiceResponseAcknowledgement">
+            <soap:body use="literal" namespace="http://OutputMessageNamespace" parts="ServiceResponseAcknowledgement"/>
+         </wsdl:output>
+         <wsdl:fault name="ServiceResponseFault">
+            <soap:fault use="literal" namespace="http://FaultMessageNamespace" name="ServiceResponseFault"/>
+         </wsdl:fault>
+      </wsdl:operation>
+   </wsdl:binding>
+   <wsdl:binding name="ServiceRequestResponseBinding" type="tns:ServiceRequestResponsePort">
+      <soap:binding style="rpc" transport="http://schemas.xmlsoap.org/soap/http"/>
+      <wsdl:operation name="ServiceRequestResponse">
+         <soap:operation style="rpc" soapAction="/ProvisioningRequestResponse" soapActionRequired="true"/>
+         <wsdl:input name="ServiceRequest">
+            <soap:body use="literal" namespace="http://InputMessageNamespace" parts="ServiceRequest"/>
+         </wsdl:input>
+         <wsdl:output name="ServiceResponse">
+            <soap:body use="literal" namespace="http://OutputMessageNamespace" parts="ServiceResponse"/>
+         </wsdl:output>
+         <wsdl:fault name="ServiceRequestFault">
+            <soap:fault use="literal" namespace="http://FaultMessageNamespace" name="ServiceRequestFault"/>
+         </wsdl:fault>
+      </wsdl:operation>
+   </wsdl:binding>
+   <wsdl:service name="ServiceRequest">
+      <wsdl:port name="ServiceRequestPort" binding="tns:ServiceRequestBinding">
+         <soap:address location="http://192.168.118.38:21550/ServiceRequest"/>
+      </wsdl:port>
+   </wsdl:service>
+   <wsdl:service name="ServiceResponse">
+      <wsdl:port name="ServiceResponsePort" binding="tns:ServiceResponseBinding">
+         <soap:address location="http://192.168.118.38:21550/ServiceResponse"/>
+      </wsdl:port>
+   </wsdl:service>
+   <wsdl:service name="ServiceRequestResponse">
+      <wsdl:port name="ServiceRequestResponsePort" binding="tns:ServiceRequestResponseBinding">
+         <soap:address location="http://192.168.118.38:21550/ServiceRequestResponse"/>
+      </wsdl:port>
+   </wsdl:service>
+</wsdl:definitions>

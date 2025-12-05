@@ -1,0 +1,4 @@
+hn\com\tigo\josm\orchestrator\adapter\symphonica\task\SymphonicaProvisioningTask.class
+hn\com\tigo\josm\orchestrator\adapter\symphonica\utils\SymphonicaConstantsAdapter.class
+hn\com\tigo\josm\orchestrator\adapter\symphonica\task\EventBrokerNotificationTask.class
+hn\com\tigo\josm\orchestrator\adapter\symphonica\SymphonicaAdapter.class

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<root>
+	<sql id="extractConfiguration">
+		<![CDATA[select q.query,q.datasource,q.operacion,q.respuesta, q.respuesta_nombre from tigo_money.product p join tigo_money.configuration c on p.productid=c.productid join tigo_money.query q on c.configurationid=q.configurationid where upper(p.token)=? and c.productid=? and q.estado=1 order by q.datasource]]>
+	</sql>
+	<sql id="insertQueryLog">
+		<![CDATA[insert into tigo_money.querylog (logid, productid, msisdn, registration_date, request, response) values (TIGO_MONEY.SEQ_QUERYLOG.nextval, ?, ?, ?, ?, ?)]]>
+	</sql>
+</root>

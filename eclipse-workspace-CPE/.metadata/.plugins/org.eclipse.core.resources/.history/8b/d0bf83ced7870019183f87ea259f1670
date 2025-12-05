@@ -1,0 +1,10 @@
+package hn.com.tigo.cpe.siebel.adapter.test;
+
+public class SiebelGetPersonalInformationTaskTest extends SiebelAbstractTest{
+
+	public SiebelGetPersonalInformationTaskTest() throws Exception {
+		super("");
+		
+	}
+
+}

@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../.resources/report.css" type="text/css"/><link rel="shortcut icon" href="../.resources/report.gif" type="image/gif"/><title>GetBalancePretupsTask.java</title><link rel="stylesheet" href="../.resources/prettify.css" type="text/css"/><script type="text/javascript" src="../.resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../.sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">PretupsAdapter</a> &gt; <a href="index.source.html" class="el_package">hn.com.tigo.josm.orchestrator.adapter.pretups</a> &gt; <span class="el_source">GetBalancePretupsTask.java</span></div><h1>GetBalancePretupsTask.java</h1><pre class="source lang-java linenums">package hn.com.tigo.josm.orchestrator.adapter.pretups;
+
+import java.text.SimpleDateFormat;
+import java.util.Calendar;
+
+import javax.ejb.EJB;
+import javax.ejb.Stateless;
+import javax.jws.WebService;
+
+import hn.com.tigo.josm.common.adapter.AbstractAdapter;
+import hn.com.tigo.josm.common.adapter.AdapterConstants;
+import hn.com.tigo.josm.common.adapter.AdapterValidationType;
+import hn.com.tigo.josm.common.adapter.dto.TaskRequestType;
+import hn.com.tigo.josm.common.adapter.dto.TaskResponseType;
+import hn.com.tigo.josm.common.adapter.task.AbstractTask;
+import hn.com.tigo.josm.common.adapter.task.Task;
+import hn.com.tigo.josm.common.exceptions.AdapterException;
+import hn.com.tigo.josm.common.exceptions.enumerators.AdapterErrorCode;
+import hn.com.tigo.josm.orchestrator.adapter.constants.PretupsConstantsAdapter;
+import hn.com.tigo.josm.orchestrator.pretups.driver.core.PretupsDriver;
+import hn.com.tigo.josm.orchestrator.pretups.driver.operations.GetBalancePretupsOperation;
+import hn.com.tigo.josm.orchestrator.pretups.driver.request.GetBalancePretupsRequest;
+
+/**
+ * GetBalancePretupsTask, task which must perform a balance query to the PDV's and PDA's, 
+ * to check the balance before making a simcard Activation prepaid for the activations project 2.1.
+ *
+ * @author Yuny Rene Rodriguez Perez &lt;mailto: yrperez@stefanini.com /&gt;
+ * @version 2.0.0
+ * @see 
+ * @since 01-08-2019 04:19:36 PM 2019
+ */
+@WebService
+@Stateless(mappedName = &quot;GetBalancePretupsTask&quot;)
+<span class="fc" id="L35">public class GetBalancePretupsTask extends AbstractTask&lt;GetBalancePretupsOperation, PretupsDriver&gt; implements Task {</span>
+
+	/** Attribute that determine adapter. */
+	@EJB
+	private PretupsAdapter adapter;
+
+	/* (non-Javadoc)
+	 * @see hn.com.tigo.josm.common.adapter.task.AbstractTask#createRequest(hn.com.tigo.josm.common.adapter.dto.TaskRequestType)
+	 */
+	@Override
+	protected GetBalancePretupsOperation createRequest(final TaskRequestType taskType) throws AdapterException {
+<span class="fc" id="L46">		final GetBalancePretupsRequest requestGetBalancePretups = new GetBalancePretupsRequest();</span>
+
+<span class="fc" id="L48">		final String type = PretupsAdapter.getParameterValue(PretupsConstantsAdapter.ATTRIBUTE_TYPE, taskType);</span>
+<span class="fc" id="L49">		validateParameter(PretupsConstantsAdapter.ATTRIBUTE_TYPE, type, AdapterValidationType.ALFANUMERIC_EXTENDED,</span>
+				true);
+<span class="fc" id="L51">		printParameterValue(PretupsConstantsAdapter.ATTRIBUTE_TYPE, type);</span>
+<span class="fc" id="L52">		requestGetBalancePretups.setType(type);</span>
+
+<span class="fc" id="L54">		final String extnwcode = PretupsAdapter.getParameterValue(PretupsConstantsAdapter.ATTRIBUTE_EXTNWCODE,</span>
+				taskType);
+<span class="fc" id="L56">		validateParameter(PretupsConstantsAdapter.ATTRIBUTE_EXTNWCODE, extnwcode,</span>
+				AdapterValidationType.ALFANUMERIC_EXTENDED, true);
+<span class="fc" id="L58">		printParameterValue(PretupsConstantsAdapter.ATTRIBUTE_EXTNWCODE, extnwcode);</span>
+<span class="fc" id="L59">		requestGetBalancePretups.setExtnwCode(extnwcode);</span>
+
+<span class="fc" id="L61">		final String msisdn = PretupsAdapter.getParameterValue(PretupsConstantsAdapter.ATTRIBUTE_MSISDN, taskType);</span>
+<span class="fc" id="L62">		validateParameter(PretupsConstantsAdapter.ATTRIBUTE_MSISDN, msisdn, AdapterValidationType.NUMERIC, true);</span>
+<span class="fc" id="L63">		printParameterValue(PretupsConstantsAdapter.ATTRIBUTE_MSISDN, msisdn);</span>
+<span class="pc bpc" id="L64" title="1 of 2 branches missed.">		if (!(msisdn.length() &lt; 9)) {</span>
+
+<span class="nc" id="L66">			throw new AdapterException(AdapterErrorCode.PARAMETERS_ERROR,</span>
+					String.format(AdapterConstants.MSG_INVALID_PARAMETER, msisdn),
+					String.valueOf(AdapterErrorCode.PARAMETERS_ERROR.getError()), null);
+
+		} else {
+<span class="fc" id="L71">			requestGetBalancePretups.setMsisdn(Integer.parseInt(msisdn));</span>
+		}
+
+<span class="fc" id="L74">		final String pin = PretupsAdapter.getParameterValue(PretupsConstantsAdapter.ATTRIBUTE_PIN, taskType);</span>
+<span class="fc" id="L75">		validateParameter(PretupsConstantsAdapter.ATTRIBUTE_PIN, pin, AdapterValidationType.ALFANUMERIC_ALL, false);</span>
+<span class="fc" id="L76">		printParameterValue(PretupsConstantsAdapter.ATTRIBUTE_PIN, pin);</span>
+<span class="fc" id="L77">		requestGetBalancePretups.setPin(pin);</span>
+
+<span class="fc" id="L79">		final String loginId = PretupsAdapter.getParameterValue(PretupsConstantsAdapter.ATTRIBUTE_LOGINID, taskType);</span>
+<span class="fc" id="L80">		validateParameter(PretupsConstantsAdapter.ATTRIBUTE_LOGINID, loginId, AdapterValidationType.ALFANUMERIC_ALL,</span>
+				false);
+<span class="fc" id="L82">		printParameterValue(PretupsConstantsAdapter.ATTRIBUTE_LOGINID, loginId);</span>
+<span class="fc" id="L83">		requestGetBalancePretups.setLoginId(loginId);</span>
+
+<span class="fc" id="L85">		final String password = PretupsAdapter.getParameterValue(PretupsConstantsAdapter.ATTRIBUTE_PASSWORD, taskType);</span>
+<span class="fc" id="L86">		validateParameter(PretupsConstantsAdapter.ATTRIBUTE_PASSWORD, password, AdapterValidationType.ALFANUMERIC_ALL,</span>
+				false);
+<span class="fc" id="L88">		printParameterValue(PretupsConstantsAdapter.ATTRIBUTE_PASSWORD, password);</span>
+<span class="fc" id="L89">		requestGetBalancePretups.setPassword(password);</span>
+
+<span class="fc" id="L91">		final String extcode = PretupsAdapter.getParameterValue(PretupsConstantsAdapter.ATTRIBUTE_EXTCODE, taskType);</span>
+<span class="fc" id="L92">		validateParameter(PretupsConstantsAdapter.ATTRIBUTE_EXTCODE, extcode,</span>
+				AdapterValidationType.ALFANUMERIC_EXTENDED, false);
+<span class="fc" id="L94">		printParameterValue(PretupsConstantsAdapter.ATTRIBUTE_EXTCODE, extcode);</span>
+<span class="fc" id="L95">		requestGetBalancePretups.setExtCode(extcode);</span>
+
+<span class="fc" id="L97">		final String extRefNum = PretupsAdapter.getParameterValue(PretupsConstantsAdapter.ATTRIBUTE_EXTREFNUM,</span>
+				taskType);
+<span class="fc" id="L99">		validateParameter(PretupsConstantsAdapter.ATTRIBUTE_EXTREFNUM, extRefNum,</span>
+				AdapterValidationType.ALFANUMERIC_EXTENDED, false);
+<span class="fc" id="L101">		printParameterValue(PretupsConstantsAdapter.ATTRIBUTE_EXTREFNUM, extRefNum);</span>
+<span class="fc" id="L102">		requestGetBalancePretups.setExtRefNum(extRefNum);</span>
+
+<span class="fc" id="L104">		final SimpleDateFormat dateFormat = new SimpleDateFormat(PretupsConstantsAdapter.TRANSFER_DATE_FORMAT);</span>
+<span class="fc" id="L105">		requestGetBalancePretups.setDate(dateFormat.format(Calendar.getInstance().getTime()));</span>
+
+<span class="fc" id="L107">		return new GetBalancePretupsOperation(requestGetBalancePretups);</span>
+	}
+
+	/* (non-Javadoc)
+	 * @see hn.com.tigo.josm.common.adapter.task.AbstractTask#executeDriverTask(java.lang.Object)
+	 */
+	@Override
+	protected TaskResponseType executeDriverTask(final PretupsDriver driver) throws AdapterException {
+<span class="fc" id="L115">		return driver.executeDriver(request);</span>
+	}
+
+	/* (non-Javadoc)
+	 * @see hn.com.tigo.josm.common.adapter.task.AbstractTask#getSingletonAdapter()
+	 */
+	@Override
+	protected AbstractAdapter&lt;PretupsDriver&gt; getSingletonAdapter() {
+<span class="fc" id="L123">		return adapter;</span>
+	}
+	
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.eclemma.org/jacoco">JaCoCo</a> 0.7.1.201405082137</span></div></body></html>

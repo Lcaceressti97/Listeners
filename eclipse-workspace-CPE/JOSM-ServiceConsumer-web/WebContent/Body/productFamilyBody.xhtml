@@ -1,0 +1,308 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:p="http://primefaces.org/ui">
+
+<h:panelGroup id="_dataPFPanelGroup">
+	<h:panelGrid id="_dataProductFamily" styleClass="panelGrid" columns="2">
+		<h:inputHidden />
+		<h:inputHidden id="_idValue" value="#{productFamilyBean.idProductFamily}" />
+		
+		<h:outputText value="#{txt['productFamily.Name']}"
+			style="float: left;" />
+		<p:inputText id="_productFamilyNameValue" required="true"
+			label="#{txt['productFamily.Name']}"
+			value="#{productFamilyBean.name}" style="float: left;">
+			<f:validateLength minimum="0" maximum="50" />
+		</p:inputText>
+
+		<h:outputText value="#{txt['productFamily.Description']}"
+			style="float: left;" />
+		<p:inputText id="_productFamilyDescriptionValue"
+			label="#{txt['productFamily.Description']}"
+			value="#{productFamilyBean.description}" style="float: left;">
+			<f:validateLength minimum="0" maximum="200" />
+		</p:inputText>
+
+		<p:commandButton styleClass="panelButton"
+			actionListener="#{productFamilyBean.insertProductFamily(productFamilyBean.idProductFamily,productFamilyBean.name,productFamilyBean.description)}"
+			process="@this,_idValue,_productFamilyNameValue,_productFamilyDescriptionValue"
+			update="#{parentForm}:_idValue
+                             #{parentForm}:_productFamilyNameValue
+                             #{parentForm}:_productFamilyDescriptionValue
+                             #{parentForm}:productFamilyTable
+                             #{parentForm}:accordionPanelProductFamily:_staticProductFamilyId
+                             #{parentForm}:accordionPanelProductFamily:_dataProductPanel
+                             #{parentForm}:accordionPanelProductFamily:_productTable  
+                             #{parentForm}:accordionPanelProductFamily:_staticProductFamilyIdBpmBean
+                             #{parentForm}:accordionPanelProductFamily:_dataProductPanel
+                             #{parentForm}:accordionPanelProductFamily:_dtBPM                                     
+                             #{parentForm}:accordionPanelProductFamily:accordionPanel:_staticProductId
+                             #{parentForm}:accordionPanelProductFamily:accordionPanel:_dataPPPanel
+                             #{parentForm}:accordionPanelProductFamily:accordionPanel:_productParamTable
+                             #{parentForm}:accordionPanelProductFamily:accordionPanel:_staticProductIdPM
+                             #{parentForm}:accordionPanelProductFamily:accordionPanel:_dataPMPanel
+                             #{parentForm}:accordionPanelProductFamily:accordionPanel:_productMessageTable
+                             #{parentForm}:accordionPanelProductFamily:accordionPanel:_staticProductIdPPI
+                             #{parentForm}:accordionPanelProductFamily:accordionPanel:_dataPPIPanel
+                             #{parentForm}:accordionPanelProductFamily:accordionPanel:_productPolicyInstanceTable
+                             formJosm:_growlJOSM"
+			id="_saveProductFamily" icon="#{txt['icons.save']}"
+			oncomplete="PF('_pFamilyTableWidget').clearFilters();
+                             PF('_pFamilyTableWidget').clearSelection();
+                             PF('_policyAllOrNotFilterMenu').select($('.ui-radiobutton-box').first());
+                             PF('_policyInstanceOrderTypeFilter').selectValue('');
+                             PF('_productParamOTFilter').selectValue('');
+                             PF('_productParamIsAdditionalFilter').select($('.ui-radiobutton-box').first());
+                             PF('_productTableWidget').clearFilters();
+                             PF('_productTableWidget').clearSelection();
+                             PF('_productMessageTableWidget').clearFilters();
+                             PF('_productParamTableWidget').clearFilters();
+                             PF('_productPolicyInstanceTableWidget').clearFilters();
+                             PF('_bpmTableWidget').clearFilters();
+                             PF('accordionPanelProductFamilyWV').unselect(0);
+                             PF('accordionPanelProductFamilyWV').unselect(1);
+                             PF('_PFamilyBlockUIAccordeonWV').show();
+                             "
+			disabled="#{not productFamilyBean.authorizations.contains(txt['authorization.create'])}" />
+		<p:commandButton styleClass="panelButton"
+			actionListener="#{productFamilyBean.refreshProductFamily()}"
+			process="@this" id="_refreshPF" icon="#{txt['icons.refresh']}"
+			update="#{parentForm}:_idValue
+                             #{parentForm}:_productFamilyNameValue
+                             #{parentForm}:_productFamilyDescriptionValue
+                             #{parentForm}:productFamilyTable
+                             #{parentForm}:accordionPanelProductFamily:_staticProductFamilyId
+                             #{parentForm}:accordionPanelProductFamily:_dataProductPanel
+                             #{parentForm}:accordionPanelProductFamily:_productTable  
+                             #{parentForm}:accordionPanelProductFamily:_staticProductFamilyIdBpmBean
+                             #{parentForm}:accordionPanelProductFamily:_dataProductPanel
+                             #{parentForm}:accordionPanelProductFamily:_dtBPM                                     
+                             #{parentForm}:accordionPanelProductFamily:accordionPanel:_staticProductId
+                             #{parentForm}:accordionPanelProductFamily:accordionPanel:_dataPPPanel
+                             #{parentForm}:accordionPanelProductFamily:accordionPanel:_productParamTable
+                             #{parentForm}:accordionPanelProductFamily:accordionPanel:_staticProductIdPM
+                             #{parentForm}:accordionPanelProductFamily:accordionPanel:_dataPMPanel
+                             #{parentForm}:accordionPanelProductFamily:accordionPanel:_productMessageTable
+                             #{parentForm}:accordionPanelProductFamily:accordionPanel:_staticProductIdPPI
+                             #{parentForm}:accordionPanelProductFamily:accordionPanel:_dataPPIPanel
+                             #{parentForm}:accordionPanelProductFamily:accordionPanel:_productPolicyInstanceTable
+                             formJosm:_growlJOSM"
+			oncomplete="PF('_pFamilyTableWidget').clearFilters();
+                             PF('_pFamilyTableWidget').clearSelection();
+                             PF('_policyAllOrNotFilterMenu').select($('.ui-radiobutton-box').first());
+                             PF('_policyInstanceOrderTypeFilter').selectValue('');
+                             PF('_productParamOTFilter').selectValue('');
+                             PF('_productParamIsAdditionalFilter').select($('.ui-radiobutton-box').first());
+                             PF('_productTableWidget').clearFilters();
+                             PF('_productTableWidget').clearSelection();
+                             PF('_productMessageTableWidget').clearFilters();
+                             PF('_productParamTableWidget').clearFilters();
+                             PF('_productPolicyInstanceTableWidget').clearFilters();
+                             PF('_bpmTableWidget').clearFilters();
+                             PF('accordionPanelProductFamilyWV').unselect(0);
+                             PF('accordionPanelProductFamilyWV').unselect(1);
+                             PF('_PFamilyBlockUIAccordeonWV').show();
+                             "
+			disabled="#{not productFamilyBean.authorizations.contains(txt['authorization.clear'])}">
+
+			<p:resetInput
+				target="formJosm:_dataProductFamily
+				              #{parentForm}:accordionPanelProductFamily:_productTable  
+                              #{parentForm}:accordionPanelProductFamily:_dataProduct
+                              #{parentForm}:accordionPanelProductFamily:accordionPanel:_dataPMPanel
+                              #{parentForm}:accordionPanelProductFamily:accordionPanel:dataMessage
+                              #{parentForm}:accordionPanelProductFamily:accordionPanel:_dataPolicy
+                              #{parentForm}:accordionPanelProductFamily:accordionPanel:_dataPolicyInstance
+                              #{parentForm}:accordionPanelProductFamily:accordionPanel:_dataPPIPanel
+                              #{parentForm}:accordionPanelProductFamily:accordionPanel:_dataParam
+                              #{parentForm}:accordionPanelProductFamily:accordionPanel:_dataPPPanel
+                              " />
+		</p:commandButton>
+
+		<p:tooltip id="_saveProductFamilyTooltip" for="_saveProductFamily"
+			value="#{txt['tooltip.save']}" trackMouse="true" />
+		<p:tooltip id="_searchProductFamilyTooltip" for="_refreshPF"
+			value="#{txt['tooltip.refresh']}" trackMouse="true" />
+	</h:panelGrid>
+</h:panelGroup>
+
+
+<p:dataTable id="productFamilyTable" var="productFamily"
+	value="#{productFamilyBean.productFamilyDetail}" styleClass="wrapTable"
+	paginator="true" rows="5"
+	filteredValue="#{productFamilyBean.productFamilyDetailFilter}"
+	paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+	rowsPerPageTemplate="5,10,15" paginatorPosition="bottom"
+	emptyMessage="#{txt['emptyTbl']}" widgetVar="_pFamilyTableWidget"
+	selectionMode="single"
+	selection="#{productFamilyBean.selectedProductFamilyDetail}"
+	rowKey="#{productFamily.idProductFamily}" filterDelay="1000">
+
+	<p:ajax event="rowSelect"
+		update="#{parentForm}:accordionPanelProductFamily:_staticProductFamilyId
+                #{parentForm}:accordionPanelProductFamily:_dataProductPanel
+                #{parentForm}:accordionPanelProductFamily:_productTable                                 
+                #{parentForm}:accordionPanelProductFamily:_staticProductFamilyIdBpmBean
+                #{parentForm}:accordionPanelProductFamily:_dtBPM  
+                #{parentForm}:accordionPanelProductFamily:_dataProductPanel
+                #{parentForm}:accordionPanelProductFamily:accordionPanel:_staticProductId
+                #{parentForm}:accordionPanelProductFamily:accordionPanel:_dataPPPanel
+                #{parentForm}:accordionPanelProductFamily:accordionPanel:_productParamTable
+                #{parentForm}:accordionPanelProductFamily:accordionPanel:_staticProductIdPM
+                #{parentForm}:accordionPanelProductFamily:accordionPanel:_dataPMPanel
+                #{parentForm}:accordionPanelProductFamily:accordionPanel:_productMessageTable
+                #{parentForm}:accordionPanelProductFamily:accordionPanel:_staticProductIdPPI
+                #{parentForm}:accordionPanelProductFamily:accordionPanel:_dataPPIPanel
+                #{parentForm}:accordionPanelProductFamily:accordionPanel:_productPolicyInstanceTable
+                "
+		oncomplete=" PF('_productTableWidget').clearFilters();
+                PF('_productTableWidget').clearSelection();
+                PF('_policyAllOrNotFilterMenu').select($('.ui-radiobutton-box').first());
+                PF('_policyInstanceOrderTypeFilter').selectValue('');
+                PF('_productParamOTFilter').selectValue('');
+                PF('_productParamIsAdditionalFilter').select($('.ui-radiobutton-box').first());
+                PF('_productMessageTableWidget').clearFilters();
+                PF('_productParamTableWidget').clearFilters();
+                PF('_productPolicyInstanceTableWidget').clearFilters();
+                PF('_bpmTableWidget').clearFilters();
+                PF('_PFamilyBlockUIAccordeonWV').hide();"
+		resetValues="true" />
+
+	<f:facet name="header">
+		<h:outputLabel value="#{txt['productFamily.Title']}" />
+	</f:facet>
+	<p:column filterBy="#{productFamily.idProductFamily}"
+		filterMatchMode="exact" headerText="#{txt['productFamily.Id']}"
+		styleClass="columnStyle" sortBy="#{productFamily.idProductFamily}">
+		<h:outputText value="#{productFamily.idProductFamily}" />
+	</p:column>
+
+	<p:column filterBy="#{productFamily.nameProductFamily}"
+		filterMatchMode="contains" headerText="#{txt['productFamily.Name']}"
+		styleClass="columnStyle" sortBy="#{productFamily.nameProductFamily}">
+		<h:outputText value="#{productFamily.nameProductFamily}" />
+	</p:column>
+
+	<p:column filterBy="#{productFamily.descriptionProductFamily}"
+		filterMatchMode="contains"
+		headerText="#{txt['productFamily.Description']}"
+		styleClass="columnStyle"
+		sortBy="#{productFamily.descriptionProductFamily}">
+		<h:outputText value="#{productFamily.descriptionProductFamily}" />
+	</p:column>
+
+	<p:column>
+		<p:commandButton icon="#{txt['icons.pencil']}"
+			actionListener="#{productFamilyBean.updateProductFamily(productFamily)}"
+			process="@this"
+			update="#{parentForm}:_dataProductFamily
+                             formJosm:_growlJOSM"
+			id="editProductFamily"
+			disabled="#{not productFamilyBean.authorizations.contains(txt['authorization.edit'])}">
+			<p:resetInput target="formJosm:_dataProductFamily" />
+		</p:commandButton>
+
+		<p:commandButton icon="#{txt['icons.close']}" process="@this"
+			onclick="PF('_ConfirmDeleteMessageProductFamilyWidget').show()"
+			id="deleteProductFamily"
+			disabled="#{not productFamilyBean.authorizations.contains(txt['authorization.delete'])}">
+			<f:setPropertyActionListener value="#{productFamily.idProductFamily}"
+				target="#{productFamilyBean.idproductFamiliyDelete}" />
+			<p:resetInput target="formJosm:_dataProductFamily" />
+		</p:commandButton>
+		<p:tooltip id="_deleteProductFamilyTooltip" for="deleteProductFamily"
+			value="#{txt['tooltip.delete']}" trackMouse="true" />
+		<p:tooltip id="_editProductFamilyTooltip" for="editProductFamily"
+			value="#{txt['tooltip.edit']}" trackMouse="true" />
+
+	</p:column>
+
+</p:dataTable>
+
+
+<p:confirmDialog id="_ConfirmDeleteMessageProductFamily"
+	widgetVar="_ConfirmDeleteMessageProductFamilyWidget" global="true"
+	showEffect="fade" hideEffect="fade" closable="false"
+	header="#{txt['confirmDel.header']}"
+	message="#{txt['confirmDel.message']}">
+
+	<p:commandButton value="#{txt['confirmDel.yes']}" immediate="true"
+		process="@this"
+		actionListener="#{productFamilyBean.deleteProductFamily()}"
+		styleClass="ui-confirmdialog-yes" icon="#{txt['icons.check']}"
+		oncomplete="PF('_ConfirmDeleteMessageProductFamilyWidget').hide();
+                         PF('_pFamilyTableWidget').clearFilters();
+                         PF('_pFamilyTableWidget').clearSelection();
+                         PF('_policyAllOrNotFilterMenu').select($('.ui-radiobutton-box').first());
+                         PF('_policyInstanceOrderTypeFilter').selectValue('');
+                         PF('_productParamOTFilter').selectValue('');
+                         PF('_productParamIsAdditionalFilter').select($('.ui-radiobutton-box').first());
+                         PF('_productTableWidget').clearFilters();
+                         PF('_productTableWidget').clearSelection();
+                         PF('_productMessageTableWidget').clearFilters();
+                         PF('_productParamTableWidget').clearFilters();
+                         PF('_productPolicyInstanceTableWidget').clearFilters();
+                         PF('_bpmTableWidget').clearFilters();
+                         PF('_PFamilyBlockUIAccordeonWV').hide();"
+		onsuccess="PF('_ConfirmDeleteMessageProductFamilyWidget').hide();
+                         PF('_pFamilyTableWidget').clearFilters();
+                         PF('_pFamilyTableWidget').clearSelection();
+                         PF('_policyAllOrNotFilterMenu').select($('.ui-radiobutton-box').first());
+                         PF('_policyInstanceOrderTypeFilter').selectValue('');
+                         PF('_productParamOTFilter').selectValue('');
+                         PF('_productParamIsAdditionalFilter').select($('.ui-radiobutton-box').first());
+                         PF('_productTableWidget').clearFilters();
+                         PF('_productTableWidget').clearSelection();
+                         PF('_productMessageTableWidget').clearFilters();
+                         PF('_productParamTableWidget').clearFilters();
+                         PF('_productPolicyInstanceTableWidget').clearFilters();
+                         PF('_bpmTableWidget').clearFilters();"
+		update="#{parentForm}:productFamilyTable
+                         formJosm:_growlJOSM"
+		style="margin-left: 70px;" />
+
+	<p:commandButton value="#{txt['confirmDel.no']}" process="@this"
+		styleClass="ui-confirmdialog-no" icon="#{txt['icons.close']}"
+		oncomplete="PF('_ConfirmDeleteMessageProductFamilyWidget').hide()"
+		onsuccess="PF('_ConfirmDeleteMessageProductFamilyWidget').hide()" />
+</p:confirmDialog>
+
+<p:accordionPanel id="accordionPanelProductFamily" activeIndex="-1"
+	style="float: left;width:100%" multiple="true"
+	widgetVar="accordionPanelProductFamilyWV">
+
+	<p:tab title="#{txt['product.Title']}">
+		<ui:include src="/Body/ProductBody.xhtml">
+			<ui:param name="u" value="u" />
+			<ui:param name="sid" value="sid" />
+			<ui:param name="isStaticProduct" value="true" />
+			<ui:param name="staticProductFamily"
+				value="#{productFamilyBean.selectedProductFamilyDetail}" />
+			<ui:param name="parentForm"
+				value="#{parentForm}:accordionPanelProductFamily" />
+		</ui:include>
+	</p:tab>
+
+	<p:tab title="#{txt['bpm.Title']}">
+		<ui:include src="/Body/bpmBody.xhtml">
+			<ui:param name="u" value="u" />
+			<ui:param name="sid" value="sid" />
+			<ui:param name="isStaticProductFamiliy" value="true" />
+			<ui:param name="staticProductFamily"
+				value="#{productFamilyBean.selectedProductFamilyDetail}" />
+			<ui:param name="parentForm"
+				value="#{parentForm}:accordionPanelProductFamily" />
+		</ui:include>
+	</p:tab>
+
+</p:accordionPanel>
+<p:blockUI id="_PFamilyBlockUIAccordeon"
+	widgetVar="_PFamilyBlockUIAccordeonWV" blocked="true"
+	block="accordionPanelProductFamily" />
+
+</html>

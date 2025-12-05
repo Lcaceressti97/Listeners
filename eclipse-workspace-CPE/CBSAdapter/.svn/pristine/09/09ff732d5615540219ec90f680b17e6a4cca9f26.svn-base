@@ -1,0 +1,49 @@
+//testCorporative
+{
+	"CustAccessCode": {
+		"CustomerKey": "1234"
+	},
+	"CustInfo": {
+		"CustBasicInfo": {
+			"CustSegment": "GOV2",
+			"DFTPwd": "r8q0a5WwGNboj9I35XzNcQ==",
+			"DFTWrittenLang": "2047",
+			"DFTIVRLang": "2047",
+			"DFTCurrencyID": 1153,
+			"CustLevel": "1",
+			"CustLoyalty": "H"
+		},
+		"Organization": {
+			"IDType": "4",
+			"IDNumber": "123456789012345",
+			"IDValidity": "20501231235959",
+			"OrgName": "PRUEBAS HOY SANTA ESMERALDA"
+		}
+	}
+}
+
+//testIndividual
+{
+	"CustAccessCode": {
+		"CustomerKey": "123"
+	},
+	"CustInfo": {
+		"CustBasicInfo": {
+			"CustSegment": "GOV1",
+			"DFTPwd": "r8q0a5WwGNboj9I35XzNcQ==",
+			"DFTWrittenLang": "2047",
+			"DFTIVRLang": "2047",
+			"DFTCurrencyID": 1153
+		},
+		"Individual": {
+			"IDType": "4",
+			"IDNumber": "123",
+			"IDValidity": "20501231235959",
+			"Title": "1",
+			"FirstName": "PRUEBAS_SANTA_ESMERALDA_INDIVIDUALa",
+			"Gender": "1",
+			"Nationality": "HONDURENA",
+			"Birthday": "19801231235959"
+		}
+	}
+}

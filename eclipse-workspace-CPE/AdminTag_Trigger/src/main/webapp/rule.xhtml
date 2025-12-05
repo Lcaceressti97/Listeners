@@ -1,0 +1,300 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:pt="http://xmlns.jcp.org/jsf/passthrough"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:opt="http://primefaces.prime.com.tr/optimus"
+	xmlns:p="http://primefaces.org/ui">
+
+
+<h:head>
+	<link rel="stylesheet" href="css/bootstrap.css" type="text/css"
+		media="all" />
+	<link rel="stylesheet" href="css/bootstrap-theme.css" type="text/css"
+		media="all" />
+	<link rel="stylesheet" href="css/style.css" type="text/css" media="all" />
+	<fieldset></fieldset>
+</h:head>
+
+<body>
+
+	<div class="tigoMoneyBody">
+		<div class="tigoMoney-Group">
+
+			<div>
+				<h:outputLabel value="Configuracion Reglas" class="cabecera" />
+				<br />
+				<h:outputLabel value="" style="margin-left: 30%; font-size: 110%;" />
+			</div>
+
+			<div class="tigoMoneyBodyUP">
+				<f:view>
+					<h:form>
+						<table style="width: 40%; height: 80px;">
+							<tr>
+								<td style="width: 136px;" align="left">Nombre de la Regla</td>
+								<td align="left"><h:inputText
+										value="#{mbTigoMoney.nombreRegla}" /></td>
+								<td style="width: 30%;" align="left"></td>
+								<td style="width: 30%;" align="left"></td>
+								<td style="width: 131px;"><h:form style="width: 245px; ">
+										<h:commandButton valueChange="#{mbTigoMoney.buscarReglas}"
+											value="Buscar Regla">
+										</h:commandButton>
+									</h:form></td>
+								<td></td>
+							</tr>
+						</table>
+					</h:form>
+				</f:view>
+			</div>
+
+			<div id="container">
+				<br />
+				<p:growl id="msgs" showDetail="true" />
+				<h:form style="width: 159px; ">
+					<p:commandButton id="btnRuleCreate" update=":formCreate"
+						oncomplete="PF('dialogRuleCreate').show()" icon="ui-icon-document"
+						title="Crear" value="Crear" />
+				</h:form>
+
+				<h:form id="formDataTable">
+
+					<p:dataTable id="avaliableProducts" var="rule"
+						value="#{mbTigoMoney.listaReglas}"
+						paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}"
+						paginator="true" rows="10" paginatorPosition="bottom"
+						style="margin-bottom:20px">
+
+						<f:facet name="header">Lista de Reglas</f:facet>
+
+
+						<p:column headerText="Descripcion">
+							<h:outputText value="#{rule.description}" />
+						</p:column>
+
+
+						<p:column headerText="Tipo">
+							<h:outputText value="#{rule.type}" />
+						</p:column>
+
+						<p:column headerText="Query">
+							<h:outputText value="#{rule.validationQuery}" />
+						</p:column>
+
+						<p:column headerText="Resultado">
+							<h:outputText value="#{rule.queryResult}" />
+						</p:column>
+
+						<p:column headerText="Datasource">
+							<h:outputText value="#{rule.datasource}" />
+						</p:column>
+						
+						<p:column headerText="Activar/Desactivar">
+						<h:selectBooleanCheckbox  
+							id="chkEditar" 
+							value="#{mbTigoMoney.desactivarRegla}" 
+							valueChangeListener="#{mbTigoMoney.editarListaRegla}"  
+							immediate="true"
+							onchange="this.form.submit();"
+						  />						
+					</p:column>
+						
+						
+					<p:column style="width:4%" headerText="Editar">
+						<p:commandButton id="btnUpdate" update=":formUpdate"
+							oncomplete="PF('dialogRuleUpdate').show()"
+							icon="ui-icon-pencil" title="Modificar">
+							<f:setPropertyActionListener value="#{rule}"
+								target="#{mbTigoMoney.rule}" />
+						</p:commandButton>
+					</p:column>
+					</p:dataTable>
+				</h:form>
+			</div>
+
+
+			<h:form id="formCreate">
+
+				<p:dialog header="Crear Regla" widgetVar="dialogRuleCreate"
+					resizable="false" id="dlgRuleCreate" draggable="false"
+					showEffect="fade" hideEffect="fade" modal="true">
+					<p:outputPanel id="display">
+
+						<table>
+							<tbody>
+								<tr>
+									<td><h:outputText value="Descripcion:                 " /></td>
+									<td><h:inputText value="#{mbTigoMoney.rule.description}"
+											size="50" /></td>
+								</tr>
+								<tr>
+									<td><br /></td>
+								</tr>
+								<tr>
+									<td><h:outputText value="Tipo Regla:           " /></td>
+									<td>
+									<h:selectOneMenu value="#{mbTigoMoney.eventoId}" >										
+									<f:selectItem itemValue="0" itemLabel="--Seleccione--" />
+									<f:selectItems value="#{mbTigoMoney.listaMostrarEventos}"
+										var="event" itemValue="#{event.eventId}"
+										itemLabel="#{event.name}" />
+									</h:selectOneMenu>	
+									</td> 
+								</tr>
+								<tr>
+									<td><br /></td>
+								</tr>
+								<tr>
+									<td><h:outputText value="Query a Validar:              " /></td>
+									<td><h:inputText
+											value="#{mbTigoMoney.rule.validationQuery}" size="50" /></td>
+								</tr>
+								<tr>
+									<td><br /></td>
+								</tr>
+								<tr>
+									<td><h:outputText value="Resultado Query:     " /></td>
+									<td><h:inputText value="#{mbTigoMoney.rule.queryResult}"
+											size="50" /></td>
+
+								</tr>
+								<tr>
+									<td><br /></td>
+								</tr>
+								<tr>
+									<td><h:outputText value="Data Source:       " /></td>
+									<td><h:inputText value="#{mbTigoMoney.rule.datasource}"
+											size="50" /></td>
+								</tr>
+
+								<tr>
+									<td><br /></td>
+								</tr>
+								<tr>
+									<td><br /></td>
+								</tr>
+
+							</tbody>
+						</table>
+					</p:outputPanel>
+					<f:facet name="footer">
+						<p:separator />
+						<p:commandButton id="btnCreateAceptar"
+							update=":formDataTable, :msgs"
+							actionListener="#{mbTigoMoney.addNewRule(actionEvent)}"
+							oncomplete="PF('dialogRuleCreate').hide()" icon="ui-icon-disk"
+							title="Guardar" value="Guardar" />
+						<p:commandButton id="btnCreateCancelar"
+							oncomplete="PF('dialogRuleCreate').hide()" icon="ui-icon-close"
+							title="Cancelar" value="Cancelar" />
+					</f:facet>
+				</p:dialog>
+			</h:form>
+			
+			
+			
+				<h:form id="formUpdate">
+
+				<p:dialog header="Modificar Regla" widgetVar="dialogRuleUpdate"
+					resizable="false" id="dlgRuleUpdate" draggable="false"
+					showEffect="fade" hideEffect="fade" modal="true">
+					<p:outputPanel id="display">
+						<table>
+							<tbody>
+
+							 	<tr>
+									<td><h:outputText value="Descripcion:               " /></td>
+									<td><h:inputText id="txtDescription"
+									value="#{mbTigoMoney.rule.description}" size="50"
+									style="font-weight:bold" required="true" label="(Campo Nombre)" /></td>
+									<td><h:messages for="txtDescription"></h:messages></td>
+								</tr>
+								<tr><td><br /></td></tr>							
+								
+								<!-- 
+								
+									<tr>
+									<td><h:outputText value="Tipo Regla:               " /></td>
+									<td><h:inputText id="txtTypeRule"
+									value="#{mbTigoMoney.rule.type}" size="50"
+									style="font-weight:bold" required="true" label="(Campo Type)" /></td>
+									<td><h:messages for="txtTypeRule"></h:messages></td>
+								</tr>
+								<tr><td><br /></td></tr>	
+								
+								 -->		
+															
+								<tr>
+									<td><h:outputText value="Tipo Evento:               " /></td>
+									<td>									
+										<h:selectOneMenu id="cmbTypeUpdate" value="#{mbTigoMoney.eventoId}" >											
+											<f:selectItems value="#{mbTigoMoney.listaMostrarEventos}"
+												var="event" itemValue="#{event.eventId}"
+												itemLabel="#{event.name}" />
+										</h:selectOneMenu>	
+									</td>
+									<td><h:messages for="cmbTypeUpdate"></h:messages></td>
+								</tr>
+								<tr><td><br /></td></tr>							
+											
+															
+								<tr>
+									<td><h:outputText value="Query a Validar:               " /></td>
+									<td><h:inputText id="txtvalidationQuery"
+									value="#{mbTigoMoney.rule.validationQuery}" size="50"
+									style="font-weight:bold" required="true"
+									label="(Campo Producto)" /></td>
+									<td><h:messages for="txtvalidationQuery"></h:messages></td>
+								</tr>
+								<tr><td><br /></td></tr>
+
+															
+								<tr>
+									<td>	<h:outputText value="Resultado Query:               " /></td>
+									<td><h:inputText id="txtQueryResult"
+									value="#{mbTigoMoney.rule.queryResult}" size="50"
+									style="font-weight:bold" required="true" label="(Campo amount)" /></td>
+									<td><h:messages for="txtQueryResult"></h:messages></td>
+								</tr>
+								<tr><td><br /></td></tr>							
+															
+								<tr>
+									<td><h:outputText value="DataSource:               " /></td>
+									<td><h:inputText id="txtDatasource"
+									value="#{mbTigoMoney.rule.datasource}" size="50"
+									style="font-weight:bold" required="true" label="(Campo PDV)" /></td>
+									<td>	<h:messages for="txtDatasource"></h:messages></td>
+								</tr>
+								<tr><td><br /></td></tr>					
+							<tr><td><br /></td></tr>																				
+						
+							</tbody>
+
+						</table>
+					</p:outputPanel>
+					<f:facet name="footer">
+						<br />
+						<p:commandButton id="btnUpdateAceptar"
+							update=":formDataTable, :msgs"	
+							actionListener="#{mbTigoMoney.updateRule(actionEvent)}"					
+							oncomplete="PF('dialogRuleUpdate').hide()" icon="ui-icon-disk"
+							title="Guardar" value="Guardar" />
+						<p:commandButton id="btnUpdateCancelar"
+							oncomplete="PF('dialogRuleUpdate').hide()" icon="ui-icon-close"
+							title="Cancelar" value="Cancelar" />
+					</f:facet>
+				</p:dialog>
+			</h:form>
+
+		</div>
+	</div>
+
+
+
+</body>
+
+</html>

@@ -1,0 +1,83 @@
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns="http://crm.huawei.com/bss/basetype/" targetNamespace="http://crm.huawei.com/bss/basetype/" elementFormDefault="qualified" attributeFormDefault="unqualified">
+	<xs:complexType name="Param">
+		<xs:all>
+			<xs:element name="Name" type="xs:string"/>
+			<xs:element name="Value" type="xs:string"/>
+		</xs:all>
+	</xs:complexType>
+	<xs:complexType name="OfferingKey">
+		<xs:all>
+			<xs:element name="OfferingID" type="xs:string"/>
+			<xs:element name="PurchaseSeq" type="xs:string" minOccurs="0"/>
+		</xs:all>
+	</xs:complexType>
+	<xs:complexType name="OfferingInfo">
+		<xs:all>
+			<xs:element name="OfferingID" type="OfferingKey"/>
+			<xs:element name="EffectiveTime" type="xs:string" minOccurs="0"/>
+			<xs:element name="ActiveTime" type="xs:string" minOccurs="0"/>
+			<xs:element name="LastActiveTime" type="xs:string" minOccurs="0"/>
+			<xs:element name="ExpireTime" type="xs:string" minOccurs="0"/>
+			<xs:element name="TrialStartTime" type="xs:string" minOccurs="0"/>
+			<xs:element name="TrialEndTime" type="xs:string" minOccurs="0"/>
+			<xs:element name="ExtParamList" minOccurs="0">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="AdditionInfo" type="Param" maxOccurs="unbounded"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+		</xs:all>
+	</xs:complexType>
+	<xs:complexType name="RequestHeader">
+		<xs:all>
+			<xs:element name="Version" type="xs:string" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Interface version</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="BEId" type="xs:string"/>
+			<xs:element name="TransactionId" type="xs:string"/>
+			<xs:element name="SessionId" type="xs:string" minOccurs="0"/>
+			<xs:element name="ChannelId" type="xs:string"/>
+			<xs:element name="ProcessTime" type="xs:string"/>
+			<xs:element name="OperatorId" type="xs:string" minOccurs="0"/>
+			<xs:element name="OperatorPwd" type="xs:string" minOccurs="0"/>
+			<xs:element name="Language" type="xs:string" minOccurs="0"/>
+			<xs:element name="AccessUser" type="xs:string"/>
+			<xs:element name="AccessPwd" type="xs:string"/>
+			<xs:element name="TestFlag" type="xs:string" minOccurs="0"/>
+			<xs:element name="TimeType" type="xs:string">
+				<xs:annotation>
+					<xs:documentation></xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="TimeZoneID" type="xs:string" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation></xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="ExtParamList" minOccurs="0">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ParameterInfo" type="Param" maxOccurs="unbounded"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+		</xs:all>
+	</xs:complexType>
+	<xs:complexType name="ResponseHeader">
+		<xs:all>
+			<xs:element name="RequestHeader" type="RequestHeader"/>
+			<xs:element name="RetCode" type="xs:string"/>
+			<xs:element name="RetMsg" type="xs:string" minOccurs="0"/>
+			<xs:element name="ExtParamList" minOccurs="0">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ParameterInfo" type="Param" maxOccurs="unbounded"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+		</xs:all>
+	</xs:complexType>
+</xs:schema>

@@ -1,0 +1,299 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wlevs:config xmlns:wlevs="http://www.bea.com/ns/wlevs/config/application">
+    <jms-adapter>
+        <name>cbs-jms-inbound</name>
+        <jndi-provider-url>t3://${queue.url}</jndi-provider-url>
+        <jndi-factory>weblogic.jndi.WLInitialContextFactory</jndi-factory>
+        <connection-jndi-name>jms/cbsCF</connection-jndi-name>
+        <destination-jndi-name>jms/cbsDQ</destination-jndi-name>
+        <session-transacted>false</session-transacted>
+		<concurrent-consumers>5</concurrent-consumers>        
+    </jms-adapter>    
+    <jms-adapter>
+        <name>cbsR-jms-inbound</name>
+        <jndi-provider-url>t3://${queue.url}</jndi-provider-url>
+        <jndi-factory>weblogic.jndi.WLInitialContextFactory</jndi-factory>
+        <connection-jndi-name>jms/cbsCF</connection-jndi-name>
+        <destination-jndi-name>jms/cbsRQ</destination-jndi-name>
+        <session-transacted>false</session-transacted>
+		<concurrent-consumers>2</concurrent-consumers>
+    </jms-adapter>
+	
+	<jms-adapter>
+        <name>balanceData-jms-outbound</name>
+        <jndi-provider-url>t3://${queue.url}</jndi-provider-url>
+        <jndi-factory>weblogic.jndi.WLInitialContextFactory</jndi-factory>
+        <connection-jndi-name>jms/DatoscbsCF</connection-jndi-name>
+        <destination-jndi-name>jms/DatoscbsDQ</destination-jndi-name>
+        <session-transacted>false</session-transacted>
+		<concurrent-consumers>2</concurrent-consumers>
+    </jms-adapter>
+	
+	
+	<jms-adapter>
+        <name>lowBalanceWallet-jms-outbound</name>
+        <jndi-provider-url>t3://${queue.url}</jndi-provider-url>
+        <jndi-factory>weblogic.jndi.WLInitialContextFactory</jndi-factory>
+        <connection-jndi-name>jms/LowBalanceWalletCF</connection-jndi-name>
+        <destination-jndi-name>jms/LowBalanceWalletDQ</destination-jndi-name>
+        <session-transacted>false</session-transacted>
+    </jms-adapter>
+	
+    <jms-adapter>
+        <name>lowBalanceCero-jms-outbound</name>
+        <jndi-provider-url>t3://${queue.url}</jndi-provider-url>
+        <jndi-factory>weblogic.jndi.WLInitialContextFactory</jndi-factory>
+        <connection-jndi-name>jms/LowBalanceCeroCF</connection-jndi-name>
+        <destination-jndi-name>jms/LowBalanceCeroDQ</destination-jndi-name>
+        <session-transacted>false</session-transacted>
+    </jms-adapter>    
+    <jms-adapter>
+        <name>lowBalanceFive-jms-outbound</name>
+        <jndi-provider-url>t3://${queue.url}</jndi-provider-url>
+        <jndi-factory>weblogic.jndi.WLInitialContextFactory</jndi-factory>
+        <connection-jndi-name>jms/LowBalanceFiveCF</connection-jndi-name>
+        <destination-jndi-name>jms/LowBalanceFiveDQ</destination-jndi-name>
+        <session-transacted>false</session-transacted>
+    </jms-adapter>
+    <jms-adapter>
+        <name>subaccountExpiry-jms-outbound</name>
+        <jndi-provider-url>t3://${queue.url}</jndi-provider-url>
+        <jndi-factory>weblogic.jndi.WLInitialContextFactory</jndi-factory>
+        <connection-jndi-name>jms/SubaccountExpiryCF</connection-jndi-name>
+        <destination-jndi-name>jms/SubaccountExpiryDQ</destination-jndi-name>
+        <session-transacted>false</session-transacted>
+    </jms-adapter>    
+	<!--Recharges-->
+    <jms-adapter>
+        <name>recharge-jms-outbound</name>
+        <jndi-provider-url>t3://${queue.url}</jndi-provider-url>
+        <jndi-factory>weblogic.jndi.WLInitialContextFactory</jndi-factory>
+        <connection-jndi-name>jms/RechargeCF</connection-jndi-name>
+        <destination-jndi-name>jms/RechargeDQ</destination-jndi-name>
+        <session-transacted>false</session-transacted>
+    </jms-adapter>	
+	<jms-adapter>
+        <name>rechargeWP-jms-outbound</name>
+        <jndi-provider-url>t3://${queue.url}</jndi-provider-url>
+        <jndi-factory>weblogic.jndi.WLInitialContextFactory</jndi-factory>
+        <connection-jndi-name>jms/RechargeWelcomePackCF</connection-jndi-name>
+        <destination-jndi-name>jms/RechargeWelcomePackDQ</destination-jndi-name>
+        <session-transacted>false</session-transacted>
+    </jms-adapter>
+	<jms-adapter>
+        <name>adapter-jms-RechargeSPDQ</name>
+        <jndi-provider-url>t3://${queue.url}</jndi-provider-url>
+        <jndi-factory>weblogic.jndi.WLInitialContextFactory</jndi-factory>
+        <connection-jndi-name>jms/RechargeSPCF</connection-jndi-name>
+        <destination-jndi-name>jms/RechargeSPDQ</destination-jndi-name>
+        <session-transacted>false</session-transacted>
+    </jms-adapter>
+	<jms-adapter>
+        <name>rechargeRetention-jms-adapter</name>
+        <jndi-provider-url>t3://${queue.url}</jndi-provider-url>
+        <jndi-factory>weblogic.jndi.WLInitialContextFactory</jndi-factory>
+        <connection-jndi-name>jms/RechargeRetentionCF</connection-jndi-name>
+        <destination-jndi-name>jms/RechargeRetentionDQ</destination-jndi-name>
+        <session-transacted>false</session-transacted>
+    </jms-adapter>
+	<jms-adapter>
+        <name>rechargeInternational-jms-adapter</name>
+        <jndi-provider-url>t3://${queue.url}</jndi-provider-url>
+        <jndi-factory>weblogic.jndi.WLInitialContextFactory</jndi-factory>
+        <connection-jndi-name>jms/RechargeInternationalCF</connection-jndi-name>
+        <destination-jndi-name>jms/RechargeInternationalDQ</destination-jndi-name>
+        <session-transacted>false</session-transacted>
+    </jms-adapter>
+	<!-- End Recharges-->
+	
+	<jms-adapter>
+        <name>toovio-jms-outbound</name>
+        <jndi-provider-url>t3://${queue.url}</jndi-provider-url>
+        <jndi-factory>weblogic.jndi.WLInitialContextFactory</jndi-factory>
+        <connection-jndi-name>jms/ToovioCF</connection-jndi-name>
+        <destination-jndi-name>jms/ToovioDQ</destination-jndi-name>
+        <session-transacted>false</session-transacted>
+    </jms-adapter>	
+	
+  <!-- TMYT0T5-->
+    <jms-adapter>
+        <name>tmyT0T5-jms-outbound</name>
+        <jndi-provider-url>t3://${queue.url}</jndi-provider-url>
+        <jndi-factory>weblogic.jndi.WLInitialContextFactory</jndi-factory>
+        <connection-jndi-name>jms/TmyT0T5CF</connection-jndi-name>
+        <destination-jndi-name>jms/TmyT0T5DQ</destination-jndi-name>
+        <session-transacted>false</session-transacted>
+    </jms-adapter>
+	<!-- End TMYT0T5-->
+	<jms-adapter>
+        <name>cbsTTSocket-jms-outbound</name>
+        <jndi-provider-url>t3://${queue.url}</jndi-provider-url>
+        <jndi-factory>weblogic.jndi.WLInitialContextFactory</jndi-factory>
+        <connection-jndi-name>CF-OCEP</connection-jndi-name>
+        <destination-jndi-name>DQ_TT_Recargas</destination-jndi-name>
+        <session-transacted>false</session-transacted>
+    </jms-adapter>
+	
+    <processor>
+        <name>cbsProcessor</name>
+        <rules>        
+		<!--Initial Sub Account Expiry-->
+					
+		<query id="SubaccountExpiryQuery" active="true"><![CDATA[ 
+		  select cbs.subscriberNumber, cbs.primaryOfferingName, cbs.notificationType, cbs.coreBalance, cbs.additionalsParams
+		 from cbsJmsChannel [now] as cbs where cbs.notificationType = 'Subaccount Expiry' and cbs.getAttributeValue('freeResource Code') in ('C_LPS_PROMO','C_FREE_SEC','C_PROMO_SEC','C_FREE_SMS','C_PROMO_MAS','C_P_BALANCE_2','C_PAQUETIGOS_SMS','C_FREE_SMS_USA','C_PROMO_SEC_USA')]]>
+		 </query>
+		 
+		 <query id="SubaccountExpiryQuery2" active="true"><![CDATA[ 
+		  select cbs.subscriberNumber, cbs.primaryOfferingName, cbs.notificationType, cbs.coreBalance, cbs.additionalsParams
+		 from cbsJmsChannel [now] as cbs where cbs.notificationType = 'Subaccount Expiry' and cbs.getAttributeValue('subaccount Code') in ('C_P_BALANCE_2','C_LPS_PROMO')]]>
+		 </query>
+		 
+		 <query id="SubaccountExpiryQuery3" active="true"><![CDATA[ 
+		  select cbs.subscriberNumber, cbs.primaryOfferingName, cbs.notificationType, cbs.coreBalance, cbs.additionalsParams
+		 from cbsJmsChannel [now] as cbs where cbs.notificationType in ('DataQueue create','Activate_FU','Low balance 0','Low balance 20Percent','Finish_FU_All')]]></query>
+		 
+		 <!--End Sub Account Expiry-->
+		<!--Initial RechargeQuery -->
+		
+        <query id="RechargeFilterQuery" active="true"><![CDATA[ 
+		select cbs.subscriberNumber, cbs.primaryOfferingName, cbs.notificationType, cbs.coreBalance, cbs.additionalsParams
+		from cbsJmsChannel [now] as cbs
+		where cbs.notificationType = 'recharge' and cbs.getAttributeValue('Recharge Type') <> '7' and cbs.getAttributeValue('Recharge Type') <> '8']]>
+        </query>  
+
+		<query id="RechargeQuery" active="true"><![CDATA[ 
+		select cbs.subscriberNumber, cbs.primaryOfferingName, cbs.notificationType, cbs.coreBalance, cbs.additionalsParams
+		from cbsJmsChannel [now] as cbs
+		where cbs.notificationType = 'recharge']]>
+        </query>  	
+
+		<query id="RechargeQueryInternational" active="true"><![CDATA[ 
+		select cbs.subscriberNumber, cbs.primaryOfferingName, cbs.notificationType, cbs.coreBalance, cbs.additionalsParams
+		from cbsJmsChannel [now] as cbs
+		where cbs.notificationType = 'recharge' and cbs.getAttributeValue('RechargeAmount') in ('126020000','180020000','252010000','360010000') and cbs.getAttributeValue('Recharge Type') <> '7' and cbs.getAttributeValue('Recharge Type') <> '8']]>
+        </query>  
+		
+		<query id="RechargeQueryWelcomePack" active="true"><![CDATA[ 
+		select cbs.subscriberNumber, cbs.primaryOfferingName, cbs.notificationType, cbs.coreBalance, cbs.additionalsParams
+		from cbsJmsChannel [now] as cbs
+		where cbs.notificationType = 'recharge' and cbs.getAttributeValue('RechargeAmount') >= 25000000 and cbs.getAttributeValue('Recharge Type') <> '7' and cbs.getAttributeValue('Recharge Type') <> '8']]>
+        </query> 
+
+		<!--End RechargeQuery -->
+
+
+	<!--Initial low 0 -->
+		
+		<query id="LowBalanceT0Query" active="true"><![CDATA[ 
+		select cbs.subscriberNumber, cbs.primaryOfferingName, cbs.notificationType,
+		cbs.coreBalance, cbs.additionalsParams
+		from cbsJmsChannel [now] as cbs where cbs.notificationType = 'Low balance 0' 
+		and cbs.getAttributeValue('freeResource Code') = 'C_MAIN_ACCOUNT']]></query>
+				
+		<query id="LowBalanceT0Query2" active="true"><![CDATA[ 
+		select cbs.subscriberNumber, cbs.primaryOfferingName, cbs.notificationType, cbs.coreBalance, cbs.additionalsParams
+		from cbsJmsChannel [now] as cbs where cbs.notificationType = 'Low balance 0'
+		and cbs.getAttributeValue('freeResource Code') in 
+		('C_PAQUETIGOS_SMS','C_FREE_SEC','C_PROMO_SEC','C_FREE_SMS','C_PROMO_MAS','C_FREE_SMS_USA','C_PROMO_SEC_USA')]]></query>
+			
+		<!--End low 0-->
+		
+				<!--Initial low 0.1 -->
+		
+		<query id="LowBalanceT01Query" active="true"><![CDATA[ 
+		select cbs.subscriberNumber, cbs.primaryOfferingName, cbs.notificationType, cbs.coreBalance, cbs.additionalsParams
+		from cbsJmsChannel [now] as cbs where cbs.notificationType = 'Low balance 0.1' 
+		and cbs.getAttributeValue('subaccount Code') = 'C_MAIN_ACCOUNT']]></query>
+			   
+		<query id="LowBalanceT01Query2" active="true"><![CDATA[ 
+		select cbs.subscriberNumber, cbs.primaryOfferingName, cbs.notificationType, cbs.coreBalance, cbs.additionalsParams
+		from cbsJmsChannel [now] as cbs where cbs.notificationType = 'Low balance 0.1'
+		and cbs.getAttributeValue('subaccount Code') in ('C_PAQUETIGOS_SMS','C_FREE_SEC','C_PROMO_SEC',
+		'C_FREE_SMS','C_PROMO_MAS','C_FREE_SMS_USA','C_PROMO_SEC_USA')]]></query>		
+		
+		<!--End low 0.1-->
+           <!--Initial low Five -->
+		
+		<query id="LowBalanceT5Query" active="true">
+		<![CDATA[ 
+		select cbs.subscriberNumber, cbs.primaryOfferingName, cbs.notificationType, cbs.coreBalance, cbs.additionalsParams
+		from cbsJmsChannel [now] as cbs where cbs.notificationType = 'Low balance 5' and 
+		cbs.getAttributeValue('subaccount Code') = 'C_MAIN_ACCOUNT']]></query>
+		
+		<query id="LowBalanceT5Query2" active="true"><![CDATA[ 
+		select cbs.subscriberNumber, cbs.primaryOfferingName, cbs.notificationType, cbs.coreBalance, cbs.additionalsParams
+		from cbsJmsChannel [now] as cbs where cbs.notificationType = 'Low balance 5' 
+		and cbs.getAttributeValue('subaccount Code') in ('C_PAQUETIGOS_SMS','C_FREE_SEC',
+		'C_PROMO_SEC','C_FREE_SMS','C_PROMO_MAS','C_FREE_SMS_USA','C_PROMO_SEC_USA')]]></query>
+
+		<!--End low Five-->
+        </rules>
+    </processor>
+    
+    <channel>
+        <name>cbsLowBalanceCeroStream</name>
+        <selector>LowBalanceT01Query LowBalanceT0Query</selector>
+    </channel>
+	
+	<channel>
+        <name>cbsLowBalanceCeroWalletStream</name>
+        <selector>LowBalanceT01Query2 LowBalanceT0Query2 LowBalanceT5Query2</selector>
+    </channel>
+	
+	<channel>
+        <name>balanceDataStream</name>
+        <selector>SubaccountExpiryQuery3</selector>
+    </channel>
+	
+	<channel>
+        <name>cbsLowBalanceFiveStream</name>
+        <selector>LowBalanceT5Query</selector>
+    </channel>
+    
+    <channel>
+        <name>cbssubaccountExpiryStream</name>
+        <selector>SubaccountExpiryQuery SubaccountExpiryQuery2</selector>
+    </channel>
+
+    <channel>
+        <name>cbsrechargeStream</name>
+        <selector>RechargeFilterQuery</selector>
+    </channel>
+	<channel>
+        <name>cbsrechargeWelcomePackStream</name>
+        <selector>RechargeQueryWelcomePack</selector>
+    </channel>
+	<channel>
+        <name>cbsrechargeRetentionStream</name>
+        <selector>RechargeFilterQuery</selector>
+    </channel>
+	<channel>
+        <name>cbsrechargeInternationalStream</name>
+        <selector>RechargeQueryInternational</selector>
+    </channel>
+	<channel>
+        <name>cbsrechargeSPStream</name>
+        <selector>RechargeQuery</selector>
+    </channel>
+	
+	<channel>
+        <name>cbstoovioStream</name>
+        <selector>RechargeQuery</selector>
+    </channel>
+	
+	 <!-- TMYT0T5-->
+    <channel>
+        <name>cbstmyT0T5Stream</name>
+        <selector>LowBalanceT0Query LowBalanceT01Query LowBalanceT5Query</selector>
+    </channel>
+    <!-- End TMYT0T5-->
+	
+	<!-- Tag And Trigger Socket Agent -->
+    <channel>
+        <name>cbsTTSocket</name>
+        <selector>SubaccountExpiryQuery3</selector>
+    </channel>
+   <!-- End Tag And Trigger -->
+   
+</wlevs:config>

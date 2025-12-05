@@ -1,0 +1,58 @@
+{
+	"events": [
+		{
+			"eventType": "SIBEL_CBS",
+			"connectionFactory": "jms/AccountCBSTCF",
+			"ip": "192.168.159.46",
+			"queueDQ": "jms/AccountCBST",
+			"port": "7004",
+			"clientId":"ClientAccountService",
+			"subs":"SubsAccountClient"
+		},
+		{
+			"eventType": "SIBEL_HPD",
+			"connectionFactory": "jms/HpdTCF",
+			"ip": "192.168.159.46",
+			"queueDQ": "jms/HpdT",
+			"port": "7004",
+			"clientId":"ClientHpdService",
+			"subs":"SubsHpdClient"
+		},
+		{
+			"eventType": "SIBEL_AS400_ACTIVOS",
+			"connectionFactory": "jms/CbsTCF",
+			"ip": "192.168.159.46",
+			"queueDQ": "jms/CbsT",
+			"port": "7004",
+			"clientId":"ClientActivosService",
+			"subs":"SubsActivosClient"
+		},
+		{
+			"eventType": "SIBEL_AS400_CUENTA_CLIENTE",
+			"connectionFactory": "jms/ASCCTCF",
+			"ip": "localhost",
+			"queueDQ": "jms/ASCCT",
+			"port": "7001",
+			"clientId":"ClientCuentaClienteService",
+			"subs":"SubsCuentaClienteClient"
+		},
+		{
+			"eventType": "SIBEL_AS400_CUENTA_FACTURACION",
+			"connectionFactory": "jms/ASCFTCF",
+			"ip": "192.168.159.46",
+			"queueDQ": "jms/ASCFT",
+			"port": "7004",
+			"clientId":"ClientCuentaFacturacionService",
+			"subs":"SubsCuentaFacturacionClient"
+		},
+		{
+			"eventType": "SIBEL_AS400_CUENTA_SERVICIO",
+			"connectionFactory": "jms/ASCSTCF",
+			"ip": "192.168.159.46",
+			"queueDQ": "jms/ASCST",
+			"port": "7004",
+			"clientId":"ClientCuentaServicioService",
+			"subs":"SubsCuentaServicioClient"
+		}
+	]
+}

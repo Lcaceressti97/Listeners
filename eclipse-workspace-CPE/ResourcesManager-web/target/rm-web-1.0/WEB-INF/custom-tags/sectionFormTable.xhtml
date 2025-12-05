@@ -1,0 +1,37 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:rm="http://www.millicom.com/jsf/rm">
+
+	<p:panel id="#{idSection}" style="margin-bottom:10px;">
+
+		<div onclick="document.getElementById('#{idForm}'+':activeSectionForm').value = '#{idSection}'">
+			<h3>#{header}</h3>
+			
+			<h:panelGrid  columns="2" style="float:right;">
+				<p:commandLink id="#{idSection}_buttonExport" title="#{msg.title_common_export}"
+					actionListener="#{exportDataModelView.initExport}"
+					oncomplete="PF('exportDataModel').show();" update=":dialogExportDataModel"
+					style="font-weight: normal; margin-right:4px;"
+					rendered="#{showButtonExport == null ? false : showButtonExport}">
+					<f:attribute name="currentManagedBean" value="#{managedBean}" />
+					<f:attribute name="currentSection" value="#{idSection}" />
+					<p:graphicImage value="img/excel-icon.png" />
+				</p:commandLink>
+				
+				<ui:insert name="extraButton" />
+				
+			</h:panelGrid>
+			
+			<p:spacer height="20"/> 
+			
+			<ui:insert />			
+
+			<rm:pager dataModel="#{dataModel}" table="#{table}"
+				render="#{render}" oncomplete="#{oncompletePaginator}" />
+		</div>
+	</p:panel>
+
+</ui:composition>

@@ -1,0 +1,32 @@
+package hn.com.tigo.josm.orchestrator.driver.constants;
+
+public class ChangeNumberRequest {
+
+	private String msisdnOld;
+	private String msisdnNew;
+	/**
+	 * @return the msisdnOld
+	 */
+	public final String getMsisdnOld() {
+		return msisdnOld;
+	}
+	/**
+	 * @param msisdnOld the msisdnOld to set
+	 */
+	public final void setMsisdnOld(String msisdnOld) {
+		this.msisdnOld = msisdnOld;
+	}
+	/**
+	 * @return the msisdnNew
+	 */
+	public final String getMsisdnNew() {
+		return msisdnNew;
+	}
+	/**
+	 * @param msisdnNew the msisdnNew to set
+	 */
+	public final void setMsisdnNew(String msisdnNew) {
+		this.msisdnNew = msisdnNew;
+	}
+	
+}

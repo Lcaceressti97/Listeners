@@ -1,0 +1,74 @@
+package hn.com.tigo.josm.orchestrator.adapter.zerobalance.task;
+
+import javax.ejb.EJB;
+import javax.ejb.Stateless;
+import javax.jws.WebService;
+
+import hn.com.tigo.josm.common.adapter.AbstractAdapter;
+import hn.com.tigo.josm.common.adapter.AdapterValidationType;
+import hn.com.tigo.josm.common.adapter.task.Task;
+import hn.com.tigo.josm.common.exceptions.AdapterException;
+import hn.com.tigo.josm.common.adapter.task.AbstractTask;
+import hn.com.tigo.josm.common.adapter.dto.TaskRequestType;
+import hn.com.tigo.josm.common.adapter.dto.TaskResponseType;
+import hn.com.tigo.josm.orchestrator.adapter.zerobalance.ZeroBalanceAdapter;
+import hn.com.tigo.josm.orchestrator.adapter.zerobalance.constants.Parameter;
+import hn.com.tigo.josm.orchestrator.adapter.zerobalance.driver.core.ZeroBalanceDriver;
+import hn.com.tigo.josm.orchestrator.adapter.zerobalance.driver.operations.GetActiveLoansOperation;
+
+/**
+ * The Class GetActiveLoansTask is used to execute the operation GetActiveLoansOperation.
+ * The response is an error or success Code , Description and Parameters(Name:returnValue , Value: NUMBER)  
+ * 
+ * @author María de Lourdes Chaparro Candiani
+ * @version 1.0
+ * @since 05/06/2018 
+ */
+@WebService
+@Stateless(mappedName = "ZeroBalancePlatformGetActiveLoansTask")
+public class GetActiveLoansTask extends AbstractTask<GetActiveLoansOperation, ZeroBalanceDriver> implements Task{
+	
+	@EJB
+	ZeroBalanceAdapter adapter;
+	
+	/**
+	 * Instantiates a new GetActiveLoansTask.
+	 */
+	public GetActiveLoansTask() {
+		super();
+	}
+	
+
+	/* (non-Javadoc)
+	 * @see hn.com.tigo.josm.common.adapter.task.AbstractTask#getSingletonAdapter()
+	 */
+	@Override
+	protected AbstractAdapter<ZeroBalanceDriver> getSingletonAdapter() {
+		return adapter;
+	}
+	
+
+	/* (non-Javadoc)
+	 * @see hn.com.tigo.josm.common.adapter.task.AbstractTask#createRequest(hn.com.tigo.josm.common.adapter.dto.TaskRequestType)
+	 */
+	@Override
+	protected GetActiveLoansOperation createRequest(final TaskRequestType taskType) throws AdapterException {	
+		
+		final String msisdn = ZeroBalanceAdapter.getParameterValue(Parameter.MSISDN.getValue(), taskType);
+		validateParameter(Parameter.MSISDN.getValue(), msisdn, AdapterValidationType.NUMERIC, true);
+		printParameterValue(Parameter.MSISDN.getValue(), msisdn);
+
+		GetActiveLoansOperation commiRequest = new GetActiveLoansOperation(msisdn);
+		return commiRequest;
+	}
+	
+
+	/* (non-Javadoc)
+	 * @see hn.com.tigo.josm.common.adapter.task.AbstractTask#executeDriverTask(java.lang.Object)
+	 */
+	@Override
+	protected TaskResponseType executeDriverTask(final ZeroBalanceDriver driver) throws AdapterException {
+		return driver.executeDriver(request);
+	}
+
+}

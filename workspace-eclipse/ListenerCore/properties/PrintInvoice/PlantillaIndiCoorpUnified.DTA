@@ -1,0 +1,32 @@
+UNIFICADA1<REPLACE>
+-FACTURA-
+   %s
+   (504)%s
+   %s
+   %s
+   %s
+   %s
+   %s
+   %s
+   %s
+   %s
+   %s
+%s
+1  DESCRIPCION                                                  CANTIDAD        PRECIO    SUB-TOTAL DESCUENTOS Y REBAJAS TOTAL
+                                                                                                          OTORGADOS
+%s
+%s
+%s
+   Datos del Adquiriente exonerado
+   Numero correlativo de la orden de compra Exenta:%s
+   .
+   Numero correlativo de Constancia del Registro de Exonerados:%s
+   .
+   Numero Carnet Diplomatico:%s
+   .
+   Numero identificativo del Registro de la Secretaria de
+   Estado en el despacho de Agricultura y Ganaderia:%s
+   %s
+   %s
+   %s
+%s

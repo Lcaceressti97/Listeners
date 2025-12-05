@@ -1,0 +1,55 @@
+package hn.com.tigo.cpe.siebel.driver.common;
+
+/**
+ * The class SiebelDriverConstants, it's used for establish the constants of driver.
+ *
+ * @author David Diaz
+ * @since 11/05/2018 2:37 P.M.
+ * @version 1.0
+ */
+public final class SiebelDriverConstants {
+	
+	/** Constant to define the key to get the code of a response */
+	public final static String CODE = "CODE";
+
+	/** Constant to define the key to get the status of a response */
+	public final static String  STATUS = "STATUS";
+
+	/** Constant to define the key to get the message of a response */
+	public final static String  MESSAGE = "MESSAGE";
+
+	/** Constant to define the response uti */
+	public final static String  UTI = "UTI";
+
+	/** Constant to define the ubication of xml to request */
+	public final static String REQUEST = "Request.xml";
+
+	/** Constant to define the object root of response */
+	public final static String ROOT_RESPONSE = "env:Envelope";
+
+	/** Constant to define the object root of response body */
+	public final static String ROOT_RESPONSE_BODY = "env:Body";
+
+	/** Constant to define the object root of response result data */
+	public final static String ROOT_RESULT_DATA = "ResultData";
+
+	/** Constant to define the object root of response of status */
+	public final static String ROOT_STATUS = "Status";
+
+	/** Constant to define the object root of response of message */
+	public final static String ROOT_MESSAGE = "Message";
+
+	/** Constant to define the object root of response uti */
+	public final static String ROOT_UTI = "UTI";
+
+	/** Constant to define the object root of response code */
+	public final static String ROOT_CODE = "Code";
+
+	/** Constant to define the object root of response content */
+	public final static String ROOT_CONTENT = "content";
+
+	private SiebelDriverConstants() {
+
+	}
+
+}

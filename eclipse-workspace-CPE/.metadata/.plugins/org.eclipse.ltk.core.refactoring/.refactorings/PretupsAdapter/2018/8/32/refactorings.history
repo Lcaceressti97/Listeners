@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Copy element &apos;properties&apos; to &apos;PretupsDriver&apos;&#x0D;&#x0A;- Original project: &apos;PretupsAdapter&apos;&#x0D;&#x0A;- Destination element: &apos;PretupsDriver&apos;&#x0D;&#x0A;- Original element: &apos;properties&apos;" description="Copy folder" element1="properties" files="0" flags="589830" folders="1" id="org.eclipse.jdt.ui.copy" policy="org.eclipse.jdt.ui.copyResources" stamp="1533828874252" target="/PretupsDriver" units="0" version="1.0"/>
+</session>

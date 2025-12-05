@@ -1,0 +1,42 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:rm="http://www.millicom.com/jsf/rm">
+
+	<p:outputPanel autoUpdate="true">
+		<div class="pagination">
+			<p:commandLink styleClass="page" value="first"
+				action="#{dataModel.first}"
+				disabled="#{not dataModel.previousExists}" ajax="true"
+				update="#{render}" oncomplete="#{oncomplete}" />
+
+			<p:commandLink styleClass="page" value="prev"
+				action="#{dataModel.previous}"
+				disabled="#{not dataModel.previousExists}" ajax="true"
+				update="#{render}" oncomplete="#{oncomplete}" />
+				
+			<h:selectOneMenu value="#{dataModel.pageSize}" style="margin-right: 4px;">
+				<f:selectItem itemValue="10" itemLabel="10" />
+				<f:selectItem itemValue="50" itemLabel="50" />
+				<f:selectItem itemValue="100" itemLabel="100" />
+				<p:ajax partialSubmit="true" event="change" listener="#{dataModel.markDataAsDirty}" update="#{render}"/>
+			</h:selectOneMenu>	
+
+			<p:commandLink styleClass="page" value="next"
+				action="#{dataModel.next}" disabled="#{not dataModel.nextExists}"
+				ajax="true" update="#{render}" oncomplete="#{oncomplete}" />
+
+			<p:commandLink styleClass="page" value="last"
+				action="#{dataModel.last}" disabled="#{not dataModel.nextExists}"
+				ajax="true" update="#{render}" oncomplete="#{oncomplete}" />
+
+			<h:outputText styleClass="infoPager"
+				rendered="#{dataModel.resultCount > 0 and !dataModel.exclusiveInsertionActivaded and dataModel.showData}"
+				value="#{msg.label_common_page} #{dataModel.currentPage} #{msg.label_common_page_of} #{dataModel.pageCount} - #{dataModel.resultCount} #{msg.label_common_page_total}" />
+		</div>
+
+	</p:outputPanel>
+
+</ui:composition>

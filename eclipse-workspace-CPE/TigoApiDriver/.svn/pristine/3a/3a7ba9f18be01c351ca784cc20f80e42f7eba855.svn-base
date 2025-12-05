@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../.resources/report.css" type="text/css"/><link rel="shortcut icon" href="../.resources/report.gif" type="image/gif"/><title>GetUserDetailsAbstractDriver.java</title><link rel="stylesheet" href="../.resources/prettify.css" type="text/css"/><script type="text/javascript" src="../.resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../.sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">TigoApiDriver</a> &gt; <a href="index.source.html" class="el_package">hn.com.tigo.josm.abstractsdriver</a> &gt; <span class="el_source">GetUserDetailsAbstractDriver.java</span></div><h1>GetUserDetailsAbstractDriver.java</h1><pre class="source lang-java linenums">package hn.com.tigo.josm.abstractsdriver;
+
+import java.io.IOException;
+import java.io.StringReader;
+import hn.com.tigo.josm.common.adapter.dto.TaskResponseType;
+import hn.com.tigo.josm.common.cache.ObjectFactoryCache;
+import hn.com.tigo.josm.common.exceptions.AdapterException;
+import hn.com.tigo.josm.common.exceptions.enumerators.AdapterErrorCode;
+import hn.com.tigo.josm.constans.ConstansGetUserDetails;
+import hn.com.tigo.josm.constans.TigoApiDriverConstants;
+import hn.com.tigo.josm.http.HttpConnector;
+import hn.com.tigo.josm.tigoapi.util.ResponseUtil;
+import hn.com.tigo.josm.tigoapi.util.TigoApiUtil;
+import hn.com.tigo.josm.tigoapi.xmlns.mfs.getuserdetailsresponse.v1.schema.GetUserDetailsResponse;
+import javax.xml.bind.JAXBContext;
+import javax.xml.bind.JAXBElement;
+import javax.xml.bind.JAXBException;
+import javax.xml.bind.Unmarshaller;
+import javax.xml.parsers.DocumentBuilder;
+import javax.xml.parsers.DocumentBuilderFactory;
+import javax.xml.parsers.ParserConfigurationException;
+import javax.xml.soap.MessageFactory;
+import javax.xml.stream.XMLStreamException;
+import javax.xml.stream.XMLStreamReader;
+import org.apache.log4j.Logger;
+import org.w3c.dom.DOMException;
+import org.w3c.dom.Document;
+import org.w3c.dom.Element;
+import org.w3c.dom.Node;
+import org.w3c.dom.NodeList;
+import org.xml.sax.InputSource;
+import org.xml.sax.SAXException;
+
+import com.tigo.xmlns.responseheader.v3.GeneralResponseType;
+
+
+/**
+ * The Class GetUserDetailsAbstractDriver.
+ *
+ * @param &lt;T&gt; the generic type
+ */
+<span class="fc" id="L42">public abstract class  GetUserDetailsAbstractDriver&lt;T&gt; {</span>
+
+<span class="fc" id="L44">	protected static final transient Logger LOGGER = Logger.getLogger(GotoMarketExecuterAbstractDriver.class);</span>
+<span class="fc" id="L45">	protected static MessageFactory messageFactory = ObjectFactoryCache.getInstance().getMessageFactory();</span>
+	protected HttpConnector httpConnector;
+<span class="fc" id="L47">	private static final JAXBContext CONTEXT_RESPONSE = initContextResponse();</span>
+<span class="fc" id="L48">	protected static final DocumentBuilderFactory DOCUMENT_BUILDER= DocumentBuilderFactory.newInstance();</span>
+
+	/**
+	 * Return a new instance JAXBContext response class.
+	 * 
+	 * @return JAXBContext
+	 */
+	private static JAXBContext initContextResponse() {
+<span class="fc" id="L56">		JAXBContext context = null;</span>
+		try {
+<span class="fc" id="L58">			context = JAXBContext.newInstance(GetUserDetailsResponse.class,GeneralResponseType.class);</span>
+<span class="pc" id="L59">		} catch (JAXBException e) {</span>
+<span class="nc" id="L60">			LOGGER.error(e.getMessage(),e);</span>
+		}
+<span class="fc" id="L62">		return context;</span>
+	}
+
+	/**
+	 * Generate response.
+	 *
+	 * @param resultStr the result str
+	 * @return the task response type
+	 * @throws AdapterException the adapter exception
+	 */
+	public TaskResponseType generateResponse(final String resultStr) throws AdapterException{
+<span class="fc" id="L73">		TaskResponseType response = null;</span>
+<span class="fc" id="L74">		GetUserDetailsResponse resultService= null;</span>
+		final DocumentBuilder builder;
+		try{
+<span class="fc" id="L77">			Unmarshaller unmarshaller = CONTEXT_RESPONSE.createUnmarshaller();</span>
+<span class="fc" id="L78">			String description=null;</span>
+<span class="fc bfc" id="L79" title="All 2 branches covered.">			if (resultStr.contains(ConstansGetUserDetails.FAULT_TAG)){</span>
+<span class="fc" id="L80">				builder = DOCUMENT_BUILDER.newDocumentBuilder();</span>
+<span class="fc" id="L81">				StringReader sr = new StringReader(resultStr);</span>
+<span class="fc" id="L82">				InputSource is = new InputSource(sr);</span>
+<span class="fc" id="L83">				final Document document = builder.parse(is);</span>
+<span class="fc" id="L84">				final NodeList nodes = document.getElementsByTagName(ConstansGetUserDetails.BODY_TAG);</span>
+<span class="pc bpc" id="L85" title="1 of 2 branches missed.">				for (int i = 0; i &lt; nodes.getLength(); i++) {</span>
+<span class="nc" id="L86">					final Node node = nodes.item(i);</span>
+<span class="nc" id="L87">					description = getDescription(node);</span>
+				}
+<span class="fc" id="L89">				response=TigoApiUtil.errorToTaskResponse(description);</span>
+<span class="fc" id="L90">			}else{</span>
+<span class="fc" id="L91">				XMLStreamReader xsr = ResponseUtil.getTagResponse(resultStr,ConstansGetUserDetails.TAG_NAME_RESPONSE);</span>
+<span class="fc" id="L92">				JAXBElement&lt;GetUserDetailsResponse&gt; jb = unmarshaller.unmarshal(xsr, GetUserDetailsResponse.class);</span>
+<span class="fc" id="L93">				resultService=jb.getValue();</span>
+<span class="fc" id="L94">				xsr.close();</span>
+<span class="fc" id="L95">				response = TigoApiUtil.toTaskResponse(resultService);</span>
+			}
+<span class="fc" id="L97">		}catch(DOMException |XMLStreamException | JAXBException | ParserConfigurationException | SAXException | IOException e){</span>
+<span class="fc" id="L98">			throw new AdapterException(AdapterErrorCode.PLATFORM_ERROR,e.getMessage(), TigoApiDriverConstants.ERROR_CODE_CATCH, e);</span>
+		} 
+<span class="fc" id="L100">		return response;</span>
+	}
+
+	/**
+	 * Gets the description.
+	 *
+	 * @param node the node
+	 * @return the description
+	 */
+	private String getDescription(final Node node) {
+<span class="nc" id="L110">		String description=null;</span>
+<span class="nc bnc" id="L111" title="All 2 branches missed.">		if (node.getNodeType() == Node.ELEMENT_NODE) {</span>
+<span class="nc" id="L112">			final Element element = (Element) node;</span>
+<span class="nc" id="L113">			description= getTagValue(ConstansGetUserDetails.DESCRIPTION, element);</span>
+		}
+<span class="nc" id="L115">		return description;</span>
+	}
+
+
+/**
+ * Method responsible to get the tag value to element.
+ *
+ * @param tagName
+ *            the tag name
+ * @param element
+ *            the element
+ * @return the tag value
+ */
+private static String getTagValue(final String tagName,final Element element) {
+<span class="nc" id="L129">	final Node tagNode = element.getElementsByTagName(tagName).item(0);</span>
+<span class="nc bnc" id="L130" title="All 2 branches missed.">	if (tagNode == null) {</span>
+<span class="nc" id="L131">		return null;</span>
+	}
+<span class="nc" id="L133">	final NodeList nodes = tagNode.getChildNodes();</span>
+<span class="nc" id="L134">	final Node node = nodes.item(0);</span>
+<span class="nc" id="L135">	return node.getNodeValue();</span>
+}
+
+	/**
+	 * Method that allows to execute a specific driver.
+	 *
+	 * @return the task response type
+	 * @throws AdapterException
+	 *             the adapter exception
+	 */
+	public abstract TaskResponseType execute() throws AdapterException;
+
+	/**
+	 * Sets the http connector.
+	 *
+	 * @param httpConnector
+	 *            the new http connector
+	 */
+	public void setHttpConnector(final HttpConnector httpConnector) {
+<span class="fc" id="L154">		this.httpConnector = httpConnector;</span>
+<span class="fc" id="L155">	}</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.eclemma.org/jacoco">JaCoCo</a> 0.7.1.201405082137</span></div></body></html>

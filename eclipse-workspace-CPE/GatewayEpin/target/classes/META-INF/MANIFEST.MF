@@ -1,0 +1,7 @@
+Manifest-Version: 1.0
+Built-By: laure
+Class-Path: jersey-core-1.18.1.jar jersey-servlet-1.18.1.jar jersey-se
+ rver-1.18.1.jar jersey-client-1.18.1.jar httpcore-4.4.4.jar
+Build-Jdk: 1.8.0_321
+Created-By: Maven Integration for Eclipse
+

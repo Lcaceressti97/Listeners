@@ -1,0 +1,10 @@
+<endpoints>
+    <endpoint>
+        <name>CRMForBSS</name>
+        <implementation-class>com.huawei.oss.webservice.bss.services.CRMForBSSPortTypeImpl</implementation-class>
+        <url-pattern>/CRMForBSS</url-pattern>
+        <wsdl-location>/META-INF/CRMForBSS.wsdl</wsdl-location>
+        <service-name>{http://oss.huawei.com/webservice/bss/services}CRMForBSS</service-name>
+        <port-name>{http://oss.huawei.com/webservice/bss/services}CRMForBSSSOAP11port_http</port-name>
+    </endpoint>
+</endpoints>

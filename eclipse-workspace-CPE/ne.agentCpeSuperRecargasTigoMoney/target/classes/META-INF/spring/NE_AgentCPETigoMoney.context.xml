@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:osgi="http://www.springframework.org/schema/osgi"
+       xmlns:wlevs="http://www.bea.com/ns/wlevs/spring"
+       xmlns:jdbc="http://www.oracle.com/ns/ocep/jdbc"
+       xmlns:hadoop="http://www.oracle.com/ns/oep/hadoop"
+       xmlns:nosqldb="http://www.oracle.com/ns/oep/nosqldb"
+       xsi:schemaLocation="
+  http://www.springframework.org/schema/beans
+  http://www.springframework.org/schema/beans/spring-beans.xsd
+  http://www.springframework.org/schema/osgi
+  http://www.springframework.org/schema/osgi/spring-osgi.xsd
+  http://www.bea.com/ns/wlevs/spring
+  http://www.bea.com/ns/wlevs/spring/ocep-epn.xsd
+  http://www.oracle.com/ns/ocep/jdbc
+  http://www.oracle.com/ns/ocep/jdbc/ocep-jdbc.xsd
+  http://www.oracle.com/ns/oep/hadoop
+  http://www.oracle.com/ns/oep/hadoop/oep-hadoop.xsd
+  http://www.oracle.com/ns/oep/nosqldb
+  http://www.oracle.com/ns/oep/nosqldb/oep-nosqldb.xsd">
+    <wlevs:event-type-repository>
+        <wlevs:event-type type-name="CpeOcepEvent">
+            <wlevs:class>hn.com.tigo.ocep.event.CpeOcepEvent</wlevs:class>
+        </wlevs:event-type>
+    </wlevs:event-type-repository>
+    
+    <bean id="JSONCpeJmsMessageConverter"
+    		class="hn.com.tigo.ocep.common.converter.json.JSONCpeJmsMessageConverter"/>
+    
+	<wlevs:adapter id="adapter-superRecargasTM-jms" provider="jms-inbound">
+        <wlevs:instance-property name="converterBean" ref="JSONCpeJmsMessageConverter"/>
+        <wlevs:listener ref="channelSuperRecargasTM"/>
+    </wlevs:adapter>
+    
+    <wlevs:adapter id="adapter-superRecargasTMR-jms" provider="jms-inbound">
+        <wlevs:instance-property name="converterBean" ref="JSONCpeJmsMessageConverter"/>
+        <wlevs:listener ref="channelSuperRecargasTM"/>
+    </wlevs:adapter>
+    
+    <wlevs:channel id="channelSuperRecargasTM" event-type="CpeOcepEvent">
+        <wlevs:listener ref="adapter-superRecargasTM"/>
+    </wlevs:channel>
+
+     <bean id="adapter-superRecargasTM" class="hn.com.tigo.ocep.outbound.SuperRecargasTMInOutbound" >
+        <property name="queue" ref="adapter-superRecargasTMR-jms"/>
+     </bean>
+     
+    <osgi:service interface="com.bea.wlevs.ede.api.FaultHandler">
+        <osgi:service-properties>
+            <entry key="application.identity" value="ne.agentCpeSuperRecargasTM.1.0.0"/>
+            <entry key="stage.identity" value="adapter-superRecargasTM"/>
+        </osgi:service-properties>
+        <bean class="hn.com.tigo.ocep.handler.TigoMoneyFaultHandler"/>
+    </osgi:service>
+</beans>

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Copy 3 elements to &apos;META-INF&apos;&#x0D;&#x0A;- Original project: &apos;ZeroBalancePlatformAdapter&apos;&#x0D;&#x0A;- Destination element: &apos;META-INF&apos;&#x0D;&#x0A;- Original elements:&#x0D;&#x0A;     ejb-jar.xml&#x0D;&#x0A;     beans.xml&#x0D;&#x0A;     weblogic-ejb-jar.xml" description="Copy files" element1="ejbModule/META-INF/ejb-jar.xml" element2="ejbModule/META-INF/beans.xml" element3="ejbModule/META-INF/weblogic-ejb-jar.xml" files="3" flags="589830" folders="0" id="org.eclipse.jdt.ui.copy" policy="org.eclipse.jdt.ui.copyResources" stamp="1535058937125" target="/Provisioning_CPE/src/main/resources/META-INF" units="0" version="1.0"/>
+</session>

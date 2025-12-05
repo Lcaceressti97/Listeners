@@ -1,0 +1,24 @@
+{
+    "risk": {
+        "JOSM": {
+            "label": "Desarrollo",
+            "levelRisk": 1
+        },
+        "JOSM_EXT": {
+            "label": "QA",
+            "levelRisk": 2
+        },
+        "JOSM_EXT_2": {
+            "label": "Staging",
+            "levelRisk": 3
+        },
+        "JOSM_EXT_3": {
+            "label": "Nursery",
+            "levelRisk": 4
+        },
+        "JOSM_EXT_4": {
+            "label": "Producci\u00f3n",
+            "levelRisk": 5
+        }
+    }
+}

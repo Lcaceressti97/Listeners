@@ -1,0 +1,144 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:rm="http://www.millicom.com/jsf/rm"
+	template="/layout/template.xhtml">
+
+	<ui:define name="body">
+		<rm:form id="formAdminAsyncReport">
+			<ui:define name="contentSection">
+
+				<p:fieldset legend="#{msg.label_filter}" toggleable="true"
+					toggleSpeed="500" collapsed="true" id="generalFilter">
+
+					<p:fragment autoUpdate="true">
+
+						<p:accordionPanel multiple="true">
+
+							<p:tab title="#{msg.label_filter_general_information}">
+								<h:panelGrid columns="2">
+
+
+									<ui:decorate template="/layout/display.xhtml">
+										<ui:define name="label">#{msg.label_reporType}</ui:define>
+										<p:selectOneMenu id="asyncReportType" style="width:150px;"
+											value="#{adminAsyncReportView.adminAsyncReportImpl.asyncReportFilter.type}">
+											<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+											<f:selectItems value="#{handlerEnumValues.asyncReportType}"
+												var="asyncReportType" itemValue="#{asyncReportType}"
+												itemLabel="#{msg[asyncReportType.value]}" />
+											<p:ajax partialSubmit="true" event="blur" />
+										</p:selectOneMenu>
+
+										<ui:param name="idField" value="asyncReportType" />
+									</ui:decorate>
+
+									<ui:decorate template="/layout/edit.xhtml">
+										<ui:define name="label">#{msg.label_idReport}</ui:define>
+										<p:inputText style="width=150px" maxlength="6"
+											validatorMessage="#{msg['message.error.invalidNumberRange']}"
+											converterMessage="#{msg['message.error.nonNumber']}"
+											id="asyncReportId"
+											value="#{adminAsyncReportView.adminAsyncReportImpl.asyncReportFilter.id}">
+											<p:ajax partialSubmit="true" event="blur" />
+											<f:convertNumber  type="number" groupingUsed="false" integerOnly="true" />
+											<f:validateLongRange minimum="0" maximum="999999" />
+										</p:inputText>
+										<ui:param name="idField" value="asyncReportId" />
+									</ui:decorate>
+
+
+								</h:panelGrid>
+
+							</p:tab>
+
+						</p:accordionPanel>
+
+					</p:fragment>
+
+					<br />
+
+					<p:commandButton id="buttonSearch" onstart="showBlockUI();"
+						oncomplete="hideBlockUI();" value="#{msg.label_common_search}"
+						title="#{msg.title_common_search}"
+						actionListener="#{handlerActionEvent.handleEventSearch}"
+						style="font-weight: normal; margin-right:4px;"
+						update="formAdminAsyncReport">
+						<f:attribute name="currentManagedBean"
+							value="adminAsyncReportView" />
+					</p:commandButton>
+
+					<p:commandButton id="buttonCleanFilter"
+						value="#{msg.label_clean_filter}"
+						title="#{msg.label_clean_filter}"
+						process="@this"
+						resetValues="true"
+						action="#{adminAsyncReportView.adminAsyncReportImpl.cleanFilter}"
+						style="font-weight: normal; margin-right:4px;"
+						update="formAdminAsyncReport">
+					</p:commandButton>
+
+
+				</p:fieldset>
+
+				<br />
+
+				<p:fragment autoUpdate="true">
+
+					<rm:sectionFormTable idSection="sectionAdminAsyncReport"
+						idForm="formAdminAsyncReport" managedBean="adminAsyncReportView"
+						header="#{msg.header_panel_adminAsyncReport}"
+						render="tableAsyncReport" table="tableAsyncReport"
+						dataModel="#{adminAsyncReportView.adminAsyncReportImpl.asyncReportList}">
+
+
+						<p:dataTable rowKey="#{data.id}" rowKeyVar="rkv"
+							id="tableAsyncReport"
+							value="#{adminAsyncReportView.adminAsyncReportImpl.asyncReportList.resultList}"
+							var="data" editable="false" editMode="cell" height="350px"
+							rows="#{adminAsyncReportView.adminAsyncReportImpl.asyncReportList.pageSize}">
+
+							<p:column headerText="#{msg.label_idReport}">
+								<h:outputText value="#{data.id}" />
+							</p:column>
+
+							<p:column headerText="#{msg.label_reporType}">
+								<h:outputText value="#{msg[data.type.value]}" />
+							</p:column>
+
+							<p:column headerText="#{msg.label_reportAsyncStatus}">
+								<h:outputText value="#{msg[data.reportStatus.value]}" />
+							</p:column>
+
+
+
+							<p:column headerText="#{msg.label_common_actions}"
+								style="text-align:center">
+								<h:commandLink id="linkDownloadReport"
+									value="#{msg.label_download}"
+									action="#{adminAsyncReportView.adminAsyncReportImpl.downloadReport}"
+									disabled="#{(!data.reportStatus.allowDownload) or (!data.validateFileExist)}"
+									onclick="$(this).parent().parent().hide()"
+									rendered="#{!data.isLastTable}" style="margin-right:20px;">
+									<f:setPropertyActionListener value="#{data}"
+										target="#{adminAsyncReportView.adminAsyncReportImpl.asyncreportTarget}" />
+								</h:commandLink>
+							</p:column>
+
+
+							<rm:columnEmpty />
+
+						</p:dataTable>
+
+					</rm:sectionFormTable>
+				</p:fragment>
+
+			</ui:define>
+		</rm:form>
+	</ui:define>
+</ui:composition>

@@ -1,0 +1,54 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core" xmlns:h="http://java.sun.com/jsf/html" xmlns:p="http://primefaces.org/ui"
+	xmlns:rm="http://www.millicom.com/jsf/rm" template="/layout/template.xhtml">
+
+	<ui:define name="body">
+		<h3>
+			<b> <h:outputText value="#{msg.header_panel_version_history}" />
+			</b>
+		</h3>
+		<h:form id="formVersionHistory">
+			<br />
+			<p:dataTable id="versionHistory" var="var" value="#{versionView.versions}" sortOrder="descending"
+				sortBy="#{var.installationDate}" paginator="true" paginatorPosition="bottom"
+				paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+				rows="10" rowsPerPageTemplate="10,50,100">
+				<p:column headerText="#{msg.label_app_version_column_header}">
+					<h:outputText value="#{var.appVersion}" />
+				</p:column>
+				<p:column headerText="#{msg.label_app_release_date}">
+					<h:outputText value="#{var.releaseDate}" />
+				</p:column>
+				<p:column headerText="#{msg.label_app_release_type}">
+					<h:outputText value="#{var.type}" />
+				</p:column>
+				<p:column headerText="#{msg.label_app_installation_date}">
+					<h:outputText value="#{var.installationDate}" />
+				</p:column>
+				<p:column headerText="#{msg.label_app_version_description}" styleClass="descriptionColumn">
+					<p:commandLink id="description" update="formVersionHistory:descriptionDetail" icon="ui-icon-search"
+						oncomplete="PF('descriptionDialog').show()" title="#{msg.label_link_view_detail}">
+						<h:outputText styleClass="ui-icon ui-icon-search" style="margin:0 auto;" />
+						<f:setPropertyActionListener value="#{var}" target="#{versionView.selectedVersion}" />
+					</p:commandLink>
+				</p:column>
+				<br />
+			</p:dataTable>
+
+			<p:dialog id="descriptionDialog" modal="true" widgetVar="descriptionDialog"
+				header="#{msg.label_app_version_description}" draggable="false" resizable="false" position="center center">
+				<p:outputPanel id="descriptionDetail" style="text-align:justify;">
+					<p:panelGrid columns="1" rendered="#{not empty versionView.selectedVersion}">
+						<h:outputText value="#{versionView.selectedVersion.type}" />
+						<p:scrollPanel style="width:250px;height:200px">
+							#{versionView.selectedVersion.description}
+						</p:scrollPanel>
+					</p:panelGrid>
+				</p:outputPanel>
+			</p:dialog>
+		</h:form>
+	</ui:define>
+</ui:composition>

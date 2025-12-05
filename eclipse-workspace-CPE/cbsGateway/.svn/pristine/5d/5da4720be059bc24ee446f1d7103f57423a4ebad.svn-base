@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:osgi="http://www.springframework.org/schema/osgi"
+	xmlns:wlevs="http://www.bea.com/ns/wlevs/spring" xmlns:jdbc="http://www.oracle.com/ns/ocep/jdbc"
+	xmlns:hadoop="http://www.oracle.com/ns/oep/hadoop" xmlns:nosqldb="http://www.oracle.com/ns/oep/nosqldb"
+	xsi:schemaLocation="
+  http://www.springframework.org/schema/beans
+  http://www.springframework.org/schema/beans/spring-beans.xsd
+  http://www.springframework.org/schema/osgi
+  http://www.springframework.org/schema/osgi/spring-osgi.xsd
+  http://www.bea.com/ns/wlevs/spring
+  http://www.bea.com/ns/wlevs/spring/ocep-epn.xsd
+  http://www.oracle.com/ns/ocep/jdbc
+  http://www.oracle.com/ns/ocep/jdbc/ocep-jdbc.xsd
+  http://www.oracle.com/ns/oep/hadoop
+  http://www.oracle.com/ns/oep/hadoop/oep-hadoop.xsd
+  http://www.oracle.com/ns/oep/nosqldb
+  http://www.oracle.com/ns/oep/nosqldb/oep-nosqldb.xsd">
+
+	<wlevs:event-type-repository>
+		<wlevs:event-type type-name="CBSEvent">
+			<wlevs:class>hn.com.tigo.ne.common.events.CBSEvent</wlevs:class>
+		</wlevs:event-type>
+	</wlevs:event-type-repository>
+
+	<bean id="jsonConverter" class="hn.com.tigo.ne.common.jms.JmsWritter" />
+
+	<wlevs:event-bean id="CBSforBSS-ws-inbound"
+		class="com.huawei.oss.webservice.bss.services.CRMForBSSPortTypeImpl">
+		<wlevs:listener ref="channel" />
+	</wlevs:event-bean>
+
+	<wlevs:channel id="channel" event-type="CBSEvent">
+		<wlevs:listener ref="cbsDQ-jms" />
+	</wlevs:channel>
+
+	<wlevs:adapter id="cbsDQ-jms" provider="jms-outbound">
+		<wlevs:instance-property name="converterBean"
+			ref="jsonConverter" />
+	</wlevs:adapter>
+
+</beans>

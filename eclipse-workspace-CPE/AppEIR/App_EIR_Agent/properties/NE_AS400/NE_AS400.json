@@ -1,0 +1,127 @@
+{
+	"as400Configuration": {
+		"ip": "192.168.0.231",
+		"user": "USROSB",
+		"pass": "SRSB$$2011",
+		"queueName": "MGTEL003I",
+		"queueLibName": "V4STCD",
+		"keyOrder": "0000000001"
+	},
+	"threadConfig": {
+		"corePoolSize": 10,
+		"maxPoolSize": 10,
+		"threadSleep": 200,
+		"keepAlive": 200,
+		"capacity": 100000
+	},
+	"ocepConfig": {
+		"queueConfigList": [
+			{
+				"platform": "as400",
+				"url": "t3://127.0.0.1:7001",
+				"connection": "jms/convergenceCF",
+				"destination": "jms/convergenceDQ"
+			},
+			{
+				"platform": "cpe",
+				"url": "t3://127.0.0.1:7001",
+				"connection": "jms/CPECF",
+				"destination": "jms/CPEDQ"
+			},
+			{
+				"platform": "billing",
+				"url": "t3://127.0.0.1:7001",
+				"connection": "jms/BillingCF",
+				"destination": "jms/BillingDQ"
+			},
+			{
+				"platform": "dwh",
+				"url": "t3://127.0.0.1:7001",
+				"connection": "jms/DWHCF",
+				"destination": "jms/DWHDQ"
+			},
+			{
+				"platform": "ra",
+				"url": "t3://127.0.0.1:7001",
+				"connection": "jms/RACF",
+				"destination": "jms/RADQ"
+			},
+			{
+				"platform": "altasPospago",
+				"url": "t3://127.0.0.1:7001",
+				"connection": "jms/altasPospagoDGCF",
+				"destination": "jms/altasPospagoDGDQ"
+			},
+			{
+				"platform": "cambioEstadoPospago",
+				"url": "t3://127.0.0.1:7001",
+				"connection": "jms/cambioEstadoPospagoDGCF",
+				"destination": "jms/cambioEstadoPospagoDGDQ"
+			},
+			{
+				"platform": "cambioNumeroPospago",
+				"url": "t3://127.0.0.1:7001",
+				"connection": "jms/cambioNumeroPospagoDGCF",
+				"destination": "jms/cambioNumeroPospagoDGDQ"
+			},
+			{
+				"platform": "cambioPlanPospago",
+				"url": "t3://127.0.0.1:7001",
+				"connection": "jms/cambioPlanPospagoDGCF",
+				"destination": "jms/cambioPlanPospagoDGDQ"
+			},
+			{
+				"platform": "cesionDerechoPospago",
+				"url": "t3://127.0.0.1:7001",
+				"connection": "jms/cesionDerechoPospagoDGCF",
+				"destination": "jms/cesionDerechoPospagoDGDQ"
+			},
+			{
+				"platform": "planVASDG",
+				"url": "t3://127.0.0.1:7001",
+				"connection": "jms/planVASDGCF",
+				"destination": "jms/planVASDGDQ"
+			},
+			{
+				"platform": "cancelacionesPospagoDG",
+				"url": "t3://127.0.0.1:7001",
+				"connection": "jms/cancelacionesPospagoDGCF",
+				"destination": "jms/cancelacionesPospagoDGDQ"
+			}
+		],
+		"eventPriority": [
+			{
+				"event": "ANNEX_ACTIVATION",
+				"priority": 1
+			},
+			{
+				"event": "CHANGE_BLOCKED_SERVICE",
+				"priority": 8
+			},
+			{
+				"event": "CHANGE_NUMBER",
+				"priority": 7
+			},
+			{
+				"event": "CHANGE_CYCLE",
+				"priority": 6
+			},
+			{
+				"event": "CHANGE_PLAN",
+				"priority": 9
+			},
+			{
+				"event": "BLOCK",
+				"priority": 9
+			},
+			{
+				"event": "ALLIANCES",
+				"priority": 9
+			},
+			{
+				"event": "RIGHTS_TRANSFER",
+				"priority": 9
+			}
+		]
+	}
+}

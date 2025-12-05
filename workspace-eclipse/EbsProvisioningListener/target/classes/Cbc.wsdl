@@ -1,0 +1,270 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WL5G3N0:definitions targetNamespace="http://www.huawei.com/bme/cbsinterface/uvcservices" xmlns:WL5G3N0="http://schemas.xmlsoap.org/wsdl/" xmlns:WL5G3N1="http://www.huawei.com/bme/cbsinterface/uvcservices" xmlns:WL5G3N2="http://schemas.xmlsoap.org/wsdl/soap/">
+  <WL5G3N0:types>
+    <xs:schema targetNamespace="http://www.huawei.com/bme/cbsinterface/uvcservices" xmlns="http://www.w3.org/2001/XMLSchema" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:uvc="http://www.huawei.com/bme/cbsinterface/uvcservices" xmlns:uvcheader="http://www.huawei.com/bme/cbsinterface/uvcheader" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+      <xs:import namespace="http://www.huawei.com/bme/cbsinterface/uvcheader" schemaLocation="http://192.168.185.39:8003/CBS/WS/UVC/V2?SCHEMA%2FCBS%2FXSD%2FCBSInterface_UVC%2FCBSInterface_UVC_MessageHeader"/>
+      <xs:include schemaLocation="http://192.168.185.39:8003/CBS/WS/UVC/V2?SCHEMA%2FCBS%2FXSD%2FCBSInterface_UVC%2FCBSInterface_UVC_QueryVoucher"/>
+      <xs:include schemaLocation="http://192.168.185.39:8003/CBS/WS/UVC/V2?SCHEMA%2FCBS%2FXSD%2FCBSInterface_UVC%2FCBSInterface_UVC_QueryRechargeLog"/>
+      <xs:include schemaLocation="http://192.168.185.39:8003/CBS/WS/UVC/V2?SCHEMA%2FCBS%2FXSD%2FCBSInterface_UVC%2FCBSInterface_UVC_ModifyVoucherAct"/>
+      <xs:include schemaLocation="http://192.168.185.39:8003/CBS/WS/UVC/V2?SCHEMA%2FCBS%2FXSD%2FCBSInterface_UVC%2FCBSInterface_UVC_ModifyVoucherActbyRange"/>
+      <xs:include schemaLocation="http://192.168.185.39:8003/CBS/WS/UVC/V2?SCHEMA%2FCBS%2FXSD%2FCBSInterface_UVC%2FCBSInterface_UVC_ModifyVoucherLockbyRange"/>
+      <xs:include schemaLocation="http://192.168.185.39:8003/CBS/WS/UVC/V2?SCHEMA%2FCBS%2FXSD%2FCBSInterface_UVC%2FCBSInterface_UVC_ModifyVoucherLock"/>
+      <xs:include schemaLocation="http://192.168.185.39:8003/CBS/WS/UVC/V2?SCHEMA%2FCBS%2FXSD%2FCBSInterface_UVC%2FCBSInterface_UVC_ModifyVoucherValidityPeriod"/>
+      <xs:element name="QueryVoucherRequestMsg">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="RequestHeader" type="uvcheader:RequestHeader"/>
+            <xs:element name="QueryVoucherRequest" type="uvc:QueryVoucherRequest"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="QueryVoucherResultMsg">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="ResultHeader" type="uvcheader:ResultHeader"/>
+            <xs:element name="QueryVoucherResult" type="uvc:QueryVoucherResult"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="QueryRechargeLogRequestMsg">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="RequestHeader" type="uvcheader:RequestHeader"/>
+            <xs:element name="QueryRechargeLogRequest" type="uvc:QueryRechargeLogRequest"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="QueryRechargeLogResultMsg">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="ResultHeader" type="uvcheader:ResultHeader"/>
+            <xs:element name="QueryRechargeLogResult" type="uvc:QueryRechargeLogResult"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="ModifyVoucherActRequestMsg">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="RequestHeader" type="uvcheader:RequestHeader"/>
+            <xs:element name="ModifyVoucherActRequest" type="uvc:ModifyVoucherActRequest"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="ModifyVoucherActResultMsg">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="ResultHeader" type="uvcheader:ResultHeader"/>
+            <xs:element name="ModifyVoucherActResult" type="uvc:ModifyVoucherActResult"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="ModifyVoucherActbyRangeRequestMsg">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="RequestHeader" type="uvcheader:RequestHeader"/>
+            <xs:element name="ModifyVoucherActbyRangeRequest" type="uvc:ModifyVoucherActbyRangeRequest"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="ModifyVoucherActbyRangeResultMsg">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="ResultHeader" type="uvcheader:ResultHeader"/>
+            <xs:element name="ModifyVoucherActbyRangeResult" type="uvc:ModifyVoucherActbyRangeResult"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="ModifyVoucherLockRequestMsg">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="RequestHeader" type="uvcheader:RequestHeader"/>
+            <xs:element name="ModifyVoucherLockRequest" type="uvc:ModifyVoucherLockRequest"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="ModifyVoucherLockResultMsg">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="ResultHeader" type="uvcheader:ResultHeader"/>
+            <xs:element name="ModifyVoucherLockResult" type="uvc:ModifyVoucherLockResult"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="ModifyVoucherLockbyRangeRequestMsg">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="RequestHeader" type="uvcheader:RequestHeader"/>
+            <xs:element name="ModifyVoucherLockbyRangeRequest" type="uvc:ModifyVoucherLockbyRangeRequest"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="ModifyVoucherLockbyRangeResultMsg">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="ResultHeader" type="uvcheader:ResultHeader"/>
+            <xs:element name="ModifyVoucherLockbyRangeResult" type="uvc:ModifyVoucherLockbyRangeResult"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="ModifyVoucherValidityPeriodRequestMsg">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="RequestHeader" type="uvcheader:RequestHeader"/>
+            <xs:element name="ModifyVoucherValidityPeriodRequest" type="uvc:ModifyVoucherValidityPeriodRequest"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="ModifyVoucherValidityPeriodResultMsg">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="ResultHeader" type="uvcheader:ResultHeader"/>
+            <xs:element name="ModifyVoucherValidityPeriodResult" type="uvc:ModifyVoucherValidityPeriodResult"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+    </xs:schema>
+  </WL5G3N0:types>
+  <WL5G3N0:message name="QueryVoucherRequestMessage">
+    <WL5G3N0:part element="WL5G3N1:QueryVoucherRequestMsg" name="QueryVoucherRequestMsg"/>
+  </WL5G3N0:message>
+  <WL5G3N0:message name="QueryVoucherResultMessage">
+    <WL5G3N0:part element="WL5G3N1:QueryVoucherResultMsg" name="QueryVoucherResultMsg"/>
+  </WL5G3N0:message>
+  <WL5G3N0:message name="QueryRechargeLogRequestMessage">
+    <WL5G3N0:part element="WL5G3N1:QueryRechargeLogRequestMsg" name="QueryRechargeLogRequestMsg"/>
+  </WL5G3N0:message>
+  <WL5G3N0:message name="QueryRechargeLogResultMessage">
+    <WL5G3N0:part element="WL5G3N1:QueryRechargeLogResultMsg" name="QueryRechargeLogResultMsg"/>
+  </WL5G3N0:message>
+  <WL5G3N0:message name="ModifyVoucherActRequestMessage">
+    <WL5G3N0:part element="WL5G3N1:ModifyVoucherActRequestMsg" name="ModifyVoucherActRequestMsg"/>
+  </WL5G3N0:message>
+  <WL5G3N0:message name="ModifyVoucherActResultMessage">
+    <WL5G3N0:part element="WL5G3N1:ModifyVoucherActResultMsg" name="ModifyVoucherActResultMsg"/>
+  </WL5G3N0:message>
+  <WL5G3N0:message name="ModifyVoucherActbyRangeRequestMessage">
+    <WL5G3N0:part element="WL5G3N1:ModifyVoucherActbyRangeRequestMsg" name="ModifyVoucherActbyRangeRequestMsg"/>
+  </WL5G3N0:message>
+  <WL5G3N0:message name="ModifyVoucherActbyRangeResultMessage">
+    <WL5G3N0:part element="WL5G3N1:ModifyVoucherActbyRangeResultMsg" name="ModifyVoucherActbyRangeResultMsg"/>
+  </WL5G3N0:message>
+  <WL5G3N0:message name="ModifyVoucherLockRequestMessage">
+    <WL5G3N0:part element="WL5G3N1:ModifyVoucherLockRequestMsg" name="ModifyVoucherLockRequestMsg"/>
+  </WL5G3N0:message>
+  <WL5G3N0:message name="ModifyVoucherLockResultMessage">
+    <WL5G3N0:part element="WL5G3N1:ModifyVoucherLockResultMsg" name="ModifyVoucherLockResultMsg"/>
+  </WL5G3N0:message>
+  <WL5G3N0:message name="ModifyVoucherLockbyRangeRequestMessage">
+    <WL5G3N0:part element="WL5G3N1:ModifyVoucherLockbyRangeRequestMsg" name="ModifyVoucherLockbyRangeRequestMsg"/>
+  </WL5G3N0:message>
+  <WL5G3N0:message name="ModifyVoucherLockbyRangeResultMessage">
+    <WL5G3N0:part element="WL5G3N1:ModifyVoucherLockbyRangeResultMsg" name="ModifyVoucherLockbyRangeResultMsg"/>
+  </WL5G3N0:message>
+  <WL5G3N0:message name="ModifyVoucherValidityPeriodRequestMessage">
+    <WL5G3N0:part element="WL5G3N1:ModifyVoucherValidityPeriodRequestMsg" name="ModifyVoucherValidityPeriodRequestMsg"/>
+  </WL5G3N0:message>
+  <WL5G3N0:message name="ModifyVoucherValidityPeriodResultMessage">
+    <WL5G3N0:part element="WL5G3N1:ModifyVoucherValidityPeriodResultMsg" name="ModifyVoucherValidityPeriodResultMsg"/>
+  </WL5G3N0:message>
+  <WL5G3N0:portType name="UvcServices">
+    <WL5G3N0:operation name="QueryVoucher">
+      <WL5G3N0:input message="WL5G3N1:QueryVoucherRequestMessage"/>
+      <WL5G3N0:output message="WL5G3N1:QueryVoucherResultMessage"/>
+    </WL5G3N0:operation>
+    <WL5G3N0:operation name="QueryRechargeLog">
+      <WL5G3N0:input message="WL5G3N1:QueryRechargeLogRequestMessage"/>
+      <WL5G3N0:output message="WL5G3N1:QueryRechargeLogResultMessage"/>
+    </WL5G3N0:operation>
+    <WL5G3N0:operation name="ModifyVoucherAct">
+      <WL5G3N0:input message="WL5G3N1:ModifyVoucherActRequestMessage"/>
+      <WL5G3N0:output message="WL5G3N1:ModifyVoucherActResultMessage"/>
+    </WL5G3N0:operation>
+    <WL5G3N0:operation name="ModifyVoucherActbyRange">
+      <WL5G3N0:input message="WL5G3N1:ModifyVoucherActbyRangeRequestMessage"/>
+      <WL5G3N0:output message="WL5G3N1:ModifyVoucherActbyRangeResultMessage"/>
+    </WL5G3N0:operation>
+    <WL5G3N0:operation name="ModifyVoucherLock">
+      <WL5G3N0:input message="WL5G3N1:ModifyVoucherLockRequestMessage"/>
+      <WL5G3N0:output message="WL5G3N1:ModifyVoucherLockResultMessage"/>
+    </WL5G3N0:operation>
+    <WL5G3N0:operation name="ModifyVoucherLockbyRange">
+      <WL5G3N0:input message="WL5G3N1:ModifyVoucherLockbyRangeRequestMessage"/>
+      <WL5G3N0:output message="WL5G3N1:ModifyVoucherLockbyRangeResultMessage"/>
+    </WL5G3N0:operation>
+    <WL5G3N0:operation name="ModifyVoucherValidityPeriod">
+      <WL5G3N0:input message="WL5G3N1:ModifyVoucherValidityPeriodRequestMessage"/>
+      <WL5G3N0:output message="WL5G3N1:ModifyVoucherValidityPeriodResultMessage"/>
+    </WL5G3N0:operation>
+  </WL5G3N0:portType>
+  <WL5G3N0:binding name="UvcServicsBinding" type="WL5G3N1:UvcServices">
+    <WL5G3N2:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <WL5G3N0:operation name="QueryVoucher">
+      <WL5G3N2:operation soapAction="QueryVoucher" style="document"/>
+      <WL5G3N0:input>
+        <WL5G3N2:body use="literal"/>
+      </WL5G3N0:input>
+      <WL5G3N0:output>
+        <WL5G3N2:body use="literal"/>
+      </WL5G3N0:output>
+    </WL5G3N0:operation>
+    <WL5G3N0:operation name="QueryRechargeLog">
+      <WL5G3N2:operation soapAction="QueryRechargeLog" style="document"/>
+      <WL5G3N0:input>
+        <WL5G3N2:body use="literal"/>
+      </WL5G3N0:input>
+      <WL5G3N0:output>
+        <WL5G3N2:body use="literal"/>
+      </WL5G3N0:output>
+    </WL5G3N0:operation>
+    <WL5G3N0:operation name="ModifyVoucherAct">
+      <WL5G3N2:operation soapAction="ModifyVoucherAct" style="document"/>
+      <WL5G3N0:input>
+        <WL5G3N2:body use="literal"/>
+      </WL5G3N0:input>
+      <WL5G3N0:output>
+        <WL5G3N2:body use="literal"/>
+      </WL5G3N0:output>
+    </WL5G3N0:operation>
+    <WL5G3N0:operation name="ModifyVoucherActbyRange">
+      <WL5G3N2:operation soapAction="ModifyVoucherActbyRange" style="document"/>
+      <WL5G3N0:input>
+        <WL5G3N2:body use="literal"/>
+      </WL5G3N0:input>
+      <WL5G3N0:output>
+        <WL5G3N2:body use="literal"/>
+      </WL5G3N0:output>
+    </WL5G3N0:operation>
+    <WL5G3N0:operation name="ModifyVoucherLock">
+      <WL5G3N2:operation soapAction="ModifyVoucherLock" style="document"/>
+      <WL5G3N0:input>
+        <WL5G3N2:body use="literal"/>
+      </WL5G3N0:input>
+      <WL5G3N0:output>
+        <WL5G3N2:body use="literal"/>
+      </WL5G3N0:output>
+    </WL5G3N0:operation>
+    <WL5G3N0:operation name="ModifyVoucherLockbyRange">
+      <WL5G3N2:operation soapAction="ModifyVoucherLockbyRange" style="document"/>
+      <WL5G3N0:input>
+        <WL5G3N2:body use="literal"/>
+      </WL5G3N0:input>
+      <WL5G3N0:output>
+        <WL5G3N2:body use="literal"/>
+      </WL5G3N0:output>
+    </WL5G3N0:operation>
+    <WL5G3N0:operation name="ModifyVoucherValidityPeriod">
+      <WL5G3N2:operation soapAction="ModifyVoucherValidityPeriod" style="document"/>
+      <WL5G3N0:input>
+        <WL5G3N2:body use="literal"/>
+      </WL5G3N0:input>
+      <WL5G3N0:output>
+        <WL5G3N2:body use="literal"/>
+      </WL5G3N0:output>
+    </WL5G3N0:operation>
+  </WL5G3N0:binding>
+  <WL5G3N0:service name="UvcServicsBindingQSService">
+    <WL5G3N0:port binding="WL5G3N1:UvcServicsBinding" name="UvcServicsBindingQSPort">
+      <WL5G3N2:address location="http://mdwlocalhost.celtel.net:8003/CBS/WS/UVC/V2"/>
+    </WL5G3N0:port>
+  </WL5G3N0:service>
+</WL5G3N0:definitions>

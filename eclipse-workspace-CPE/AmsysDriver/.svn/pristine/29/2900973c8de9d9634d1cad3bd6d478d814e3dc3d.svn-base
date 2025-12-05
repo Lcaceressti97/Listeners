@@ -1,0 +1,69 @@
+package hn.com.tigo.amsys.operations;
+
+import java.nio.charset.StandardCharsets;
+
+import org.json.JSONObject;
+
+import com.tigo.enterprise.amsyslowprocess.lowprocessservice.v1.schema.BasicAmsyslowProcessRequestType;
+
+import hn.com.tigo.amsys.common.AmsysParameters;
+import hn.com.tigo.amsys.core.AbstractHttpDriver;
+import hn.com.tigo.amsys.util.AmsysConstantsDriver;
+import hn.com.tigo.josm.common.adapter.dto.ParameterArray;
+import hn.com.tigo.josm.common.adapter.dto.TaskResponseType;
+import hn.com.tigo.josm.common.exceptions.AdapterException;
+import hn.com.tigo.josm.common.exceptions.HttpClientException;
+import hn.com.tigo.josm.common.exceptions.enumerators.AdapterErrorCode;
+
+public class AmsysLowProcessOperation extends AbstractHttpDriver<BasicAmsyslowProcessRequestType> {
+
+	private final BasicAmsyslowProcessRequestType request;
+
+	public AmsysLowProcessOperation(final BasicAmsyslowProcessRequestType request) {
+		this.request = request;
+	}
+
+	@Override
+	public TaskResponseType execute() throws AdapterException {
+		TaskResponseType response = null;
+		try {
+
+			final ParameterArray arrayParam = new ParameterArray();
+			String requestStr = createHttpRequest(this.request, BasicAmsyslowProcessRequestType.class,
+					AmsysParameters.NAMESPACE_URI_LOW_PROCESS.getValue(),
+					AmsysParameters.BASIC_AMSYS_LOW_PROCESS_REQUEST.getValue());
+			requestStr = this.replaceHeader(requestStr);
+			final String result = this.amsysLowProcess.invoke(requestStr, StandardCharsets.UTF_8);
+
+			final JSONObject jsonResponse = getJsonResponse(result);
+			final JSONObject basicAmsyslowProcessResponse = jsonResponse
+					.getJSONObject(AmsysParameters.BASIC_AMSYS_LOW_PROCESS_RESPONSE.getValue());
+			final JSONObject generalResponse = basicAmsyslowProcessResponse
+					.getJSONObject(AmsysParameters.GENERAL_RESPONSE_LOW_PROCESS.getValue());
+
+			final String code = generalResponse.getString(AmsysParameters.CODE.getValue());
+			final String uti = generalResponse.getString(AmsysParameters.UTI.getValue());
+			final String status = generalResponse.getString(AmsysParameters.STATUS.getValue());
+			final String message = generalResponse.getString(AmsysParameters.MESSAGE.getValue());
+
+			if (AmsysConstantsDriver.CODE_EXITO.equals(code)) {
+				arrayParam.getParameter().add(buildNewParameter(AmsysConstantsDriver.PARAM_UTIL, uti));
+				arrayParam.getParameter().add(buildNewParameter(AmsysConstantsDriver.PARAM_CODE, code));
+				arrayParam.getParameter().add(buildNewParameter(AmsysConstantsDriver.PARAM_MESSAGE, message));
+				arrayParam.getParameter().add(buildNewParameter(AmsysConstantsDriver.PARAM_STATUS, status));
+				response = createResponse(AmsysConstantsDriver.CODE_SUCCESSFUL, AmsysConstantsDriver.TITLE_SUCCESSFUL,
+						arrayParam);
+			} else {
+				LOGGER.error(message);
+				throw new AdapterException(AdapterErrorCode.PLATFORM_ERROR, message, code, null);
+			}
+
+		} catch (HttpClientException e) {
+			LOGGER.error(AmsysConstantsDriver.LOW_PROCESS_METHOD + AmsysConstantsDriver.ERROR_TOKEN + e.getMessage());
+			throw new AdapterException(AdapterErrorCode.PLATFORM_ERROR, e.getMessage());
+		}
+		this.validateResponse(response);
+		return response;
+	}
+
+}

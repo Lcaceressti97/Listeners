@@ -1,0 +1,29 @@
+
+Ssquid:S2129" Remove this "String" constructor(…þ£êÿÿÿÿÿHþÃRMAJORZ
+CODE_SMELL
+ysquid:CommentedOutCodeLiney"<This block of commented-out lines of code should be removed.(£ëÿËHÿÃRMAJORZ
+CODE_SMELL
+ysquid:CommentedOutCodeLine|"<This block of commented-out lines of code should be removed.(»™™H€ÄRMAJORZ
+CODE_SMELL
+€squid:S00117n"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¡Ô£ÈHÄRMINORZ
+CODE_SMELL
+squid:S1192Ÿ"fDefine a constant instead of duplicating this literal "FINALIZANDO TEST DEL DRIVER Invalido." 3 times.(êý…’úÿÿÿÿH‚ÄRCRITICALZ
+CODE_SMELL
+zsquid:CommentedOutCodeLine"<This block of commented-out lines of code should be removed.(ï¿¦·HƒÄRMAJORZ
+CODE_SMELL
+msquid:S2696·"6Make the enclosing method "static" or remove this set.(Ÿ½¡ÊúÿÿÿÿH„ÄRCRITICALZ
+CODE_SMELL
+Ssquid:S2129e" Remove this "String" constructor(ß¸éšüÿÿÿÿH…ÄRMAJORZ
+CODE_SMELL
+–squid:S1192š"dDefine a constant instead of duplicating this literal "INICIANDO TEST DEL DRIVER Invalido." 3 times.(Óäò‘H†ÄRCRITICALZ
+CODE_SMELL
+zsquid:CommentedOutCodeLineŽ"<This block of commented-out lines of code should be removed.(ÉÈÓõH‡ÄRMAJORZ
+CODE_SMELL
+csquid:S2065'"0Remove the "transient" modifier from this field.(Õ‡„âÿÿÿÿÿHˆÄRMINORZ
+CODE_SMELL
+ysquid:CommentedOutCodeLinep"<This block of commented-out lines of code should be removed.(»—â…H‰ÄRMAJORZ
+CODE_SMELL
+¢squid:S1192¡"pDefine a constant instead of duplicating this literal "FINALIZANDO TEST DEL DRIVER Invalido CON ERROR:" 3 times.(±ü¨¬HŠÄRCRITICALZ
+CODE_SMELL
+msquid:S2696¹"6Make the enclosing method "static" or remove this set.(„–ýéøÿÿÿÿH‹ÄRCRITICALZ
+CODE_SMELL

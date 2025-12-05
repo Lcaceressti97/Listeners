@@ -1,0 +1,7 @@
+hn\com\tigo\josm\orchestrator\adapter\tigoapi\mock\TigoApiQueryMockTask.class
+hn\com\tigo\josm\tigoapi\constants\TigoApiAdapterConstants.class
+hn\com\tigo\josm\orchestrator\adapter\tigoapi\TigoApiAdapter.class
+hn\com\tigo\josm\orchestrator\adapter\tigoapi\TigoApiQueryTask.class
+hn\com\tigo\josm\orchestrator\adapter\tigoapi\TigoApiGotoMarketExecuterTask.class
+hn\com\tigo\josm\orchestrator\adapter\tigoapi\TagAndTriggerTask.class
+hn\com\tigo\josm\orchestrator\adapter\tigoapi\TigoApiExistsOnTheFlyTask.class

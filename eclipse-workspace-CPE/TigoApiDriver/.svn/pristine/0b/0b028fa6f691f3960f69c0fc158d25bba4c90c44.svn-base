@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../.resources/report.css" type="text/css"/><link rel="shortcut icon" href="../.resources/report.gif" type="image/gif"/><title>TagAndTriggerOperation.java</title><link rel="stylesheet" href="../.resources/prettify.css" type="text/css"/><script type="text/javascript" src="../.resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../.sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">TigoApiDriver</a> &gt; <a href="index.source.html" class="el_package">hn.com.tigo.josm.tigoapi.operations</a> &gt; <span class="el_source">TagAndTriggerOperation.java</span></div><h1>TagAndTriggerOperation.java</h1><pre class="source lang-java linenums">package hn.com.tigo.josm.tigoapi.operations;
+
+import java.nio.charset.StandardCharsets;
+
+import hn.com.tigo.josm.abstractsdriver.TTAbstractDriver;
+import hn.com.tigo.josm.common.adapter.dto.TaskResponseType;
+import hn.com.tigo.josm.common.exceptions.AdapterException;
+import hn.com.tigo.josm.constans.ConstansTagAndTrigger;
+import hn.com.tigo.josm.tigoapi.util.AbstractDriverUtil;
+import hn.tigo.money.tag.trigger.service.Execute;
+
+/**
+ * The class TagAndTriggerRequest contains the method execute
+ * to tag and trigger service.
+ *
+ * @author ana.sorto
+ * @version 1.0.0
+ * @since 02/10/2018
+ */
+public class TagAndTriggerOperation extends TTAbstractDriver&lt;Execute&gt;{
+	private final Execute request;
+
+
+	/**
+	 * Instantiates a new tag and trigger request.
+	 *
+	 * @param request the request
+	 * @throws AdapterException the adapter exception
+	 */
+<span class="fc" id="L30">	public TagAndTriggerOperation(final Execute request ) throws AdapterException {</span>
+<span class="fc" id="L31">		this.request = request;</span>
+<span class="fc" id="L32">	}</span>
+
+	/* (non-Javadoc)
+	 * @see hn.com.tigo.josm.tigoapi2.core.TTAbstractDriver#execute()
+	 */
+	@Override
+	public TaskResponseType execute() throws AdapterException {
+<span class="fc" id="L39">		String finalrequest =AbstractDriverUtil.getRequest(request, Execute.class,ConstansTagAndTrigger.METHOD);</span>
+<span class="fc" id="L40">		final String response = httpConnector.invoke(finalrequest, StandardCharsets.UTF_8);</span>
+<span class="fc" id="L41">		return generateResponse(response);</span>
+	}
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.eclemma.org/jacoco">JaCoCo</a> 0.7.1.201405082137</span></div></body></html>

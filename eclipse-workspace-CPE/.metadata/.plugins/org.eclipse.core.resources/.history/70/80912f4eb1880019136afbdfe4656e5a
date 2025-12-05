@@ -1,0 +1,16 @@
+package hn.com.tigo.cpe.siebel.driver.operation.test;
+
+import org.junit.runner.RunWith;
+import org.junit.runners.Suite;
+import org.junit.runners.Suite.SuiteClasses;
+
+@RunWith(Suite.class)
+@SuiteClasses({CreateAssetTest.class,
+	UpdateStatusNotificationTest.class,
+	GetPersonalInformationTest.class,
+	GetScoringTest.class,
+	GetSimcardInfoTest.class
+})
+public class AllTest {
+
+}

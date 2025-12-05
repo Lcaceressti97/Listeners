@@ -1,0 +1,11 @@
+INDEX VERSION 1.130
+C:\Users\yunir\eclipse-workspace\.metadata\.plugins\org.eclipse.jst.jsp.core\jspsearch\3409546835.index
+\TigoMoneyConfigurationService\src\main\java
+C:\Users\HTC\Desktop\BKC\eclipse-workspace\.metadata\.plugins\org.eclipse.jst.jsp.core\jspsearch\1780457229.index
+\PIA_WS\src
+C:\Users\HTC\eclipse-workspace\.metadata\.plugins\org.eclipse.jst.jsp.core\jspsearch\1780457229.index
+\PIA_WS\src
+C:\Users\yunir\eclipse-workspace\.metadata\.plugins\org.eclipse.jst.jsp.core\jspsearch\1780457229.index
+\PIA_WS\src
+C:\Users\laure\OneDrive\Documentos\Tigo\Backend - Tigo - Eclipse\eclipse-workspace-CPE\.metadata\.plugins\org.eclipse.jst.jsp.core\jspsearch\1780457229.index
+\PIA_WS\src

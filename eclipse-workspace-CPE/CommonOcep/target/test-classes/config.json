@@ -1,0 +1,123 @@
+{
+	"transactionId": "Trans_QA_flujo_amsys_2",
+	"subscriber": "99924425",
+	"eventType": "CHANGE_STATE",
+	"subevent": "",
+	"subscriberType": "POS",
+	"typePlan": "NOR",
+	"annex": "35565",
+	"additionalsParams": [
+		{
+			"attribute": "UUID",
+			"value": "0105767400A0B16C8425BDD008"
+		},
+		{
+			"attribute": "TRANSTYPE",
+			"value": "A"
+		},
+		{
+			"attribute": "TRANSDATE",
+			"value": "20180316"
+		},
+		{
+			"attribute": "TRANSTIME",
+			"value": "100510"
+		},
+		{
+			"attribute": "SUBSNUMB",
+			"value": "99999999"
+		},
+		{
+			"attribute": "SERCODNEW",
+			"value": "64"
+		},
+		{
+			"attribute": "SERCODOLD",
+			"value": "64"
+		},
+		{
+			"attribute": "SERVALNEW",
+			"value": "0"
+		},
+		{
+			"attribute": "SERVALOLD",
+			"value": "0"
+		},
+		{
+			"attribute": "ACTDATE",
+			"value": "20180316"
+		},
+		{
+			"attribute": "ANNEX",
+			"value": "123456"
+		},
+		{
+			"attribute": "USER",
+			"value": "USERNAME"
+		},
+		{
+			"attribute": "DEVICE",
+			"value": "PANTALLA01"
+		},
+		{
+			"attribute": "PROGRAM",
+			"value": "PRM000000"
+		},
+		{
+			"attribute": "CUSTOMER",
+			"value": "987654"
+		},
+		{
+			"attribute": "PLANTYPE",
+			"value": "NOR"
+		},
+		{
+			"attribute": "SUSBTYPE",
+			"value": "POS"
+		},
+		{
+			"attribute": "OPTYPE",
+			"value": "000000000"
+		},
+		{
+			"attribute": "PLANCODE",
+			"value": "958"
+		},
+		{
+			"attribute": "ACTANEDATE",
+			"value": "20180316"
+		},
+		{
+			"attribute": "IMSI",
+			"value": "708020000000000"
+		},
+		{
+			"attribute": "CYCLE",
+			"value": "Y"
+		},
+		{
+			"attribute": "STATUS",
+			"value": "2"
+		},
+		{
+			"attribute": "SIMCARD",
+			"value": "8950402102008990489"
+		},
+		{
+			"attribute": "PDV",
+			"value": "1235464"
+		},
+		{
+			"attribute": "SELNUMBER",
+			"value": "98999999"
+		},
+		{
+			"attribute": "SELEPIN",
+			"value": "13515"
+		},
+		{
+			"attribute": "SEGMENT",
+			"value": "4"
+		}
+	]
+}

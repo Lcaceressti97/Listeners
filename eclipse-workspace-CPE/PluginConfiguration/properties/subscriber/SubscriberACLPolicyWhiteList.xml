@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tns:pluginConfigurationResponse configurationType="subscriberACLPolicyType"
+	xmlns:tns="http://tigo.com.hn/pluginconfiguration/V1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:tns1="http://tigo.com.hn/SubscriberACLPolicyConfig/V1"
+	xsi:schemaLocation="http://tigo.com.hn/pluginconfiguration/V1 src/hn/com/tigo/josm/plugin/configuration/xsd/PluginConfiguration.xsd">
+
+	<tns1:subscriberACLPolicyConfig
+		instanceId="test">
+		<tns1:subscribersArray>
+			<tns1:subscribers>92345612</tns1:subscribers>
+			<tns1:subscribers>98990812</tns1:subscribers>
+			<tns1:subscribers>96358812</tns1:subscribers>
+			<tns1:subscribers>97345612</tns1:subscribers>
+		</tns1:subscribersArray>
+		<tns1:listType>W</tns1:listType>
+	</tns1:subscriberACLPolicyConfig>
+
+	<tns1:subscriberACLPolicyConfig
+		instanceId="test1">
+		<tns1:subscribersArray>
+			<tns1:subscribers>92345612</tns1:subscribers>
+			<tns1:subscribers>98990812</tns1:subscribers>
+			<tns1:subscribers>96358812</tns1:subscribers>
+			<tns1:subscribers>97345612</tns1:subscribers>
+		</tns1:subscribersArray>
+		<tns1:listType>W</tns1:listType>
+	</tns1:subscriberACLPolicyConfig>
+
+
+	<tns1:subscriberACLPolicyConfig
+		instanceId="test2">
+		<tns1:subscribersArray>
+			<tns1:subscribers>92345612</tns1:subscribers>
+			<tns1:subscribers>98990812</tns1:subscribers>
+			<tns1:subscribers>96358812</tns1:subscribers>
+			<tns1:subscribers>97345612</tns1:subscribers>
+		</tns1:subscribersArray>
+		<tns1:listType>B</tns1:listType>
+	</tns1:subscriberACLPolicyConfig>
+
+</tns:pluginConfigurationResponse>
+

@@ -1,0 +1,133 @@
+package hn.com.tigo.ne.utils;
+
+import java.io.BufferedReader;
+import java.io.DataOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.net.HttpURLConnection;
+import java.net.InetAddress;
+import java.net.URL;
+import java.net.UnknownHostException;
+
+import org.apache.commons.logging.Log;
+import org.apache.commons.logging.LogFactory;
+
+import hn.com.tigo.ne.as400.cassandra.CassandraServices;
+import hn.com.tigo.ne.as400.cassandra.ConnectionFactory;
+import hn.com.tigo.ne.as400.entity.AS400DTO;
+import hn.com.tigo.ne.common.exceptions.HttpClientException;
+import hn.com.tigo.ne.common.nevents.SuperRecargaEvent;
+
+/**
+ *  This class SuperRecargaTools contains the methods and structures necessary for the operation of the agent.
+ *
+ * @author Yuny Rene Rodriguez Perez <mailto: yrperez@stefanini.com />
+ * @version 1.0.0
+ * @see 
+ * @since 04-10-2019 05:43:10 PM 2019
+ */
+public class SuperRecargaTools {
+
+	/** Attribute that determine a Constant of LOGGER. */
+	private static final Log LOGGER = LogFactory.getFactory().getInstance(SuperRecargaTools.class);
+
+	/**
+	 * Instantiates a new super recarga tools.
+	 */
+	public SuperRecargaTools() {
+
+	}
+
+	/**
+	 * Excute post.
+	 *
+	 * @param targetURL the target URL
+	 * @param request the request
+	 * @return the string
+	 * @throws IOException Signals that an I/O exception has occurred.
+	 */
+	public String excutePost(final String targetURL, final String request) throws IOException {
+		URL url;
+		HttpURLConnection connection = null;
+		try {
+
+			url = new URL(targetURL);
+			connection = (HttpURLConnection) url.openConnection();
+			connection.setRequestMethod("POST");
+			connection.setRequestProperty("Content-Type", "text/xml");
+
+			connection.setRequestProperty("Content-Length", "" + Integer.toString(request.getBytes().length));
+			connection.setRequestProperty("Content-Language", "en-US");
+
+			connection.setUseCaches(false);
+			connection.setDoInput(true);
+			connection.setDoOutput(true);
+
+			DataOutputStream wr = new DataOutputStream(connection.getOutputStream());
+			wr.writeBytes(request);
+			wr.flush();
+			wr.close();
+
+			InputStream is = connection.getInputStream();
+			BufferedReader rd = new BufferedReader(new InputStreamReader(is));
+			String line;
+			StringBuffer response = new StringBuffer();
+			while ((line = rd.readLine()) != null) {
+				response.append(line);
+				response.append('\r');
+			}
+			rd.close();
+			return response.toString();
+
+		} catch (IOException e) {
+			LOGGER.error(e);
+			throw new HttpClientException(e);
+		} finally {
+
+			if (connection != null) {
+				connection.disconnect();
+			}
+		}
+	}
+
+	/**
+	 * Insert cassandra transaction.
+	 *
+	 * @param json the json
+	 * @param event the event
+	 * @throws UnknownHostException the unknown host exception
+	 */
+	public void insertCassandraTransaction(final String json, final SuperRecargaEvent event)
+			throws UnknownHostException {
+		final AS400DTO entity = new AS400DTO(ConnectionFactory.getCon());
+		entity.setAdditionalsParams(json);
+		entity.setAnnex("");
+		entity.setEvent("SUPERRECARGAEVENT");
+		entity.setExternalTransaction("");
+		entity.setHostIp(InetAddress.getLocalHost().getHostAddress());
+		entity.setResponseCode(-1);
+		entity.setResponseDescription("");
+		entity.setRetries(0);
+		entity.setSubevent("");
+		entity.setSubscirber(event.getSubscriberId());
+		entity.setSubscriberType("");
+		entity.setTransaction(event.getTransactionId());
+		entity.setTypePlan("");
+		CassandraServices.createTransaction(entity);
+	}
+
+	/**
+	 * Update cassandra.
+	 *
+	 * @param superRecargaEvent the super recarga event
+	 * @param responseCode the response code
+	 * @param responseMessage the response message
+	 */
+	public void updateCassandra(final SuperRecargaEvent superRecargaEvent, String responseCode,
+			String responseMessage) {
+		CassandraServices.updateTransaction(Integer.parseInt(responseCode), responseMessage, "",
+				superRecargaEvent.getTransactionId());
+	}
+
+}

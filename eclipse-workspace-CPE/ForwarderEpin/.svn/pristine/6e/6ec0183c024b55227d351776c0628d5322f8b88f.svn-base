@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wlevs:config xmlns:wlevs="http://www.bea.com/ns/wlevs/config/application">
+    <jms-adapter>
+        <name>cbs-jms-inbound</name>
+        <jndi-provider-url>t3://${queue.url}</jndi-provider-url>
+        <jndi-factory>weblogic.jndi.WLInitialContextFactory</jndi-factory>
+        <connection-jndi-name>jms/RecargasPretupsCF</connection-jndi-name>
+        <destination-jndi-name>jms/RecargasPretupsDQ</destination-jndi-name>
+        <session-transacted>false</session-transacted>
+		<concurrent-consumers>3</concurrent-consumers>        
+    </jms-adapter>    
+    <jms-adapter>
+        <name>cbsR-jms-inbound</name>
+        <jndi-provider-url>t3://${queue.url}</jndi-provider-url>
+        <jndi-factory>weblogic.jndi.WLInitialContextFactory</jndi-factory>
+        <connection-jndi-name>jms/RecargasPretupsCF</connection-jndi-name>
+        <destination-jndi-name>jms/RecargasPretupsDQ</destination-jndi-name>
+        <session-transacted>false</session-transacted>
+		<concurrent-consumers>1</concurrent-consumers>
+    </jms-adapter>
+  
+	<!--Recharges-->
+    <jms-adapter>
+        <name>recharge-jms-outbound</name>
+        <jndi-provider-url>t3://${queue.url}</jndi-provider-url>
+        <jndi-factory>weblogic.jndi.WLInitialContextFactory</jndi-factory>
+        <connection-jndi-name>jms/RechargeCF</connection-jndi-name>
+        <destination-jndi-name>jms/RechargeDQ</destination-jndi-name>
+        <session-transacted>false</session-transacted>
+    </jms-adapter>	
+	<jms-adapter>
+        <name>rechargeWP-jms-outbound</name>
+        <jndi-provider-url>t3://${queue.url}</jndi-provider-url>
+        <jndi-factory>weblogic.jndi.WLInitialContextFactory</jndi-factory>
+        <connection-jndi-name>jms/RechargeWelcomePackCF</connection-jndi-name>
+        <destination-jndi-name>jms/RechargeWelcomePackDQ</destination-jndi-name>
+        <session-transacted>false</session-transacted>
+    </jms-adapter>
+	
+	<jms-adapter>
+        <name>rechargeRetention-jms-adapter</name>
+        <jndi-provider-url>t3://${queue.url}</jndi-provider-url>
+        <jndi-factory>weblogic.jndi.WLInitialContextFactory</jndi-factory>
+        <connection-jndi-name>jms/RechargeRetentionCF</connection-jndi-name>
+        <destination-jndi-name>jms/RechargeRetentionDQ</destination-jndi-name>
+        <session-transacted>false</session-transacted>
+    </jms-adapter>
+	<jms-adapter>
+        <name>rechargeInternational-jms-adapter</name>
+        <jndi-provider-url>t3://${queue.url}</jndi-provider-url>
+        <jndi-factory>weblogic.jndi.WLInitialContextFactory</jndi-factory>
+        <connection-jndi-name>jms/RechargeInternationalCF</connection-jndi-name>
+        <destination-jndi-name>jms/RechargeInternationalDQ</destination-jndi-name>
+        <session-transacted>false</session-transacted>
+    </jms-adapter>
+	<!-- End Recharges-->
+	
+	
+	
+    <processor>
+        <name>cbsProcessor</name>
+        <rules>        
+<!--Initial RechargeQuery -->
+		
+        <query id="RechargeQuery" active="true"><![CDATA[ 
+		select cbs.subscriberNumber, cbs.primaryOfferingName, cbs.notificationType, cbs.coreBalance, cbs.additionalsParams 
+		from cbsJmsChannel [now] as cbs
+		where cbs.notificationType = 'recharge']]>
+        </query>  	
+
+		<query id="RechargeQueryInternational" active="true"><![CDATA[ 
+		select cbs.subscriberNumber, cbs.primaryOfferingName, cbs.notificationType, cbs.coreBalance, cbs.additionalsParams 
+		from cbsJmsChannel [now] as cbs
+		where cbs.notificationType = 'recharge' and cbs.getAttributeValue('RechargeAmount') in ('126020000','180020000','252010000','360010000')]]>
+        </query>  
+		
+		<query id="RechargeQueryWelcomePack" active="true"><![CDATA[ 
+		select cbs.subscriberNumber, cbs.primaryOfferingName, cbs.notificationType, cbs.coreBalance, cbs.additionalsParams 
+		from cbsJmsChannel [now] as cbs
+		where cbs.notificationType = 'recharge' and cbs.getAttributeValue('RechargeAmount') >= 25000000]]>
+        </query> 
+
+		<!--End RechargeQuery -->
+        </rules>
+    </processor>
+   
+    <channel>
+        <name>cbsrechargeStream</name>
+        <selector>RechargeQuery</selector>
+    </channel>
+	<channel>
+        <name>cbsrechargeWelcomePackStream</name>
+        <selector>RechargeQueryWelcomePack</selector>
+    </channel>
+	<channel>
+        <name>cbsrechargeRetentionStream</name>
+        <selector>RechargeQuery</selector>
+    </channel>
+	<channel>
+        <name>cbsrechargeInternationalStream</name>
+        <selector>RechargeQueryInternational</selector>
+    </channel>
+</wlevs:config>

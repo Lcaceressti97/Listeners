@@ -1,0 +1,7 @@
+1585171605547	Delete element
+1585171653944	Rename type 'AgentSuperRecargaFaultHandler'
+1585171702475	Rename type 'SuperRecargaCPEAgentBean'
+1585173551342	Rename type 'SuperRecargaCPEBean'
+1585243862117	Rename type 'ScratchCardsSRConstants'
+1585253297849	Rename resource 'SuperRecargaCPE-Agent.context.xml'
+1585261980066	Rename type 'ScratchCardsSRBeanTest'

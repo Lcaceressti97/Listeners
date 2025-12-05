@@ -1,0 +1,53 @@
+/**
+ * TestConstant.java
+ * TertioDriver
+ * Copyright (c) Tigo Honduras.
+ */
+package hn.com.tigo.josm.orchestrator.adapter.tertio.driver.test;
+
+/**
+ * TestConstant.
+ * 
+ * Class that determine the constants of the tertio driver test.
+ *
+ * @author Harold Castillo
+ * @version 1.0
+ * @since 31/07/2015 9:13:10
+ */
+public final class TestConstant {
+
+	/**
+	 * Attribute that determine a constant with the value of the endpoint for
+	 * asynchronous response.
+	 */
+	public static final String ENDPOINT_URL = "http://localhost:7001";
+
+	/** Attribute that determine a the order priority. */
+	public static final int PRIORITY = 5;
+
+	/** Attribute that determine the type order. */
+	public static final String SERVICE_ORDER_TYPE = "MOD_SUB";
+
+	/** Attribute that determine the xml of the sodata attribute. */
+	public static final String XML = "<?xml version=\"1.0\" encoding=\"UTF-8\"?> <ServiceOrderRequests NumberOfRecords=\"1\"> <Request TransactionId=\"{0}\" Priority=\"{1}\" OrderType=\"{2}\"> <ApplicationKeyValues> <Key KeyName=\"MSISDN\" KeyValue=\"{3}\"/> <Key KeyName=\"IMSI\" KeyValue=\"{4}\"/> </ApplicationKeyValues> <ServiceChangeRequest Operation=\"Modify\" SubscriberKey=\"{4}\" AlternateSubscriberKey=\"{3}\"> <ModifiedServices> <ServiceDescription ServiceTag=\"GSMSUB\"> <ParameterDesc ParameterTag=\"IMSI\" ParameterValue=\"{4}\"/> <ParameterDesc ParameterTag=\"MSISDN\" ParameterValue=\"{3}\"/> </ServiceDescription> <ServiceDescription ServiceTag=\"GPRS_DATA\"> <ServiceInstance> <ParameterDesc ParameterTag=\"APNID\" ParameterValue=\"6\"/> <ParameterDesc ParameterTag=\"EQSOID\" ParameterValue=\"25\"/> </ServiceInstance> </ServiceDescription> </ModifiedServices> </ServiceChangeRequest> </Request> </ServiceOrderRequests>";
+
+	/** Attribute that determine the msisdn name. */
+	public static final String MSISDN = "MSISDN";
+
+	/** Attribute that determine the msisdn of the transaction. */
+	public static final String MSISDN_VALUE = "50496006102";
+
+	/** Attribute that determine a imsi name. */
+	public static final String IMSI = "IMSI";
+
+	/** Attribute that determine the imsi of the transaction. */
+	public static final String IMSI_VALUE = "708020031399140";
+
+	/**
+	 * Instantiates a new test constant.
+	 */
+	private TestConstant() {
+
+	}
+
+}

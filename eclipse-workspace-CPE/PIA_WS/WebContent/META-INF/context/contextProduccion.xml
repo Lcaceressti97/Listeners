@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Context reloadable="true" crossContext="true" path="/BOC" >
+	<Resource name="jdbc/EAF"
+		auth="Container"
+		type="javax.sql.DataSource"
+		removeAbandoned="true"
+		removeAbandonedTimeout="300"
+		maxActive="-1"
+		initialSize="2"
+		maxIdle="2"
+		maxwait="1000" 
+		username="SE_PIA" 
+		password="SE_PIA_321"
+		driverClassName="oracle.jdbc.driver.OracleDriver"
+		url="jdbc:oracle:thin:SE_PIA/SE_PIA_321@192.168.7.225:1521:BACKOFF"/>
+</Context>

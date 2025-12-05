@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../.resources/report.css" type="text/css"/><link rel="shortcut icon" href="../.resources/report.gif" type="image/gif"/><title>ConstansTagAndTrigger.java</title><link rel="stylesheet" href="../.resources/prettify.css" type="text/css"/><script type="text/javascript" src="../.resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../.sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">TigoApiDriver</a> &gt; <a href="index.source.html" class="el_package">hn.com.tigo.josm.constans</a> &gt; <span class="el_source">ConstansTagAndTrigger.java</span></div><h1>ConstansTagAndTrigger.java</h1><pre class="source lang-java linenums">package hn.com.tigo.josm.constans;
+
+
+/**
+ * The class ConstansTagAndTrigger contains the the attributes that the abstract driver
+ * needs for TigoApiDriver.
+ *
+ * @author ana.sorto
+ * @version 1.0.0
+ * @since 12/10/2018
+ */
+public final class ConstansTagAndTrigger {
+
+	/** The Constant TAG_TRIGGER_CONF. */
+	public static final String TAG_TRIGGER_CONF=&quot;TagAndTrigger&quot;;
+
+	/** The Constant URL. */
+	public static final String URL= &quot;url&quot;;
+
+	/** The Constant NAMESPACE_TT_URI. */
+	public static final String NAMESPACE_TT_URI = &quot;http://service.trigger.tag.money.tigo.hn/&quot;;
+
+	/** The Constant PREFIX_JAX_ELEMENT. */
+	public static final String PREFIX_JAX_ELEMENT = &quot;xmlns&quot;;
+
+	/** The Constant TAG_CODE. */
+	public static final String TAG_CODE = &quot;ns3:code&quot;;
+
+	/** The Constant TAG_MESSAGE. */
+	public static final String TAG_MESSAGE = &quot;ns3:message&quot;;
+
+	/** The Constant TAG_TRXID. */
+	public static final String TAG_TRXID = &quot;ns3:transactionId&quot;;
+
+	/** The Constant TAG_NAME_BODY. */
+	public static final String TAG_NAME_BODY = &quot;S:Body&quot;;
+
+	/** The Constant CODE_SUCESS_TT. */
+	public static final String CODE_SUCESS_TT = &quot;0&quot;;
+
+	/** The Constant OPERATION_SUCCESS. */
+	public static final String OPERATION_SUCCESS = &quot;Operation Successful&quot;;
+
+	/** The Constant NAME_UTI_SERVICE_REPONSE. */
+	public static final String NAME_TXID_SERVICE_REPONSE = &quot;TRANSACTION_ID&quot;;
+
+	/** The Constant NAME_CODE_SERVICE_REPONSE. */
+	public static final String NAME_CODE_SERVICE_REPONSE = &quot;CODE&quot;;
+
+	/** The Constant NAME_MESSAGE_SERVICE_REPONSE. */
+	public static final String NAME_MESSAGE_SERVICE_REPONSE = &quot;MESSAGE&quot;;
+
+	/** The Constant REQUEST_RECIYCLE_NOTIFICATION. */
+	public static final String METHOD = &quot;execute&quot;;
+
+	/** The Constant STATIC_URL. */
+	public static final String STATIC_URL = &quot;http://192.168.159.14:7004/TagAndTrigger/TagAndTriggerService&quot;;
+
+	/**
+	 * Instantiates a new constans driver.
+	 */
+<span class="fc" id="L62">	private ConstansTagAndTrigger() {</span>
+<span class="fc" id="L63">	}</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.eclemma.org/jacoco">JaCoCo</a> 0.7.1.201405082137</span></div></body></html>

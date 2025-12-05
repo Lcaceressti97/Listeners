@@ -1,0 +1,199 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:rm="http://www.millicom.com/jsf/rm"
+	template="/layout/template.xhtml">
+
+	<ui:define name="body">
+		<rm:form id="formAdminCancelEditTask">
+			<ui:define name="contentSection">
+
+				<p:fieldset legend="#{msg.label_filter}" toggleable="true"
+					toggleSpeed="500" collapsed="false" id="generalFilter">
+
+					<p:fragment autoUpdate="true">
+
+						<h:panelGrid columns="2">
+
+							<ui:decorate template="/layout/display.xhtml">
+								<ui:define name="label">#{msg.label_callId}</ui:define>
+								<p:inputText style="width=150px" id="taskCallId"
+											value="#{adminCancelEditTaskView.adminCancelEditTaskImpl.taskFilter.callId}" />
+								<ui:param name="idField" value="taskCallId" />
+							</ui:decorate>
+
+							<ui:decorate template="/layout/display.xhtml">
+								<ui:define name="label">#{msg.label_external_reference_id}</ui:define>
+								<p:inputText style="width=150px" id="taskExternalRefId"
+											value="#{adminCancelEditTaskView.adminCancelEditTaskImpl.taskFilter.externalRefId}" />
+								<ui:param name="idField" value="taskExternalRefId" />
+							</ui:decorate>
+
+							<ui:decorate template="/layout/display.xhtml">
+								<ui:define name="label">#{msg.label_customer_name}</ui:define>
+								<p:inputText style="width=150px" id="taskCustomerName"
+											value="#{adminCancelEditTaskView.adminCancelEditTaskImpl.taskFilter.customer}" />
+								<ui:param name="idField" value="taskCustomerName" />
+							</ui:decorate>
+
+							<ui:decorate template="/layout/display.xhtml">
+								<ui:define name="label">#{msg.label_customer_code}</ui:define>
+								<p:inputText style="width=150px" id="taskCustomerCode"
+											value="#{adminCancelEditTaskView.adminCancelEditTaskImpl.taskFilter.mcCustomerCode}" />
+								<ui:param name="idField" value="taskCustomerCode" />
+							</ui:decorate>
+
+						</h:panelGrid>
+
+
+					</p:fragment>
+
+					<br />
+
+					<p:commandButton id="buttonSearch" onstart="showBlockUI();"
+						oncomplete="hideBlockUI();" value="#{msg.label_common_search}"
+						title="#{msg.title_common_search}"
+						actionListener="#{handlerActionEvent.handleEventSearch}"
+						style="font-weight: normal; margin-right:4px;"
+						update=":formAdminCancelEditTask">
+						<f:attribute name="currentManagedBean" value="adminCancelEditTaskView" />
+					</p:commandButton>
+
+					<p:commandButton id="buttonCleanFilter"
+						value="#{msg.label_clean_filter}"
+						title="#{msg.label_clean_filter}"
+						action="#{adminCancelEditTaskView.adminCancelEditTaskImpl.init}"
+						style="font-weight: normal; margin-right:4px;"
+						update="formAdminCancelEditTask">
+					</p:commandButton>
+
+				</p:fieldset>
+
+				<br />
+
+				<p:fragment autoUpdate="true">
+
+					<rm:sectionFormTable idSection="sectionResultsTask"
+						idForm="formAdminCancelEditTask" managedBean="adminCancelEditTaskView"
+						header="#{msg.header_panel_adminTask}" render="tableTasks"
+						table="tableTasks"
+						dataModel="#{adminCancelEditTaskView.adminCancelEditTaskImpl.taskList}">
+
+
+						<p:dataTable rowKey="#{data.id}" rowKeyVar="rkv"
+							id="tableTasks"
+							value="#{adminCancelEditTaskView.adminCancelEditTaskImpl.taskList.resultList}"
+							var="data" editable="true" editMode="cell" height="350px"
+							emptyMessage="#{msg.label_common_noData}"
+							rows="#{adminCancelEditTaskView.adminCancelEditTaskImpl.taskList.pageSize}">
+
+							<p:column headerText="#{msg.label_callId}">
+								<h:outputText value="#{data.callId}" />
+							</p:column>
+
+							<p:column headerText="#{msg.label_external_reference_id}">
+								<h:outputText value="#{data.externalRefId}" />
+							</p:column>
+
+							<p:column headerText="#{msg.label_customer_name}" styleClass="dscColumn">
+								<h:outputText value="#{data.customer}" styleClass="textfield" />
+							</p:column>
+
+							<p:column headerText="#{msg.label_customer_code}">
+								<h:outputText value="#{data.mcCustomerCode}" />
+							</p:column>
+
+							<p:column headerText="#{msg.label_creation_date}">
+								<h:outputText value="#{data.openDate}">
+									<f:convertDateTime pattern="dd/MM/yy HH:mm:ss" timeZone="#{sessionScope.TIME_ZONE}" />
+								</h:outputText>
+							</p:column>
+
+							<p:column style="width:96px;text-align: center">
+								<p:panelGrid columns="2">
+									<p:commandButton id="buttonEdit"
+										action="#{adminCancelEditTaskView.adminCancelEditTaskImpl.editTask}"
+										icon="ui-icon-pencil" title="#{msg.label_common_edit}">
+										<f:setPropertyActionListener value="#{data}"
+											target="#{adminCancelEditTaskView.adminCancelEditTaskImpl.taskTarget}" />
+										<p:ajax event="click" partialSubmit="true" />
+									</p:commandButton>
+									<p:commandButton id="buttonCancel"
+										process="@form" update=":dialogCancelTask"
+										icon="ui-icon-cancel" title="#{msg.label_common_cancel}"
+										oncomplete="PF('dialogCancelTask').show()">
+										<f:setPropertyActionListener value="#{data}"
+											target="#{adminCancelEditTaskView.adminCancelEditTaskImpl.taskTarget}" />
+										<p:ajax event="click" partialSubmit="true" />
+									</p:commandButton>
+								</p:panelGrid>
+							</p:column>
+
+							<rm:columnEmpty />
+
+						</p:dataTable>
+
+					</rm:sectionFormTable>
+				</p:fragment>
+
+			</ui:define>
+		</rm:form>
+		
+		<p:dialog id="dialogCancelTask" resizable="false"
+			widgetVar="dialogCancelTask"
+			header="#{msg.header_dialog_cancel_task}"
+			modal="true" width="500" height="200" style="text-align:center;">
+			<p:panel style="margin-bottom:10px;">
+
+				<h:form>
+					<h:panelGrid id="pnlDialogCancelTask" columns="1">
+						<p><h:outputText value="#{msg.header_cancel_task_closing_reason}" /></p>
+						<ui:decorate template="/layout/edit.xhtml">
+							<ui:define name="label">#{msg.label_common_closing_reason}</ui:define>
+							<p:selectOneMenu id="inputClosingReason" styleClass="fieldForForm" required="true"
+								requiredMessage="#{msg['message.error.common.valueRequired']}"
+								value="#{adminCancelEditTaskView.adminCancelEditTaskImpl.taskTarget.cancellationReason}"
+								filter="true" filterMatchMode="contains">
+								<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+								<f:selectItems value="#{handlerEntityValues.closingReasonCancellation}"
+									var="closingReasonVar" itemValue="#{closingReasonVar}"
+									itemLabel="#{closingReasonVar.name}" />
+								<f:converter converterId="entityConverter" />
+								<p:ajax partialSubmit="true" event="change" process="@this" />
+							</p:selectOneMenu>
+							<ui:param name="idField" value="inputClosingReason" />
+						</ui:decorate>
+						<br />
+						<h:panelGroup>
+							<p:commandButton id="acceptButton" value="#{msg.label_common_accept}"
+								action="#{adminCancelEditTaskView.handleEventCancelTask}"
+								process="@form" update="pnlDialogCancelTask"
+								oncomplete="if (args &amp;&amp; !args.validationFailed) PF('dialogCancelTask').hide();" />
+								
+							<p:commandButton id="cancelButton" value="#{msg.label_common_cancel}"
+								immediate="true" action="#{adminCancelEditTaskView.handleEventCancelDialog}"
+								oncomplete="PF('dialogCancelTask').hide();" />
+						</h:panelGroup>
+					</h:panelGrid>
+
+					<p:blockUI widgetVar="blockUIdialog" trigger="acceptButton"
+						block="pnlDialogCancelTask">
+						<h:panelGrid columns="2">
+							<h:graphicImage value="img/ajax-loader.gif"
+								style="vertical-align: middle;" />
+							<h:outputText value="#{msg.message_status_pleaseWait}"
+								style="white-space: nowrap;" />
+						</h:panelGrid>
+					</p:blockUI>
+				</h:form>
+
+			</p:panel>
+		</p:dialog>
+		
+	</ui:define>
+</ui:composition>

@@ -1,0 +1,23 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:ui="http://java.sun.com/jsf/facelets"
+    xmlns:f="http://java.sun.com/jsf/core"
+    xmlns:h="http://java.sun.com/jsf/html"
+    xmlns:s="http://jboss.com/products/seam/taglib">
+
+	<div style ="float:right;">
+		<h:form>
+			<h:panelGrid columns="2">
+		 
+				<h:outputText value="#{msg.label_common_language}" /> 
+				<h:selectOneMenu id="localeCode" value="#{handlerLocale.localeCode}"
+					 valueChangeListener="#{handlerLocale.changeLocale}">
+		   			<f:selectItem itemLabel="#{msg.opc_locale_english}" itemValue="en"/>
+					<f:selectItem itemLabel="#{msg.opc_locale_spanish}" itemValue="es"/>	
+		   			<f:ajax event="change" render="@all"/>
+		   		</h:selectOneMenu>
+		 
+			</h:panelGrid>
+		</h:form>
+	</div>
+ 
+</ui:composition>

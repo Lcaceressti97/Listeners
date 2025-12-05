@@ -1,0 +1,4 @@
+
+}squid:S3973#"GUse indentation to denote the code conditionally executed by this "if".(ÊÚ¸ÍøÿÿÿÿH¯ğRCRITICALZ
+CODE_SMELL
+wsquid:S1206"PThis class overrides "equals()" and should therefore also override "hashCode()".(ÜÑãH°ğRMINORZBUG

@@ -1,0 +1,24 @@
+{
+	"SubGroupAccessCode": {
+		"SubGroupKey": "18041616:03:3697799973_AS400_TEST"
+	},
+	"AddOffering": [
+		{
+			"OfferingKey": { 
+				
+			},
+			"OInstProperty": [
+				{
+					"PropCode": "C_CALLED_GROUP_KEY",
+					"PropType": "1",
+					"Value": "18041616:03:3697799973_AS400_TEST"
+				}
+			],
+			"EffectiveTime": {
+				"Mode": "S",
+				"Time": "20170403100000"
+			},
+			"ExpirationTime": "20230513000000"
+		}
+	]
+}

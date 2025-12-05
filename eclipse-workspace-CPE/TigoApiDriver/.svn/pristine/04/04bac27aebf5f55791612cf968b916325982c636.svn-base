@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<BugCollection version="2.0.3" sequence="0" timestamp="1542733055920" analysisTimestamp="1542733149902" release="">
+  <Project>
+    <Jar>C:\Projects\Nexus2\TigoApiDriver\target\classes\hn\com\tigo\josm\abstractsdriver\DataBaseAbstractDriver.class</Jar>
+    <Jar>C:\Projects\Nexus2\TigoApiDriver\target\classes\hn\com\tigo\josm\abstractsdriver\ExistsOnTheFlyAbstractDriver.class</Jar>
+    <Jar>C:\Projects\Nexus2\TigoApiDriver\target\classes\hn\com\tigo\josm\tigoapi\rulesengine\GetRules.class</Jar>
+    <Jar>C:\Projects\Nexus2\TigoApiDriver\target\classes\hn\com\tigo\josm\abstractsdriver\GotoMarketExecuterAbstractDriver.class</Jar>
+    <Jar>C:\Projects\Nexus2\TigoApiDriver\target\classes\hn\com\tigo\josm\tigoapi\core\TigoApiDriver.class</Jar>
+    <Jar>C:\Projects\Nexus2\TigoApiDriver\target\classes\hn\com\tigo\josm\tigoapi\operations\TagAndTriggerOperation.class</Jar>
+    <Jar>C:\Projects\Nexus2\TigoApiDriver\target\classes\hn\com\tigo\josm\abstractsdriver\TTAbstractDriver.class</Jar>
+    <Jar>C:\Projects\Nexus2\TigoApiDriver\target\classes\hn\com\tigo\josm\tigoapi\rulesengine\RuleExecuterRequest.class</Jar>
+    <Jar>C:\Projects\Nexus2\TigoApiDriver\target\classes\hn\com\tigo\josm\constans\ConstansTagAndTrigger.class</Jar>
+    <Jar>C:\Projects\Nexus2\TigoApiDriver\target\classes\hn\com\tigo\josm\constans\ConstansOnTheFlyBalance.class</Jar>
+    <Jar>C:\Projects\Nexus2\TigoApiDriver\target\classes\hn\com\tigo\josm\tigoapi\util\AbstractDriverUtil.class</Jar>
+    <Jar>C:\Projects\Nexus2\TigoApiDriver\target\classes\hn\com\tigo\josm\tigoapi\operations\RulesExecuterOperation.class</Jar>
+    <Jar>C:\Projects\Nexus2\TigoApiDriver\target\classes\hn\com\tigo\josm\constans\ConstantsGotoMarket.class</Jar>
+    <Jar>C:\Projects\Nexus2\TigoApiDriver\target\classes\hn\com\tigo\josm\constans\TigoApiDriverConstants.class</Jar>
+    <Jar>C:\Projects\Nexus2\TigoApiDriver\target\classes\hn\com\tigo\josm\tigoapi\operations\ExistsOnTheFlyOperation.class</Jar>
+    <Jar>C:\Projects\Nexus2\TigoApiDriver\target\classes\hn\com\tigo\josm\tigoapi\operations\GotoMarketOperation.class</Jar>
+    <Jar>C:\Projects\Nexus2\TigoApiDriver\target\classes\hn\com\tigo\josm\tigoapi\operations\GetUserDetailOperation.class</Jar>
+    <Jar>C:\Projects\Nexus2\TigoApiDriver\target\classes\hn\com\tigo\josm\tigoapi\util\GetOnTheFlyBalanceUtil.class</Jar>
+    <Jar>C:\Projects\Nexus2\TigoApiDriver\target\classes\hn\com\tigo\josm\constans\ConstansRuleEngine.class</Jar>
+    <Jar>C:\Projects\Nexus2\TigoApiDriver\target\classes\hn\com\tigo\josm\tigoapi\rulesengine\dto\Rule.class</Jar>
+    <Jar>C:\Projects\Nexus2\TigoApiDriver\target\classes\hn\com\tigo\josm\tigoapi\rulesengine\entities\RuleEntity.class</Jar>
+    <Jar>C:\Projects\Nexus2\TigoApiDriver\target\classes\hn\com\tigo\josm\tigoapi\dto\DataRow.class</Jar>
+    <Jar>C:\Projects\Nexus2\TigoApiDriver\target\classes\hn\com\tigo\josm\tigoapi\util\TigoApiUtil.class</Jar>
+    <Jar>C:\Projects\Nexus2\TigoApiDriver\target\classes\hn\com\tigo\josm\http\HttpConnector.class</Jar>
+    <Jar>C:\Projects\Nexus2\TigoApiDriver\target\classes\hn\com\tigo\josm\tigoapi\util\ResponseUtil.class</Jar>
+    <Jar>C:\Projects\Nexus2\TigoApiDriver\target\classes\hn\com\tigo\josm\abstractsdriver\GetUserDetailsAbstractDriver.class</Jar>
+    <Jar>C:\Projects\Nexus2\TigoApiDriver\target\classes\hn\com\tigo\josm\constans\ConstansGetUserDetails.class</Jar>
+    <AuxClasspathEntry>C:\Projects\Nexus2\TigoApiDriver\target\classes</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\CENTEC\.m2\repository\javax\javaee-api\7.0\javaee-api-7.0.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\CENTEC\.m2\repository\com\sun\mail\javax.mail\1.5.0\javax.mail-1.5.0.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\CENTEC\.m2\repository\javax\activation\activation\1.1\activation-1.1.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\CENTEC\.m2\repository\log4j\log4j\1.2.17\log4j-1.2.17.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\CENTEC\.m2\repository\commons-logging\commons-logging\1.1.1\commons-logging-1.1.1.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\CENTEC\.m2\repository\com\sun\xml\messaging\saaj\saaj-impl\1.3.18\saaj-impl-1.3.18.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\CENTEC\.m2\repository\org\jvnet\mimepull\mimepull\1.7\mimepull-1.7.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\CENTEC\.m2\repository\com\fasterxml\jackson\core\jackson-core\2.8.10\jackson-core-2.8.10.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\CENTEC\.m2\repository\com\fasterxml\jackson\core\jackson-databind\2.8.10\jackson-databind-2.8.10.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\CENTEC\.m2\repository\com\fasterxml\jackson\core\jackson-annotations\2.8.10\jackson-annotations-2.8.10.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\CENTEC\.m2\repository\com\fasterxml\jackson\dataformat\jackson-dataformat-xml\2.8.10\jackson-dataformat-xml-2.8.10.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\CENTEC\.m2\repository\com\fasterxml\jackson\module\jackson-module-jaxb-annotations\2.8.10\jackson-module-jaxb-annotations-2.8.10.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\CENTEC\.m2\repository\org\codehaus\woodstox\stax2-api\3.1.4\stax2-api-3.1.4.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\CENTEC\.m2\repository\com\fasterxml\woodstox\woodstox-core\5.0.3\woodstox-core-5.0.3.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\CENTEC\.m2\repository\hn\com\tigo\josm\Common-xsd\1.0.0\Common-xsd-1.0.0.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\CENTEC\.m2\repository\commons-net\commons-net\3.3\commons-net-3.3.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\CENTEC\.m2\repository\hn\com\tigo\josm\MonitoringManager\1.0.4\MonitoringManager-1.0.4.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\CENTEC\.m2\repository\hn\com\tigo\josm\Common\2.0.1\Common-2.0.1.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\CENTEC\.m2\repository\hn\com\tigo\josm\Persistence\1.1.3\Persistence-1.1.3.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\CENTEC\.m2\repository\com\sun\xml\ws\jaxws-rt\2.1.3\jaxws-rt-2.1.3.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\CENTEC\.m2\repository\javax\xml\ws\jaxws-api\2.1\jaxws-api-2.1.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\CENTEC\.m2\repository\javax\xml\bind\jaxb-api\2.1\jaxb-api-2.1.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\CENTEC\.m2\repository\com\sun\xml\stream\buffer\streambuffer\0.7\streambuffer-0.7.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\CENTEC\.m2\repository\com\sun\xml\stream\sjsxp\1.0\sjsxp-1.0.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\CENTEC\.m2\repository\javax\xml\stream\stax-api\1.0\stax-api-1.0.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\CENTEC\.m2\repository\org\jvnet\staxex\stax-ex\1.2\stax-ex-1.2.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\CENTEC\.m2\repository\com\sun\org\apache\xml\internal\resolver\20050927\resolver-20050927.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\CENTEC\.m2\repository\org\jvnet\mimepull\1.1\mimepull-1.1.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\CENTEC\.m2\repository\org\json\json\20160810\json-20160810.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\CENTEC\.m2\repository\org\apache\httpcomponents\httpclient\4.3.5\httpclient-4.3.5.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\CENTEC\.m2\repository\org\apache\httpcomponents\httpcore\4.3.2\httpcore-4.3.2.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\CENTEC\.m2\repository\commons-codec\commons-codec\1.6\commons-codec-1.6.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\CENTEC\.m2\repository\org\glassfish\javax.json\1.0.4\javax.json-1.0.4.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\CENTEC\.m2\repository\com\sun\xml\bind\jaxb-impl\2.2.7\jaxb-impl-2.2.7.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\CENTEC\.m2\repository\com\sun\xml\bind\jaxb-core\2.2.7\jaxb-core-2.2.7.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\CENTEC\.m2\repository\com\sun\istack\istack-commons-runtime\2.16\istack-commons-runtime-2.16.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\CENTEC\.m2\repository\com\sun\xml\fastinfoset\FastInfoset\1.2.12\FastInfoset-1.2.12.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Users\CENTEC\.m2\repository\javax\xml\bind\jsr173_api\1.0\jsr173_api-1.0.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Projects\Nexus2\TigoApiDriver\target\sonar\findbugs\annotations.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>C:\Projects\Nexus2\TigoApiDriver\target\sonar\findbugs\jsr305.jar</AuxClasspathEntry>
+    <SrcDir>C:\Projects\Nexus2\TigoApiDriver\src\main\java</SrcDir>
+    <SrcDir>C:\Projects\Nexus2\TigoApiDriver\target\generated-sources\jaxws-wsimport</SrcDir>
+    <WrkDir>C:\Projects\Nexus2\TigoApiDriver\target</WrkDir>
+  </Project>
+  <Errors errors="0" missingClasses="0"></Errors>
+  <FindBugsSummary timestamp="Tue, 20 Nov 2018 10:57:35 -0600" total_classes="27" referenced_classes="150" total_bugs="0" total_size="881" num_packages="10" vm_version="24.51-b03" cpu_seconds="3.78" clock_seconds="2.88" peak_mbytes="206.70" alloc_mbytes="247.50" gc_seconds="0.24">
+    <FileStats path="hn/com/tigo/josm/abstractsdriver/DataBaseAbstractDriver.java" bugCount="0" size="21"/>
+    <FileStats path="hn/com/tigo/josm/abstractsdriver/ExistsOnTheFlyAbstractDriver.java" bugCount="0" size="47"/>
+    <FileStats path="hn/com/tigo/josm/abstractsdriver/GetUserDetailsAbstractDriver.java" bugCount="0" size="60"/>
+    <FileStats path="hn/com/tigo/josm/abstractsdriver/GotoMarketExecuterAbstractDriver.java" bugCount="0" size="46"/>
+    <FileStats path="hn/com/tigo/josm/abstractsdriver/TTAbstractDriver.java" bugCount="0" size="55"/>
+    <FileStats path="hn/com/tigo/josm/constans/ConstansGetUserDetails.java" bugCount="0" size="13"/>
+    <FileStats path="hn/com/tigo/josm/constans/ConstansOnTheFlyBalance.java" bugCount="0" size="31"/>
+    <FileStats path="hn/com/tigo/josm/constans/ConstansRuleEngine.java" bugCount="0" size="22"/>
+    <FileStats path="hn/com/tigo/josm/constans/ConstansTagAndTrigger.java" bugCount="0" size="19"/>
+    <FileStats path="hn/com/tigo/josm/constans/ConstantsGotoMarket.java" bugCount="0" size="13"/>
+    <FileStats path="hn/com/tigo/josm/constans/TigoApiDriverConstants.java" bugCount="0" size="11"/>
+    <FileStats path="hn/com/tigo/josm/http/HttpConnector.java" bugCount="0" size="11"/>
+    <FileStats path="hn/com/tigo/josm/tigoapi/core/TigoApiDriver.java" bugCount="0" size="51"/>
+    <FileStats path="hn/com/tigo/josm/tigoapi/dto/DataRow.java" bugCount="0" size="21"/>
+    <FileStats path="hn/com/tigo/josm/tigoapi/operations/ExistsOnTheFlyOperation.java" bugCount="0" size="10"/>
+    <FileStats path="hn/com/tigo/josm/tigoapi/operations/GetUserDetailOperation.java" bugCount="0" size="10"/>
+    <FileStats path="hn/com/tigo/josm/tigoapi/operations/GotoMarketOperation.java" bugCount="0" size="10"/>
+    <FileStats path="hn/com/tigo/josm/tigoapi/operations/RulesExecuterOperation.java" bugCount="0" size="48"/>
+    <FileStats path="hn/com/tigo/josm/tigoapi/operations/TagAndTriggerOperation.java" bugCount="0" size="10"/>
+    <FileStats path="hn/com/tigo/josm/tigoapi/rulesengine/GetRules.java" bugCount="0" size="39"/>
+    <FileStats path="hn/com/tigo/josm/tigoapi/rulesengine/RuleExecuterRequest.java" bugCount="0" size="51"/>
+    <FileStats path="hn/com/tigo/josm/tigoapi/rulesengine/dto/Rule.java" bugCount="0" size="99"/>
+    <FileStats path="hn/com/tigo/josm/tigoapi/rulesengine/entities/RuleEntity.java" bugCount="0" size="29"/>
+    <FileStats path="hn/com/tigo/josm/tigoapi/util/AbstractDriverUtil.java" bugCount="0" size="64"/>
+    <FileStats path="hn/com/tigo/josm/tigoapi/util/GetOnTheFlyBalanceUtil.java" bugCount="0" size="15"/>
+    <FileStats path="hn/com/tigo/josm/tigoapi/util/ResponseUtil.java" bugCount="0" size="32"/>
+    <FileStats path="hn/com/tigo/josm/tigoapi/util/TigoApiUtil.java" bugCount="0" size="43"/>
+    <PackageStats package="hn.com.tigo.josm.abstractsdriver" total_bugs="0" total_types="5" total_size="229">
+      <ClassStats class="hn.com.tigo.josm.abstractsdriver.DataBaseAbstractDriver" sourceFile="DataBaseAbstractDriver.java" interface="false" size="21" bugs="0"/>
+      <ClassStats class="hn.com.tigo.josm.abstractsdriver.ExistsOnTheFlyAbstractDriver" sourceFile="ExistsOnTheFlyAbstractDriver.java" interface="false" size="47" bugs="0"/>
+      <ClassStats class="hn.com.tigo.josm.abstractsdriver.GetUserDetailsAbstractDriver" sourceFile="GetUserDetailsAbstractDriver.java" interface="false" size="60" bugs="0"/>
+      <ClassStats class="hn.com.tigo.josm.abstractsdriver.GotoMarketExecuterAbstractDriver" sourceFile="GotoMarketExecuterAbstractDriver.java" interface="false" size="46" bugs="0"/>
+      <ClassStats class="hn.com.tigo.josm.abstractsdriver.TTAbstractDriver" sourceFile="TTAbstractDriver.java" interface="false" size="55" bugs="0"/>
+    </PackageStats>
+    <PackageStats package="hn.com.tigo.josm.constans" total_bugs="0" total_types="6" total_size="109">
+      <ClassStats class="hn.com.tigo.josm.constans.ConstansGetUserDetails" sourceFile="ConstansGetUserDetails.java" interface="false" size="13" bugs="0"/>
+      <ClassStats class="hn.com.tigo.josm.constans.ConstansOnTheFlyBalance" sourceFile="ConstansOnTheFlyBalance.java" interface="false" size="31" bugs="0"/>
+      <ClassStats class="hn.com.tigo.josm.constans.ConstansRuleEngine" sourceFile="ConstansRuleEngine.java" interface="false" size="22" bugs="0"/>
+      <ClassStats class="hn.com.tigo.josm.constans.ConstansTagAndTrigger" sourceFile="ConstansTagAndTrigger.java" interface="false" size="19" bugs="0"/>
+      <ClassStats class="hn.com.tigo.josm.constans.ConstantsGotoMarket" sourceFile="ConstantsGotoMarket.java" interface="false" size="13" bugs="0"/>
+      <ClassStats class="hn.com.tigo.josm.constans.TigoApiDriverConstants" sourceFile="TigoApiDriverConstants.java" interface="false" size="11" bugs="0"/>
+    </PackageStats>
+    <PackageStats package="hn.com.tigo.josm.http" total_bugs="0" total_types="1" total_size="11">
+      <ClassStats class="hn.com.tigo.josm.http.HttpConnector" sourceFile="HttpConnector.java" interface="false" size="11" bugs="0"/>
+    </PackageStats>
+    <PackageStats package="hn.com.tigo.josm.tigoapi.core" total_bugs="0" total_types="1" total_size="51">
+      <ClassStats class="hn.com.tigo.josm.tigoapi.core.TigoApiDriver" sourceFile="TigoApiDriver.java" interface="false" size="51" bugs="0"/>
+    </PackageStats>
+    <PackageStats package="hn.com.tigo.josm.tigoapi.dto" total_bugs="0" total_types="1" total_size="21">
+      <ClassStats class="hn.com.tigo.josm.tigoapi.dto.DataRow" sourceFile="DataRow.java" interface="false" size="21" bugs="0"/>
+    </PackageStats>
+    <PackageStats package="hn.com.tigo.josm.tigoapi.operations" total_bugs="0" total_types="5" total_size="88">
+      <ClassStats class="hn.com.tigo.josm.tigoapi.operations.ExistsOnTheFlyOperation" sourceFile="ExistsOnTheFlyOperation.java" interface="false" size="10" bugs="0"/>
+      <ClassStats class="hn.com.tigo.josm.tigoapi.operations.GetUserDetailOperation" sourceFile="GetUserDetailOperation.java" interface="false" size="10" bugs="0"/>
+      <ClassStats class="hn.com.tigo.josm.tigoapi.operations.GotoMarketOperation" sourceFile="GotoMarketOperation.java" interface="false" size="10" bugs="0"/>
+      <ClassStats class="hn.com.tigo.josm.tigoapi.operations.RulesExecuterOperation" sourceFile="RulesExecuterOperation.java" interface="false" size="48" bugs="0"/>
+      <ClassStats class="hn.com.tigo.josm.tigoapi.operations.TagAndTriggerOperation" sourceFile="TagAndTriggerOperation.java" interface="false" size="10" bugs="0"/>
+    </PackageStats>
+    <PackageStats package="hn.com.tigo.josm.tigoapi.rulesengine" total_bugs="0" total_types="2" total_size="90">
+      <ClassStats class="hn.com.tigo.josm.tigoapi.rulesengine.GetRules" sourceFile="GetRules.java" interface="false" size="39" bugs="0"/>
+      <ClassStats class="hn.com.tigo.josm.tigoapi.rulesengine.RuleExecuterRequest" sourceFile="RuleExecuterRequest.java" interface="false" size="51" bugs="0"/>
+    </PackageStats>
+    <PackageStats package="hn.com.tigo.josm.tigoapi.rulesengine.dto" total_bugs="0" total_types="1" total_size="99">
+      <ClassStats class="hn.com.tigo.josm.tigoapi.rulesengine.dto.Rule" sourceFile="Rule.java" interface="false" size="99" bugs="0"/>
+    </PackageStats>
+    <PackageStats package="hn.com.tigo.josm.tigoapi.rulesengine.entities" total_bugs="0" total_types="1" total_size="29">
+      <ClassStats class="hn.com.tigo.josm.tigoapi.rulesengine.entities.RuleEntity" sourceFile="RuleEntity.java" interface="false" size="29" bugs="0"/>
+    </PackageStats>
+    <PackageStats package="hn.com.tigo.josm.tigoapi.util" total_bugs="0" total_types="4" total_size="154">
+      <ClassStats class="hn.com.tigo.josm.tigoapi.util.AbstractDriverUtil" sourceFile="AbstractDriverUtil.java" interface="false" size="64" bugs="0"/>
+      <ClassStats class="hn.com.tigo.josm.tigoapi.util.GetOnTheFlyBalanceUtil" sourceFile="GetOnTheFlyBalanceUtil.java" interface="false" size="15" bugs="0"/>
+      <ClassStats class="hn.com.tigo.josm.tigoapi.util.ResponseUtil" sourceFile="ResponseUtil.java" interface="false" size="32" bugs="0"/>
+      <ClassStats class="hn.com.tigo.josm.tigoapi.util.TigoApiUtil" sourceFile="TigoApiUtil.java" interface="false" size="43" bugs="0"/>
+    </PackageStats>
+    <FindBugsProfile>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.ClassDataAnalysisEngine" totalMilliseconds="255" invocations="848" avgMicrosecondsPerInvocation="301" maxMicrosecondsPerInvocation="1230" standardDeviationMircosecondsPerInvocation="164"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.ClassInfoAnalysisEngine" totalMilliseconds="220" invocations="808" avgMicrosecondsPerInvocation="273" maxMicrosecondsPerInvocation="22772" standardDeviationMircosecondsPerInvocation="1055"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.TypeDataflowFactory" totalMilliseconds="95" invocations="144" avgMicrosecondsPerInvocation="664" maxMicrosecondsPerInvocation="12770" standardDeviationMircosecondsPerInvocation="1604"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FieldItemSummary" totalMilliseconds="77" invocations="150" avgMicrosecondsPerInvocation="517" maxMicrosecondsPerInvocation="5367" standardDeviationMircosecondsPerInvocation="965"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.IsNullValueDataflowFactory" totalMilliseconds="74" invocations="132" avgMicrosecondsPerInvocation="567" maxMicrosecondsPerInvocation="15119" standardDeviationMircosecondsPerInvocation="1550"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.ValueNumberDataflowFactory" totalMilliseconds="64" invocations="144" avgMicrosecondsPerInvocation="448" maxMicrosecondsPerInvocation="10957" standardDeviationMircosecondsPerInvocation="1155"/>
+      <ClassProfile name="edu.umd.cs.findbugs.OpcodeStack$JumpInfoFactory" totalMilliseconds="57" invocations="303" avgMicrosecondsPerInvocation="188" maxMicrosecondsPerInvocation="2792" standardDeviationMircosecondsPerInvocation="341"/>
+      <ClassProfile name="edu.umd.cs.findbugs.ba.npe.NullDerefAndRedundantComparisonFinder" totalMilliseconds="54" invocations="131" avgMicrosecondsPerInvocation="413" maxMicrosecondsPerInvocation="4013" standardDeviationMircosecondsPerInvocation="709"/>
+      <ClassProfile name="edu.umd.cs.findbugs.util.TopologicalSort" totalMilliseconds="52" invocations="774" avgMicrosecondsPerInvocation="68" maxMicrosecondsPerInvocation="17960" standardDeviationMircosecondsPerInvocation="649"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.JavaClassAnalysisEngine" totalMilliseconds="49" invocations="348" avgMicrosecondsPerInvocation="143" maxMicrosecondsPerInvocation="14032" standardDeviationMircosecondsPerInvocation="781"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.CFGFactory" totalMilliseconds="47" invocations="132" avgMicrosecondsPerInvocation="360" maxMicrosecondsPerInvocation="11354" standardDeviationMircosecondsPerInvocation="1033"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.UnconditionalValueDerefDataflowFactory" totalMilliseconds="45" invocations="132" avgMicrosecondsPerInvocation="345" maxMicrosecondsPerInvocation="6124" standardDeviationMircosecondsPerInvocation="693"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.MethodGenFactory" totalMilliseconds="44" invocations="137" avgMicrosecondsPerInvocation="326" maxMicrosecondsPerInvocation="33887" standardDeviationMircosecondsPerInvocation="2879"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FindRefComparison$SpecialTypeAnalysis" totalMilliseconds="41" invocations="82" avgMicrosecondsPerInvocation="510" maxMicrosecondsPerInvocation="8905" standardDeviationMircosecondsPerInvocation="1183"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.NoteDirectlyRelevantTypeQualifiers" totalMilliseconds="26" invocations="150" avgMicrosecondsPerInvocation="176" maxMicrosecondsPerInvocation="3040" standardDeviationMircosecondsPerInvocation="394"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.InheritanceUnsafeGetResource" totalMilliseconds="25" invocations="27" avgMicrosecondsPerInvocation="938" maxMicrosecondsPerInvocation="24491" standardDeviationMircosecondsPerInvocation="4619"/>
+      <ClassProfile name="edu.umd.cs.findbugs.ba.obl.ObligationAnalysis" totalMilliseconds="24" invocations="25" avgMicrosecondsPerInvocation="976" maxMicrosecondsPerInvocation="17909" standardDeviationMircosecondsPerInvocation="3469"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.OverridingEqualsNotSymmetrical" totalMilliseconds="22" invocations="150" avgMicrosecondsPerInvocation="153" maxMicrosecondsPerInvocation="8385" standardDeviationMircosecondsPerInvocation="692"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.BuildObligationPolicyDatabase" totalMilliseconds="21" invocations="150" avgMicrosecondsPerInvocation="143" maxMicrosecondsPerInvocation="3290" standardDeviationMircosecondsPerInvocation="312"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FunctionsThatMightBeMistakenForProcedures" totalMilliseconds="20" invocations="150" avgMicrosecondsPerInvocation="138" maxMicrosecondsPerInvocation="3600" standardDeviationMircosecondsPerInvocation="368"/>
+      <ClassProfile name="com.mebigfatguy.fbcontrib.detect.FinalParameters" totalMilliseconds="18" invocations="27" avgMicrosecondsPerInvocation="682" maxMicrosecondsPerInvocation="2839" standardDeviationMircosecondsPerInvocation="789"/>
+      <ClassProfile name="com.mebigfatguy.fbcontrib.collect.CollectMethodsReturningImmutableCollections" totalMilliseconds="17" invocations="150" avgMicrosecondsPerInvocation="115" maxMicrosecondsPerInvocation="1509" standardDeviationMircosecondsPerInvocation="229"/>
+      <ClassProfile name="edu.umd.cs.findbugs.ba.npe.TypeQualifierNullnessAnnotationDatabase" totalMilliseconds="17" invocations="2180" avgMicrosecondsPerInvocation="7" maxMicrosecondsPerInvocation="1708" standardDeviationMircosecondsPerInvocation="51"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.impl.ZipCodeBaseFactory" totalMilliseconds="14" invocations="55" avgMicrosecondsPerInvocation="262" maxMicrosecondsPerInvocation="5822" standardDeviationMircosecondsPerInvocation="765"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.ConstantDataflowFactory" totalMilliseconds="13" invocations="132" avgMicrosecondsPerInvocation="102" maxMicrosecondsPerInvocation="1498" standardDeviationMircosecondsPerInvocation="223"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FindOpenStream" totalMilliseconds="12" invocations="27" avgMicrosecondsPerInvocation="474" maxMicrosecondsPerInvocation="7228" standardDeviationMircosecondsPerInvocation="1375"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.CalledMethods" totalMilliseconds="12" invocations="150" avgMicrosecondsPerInvocation="84" maxMicrosecondsPerInvocation="1420" standardDeviationMircosecondsPerInvocation="183"/>
+      <ClassProfile name="edu.umd.cs.findbugs.DetectorToDetector2Adapter" totalMilliseconds="12" invocations="6381" avgMicrosecondsPerInvocation="1" maxMicrosecondsPerInvocation="176" standardDeviationMircosecondsPerInvocation="3"/>
+    </FindBugsProfile>
+  </FindBugsSummary>
+  <ClassFeatures></ClassFeatures>
+  <History></History>
+</BugCollection>

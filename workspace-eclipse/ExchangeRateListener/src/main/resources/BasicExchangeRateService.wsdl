@@ -1,0 +1,198 @@
+<?xml version='1.0' encoding='UTF-8'?><!-- Published by JAX-WS RI (http://jax-ws.java.net). RI's version is JAX-WS RI 2.2.10-b140319.1121 svn-revision#7b34660d6bc70e587e8ec81a17e4d76af68816a6. --><wsdl:definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:sch="http://www.tigo.com/ElectronicBilling/Service/ExchangeRate/v1/schema" xmlns:tns="http://www.tigo.com/ElectronicBilling/Service/ExchangeRate/v1" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="Exchange" targetNamespace="http://www.tigo.com/ElectronicBilling/Service/ExchangeRate/v1">
+
+	<wsdl:types>
+		<xsd:schema targetNamespace="http://www.tigo.com/ElectronicBilling/Service/ExchangeRate/v1">
+			<xsd:import namespace="http://www.tigo.com/ElectronicBilling/Service/ExchangeRate/v1/schema" schemaLocation="http://192.168.161.61:7003/ExchangeRate-web/BasicExchangeRateService?xsd=1"/>
+    	</xsd:schema>	
+  	</wsdl:types>
+    	  
+	 <wsdl:message name="AddCurrency_msg">
+	    <wsdl:part element="sch:addCurrency" name="body"/>
+	  </wsdl:message>
+	  <wsdl:message name="DeleteCurrency_msg">
+	    <wsdl:part element="sch:deleteCurrency" name="body"/>
+	  </wsdl:message>
+	  <wsdl:message name="ModifyCurrency_msg">
+	    <wsdl:part element="sch:modifyCurrency" name="body"/>
+	  </wsdl:message> 
+	  <wsdl:message name="GetCurrency_msg">
+	    <wsdl:part element="sch:getCurrency" name="body"/>
+	  </wsdl:message> 
+	  <wsdl:message name="CurrencyResponse_msg">
+	    <wsdl:part element="sch:CurrencyResponse" name="body"/>
+	  </wsdl:message>
+	  <wsdl:message name="CurrencyACK_msg">
+	    <wsdl:part element="sch:CurrencyACK" name="body"/>
+	  </wsdl:message>	 
+	  <wsdl:message name="AddExchange_msg">
+	    <wsdl:part element="sch:addExchange" name="body"/>
+	  </wsdl:message>	
+	  <wsdl:message name="DeleteExchange_msg">
+	    <wsdl:part element="sch:deleteExchange" name="body"/>
+	  </wsdl:message>
+	  <wsdl:message name="ModifyExchange_msg">
+	    <wsdl:part element="sch:modifyExchange" name="body"/>
+	  </wsdl:message>
+	  <wsdl:message name="GetExchange_msg">
+	    <wsdl:part element="sch:getExchange" name="body"/>
+	  </wsdl:message>
+	  <wsdl:message name="ExchangeACK_msg">
+	    <wsdl:part element="sch:ExchangeACK" name="body"/>
+	  </wsdl:message>
+	  <wsdl:message name="ExchangeResponse_msg">
+	    <wsdl:part element="sch:ExchangeResponse" name="body"/>
+	  </wsdl:message>
+	  <wsdl:message name="MessageFault_msg">
+	    <wsdl:part element="sch:MessageFault" name="body"/>
+	  </wsdl:message>
+	
+  <wsdl:portType name="BasicExchangeRatePort">
+    <wsdl:operation name="AddCurrency">
+      <wsdl:input message="tns:AddCurrency_msg" name="AddCurrencyPortRequest"/>
+      <wsdl:output message="tns:CurrencyACK_msg" name="AddCurrencyPortResponse"/>
+      <wsdl:fault message="tns:MessageFault_msg" name="ResponseFault"/>	
+    </wsdl:operation>
+    <wsdl:operation name="DeleteCurrency">
+      <wsdl:input message="tns:DeleteCurrency_msg" name="DeleteCurrencyPortRequest"/>
+      <wsdl:output message="tns:CurrencyACK_msg" name="DeleteCurrencyPortResponse"/>
+      <wsdl:fault message="tns:MessageFault_msg" name="ResponseFault"/>	
+    </wsdl:operation>
+    <wsdl:operation name="ModifyCurrency">
+      <wsdl:input message="tns:ModifyCurrency_msg" name="ModifyCurrencyPortRequest"/>
+      <wsdl:output message="tns:CurrencyACK_msg" name="ModifyCurrencyPortResponse"/>
+      <wsdl:fault message="tns:MessageFault_msg" name="ResponseFault"/>	
+    </wsdl:operation>
+    <wsdl:operation name="GetCurrency">
+      <wsdl:input message="tns:GetCurrency_msg" name="GetCurrencyPortRequest"/>
+      <wsdl:output message="tns:CurrencyResponse_msg" name="GetCurrencyPortResponse"/>
+      <wsdl:fault message="tns:MessageFault_msg" name="ResponseFault"/>	
+    </wsdl:operation>
+    <wsdl:operation name="AddExchange">
+      <wsdl:input message="tns:AddExchange_msg" name="AddExchangePortRequest"/>
+      <wsdl:output message="tns:ExchangeACK_msg" name="AddExchangePortResponse"/>
+      <wsdl:fault message="tns:MessageFault_msg" name="ResponseFault"/>	
+    </wsdl:operation>
+    <wsdl:operation name="DeleteExchange">
+      <wsdl:input message="tns:DeleteExchange_msg" name="DeleteExchangePortRequest"/>
+      <wsdl:output message="tns:ExchangeACK_msg" name="DeleteExchangePortResponse"/>
+      <wsdl:fault message="tns:MessageFault_msg" name="ResponseFault"/>	
+    </wsdl:operation>
+    <wsdl:operation name="ModifyExchange">
+      <wsdl:input message="tns:ModifyExchange_msg" name="ModifyExchangePortRequest"/>
+      <wsdl:output message="tns:ExchangeACK_msg" name="ModifyExchangePortResponse"/>
+      <wsdl:fault message="tns:MessageFault_msg" name="ResponseFault"/>	
+    </wsdl:operation>
+    <wsdl:operation name="GetExchange">
+      <wsdl:input message="tns:GetExchange_msg" name="GetExchangePortRequest"/>
+      <wsdl:output message="tns:ExchangeResponse_msg" name="GetExchangePortResponse"/>
+      <wsdl:fault message="tns:MessageFault_msg" name="ResponseFault"/>	
+    </wsdl:operation>
+  </wsdl:portType>
+  
+  <wsdl:binding name="Exchange_wsSOAP" type="tns:BasicExchangeRatePort">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="AddCurrency">
+      <soap:operation soapAction=""/>
+      <wsdl:input name="AddCurrencyPortRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="AddCurrencyPortResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="ResponseFault">
+        <soap:fault name="ResponseFault" use="literal"/>      
+        </wsdl:fault>
+    </wsdl:operation>  
+    <wsdl:operation name="DeleteCurrency">
+      <soap:operation soapAction=""/>
+      <wsdl:input name="DeleteCurrencyPortRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="DeleteCurrencyPortResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="ResponseFault">
+        <soap:fault name="ResponseFault" use="literal"/>      
+        </wsdl:fault>
+    </wsdl:operation> 
+    <wsdl:operation name="ModifyCurrency">
+      <soap:operation soapAction=""/>
+      <wsdl:input name="ModifyCurrencyPortRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="ModifyCurrencyPortResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="ResponseFault">
+        <soap:fault name="ResponseFault" use="literal"/>      
+        </wsdl:fault>
+    </wsdl:operation> 
+    <wsdl:operation name="GetCurrency">
+      <soap:operation soapAction=""/>
+      <wsdl:input name="GetCurrencyPortRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="GetCurrencyPortResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="ResponseFault">
+        <soap:fault name="ResponseFault" use="literal"/>      
+        </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="AddExchange">
+      <soap:operation soapAction=""/>
+      <wsdl:input name="AddExchangePortRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="AddExchangePortResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="ResponseFault">
+        <soap:fault name="ResponseFault" use="literal"/>      
+        </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteExchange">
+      <soap:operation soapAction=""/>
+      <wsdl:input name="DeleteExchangePortRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="DeleteExchangePortResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="ResponseFault">
+        <soap:fault name="ResponseFault" use="literal"/>      
+        </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="ModifyExchange">
+      <soap:operation soapAction=""/>
+      <wsdl:input name="ModifyExchangePortRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="ModifyExchangePortResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="ResponseFault">
+        <soap:fault name="ResponseFault" use="literal"/>      
+        </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetExchange">
+      <soap:operation soapAction=""/>
+      <wsdl:input name="GetExchangePortRequest">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="GetExchangePortResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="ResponseFault">
+        <soap:fault name="ResponseFault" use="literal"/>      
+        </wsdl:fault>
+    </wsdl:operation>
+  </wsdl:binding>
+  
+  <wsdl:service name="BasicExchangeRateService">
+    <wsdl:port binding="tns:Exchange_wsSOAP" name="BasicExchangeRatePort">
+      <soap:address location="http://192.168.159.13:7004/ExchangeRate-web/BasicExchangeRateService"/>
+    </wsdl:port>
+  </wsdl:service>
+  
+</wsdl:definitions>

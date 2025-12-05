@@ -1,0 +1,13 @@
+
+osquid:S1193Ğ"@Replace the usage of the "instanceof" operator by a catch block.(É‹áH¾­RMAJORZ
+CODE_SMELL
+Ä%squid:RedundantThrowsDeclarationCheckP"wRemove the declaration of thrown exception 'com.bea.wlevs.ede.api.EventRejectedException' which is a runtime exception.(Æ­ü¾úÿÿÿÿH¿­RMINORZ
+CODE_SMELL
+ˆsquid:S3776P"RRefactor this method to reduce its Cognitive Complexity from 31 to the 15 allowed.(Æ­ü¾úÿÿÿÿHÀ­RCRITICALZ
+CODE_SMELL
+osquid:S1193Ğ"@Replace the usage of the "instanceof" operator by a catch block.(É‹áHÁ­RMAJORZ
+CODE_SMELL
+osquid:S1193Ñ"@Replace the usage of the "instanceof" operator by a catch block.(ÖßÄHÂ­RMAJORZ
+CODE_SMELL
+ˆsquid:S2293±"YReplace the type specification in this constructor call with the diamond operator ("<>").(ù—ãšHÃ­RMINORZ
+CODE_SMELL

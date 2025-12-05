@@ -1,0 +1,20 @@
+{
+	"basicRequest": {
+		"externalApplicationID": "1234",
+		"externalTransactionID": "2134",
+		"utiReference": ""
+	},
+	"notificationRequest": {
+		"from": "MDW",
+		"sendTo": {
+			"send": [
+				{
+					"to": "garygonzalezzepeda@gmail.com"
+				}
+			]
+		},
+		"subject": "Email test",
+		"body": "This is an email of test no attachment",
+		"attachaments": []
+	}
+}

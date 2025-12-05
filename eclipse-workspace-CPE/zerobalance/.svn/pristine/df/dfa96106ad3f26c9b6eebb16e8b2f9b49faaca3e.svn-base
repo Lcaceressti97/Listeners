@@ -1,0 +1,28 @@
+package hn.com.tigo.josm.orchestrator.adapter.zerobalance;
+
+import org.junit.runner.RunWith;
+import org.junit.runners.Suite;
+import org.junit.runners.Suite.SuiteClasses;
+
+@RunWith(Suite.class)
+@SuiteClasses({CancelLoanRecoveryTaskTest.class,
+				CancelLoanTaskTest.class,
+				ChangeNumberTaskTest.class,
+				ChangeStatusTaskTest.class,
+				CheckDefaultTaskTest.class,
+				ConnectionTest.class,
+				GetActiveLoanChargesTaskTest.class,
+				GetActiveLoansTaskTest.class,
+				GetAllScoringTaskTest.class,
+				GetFamiliesTaskTest.class,
+				GetPaidLoansChargesTaskTest.class,
+				GetPaidLoansTaskTest.class,
+				GetTotalDebtTaskTest.class,
+				RecycleSubscriberTaskTest.class,
+				RegisterDefaultScoringTaskTest.class,
+				RegisterLoanRecoveryTaskTest.class,
+				RegisterLoanTaskTest.class
+})
+public class AllTest {
+
+}

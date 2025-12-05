@@ -1,0 +1,9 @@
+Manifest-Version: 1.0
+Built-By: laure
+Class-Path: gson-2.8.5.jar jackson-core-2.8.10.jar jackson-databind-2.
+ 8.10.jar jackson-annotations-2.8.10.jar jackson-dataformat-xml-2.8.10
+ .jar jackson-module-jaxb-annotations-2.8.10.jar stax2-api-3.1.4.jar w
+ oodstox-core-5.0.3.jar
+Build-Jdk: 1.8.0_321
+Created-By: Maven Integration for Eclipse
+

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tns:ResponseJOSM
+	xmlns:tns="http://www.tigo.com.hn/ResponseJOSM" xmlns:tns2="http://www.tigo.com.hn/configuration/AdapterConfigType/V1"
+	xmlns:tns6="http://tigo.com.hn/CbsAdapterConfigType/V1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.tigo.com.hn/ResponseJOSM ResponseJOSM.xsd ">
+	<tns:Configurations>
+		<tns:configExpiration>60000</tns:configExpiration>
+		<tns6:CbsAdapterConfig>
+			<tns2:DriverConfig>
+				<tns2:endPoint>http://192.168.164.142:8011/</tns2:endPoint>
+				<tns2:user>102</tns2:user>
+				<tns2:password>xyYSFeOUi5DagegPuCQmUQ==</tns2:password>
+				<tns2:request_timeOut>3000</tns2:request_timeOut>
+				<tns2:conect_timeOut>3000</tns2:conect_timeOut>
+			</tns2:DriverConfig>
+			<tns2:MaitenanceConfig>
+				<tns2:time>0</tns2:time>
+			</tns2:MaitenanceConfig>
+			<tns2:MaxThroughput>20</tns2:MaxThroughput>
+			<tns2:DriverPoolSize>1800000</tns2:DriverPoolSize>
+			<tns2:TaskMockDelayList>
+				<tns2:taskList>
+					<tns2:taskName>CbsChangeSubOfferingMockTask</tns2:taskName>
+					<tns2:taskDelay>200</tns2:taskDelay>
+				</tns2:taskList>
+				<tns2:taskList>
+					<tns2:taskName>CbsFeeDeductionMockTask</tns2:taskName>
+					<tns2:taskDelay>200</tns2:taskDelay>
+				</tns2:taskList>
+				<tns2:taskList>
+					<tns2:taskName>CbsFeeDeductionRollbackMockTask</tns2:taskName>
+					<tns2:taskDelay>200</tns2:taskDelay>
+				</tns2:taskList>
+				<tns2:taskList>
+					<tns2:taskName>CbsQueryCustomerInfoMockTask</tns2:taskName>
+					<tns2:taskDelay>200</tns2:taskDelay>
+				</tns2:taskList>
+				<tns2:taskList>
+					<tns2:taskName>CbsRechargeMockTask</tns2:taskName>
+					<tns2:taskDelay>200</tns2:taskDelay>
+				</tns2:taskList>
+				<tns2:taskList>
+					<tns2:taskName>CbsRechargeRollbackMockTask</tns2:taskName>
+					<tns2:taskDelay>200</tns2:taskDelay>
+				</tns2:taskList>
+			</tns2:TaskMockDelayList>
+		</tns6:CbsAdapterConfig>
+	</tns:Configurations>
+	<tns:status>
+		<tns:status>OK</tns:status>
+		<tns:code>0000</tns:code>
+	</tns:status>
+</tns:ResponseJOSM>

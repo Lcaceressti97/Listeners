@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:osgi="http://www.springframework.org/schema/osgi"
+       xmlns:wlevs="http://www.bea.com/ns/wlevs/spring"
+       xmlns:jdbc="http://www.oracle.com/ns/ocep/jdbc"
+       xmlns:hadoop="http://www.oracle.com/ns/oep/hadoop"
+       xmlns:nosqldb="http://www.oracle.com/ns/oep/nosqldb"
+       xsi:schemaLocation="
+  http://www.springframework.org/schema/beans
+  http://www.springframework.org/schema/beans/spring-beans.xsd
+  http://www.springframework.org/schema/osgi
+  http://www.springframework.org/schema/osgi/spring-osgi.xsd
+  http://www.bea.com/ns/wlevs/spring
+  http://www.bea.com/ns/wlevs/spring/ocep-epn.xsd
+  http://www.oracle.com/ns/ocep/jdbc
+  http://www.oracle.com/ns/ocep/jdbc/ocep-jdbc.xsd
+  http://www.oracle.com/ns/oep/hadoop
+  http://www.oracle.com/ns/oep/hadoop/oep-hadoop.xsd
+  http://www.oracle.com/ns/oep/nosqldb
+  http://www.oracle.com/ns/oep/nosqldb/oep-nosqldb.xsd">
+<wlevs:event-type-repository>
+        <wlevs:event-type type-name="MutacionEvent">
+            <wlevs:class>hn.com.tigo.ne.event.MutacionEvent</wlevs:class>
+        </wlevs:event-type>
+        <wlevs:event-type type-name="CpeEvent">
+            <wlevs:class>hn.com.tigo.ne.event.CpeEvent</wlevs:class>
+        </wlevs:event-type>
+        <wlevs:event-type type-name="RechargeEvent">
+            <wlevs:class>hn.com.tigo.ne.event.RechargeEvent</wlevs:class>
+        </wlevs:event-type>
+        <wlevs:event-type type-name="ZeroBalanceEvent">
+            <wlevs:class>hn.com.tigo.ne.event.ZeroBalanceEvent</wlevs:class>
+        </wlevs:event-type>
+        <wlevs:event-type type-name="BBSaleEvent">
+            <wlevs:class>hn.com.tigo.ne.event.BBSaleEvent</wlevs:class>
+        </wlevs:event-type>
+        <wlevs:event-type type-name="CBSEvent">
+            <wlevs:class>hn.com.tigo.ne.event.CBSEvent</wlevs:class>
+        </wlevs:event-type>
+        <wlevs:event-type type-name="ScheduleEvent">
+            <wlevs:class>hn.com.tigo.ne.event.ScheduleEvent</wlevs:class>
+        </wlevs:event-type>
+        <wlevs:event-type type-name="ChangeStatusMDWEvent">
+            <wlevs:class>hn.com.tigo.ne.event.ChangeStatusMDWEvent</wlevs:class>
+        </wlevs:event-type>
+        <wlevs:event-type type-name="CRMEvent">
+            <wlevs:class>hn.com.tigo.ne.event.CRMEvent</wlevs:class>
+        </wlevs:event-type>
+        <wlevs:event-type type-name="MutacionCRMEvent">
+            <wlevs:class>hn.com.tigo.ne.event.MutacionCRMEvent</wlevs:class>
+        </wlevs:event-type>
+        <wlevs:event-type type-name="NotificationEvent">
+            <wlevs:class>hn.com.tigo.ne.event.NotificationEvent</wlevs:class>
+        </wlevs:event-type>
+    </wlevs:event-type-repository>
+</beans>

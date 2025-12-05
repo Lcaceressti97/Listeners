@@ -1,0 +1,7 @@
+
+²squid:S1186"€Add a nested comment explaining why this method is empty, throw an UnsupportedOperationException or complete the implementation.(Νµξ–Hό‡RCRITICALZ
+CODE_SMELL
+€squid:S00117."QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(½ΫΈχHύ‡RMINORZ
+CODE_SMELL
+squid:S00116"]Rename this field "ServiceDescription" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ί¬Ϊύÿÿÿÿ8ΘΪ³ώ°-Hώ‡RMINORZ
+CODE_SMELL

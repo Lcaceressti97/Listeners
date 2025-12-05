@@ -1,0 +1,28 @@
+{
+	"OfferingInst": [
+		{
+			"OfferingOwner": {
+				"SubGroupAccessCode": {
+					"SubGroupKey": "18041616:03:3697799973_AS400_TEST"
+				}
+			},
+			"OfferingKey": {
+				"OfferingID": 1581419243,
+				"PurchaseSeq": "977643907"
+			},
+			"OfferingInstProperty": {
+				"DelProperty": [
+					{
+						"PropCode": "C_CALLED_GROUP_KEY",
+						"PropType": "1",
+						"Value": "18041616:03:3697799973_AS400_TEST",
+						"ExpirationTime": {
+							"Mode": "S",
+							"Time": "20180503100000"
+						}
+					}
+				]
+			}
+		}
+	]
+}

@@ -1,0 +1,186 @@
+package hn.com.tigo.ne.common.http;
+
+import java.io.IOException;
+import java.io.UnsupportedEncodingException;
+import java.nio.charset.Charset;
+
+import org.apache.commons.logging.Log;
+import org.apache.commons.logging.LogFactory;
+import org.apache.http.Header;
+import org.apache.http.client.methods.CloseableHttpResponse;
+import org.apache.http.client.methods.HttpPost;
+import org.apache.http.client.methods.HttpRequestBase;
+import org.apache.http.client.protocol.HttpClientContext;
+import org.apache.http.protocol.HttpContext;
+import org.apache.http.util.EntityUtils;
+
+import hn.com.tigo.ne.common.exceptions.HttpClientException;
+
+public abstract class ServiceInvoker<T> {
+
+	/** The Constant LOGGER. */
+	private static final Log LOGGER = LogFactory.getFactory().getInstance(ServiceInvoker.class);
+
+	/** The context. */
+	private HttpContext context;
+
+	/** The buildable. */
+	private Buildable buildable;
+
+	/** The header. */
+	private Header[] header;
+
+	/** The http request base. */
+	protected HttpRequestBase httpRequestBase;
+
+	/** The status code. */
+	private int statusCode;
+
+	/**
+	 * Instantiates a new service invoker.
+	 *
+	 * @param url
+	 *            the url
+	 * @param buildable
+	 *            the buildable
+	 * @param properties
+	 *            the properties
+	 */
+	public ServiceInvoker(final Buildable buildable) {
+
+		this.buildable = buildable;
+		this.context = HttpClientContext.create();
+	}
+
+	/**
+	 * Instantiates a new service invoker.
+	 *
+	 * @param url
+	 *            the url
+	 * @param buildable
+	 *            the buildable
+	 */
+	public ServiceInvoker(final String url, final Buildable buildable) {
+
+		this.buildable = buildable;
+		httpRequestBase = new HttpPost(url);
+		httpRequestBase.setConfig(buildable.getRequestConfig());
+		this.context = HttpClientContext.create();
+	}
+
+	/**
+	 * Invoke.
+	 *
+	 * @param request
+	 *            the request
+	 * @param charset
+	 *            the charset
+	 * @return the t
+	 * @throws HttpClientException
+	 *             the http client exception
+	 */
+	public T invoke(final String request, final Charset charset) throws HttpClientException {
+
+		CloseableHttpResponse httpResponse = null;
+		T response = null;
+
+		try {
+			this.loadEntity(request, charset.toString());
+
+			httpResponse = buildable.getHttpclient().execute(httpRequestBase, context);
+			final String result = EntityUtils.toString(httpResponse.getEntity(), charset);
+
+			header = httpResponse.getAllHeaders();
+			statusCode = httpResponse.getStatusLine().getStatusCode();
+			final String reasonPhrase = httpResponse.getStatusLine().getReasonPhrase();
+			response = getResponse(result, statusCode, reasonPhrase);
+
+		} catch (IOException e) {
+			LOGGER.error(e);
+			throw new HttpClientException(e);
+		} finally {
+
+			if (httpResponse != null) {
+				try {
+					httpResponse.close();
+				} catch (IOException e) {
+					LOGGER.error(e);
+					throw new HttpClientException(e.getCause().getMessage(), e);
+				}
+			}
+
+		}
+
+		return response;
+	}
+
+	/**
+	 * Gets the response of a execution service.
+	 *
+	 * @param response
+	 *            the response raw
+	 * @param responseCode
+	 *            the response code
+	 * @param responseMessage
+	 *            the response message
+	 * @return the response
+	 * @throws HttpClientException
+	 *             {@link HttpClientException} instance
+	 */
+	protected abstract T getResponse(final String response, final int responseCode, final String responseMessage)
+			throws HttpClientException;
+
+	/**
+	 * Load a entity raw {@link String}.
+	 *
+	 * @param request
+	 *            the request
+	 * @param charset
+	 *            the charset
+	 * @throws UnsupportedEncodingException
+	 *             the unsupported encoding exception
+	 */
+	protected abstract void loadEntity(final String request, final String charset) throws UnsupportedEncodingException;
+
+	/**
+	 * Gets the header by param's name.
+	 *
+	 * @param param
+	 *            the name of parameter
+	 * @return the {@link Header} instance with the services parameters
+	 */
+	public Header getHeader(final String param) {
+
+		Header headerResult = null;
+
+		for (int i = 0; i < header.length; i++) {
+
+			if (header[i].getName().equals(param)) {
+				headerResult = header[i];
+				break;
+			}
+
+		}
+
+		return headerResult;
+	}
+
+	/**
+	 * Gets the HTTP header parameters.
+	 *
+	 * @return the header array
+	 */
+	public Header[] getHeader() {
+		return header;
+	}
+
+	/**
+	 * Gets the status code.
+	 *
+	 * @return the status code
+	 */
+	public int getStatusCode() {
+		return statusCode;
+	}
+
+}

@@ -1,0 +1,33 @@
+{
+	"SubAccessCode": {
+		"PrimaryIdentity": "57766441"
+	},
+	"SupplementaryOffering": {
+		"AddOffering": [
+			{
+				"OfferingKey": {
+					"OfferingID": 1348786196,
+					"PurchaseSeq": "CPECBS-tesd11"
+				},
+				"BundledFlag": "S",
+				"OfferingClass": "I",
+				"Status": "2",
+				"OInstProperty": [
+					{
+						"PropCode": "C_REMARKS",
+						"PropType": "1",
+						"Value": "CPE;1;prueba;0;"
+					}
+				],
+				"EffectiveTime": {
+					"Mode": "I",
+					"Time": "20180519114500"
+				},
+				"ExpirationTime": "20180512101000",
+				"ActivationTime": {
+					"Mode": "A"
+				}
+			}
+		]
+	}
+}

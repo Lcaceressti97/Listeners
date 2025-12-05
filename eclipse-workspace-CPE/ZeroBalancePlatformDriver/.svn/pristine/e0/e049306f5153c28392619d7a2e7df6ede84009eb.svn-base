@@ -1,0 +1,72 @@
+package hn.com.tigo.josm.orchestrator.driver.constants;
+
+public class RegisterLoanRequest {
+
+	private String MSISDN;
+	private String PRODUCT;
+	private String AMOUNT;
+	private String COMMISSION;
+	private String FAMILY;
+	private String ID_TRASACTION;
+	private String SCORINGTYPE;
+	
+	public String getMSISDN() {
+		return MSISDN;
+	}
+	
+	public void setMSISDN(String mSISDN) {
+		MSISDN = mSISDN;
+	}
+	public String getPRODUCT() {
+		return PRODUCT;
+	}
+	
+	public void setPRODUCT(String pRODUCT) {
+		PRODUCT = pRODUCT;
+	}
+	public String getAMOUNT() {
+		return AMOUNT;
+	}
+	
+	public void setAMOUNT(String aMOUNT) {
+		AMOUNT = aMOUNT;
+	}
+	public String getCOMMISSION() {
+		return COMMISSION;
+	}
+	
+	public void setCOMMISSION(String cOMMISSION) {
+		COMMISSION = cOMMISSION;
+	}
+	public String getFAMILY() {
+		return FAMILY;
+	}
+	
+	public void setFAMILY(String fAMILY) {
+		FAMILY = fAMILY;
+	}
+
+	public final String getID_TRASACTION() {
+		return ID_TRASACTION;
+	}
+
+	public final void setID_TRASACTION(String iD_TRASACTION) {
+		ID_TRASACTION = iD_TRASACTION;
+	}
+
+	/**
+	 * @return the sCORINGTYPE
+	 */
+	public final String getSCORINGTYPE() {
+		return SCORINGTYPE;
+	}
+
+	/**
+	 * @param sCORINGTYPE the sCORINGTYPE to set
+	 */
+	public final void setSCORINGTYPE(String sCORINGTYPE) {
+		SCORINGTYPE = sCORINGTYPE;
+	}
+
+	
+}

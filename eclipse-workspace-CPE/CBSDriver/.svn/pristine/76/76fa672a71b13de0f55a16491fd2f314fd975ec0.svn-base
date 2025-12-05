@@ -1,0 +1,59 @@
+package hn.com.tigo.josm.cbs.driver.operations;
+
+import java.nio.charset.StandardCharsets;
+
+import com.huawei.bme.cbsinterface.bcservices.FeeDeductionRequestMsg;
+import com.huawei.bme.cbsinterface.bcservices.FeeDeductionResultMsg;
+
+import hn.com.tigo.josm.cbs.driver.core.AbstractDriver;
+import hn.com.tigo.josm.cbs.driver.util.CbsDriverConstants;
+import hn.com.tigo.josm.common.adapter.dto.ParameterArray;
+import hn.com.tigo.josm.common.adapter.dto.TaskResponseType;
+import hn.com.tigo.josm.common.exceptions.AdapterException;
+import hn.com.tigo.josm.common.exceptions.HttpClientException;
+import hn.com.tigo.josm.common.exceptions.enumerators.AdapterErrorCode;
+
+/**
+ * FeeDeductionJsonOperation.
+ *
+ * @author Yuny Rene Rodriguez Perez <mailto: yrperez@stefanini.com />
+ * @version 
+ * @see 
+ * @since 10-22-2018 11:19:30 AM 2018
+ */
+public class FeeDeductionJsonOperation extends AbstractDriver<FeeDeductionResultMsg> {
+
+	/** Attribute that determine request. */
+	private final FeeDeductionRequestMsg request;
+
+	/**
+	 * Instantiates a new change sub payment mode operation.
+	 *
+	 * @param request the request
+	 */
+	public FeeDeductionJsonOperation(final FeeDeductionRequestMsg request) {
+		this.request = request;
+	}
+
+	/* (non-Javadoc)
+	 * @see hn.com.tigo.josm.cbs.driver.core.AbstractDriver#execute()
+	 */
+	@Override
+	public TaskResponseType execute() throws AdapterException {
+		TaskResponseType responseDriver = null;
+
+		try {
+			final String requestStr = crearRequestHttp(request);
+			final String result = cbsBc.invoke(requestStr, StandardCharsets.UTF_8);
+			final FeeDeductionResultMsg responseService = this.getResult(result, FeeDeductionResultMsg.class);
+			responseDriver = createDriverToAdapterResponse(responseService.getResultHeader().getResultCode(),
+					responseService.getResultHeader().getResultDesc(), new ParameterArray());
+		} catch (HttpClientException e) {
+			LOGGER.error(e.getMessage(), e);
+			throw new AdapterException(AdapterErrorCode.COMMUNICATION_ERROR, CbsDriverConstants.ERROR_MESSAGE);
+		}
+
+		return validateResponse(responseDriver);
+	}
+
+}

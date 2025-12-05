@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<application xmlns="http://java.sun.com/xml/ns/javaee" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://java.sun.com/xml/ns/javaee http://java.sun.com/xml/ns/javaee/application_6.xsd" version="6">
+  <description>EAR of the application</description>
+  <display-name>JOSM</display-name>
+  <module>
+    <web>
+      <web-uri>Gateway-web.war</web-uri>
+      <context-root>/Gateway-web</context-root>
+    </web>
+  </module>
+  <module>
+    <ejb>Broker.jar</ejb>
+  </module>
+  <module>
+    <ejb>Gateway.jar</ejb>
+  </module>
+  <module>
+    <ejb>DataServices.jar</ejb>
+  </module>
+  <module>
+    <ejb>Orchestrator.jar</ejb>
+  </module>
+  <module>
+    <ejb>Persistence.jar</ejb>
+  </module>
+  <library-directory>lib</library-directory>
+</application>

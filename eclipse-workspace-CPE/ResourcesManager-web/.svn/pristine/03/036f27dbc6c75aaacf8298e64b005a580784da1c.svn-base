@@ -1,0 +1,14 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	  xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:p="http://primefaces.org/ui">
+	
+	<h:form id="#{id}" enctype="#{enctype == null ? 'application/x-www-form-urlencoded': enctype}">
+	    <p:messages id="messages" closable="true" globalOnly="true"/>
+		<h:inputHidden id="activeSectionForm" value="#{handlerActionEvent.activeFormSection}" />
+		<h:inputHidden id="messageConfirm" value="#{handlerActionEvent.messageConfirmation}"/>		
+		<ui:insert name="contentSection"/>
+	</h:form>	
+	
+</ui:composition>

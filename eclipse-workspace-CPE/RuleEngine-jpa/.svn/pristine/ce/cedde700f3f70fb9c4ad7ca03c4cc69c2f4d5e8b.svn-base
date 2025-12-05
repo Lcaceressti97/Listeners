@@ -1,0 +1,4 @@
+hn\com\tigo\josm\rule\jpa\entities\Rule.class
+hn\com\tigo\josm\rule\jpa\entities\RuleBase.class
+hn\com\tigo\josm\rule\jpa\RuleEngineCrudService.class
+hn\com\tigo\josm\rule\jpa\entities\RuleSession.class

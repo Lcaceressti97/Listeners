@@ -1,0 +1,25 @@
+{
+	"configExpiration": 60000,
+	"maxThroughput": 500,
+	"driverPoolSize": 50,
+	"driverConfig": {
+		"timeout": 50000,
+		"connections": {
+			"PretupsConf": {
+				"parameters": {
+					"user": "SelfServ",
+					"endpoint": "http://192.168.222.58:8888/",
+					"pass": "S5R2012",
+					"ds": "JOSM_DS"
+				}
+			}
+		}
+	},
+	"mockTaskDelay": [{
+			"taskName": "PretupsApplyRechargeMockTask",
+			"taskDelay": 100
+		},{
+			"taskName": "PretupsDirectTransferMockTask",
+			"taskDelay": 100
+		}]
+}

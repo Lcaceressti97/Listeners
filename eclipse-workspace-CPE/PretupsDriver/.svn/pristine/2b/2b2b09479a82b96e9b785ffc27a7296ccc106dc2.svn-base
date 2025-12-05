@@ -1,0 +1,102 @@
+package hn.com.tigo.josm.orchestrator.pretups.driver.core;
+
+import java.util.HashMap;
+import java.util.Map;
+
+import javax.ws.rs.core.HttpHeaders;
+
+import hn.com.tigo.josm.common.adapter.dto.TaskResponseType;
+import hn.com.tigo.josm.common.exceptions.AdapterException;
+import hn.com.tigo.josm.orchestrator.pretups.driver.constants.PretupsConstantsDriver;
+import hn.com.tigo.josm.persistence.core.ServiceSession;
+
+/**
+ * The Class PretupsDriver is a Driver Project which contains objects based on
+ * Webservices consumption on methods CBS Service.
+ *
+ * @author Yuny Rene Rodriguez Perez <mailto: yrperez@stefanini.com />
+ * @version 2.0.0
+ * @see 
+ * @since 01-09-2019 04:00:34 PM 2019
+ */
+public class PretupsDriver {
+
+	/** Attribute that determine a Constant of TYPE. */
+	private static final String TYPE = "application/xml";
+
+	/** Attribute that determine the _username field. */
+	private final String user;
+
+	/** Attribute that determine the _password field. */
+	private final String password;
+
+	/** Attribute that determine the _password field. */
+	private final String pretupsURL;
+
+	/** The data source. */
+	private final String dataSource;
+
+	/** Attribute that determine the service session. */
+	private final ServiceSession serviceSession;
+
+	/** Attribute that determine httpPretups. */
+	private final HttpPretups httpPretups;
+
+	/**
+	 * Instantiates a new Pretups driver.
+	 *
+	 * @param endPoint
+	 *            the end point
+	 * @param username
+	 *            the username
+	 * @param password
+	 *            the password
+	 * @param serviceSession
+	 *            the service session
+	 * @param dataSource
+	 *            the data source
+	 */
+	public PretupsDriver(final String endPoint, final String username, final String password,
+			final ServiceSession serviceSession, final String dataSource) {
+		this.user = username;
+		this.password = password;
+		this.pretupsURL = endPoint;
+		this.serviceSession = serviceSession;
+		this.dataSource = dataSource;
+
+		final Map<String, String> httpProperties = new HashMap<String, String>();
+		httpProperties.put(HttpHeaders.ACCEPT, TYPE);
+		httpProperties.put(HttpHeaders.CONTENT_TYPE, TYPE);
+		this.httpPretups = new HttpPretups(this.generateURL(), httpProperties);
+	}
+
+	/**
+	 * Execute driver.
+	 *
+	 * @param abstractDriver
+	 *            the abstract driver
+	 * @return the task response type
+	 * @throws AdapterException
+	 *             the adapter exception
+	 */
+	public TaskResponseType executeDriver(final AbstractDriver abstractDriver) throws AdapterException {
+		abstractDriver.setHttpPretups(this.httpPretups);
+		abstractDriver.setDataSource(this.dataSource);
+		abstractDriver.setServiceSession(this.serviceSession);
+		return abstractDriver.execute();
+	}
+
+	/**
+	 * Generate URL.
+	 *
+	 * @return the string
+	 */
+	private String generateURL() {
+		final String urlFinal = this.pretupsURL + PretupsConstantsDriver.URL;
+		final String urlPath = String.format(urlFinal, PretupsConstantsDriver.SOURCETYPE, this.user,
+				PretupsConstantsDriver.SERVERPORT, PretupsConstantsDriver.REQUESTGATEWAYCODE, this.password,
+				PretupsConstantsDriver.REQUESTGATEWAYTYPE);
+		return urlPath;
+	}
+
+}

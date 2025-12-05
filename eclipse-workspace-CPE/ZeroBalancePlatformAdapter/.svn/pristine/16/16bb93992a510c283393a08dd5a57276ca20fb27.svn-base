@@ -1,0 +1,68 @@
+package hn.com.tigo.josm.orchestrator.adapter.zerobalance;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.fail;
+
+import org.junit.Test;
+
+import hn.com.tigo.josm.common.adapter.dto.ParameterArray;
+import hn.com.tigo.josm.common.adapter.dto.ParameterType;
+import hn.com.tigo.josm.common.adapter.dto.TaskRequestType;
+import hn.com.tigo.josm.common.exceptions.AdapterException;
+
+public class ChangeStatusTaskTest extends AbstractTest{
+
+	public ChangeStatusTaskTest() throws Exception {
+		super("java:global/ZeroBalancePlatformAdapter/ZeroBalancePlatformChangeStatusTask");
+	}
+
+	@Test(expected = AdapterException.class)
+	public void successTest() throws AdapterException {
+		task.executeTask(createRequestChangeStatus("99569702", "4","7"));		
+	}
+
+	@Test
+	public void failTest() {
+		try {
+			task.executeTask(createRequestChangeStatus("99569703", "4","7"));
+			fail("Test failed, must catch exception.");
+		} catch (AdapterException e) {
+			assertEquals(211, e.getErrorCode());
+		}
+	}
+
+	@Test
+	public void noStatusTest() {
+		try {
+			task.executeTask(createRequestChangeStatus("99569702", null,"7"));
+			fail("Test failed, must catch exception.");
+		} catch (AdapterException e) {
+			assertEquals(202, e.getErrorCode());
+		}
+	}
+
+	private TaskRequestType createRequestChangeStatus(final String subscriberId,final String statusOld,final String statusNew) {
+		final ParameterArray params = new ParameterArray();
+		final TaskRequestType request = new TaskRequestType();
+		request.setTransactionId("123");
+		ParameterType param = new ParameterType();	
+		param.setName("SUBSCRIBER_ID");
+		param.setValue(subscriberId);
+		params.getParameter().add(param);
+		if (statusOld != null) {
+			param = new ParameterType();
+			param.setName("OLD_STATUS");
+			param.setValue(statusOld);
+			params.getParameter().add(param);
+		}
+		if (statusNew != null) {
+			param = new ParameterType();
+			param.setName("NEW_STATUS");
+			param.setValue(statusNew);
+			params.getParameter().add(param);
+		}
+		request.setParameters(params);
+		return request;
+	}
+
+}

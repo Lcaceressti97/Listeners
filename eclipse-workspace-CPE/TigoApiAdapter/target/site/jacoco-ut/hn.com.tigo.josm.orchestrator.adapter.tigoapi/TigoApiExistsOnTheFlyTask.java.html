@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../.resources/report.css" type="text/css"/><link rel="shortcut icon" href="../.resources/report.gif" type="image/gif"/><title>TigoApiExistsOnTheFlyTask.java</title><link rel="stylesheet" href="../.resources/prettify.css" type="text/css"/><script type="text/javascript" src="../.resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../.sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">TigoApiAdapter</a> &gt; <a href="index.source.html" class="el_package">hn.com.tigo.josm.orchestrator.adapter.tigoapi</a> &gt; <span class="el_source">TigoApiExistsOnTheFlyTask.java</span></div><h1>TigoApiExistsOnTheFlyTask.java</h1><pre class="source lang-java linenums">package hn.com.tigo.josm.orchestrator.adapter.tigoapi;
+
+import hn.com.tigo.josm.common.adapter.AbstractAdapter;
+import hn.com.tigo.josm.common.adapter.AdapterValidationType;
+import hn.com.tigo.josm.common.adapter.dto.TaskRequestType;
+import hn.com.tigo.josm.common.adapter.dto.TaskResponseType;
+import hn.com.tigo.josm.common.adapter.task.AbstractTask;
+import hn.com.tigo.josm.common.adapter.task.Task;
+import hn.com.tigo.josm.common.exceptions.AdapterException;
+import hn.com.tigo.josm.tigoapi.core.TigoApiDriver;
+import hn.com.tigo.josm.tigoapi.constants.TigoApiAdapterConstants;
+import hn.com.tigo.josm.tigoapi.operations.ExistsOnTheFlyOperation;
+
+import javax.ejb.EJB;
+import javax.ejb.Stateless;
+import javax.jws.WebService;
+
+import com.tigo.xmlns.mfs.getontheflybalancerequest.v1.schema.GetOnTheFlyBalanceRequest;
+import com.tigo.xmlns.mfs.getontheflybalancerequest.v1.schema.GetOnTheFlyBalanceRequest.RequestBody;
+import com.tigo.xmlns.requestheader.v3.GeneralConsumerInfoType;
+import com.tigo.xmlns.requestheader.v3.RequestHeader;
+
+/**
+ * The class TigoApiExistsOnTheFlyTask is used to retrieve information of On the fly values of a subscriber for TigoApiAdapter project.
+ *
+ * @author Joseph Cooper &lt;mailto:kcooper@hngsystems.com/&gt;, update ana,sorto
+ * @version 1.0.0
+ * @since 12-oct-2018
+ */
+@WebService()
+@Stateless(mappedName = &quot;TigoApiExistsOnTheFlyTask&quot;)
+public class TigoApiExistsOnTheFlyTask extends AbstractTask&lt;ExistsOnTheFlyOperation, TigoApiDriver&gt; implements Task {
+
+	/**
+	 * Inject TigoApiAdapter EJB.
+	 */
+	@EJB
+	private TigoApiAdapter adapter;
+
+	/**
+	 * Instantiates a new TigoApi exists on the fly Task.
+	 */
+	public TigoApiExistsOnTheFlyTask() {
+<span class="fc" id="L44">		super();</span>
+<span class="fc" id="L45">	}</span>
+
+	/**
+	 * Method responsible to create the request for validate on the fly value.
+	 * @param arg0 the arg0 is an object with a set of parameters with pair values.
+	 * @return the Driver request with the data.
+	 * @throws AdapterException exception controlled
+	 */
+	@Override
+	protected ExistsOnTheFlyOperation createRequest(TaskRequestType arg0) throws AdapterException {
+<span class="fc" id="L55">		final String subscriberAccount = TigoApiAdapter.getParameterValue(TigoApiAdapterConstants.ATTRIBUTE_SUBSCRIBER_ACCOUNT, arg0);</span>
+<span class="fc" id="L56">		printParameterValue(TigoApiAdapterConstants.ATTRIBUTE_SUBSCRIBER_ACCOUNT, subscriberAccount);</span>
+<span class="fc" id="L57">		validateParameter(TigoApiAdapterConstants.ATTRIBUTE_SUBSCRIBER_ACCOUNT, subscriberAccount, AdapterValidationType.NUMERIC, true);</span>
+
+<span class="fc" id="L59">		final String userId = TigoApiAdapter.getParameterValue(TigoApiAdapterConstants.ATTRIBUTE_USER_ID, arg0);</span>
+<span class="fc" id="L60">		printParameterValue(TigoApiAdapterConstants.ATTRIBUTE_USER_ID, userId);</span>
+<span class="fc" id="L61">		validateParameter(TigoApiAdapterConstants.ATTRIBUTE_USER_ID, userId, AdapterValidationType.ALFANUMERIC_EXTENDED, true);</span>
+
+<span class="fc" id="L63">		final String transactionId = arg0.getTransactionId();</span>
+<span class="fc" id="L64">		final String country = TigoApiAdapterConstants.ATTRIBUTE_COUNTRY;</span>
+<span class="fc" id="L65">		final String customerId = TigoApiAdapterConstants.ATTRIBUTE_CUSTOMERID;</span>
+
+<span class="fc" id="L67">		final GetOnTheFlyBalanceRequest request = new GetOnTheFlyBalanceRequest();</span>
+<span class="fc" id="L68">		RequestHeader header = new RequestHeader();</span>
+<span class="fc" id="L69">		GeneralConsumerInfoType customerInfo = new GeneralConsumerInfoType();</span>
+
+<span class="fc" id="L71">		customerInfo.setCountry(country);</span>
+<span class="fc" id="L72">		customerInfo.setTransactionID(transactionId);</span>
+<span class="fc" id="L73">		customerInfo.setCorrelationID(transactionId);</span>
+<span class="fc" id="L74">		customerInfo.setConsumerID(customerId);</span>
+<span class="fc" id="L75">		header.setGeneralConsumerInformation(customerInfo);</span>
+
+<span class="fc" id="L77">		RequestBody body = new RequestBody();</span>
+<span class="fc" id="L78">		body.setSubscriberAccount(subscriberAccount);</span>
+<span class="fc" id="L79">		body.setUserID(userId);</span>
+<span class="fc" id="L80">		request.setRequestHeader(header);</span>
+<span class="fc" id="L81">		request.setRequestBody(body);</span>
+<span class="fc" id="L82">		return new ExistsOnTheFlyOperation(request);</span>
+	}
+
+	/**
+	 * Method responsible for obtaining singleton instance that manages the adapter.
+	 * @return the singleton adapter
+	 */
+	@Override
+	protected AbstractAdapter&lt;TigoApiDriver&gt; getSingletonAdapter() {
+<span class="fc" id="L91">		return adapter;</span>
+	}
+
+	/* (non-Javadoc)
+	 * @see hn.com.tigo.josm.common.adapter.task.AbstractTask#executeDriverTask(java.lang.Object)
+	 */
+	@Override
+	protected TaskResponseType executeDriverTask(TigoApiDriver driver)throws AdapterException {
+<span class="fc" id="L99">		return driver.executeDriver(request);</span>
+	}
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.eclemma.org/jacoco">JaCoCo</a> 0.7.1.201405082137</span></div></body></html>

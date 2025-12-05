@@ -1,0 +1,536 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="hn.com.tigo.josm.orchestrator.adapter.mobiquity.test.MobiquityTest" time="0.022" tests="13" errors="13" skipped="0" failures="0">
+  <properties>
+    <property name="java.runtime.name" value="Java(TM) SE Runtime Environment"/>
+    <property name="sun.boot.library.path" value="C:\Program Files\Java\jdk1.7.0_80\jre\bin"/>
+    <property name="java.vm.version" value="24.80-b11"/>
+    <property name="java.vm.vendor" value="Oracle Corporation"/>
+    <property name="maven.multiModuleProjectDirectory" value="C:\Users\yunir\eclipse-workspace\MobiquityAdapter"/>
+    <property name="java.vendor.url" value="http://java.oracle.com/"/>
+    <property name="path.separator" value=";"/>
+    <property name="guice.disable.misplaced.annotation.check" value="true"/>
+    <property name="java.vm.name" value="Java HotSpot(TM) 64-Bit Server VM"/>
+    <property name="file.encoding.pkg" value="sun.io"/>
+    <property name="user.script" value=""/>
+    <property name="user.country" value="HN"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="sun.os.patch.level" value=""/>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+    <property name="user.dir" value="C:\Users\yunir\eclipse-workspace\MobiquityAdapter"/>
+    <property name="java.runtime.version" value="1.7.0_80-b15"/>
+    <property name="java.awt.graphicsenv" value="sun.awt.Win32GraphicsEnvironment"/>
+    <property name="java.endorsed.dirs" value="C:\Program Files\Java\jdk1.7.0_80\jre\lib\endorsed"/>
+    <property name="os.arch" value="amd64"/>
+    <property name="java.io.tmpdir" value="C:\Users\yunir\AppData\Local\Temp\"/>
+    <property name="line.separator" value="&#10;"/>
+    <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+    <property name="user.variant" value=""/>
+    <property name="os.name" value="Windows 8.1"/>
+    <property name="classworlds.conf" value="C:\Users\yunir\eclipse-workspace\.metadata\.plugins\org.eclipse.m2e.launching\launches\m2conf9136487149321513299.tmp"/>
+    <property name="sun.jnu.encoding" value="Cp1252"/>
+    <property name="java.library.path" value="C:\Program Files\Java\jdk1.7.0_80\bin;C:\WINDOWS\Sun\Java\bin;C:\WINDOWS\system32;C:\WINDOWS;C:\ProgramData\Oracle\Java\javapath;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\Program Files\apache-maven-3.5.2\bin;C:\Python27;C:\Program Files\apache-cassandra-3.11.1\bin;C:\Program Files\TortoiseSVN\bin;C:\WINDOWS\System32\OpenSSH\;C:\Program Files\PuTTY\;C:\Program Files\nodejs\;C:\Program Files\Git\cmd;C:\Ruby25-x64\bin;C:\Users\yunir\AppData\Local\Microsoft\WindowsApps;;C:\Program Files (x86)\SSH Communications Security\SSH Secure Shell;C:\Users\yunir\AppData\Roaming\npm;C:\Users\yunir\AppData\Local\Programs\Microsoft VS Code\bin;C:\Program Files\Docker Toolbox;."/>
+    <property name="java.specification.name" value="Java Platform API Specification"/>
+    <property name="java.class.version" value="51.0"/>
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+    <property name="os.version" value="6.3"/>
+    <property name="user.home" value="C:\Users\yunir"/>
+    <property name="user.timezone" value="America/Regina"/>
+    <property name="java.awt.printerjob" value="sun.awt.windows.WPrinterJob"/>
+    <property name="java.specification.version" value="1.7"/>
+    <property name="file.encoding" value="Cp1252"/>
+    <property name="user.name" value="yunir"/>
+    <property name="java.class.path" value="C:\Users\yunir\.p2\pool\plugins\org.eclipse.m2e.maven.runtime_1.8.2.20171007-0216\jars\plexus-classworlds-2.5.2.jar"/>
+    <property name="java.vm.specification.version" value="1.7"/>
+    <property name="sun.arch.data.model" value="64"/>
+    <property name="java.home" value="C:\Program Files\Java\jdk1.7.0_80\jre"/>
+    <property name="sun.java.command" value="org.codehaus.plexus.classworlds.launcher.Launcher -B -s C:\Program Files\apache-maven-3.5.2\conf\settings.xml clean install"/>
+    <property name="java.specification.vendor" value="Oracle Corporation"/>
+    <property name="user.language" value="es"/>
+    <property name="awt.toolkit" value="sun.awt.windows.WToolkit"/>
+    <property name="java.vm.info" value="mixed mode"/>
+    <property name="java.version" value="1.7.0_80"/>
+    <property name="java.ext.dirs" value="C:\Program Files\Java\jdk1.7.0_80\jre\lib\ext;C:\WINDOWS\Sun\Java\lib\ext"/>
+    <property name="sun.boot.class.path" value="C:\Program Files\Java\jdk1.7.0_80\jre\lib\resources.jar;C:\Program Files\Java\jdk1.7.0_80\jre\lib\rt.jar;C:\Program Files\Java\jdk1.7.0_80\jre\lib\sunrsasign.jar;C:\Program Files\Java\jdk1.7.0_80\jre\lib\jsse.jar;C:\Program Files\Java\jdk1.7.0_80\jre\lib\jce.jar;C:\Program Files\Java\jdk1.7.0_80\jre\lib\charsets.jar;C:\Program Files\Java\jdk1.7.0_80\jre\lib\jfr.jar;C:\Program Files\Java\jdk1.7.0_80\jre\classes"/>
+    <property name="java.vendor" value="Oracle Corporation"/>
+    <property name="maven.home" value="C:\Users\yunir\eclipse-workspace\MobiquityAdapter\EMBEDDED"/>
+    <property name="file.separator" value="\"/>
+    <property name="java.vendor.url.bug" value="http://bugreport.sun.com/bugreport/"/>
+    <property name="sun.cpu.endian" value="little"/>
+    <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
+    <property name="sun.desktop" value="windows"/>
+    <property name="sun.cpu.isalist" value="amd64"/>
+  </properties>
+  <testcase name="executeTaskReverse" classname="hn.com.tigo.josm.orchestrator.adapter.mobiquity.test.AdapterTest" time="0.013">
+    <error type="java.lang.NullPointerException:"><![CDATA[java.lang.NullPointerException: null
+	at hn.com.tigo.josm.orchestrator.adapter.mobiquity.test.AdapterTest.<init>(AdapterTest.java:72)
+]]></error>
+    <system-out><![CDATA[INFORMACIÓN - ********************************************************************************
+INFORMACIÓN - OpenEJB http://tomee.apache.org/
+INFORMACIÓN - Startup: Mon Oct 07 16:43:54 CST 2019
+INFORMACIÓN - Copyright 1999-2015 (C) Apache OpenEJB/TomEE Project, All Rights Reserved.
+INFORMACIÓN - Version: 4.7.4
+INFORMACIÓN - Build date: 20160304
+INFORMACIÓN - Build time: 09:05
+INFORMACIÓN - ********************************************************************************
+INFORMACIÓN - openejb.home = C:\Users\yunir\eclipse-workspace\MobiquityAdapter
+INFORMACIÓN - openejb.base = C:\Users\yunir\eclipse-workspace\MobiquityAdapter
+INFORMACIÓN - Created new singletonService org.apache.openejb.cdi.ThreadSingletonServiceImpl@265a892c
+INFORMACIÓN - Succeeded in installing singleton service
+INFORMACIÓN - Using 'javax.ejb.embeddable.EJBContainer=true'
+INFORMACIÓN - Cannot find the configuration file [conf/openejb.xml].  Will attempt to create one for the beans deployed.
+INFORMACIÓN - Configuring Service(id=Default Security Service, type=SecurityService, provider-id=Default Security Service)
+INFORMACIÓN - Configuring Service(id=Default Transaction Manager, type=TransactionManager, provider-id=Default Transaction Manager)
+INFORMACIÓN - Configuring Service(id=jdbc/tigomoney, type=Resource, provider-id=Default JDBC Database)
+INFORMACIÓN - Configuring Service(id=ConfigurationDS, type=Resource, provider-id=Default JDBC Database)
+INFORMACIÓN - Configuring Service(id=ConfigurationDS2, type=Resource, provider-id=Default JDBC Database)
+INFORMACIÓN - Creating TransactionManager(id=Default Transaction Manager)
+INFORMACIÓN - Creating SecurityService(id=Default Security Service)
+INFORMACIÓN - Creating Resource(id=jdbc/tigomoney)
+INFORMACIÓN - Creating Resource(id=ConfigurationDS)
+INFORMACIÓN - Creating Resource(id=ConfigurationDS2)
+INFORMACIÓN - Found EjbModule in classpath: c:\users\yunir\.m2\repository\hn\com\tigo\josm\monitoringmanager\1.0.4\monitoringmanager-1.0.4.jar
+INFORMACIÓN - Found EjbModule in classpath: c:\users\yunir\.m2\repository\hn\com\tigo\josm\common-configuration\2.0.1\common-configuration-2.0.1.jar
+INFORMACIÓN - Found EjbModule in classpath: c:\users\yunir\eclipse-workspace\mobiquityadapter\target\classes
+INFORMACIÓN - Found EjbModule in classpath: c:\users\yunir\.m2\repository\hn\com\tigo\josm\persistence\1.1.4\persistence-1.1.4.jar
+INFORMACIÓN - Beginning load: c:\users\yunir\.m2\repository\hn\com\tigo\josm\monitoringmanager\1.0.4\monitoringmanager-1.0.4.jar
+INFORMACIÓN - Beginning load: c:\users\yunir\.m2\repository\hn\com\tigo\josm\common-configuration\2.0.1\common-configuration-2.0.1.jar
+INFORMACIÓN - Beginning load: c:\users\yunir\eclipse-workspace\mobiquityadapter\target\classes
+INFORMACIÓN - Beginning load: c:\users\yunir\.m2\repository\hn\com\tigo\josm\persistence\1.1.4\persistence-1.1.4.jar
+INFORMACIÓN - Configuring enterprise application: C:\Users\yunir\eclipse-workspace\MobiquityAdapter
+INFORMACIÓN - Auto-deploying ejb NotificationListenerCacheManager: EjbDeployment(deployment-id=NotificationListenerCacheManager)
+INFORMACIÓN - Auto-deploying ejb MonitoringManager: EjbDeployment(deployment-id=MonitoringManager)
+INFORMACIÓN - Auto-deploying ejb MonitoringManagerExternal: EjbDeployment(deployment-id=MonitoringManagerExternal)
+INFORMACIÓN - Auto-deploying ejb CommonConfigurationManager: EjbDeployment(deployment-id=CommonConfigurationManager)
+INFORMACIÓN - Auto-deploying ejb ConfigurationImpl: EjbDeployment(deployment-id=ConfigurationImpl)
+INFORMACIÓN - Auto-deploying ejb ConfigurationJosm: EjbDeployment(deployment-id=ConfigurationJosm)
+INFORMACIÓN - Auto-deploying ejb MobiquityAdapter: EjbDeployment(deployment-id=MobiquityAdapter)
+INFORMACIÓN - Auto-deploying ejb MobiquityCusRegTask: EjbDeployment(deployment-id=MobiquityCusRegTask)
+INFORMACIÓN - Auto-deploying ejb ReverseTransactionTask: EjbDeployment(deployment-id=ReverseTransactionTask)
+INFORMACIÓN - Auto-deploying ejb MerchantPaymentTask: EjbDeployment(deployment-id=MerchantPaymentTask)
+INFORMACIÓN - Auto-deploying ejb MobiquityCashInMockTask: EjbDeployment(deployment-id=MobiquityCashInMockTask)
+INFORMACIÓN - Auto-deploying ejb MobiquityCashInTask: EjbDeployment(deployment-id=MobiquityCashInTask)
+INFORMACIÓN - Auto-deploying ejb FactoryConnection: EjbDeployment(deployment-id=FactoryConnection)
+INFORMACIÓN - Auto-deploying ejb ServiceSession: EjbDeployment(deployment-id=ServiceSession)
+INFORMACIÓN - Configuring Service(id=Default Singleton Container, type=Container, provider-id=Default Singleton Container)
+INFORMACIÓN - Auto-creating a container for bean NotificationListenerCacheManager: Container(type=SINGLETON, id=Default Singleton Container)
+INFORMACIÓN - Creating Container(id=Default Singleton Container)
+INFORMACIÓN - Configuring Service(id=Default Stateless Container, type=Container, provider-id=Default Stateless Container)
+INFORMACIÓN - Auto-creating a container for bean MonitoringManagerExternal: Container(type=STATELESS, id=Default Stateless Container)
+INFORMACIÓN - Creating Container(id=Default Stateless Container)
+INFORMACIÓN - Configuring Service(id=Default Managed Container, type=Container, provider-id=Default Managed Container)
+INFORMACIÓN - Auto-creating a container for bean Persistence-1.1.4.Comp1637601704: Container(type=MANAGED, id=Default Managed Container)
+INFORMACIÓN - Creating Container(id=Default Managed Container)
+INFORMACIÓN - Using directory C:\Users\yunir\AppData\Local\Temp for stateful session passivation
+INFORMACIÓN - Enterprise application "C:\Users\yunir\eclipse-workspace\MobiquityAdapter" loaded.
+INFORMACIÓN - Assembling app: C:\Users\yunir\eclipse-workspace\MobiquityAdapter
+INFORMACIÓN - Using 'openejb.localcopy=false'
+INFORMACIÓN - Jndi(name="java:global/MonitoringManager-1.0.4/NotificationListenerCacheManager!hn.com.tigo.josm.common.interfaces.MonitoringListenerCacheMXBean")
+INFORMACIÓN - Jndi(name="java:global/MonitoringManager-1.0.4/NotificationListenerCacheManager")
+INFORMACIÓN - Jndi(name="java:global/MonitoringManager-1.0.4/MonitoringManager!hn.com.tigo.josm.common.interfaces.MonitoringManagerLocal")
+INFORMACIÓN - Jndi(name="java:global/MonitoringManager-1.0.4/MonitoringManager")
+INFORMACIÓN - Jndi(name="java:global/MonitoringManager-1.0.4/MonitoringManagerExternal!hn.com.tigo.josm.common.interfaces.MonitoringManagerRemote")
+INFORMACIÓN - Jndi(name="java:global/MonitoringManager-1.0.4/MonitoringManagerExternal")
+INFORMACIÓN - Jndi(name="java:global/Common-Configuration-2.0.1/CommonConfigurationManager!hn.com.tigo.josm.common.configuration.jmx.CommonConfigurationManager")
+INFORMACIÓN - Jndi(name="java:global/Common-Configuration-2.0.1/CommonConfigurationManager")
+INFORMACIÓN - Jndi(name="java:global/Common-Configuration-2.0.1/ConfigurationImpl!hn.com.tigo.josm.common.configuration.implementation.ConfigurationImpl")
+INFORMACIÓN - Jndi(name="java:global/Common-Configuration-2.0.1/ConfigurationImpl")
+INFORMACIÓN - Jndi(name="java:global/Common-Configuration-2.0.1/ConfigurationJosm!hn.com.tigo.josm.common.interfaces.ConfigurationJosmRemote")
+INFORMACIÓN - Jndi(name="java:global/Common-Configuration-2.0.1/ConfigurationJosm")
+INFORMACIÓN - Jndi(name="java:global/MobiquityAdapter/MobiquityAdapter!hn.com.tigo.josm.orchestrator.adapter.mobiquity.MobiquityAdapter")
+INFORMACIÓN - Jndi(name="java:global/MobiquityAdapter/MobiquityAdapter")
+INFORMACIÓN - Jndi(name="java:global/MobiquityAdapter/MobiquityCusRegTask!hn.com.tigo.josm.common.adapter.task.Task")
+INFORMACIÓN - Jndi(name="java:global/MobiquityAdapter/MobiquityCusRegTask")
+INFORMACIÓN - Jndi(name="java:global/MobiquityAdapter/ReverseTransactionTask!hn.com.tigo.josm.common.adapter.task.Task")
+INFORMACIÓN - Jndi(name="java:global/MobiquityAdapter/ReverseTransactionTask")
+INFORMACIÓN - Jndi(name="java:global/MobiquityAdapter/MerchantPaymentTask!hn.com.tigo.josm.common.adapter.task.Task")
+INFORMACIÓN - Jndi(name="java:global/MobiquityAdapter/MerchantPaymentTask")
+INFORMACIÓN - Jndi(name="java:global/MobiquityAdapter/MobiquityCashInMockTask!hn.com.tigo.josm.common.adapter.task.Task")
+INFORMACIÓN - Jndi(name="java:global/MobiquityAdapter/MobiquityCashInMockTask")
+INFORMACIÓN - Jndi(name="java:global/MobiquityAdapter/MobiquityCashInTask!hn.com.tigo.josm.common.adapter.task.Task")
+INFORMACIÓN - Jndi(name="java:global/MobiquityAdapter/MobiquityCashInTask")
+INFORMACIÓN - Jndi(name="java:global/Persistence-1.1.4/FactoryConnection!hn.com.tigo.josm.persistence.partitioning.FactoryConnection")
+INFORMACIÓN - Jndi(name="java:global/Persistence-1.1.4/FactoryConnection")
+INFORMACIÓN - Jndi(name="java:global/Persistence-1.1.4/ServiceSession!hn.com.tigo.josm.persistence.core.ServiceSession")
+INFORMACIÓN - Jndi(name="java:global/Persistence-1.1.4/ServiceSession!hn.com.tigo.josm.persistence.interfaces.ServiceSessionRemote")
+INFORMACIÓN - Jndi(name="java:global/Persistence-1.1.4/ServiceSession")
+INFORMACIÓN - Existing thread singleton service in SystemInstance(): org.apache.openejb.cdi.ThreadSingletonServiceImpl@265a892c
+INFORMACIÓN - OpenWebBeans Container is starting...
+INFORMACIÓN - Adding OpenWebBeansPlugin : [CdiPlugin]
+INFORMACIÓN - All injection points were validated successfully.
+INFORMACIÓN - OpenWebBeans Container has started, it took 270 ms.
+INFORMACIÓN - Created Ejb(deployment-id=MonitoringManagerExternal, ejb-name=MonitoringManagerExternal, container=Default Stateless Container)
+INFORMACIÓN - Created Ejb(deployment-id=ConfigurationImpl, ejb-name=ConfigurationImpl, container=Default Stateless Container)
+INFORMACIÓN - Created Ejb(deployment-id=ConfigurationJosm, ejb-name=ConfigurationJosm, container=Default Stateless Container)
+INFORMACIÓN - Created Ejb(deployment-id=MobiquityCashInMockTask, ejb-name=MobiquityCashInMockTask, container=Default Stateless Container)
+INFORMACIÓN - Created Ejb(deployment-id=ReverseTransactionTask, ejb-name=ReverseTransactionTask, container=Default Stateless Container)
+INFORMACIÓN - Created Ejb(deployment-id=MobiquityCashInTask, ejb-name=MobiquityCashInTask, container=Default Stateless Container)
+INFORMACIÓN - Created Ejb(deployment-id=MerchantPaymentTask, ejb-name=MerchantPaymentTask, container=Default Stateless Container)
+INFORMACIÓN - Created Ejb(deployment-id=MobiquityCusRegTask, ejb-name=MobiquityCusRegTask, container=Default Stateless Container)
+INFORMACIÓN - Created Ejb(deployment-id=FactoryConnection, ejb-name=FactoryConnection, container=Default Stateless Container)
+INFORMACIÓN - Created Ejb(deployment-id=ServiceSession, ejb-name=ServiceSession, container=Default Stateless Container)
+INFORMACIÓN - Created Ejb(deployment-id=NotificationListenerCacheManager, ejb-name=NotificationListenerCacheManager, container=Default Singleton Container)
+INFORMACIÓN - Created Ejb(deployment-id=MonitoringManager, ejb-name=MonitoringManager, container=Default Singleton Container)
+INFORMACIÓN - Created Ejb(deployment-id=CommonConfigurationManager, ejb-name=CommonConfigurationManager, container=Default Singleton Container)
+INFORMACIÓN - Created Ejb(deployment-id=MobiquityAdapter, ejb-name=MobiquityAdapter, container=Default Singleton Container)
+INFORMACIÓN - Started Ejb(deployment-id=MonitoringManagerExternal, ejb-name=MonitoringManagerExternal, container=Default Stateless Container)
+INFORMACIÓN - Started Ejb(deployment-id=ConfigurationImpl, ejb-name=ConfigurationImpl, container=Default Stateless Container)
+INFORMACIÓN - Started Ejb(deployment-id=ConfigurationJosm, ejb-name=ConfigurationJosm, container=Default Stateless Container)
+INFORMACIÓN - Started Ejb(deployment-id=MobiquityCashInMockTask, ejb-name=MobiquityCashInMockTask, container=Default Stateless Container)
+INFORMACIÓN - Started Ejb(deployment-id=ReverseTransactionTask, ejb-name=ReverseTransactionTask, container=Default Stateless Container)
+INFORMACIÓN - Started Ejb(deployment-id=MobiquityCashInTask, ejb-name=MobiquityCashInTask, container=Default Stateless Container)
+INFORMACIÓN - Started Ejb(deployment-id=MerchantPaymentTask, ejb-name=MerchantPaymentTask, container=Default Stateless Container)
+INFORMACIÓN - Started Ejb(deployment-id=MobiquityCusRegTask, ejb-name=MobiquityCusRegTask, container=Default Stateless Container)
+INFORMACIÓN - Started Ejb(deployment-id=FactoryConnection, ejb-name=FactoryConnection, container=Default Stateless Container)
+INFORMACIÓN - Started Ejb(deployment-id=ServiceSession, ejb-name=ServiceSession, container=Default Stateless Container)
+INFORMACIÓN - Started Ejb(deployment-id=NotificationListenerCacheManager, ejb-name=NotificationListenerCacheManager, container=Default Singleton Container)
+INFORMACIÓN - Using default implementation for ThreadExecutor
+INFORMACIÓN - Initialized Scheduler Signaller of type: class org.apache.openejb.quartz.core.SchedulerSignalerImpl
+INFORMACIÓN - Quartz Scheduler v.2.2.1 created.
+INFORMACIÓN - RAMJobStore initialized.
+INFORMACIÓN - Scheduler meta-data: Quartz Scheduler (v2.2.1) 'OpenEJB-TimerService-Scheduler' with instanceId 'OpenEJB'
+  Scheduler class: 'org.apache.openejb.quartz.core.QuartzScheduler' - running locally.
+  NOT STARTED.
+  Currently in standby mode.
+  Number of jobs executed: 0
+  Using thread pool 'org.apache.openejb.core.timer.DefaultTimerThreadPoolAdapter' - with 0 threads.
+  Using job-store 'org.apache.openejb.quartz.simpl.RAMJobStore' - which does not support persistence. and is not clustered.
+
+INFORMACIÓN - Quartz scheduler 'OpenEJB-TimerService-Scheduler' initialized from an externally provided properties instance.
+INFORMACIÓN - Quartz scheduler version: 2.2.1
+INFORMACIÓN - Scheduler OpenEJB-TimerService-Scheduler_$_OpenEJB started.
+INFORMACIÓN - Started Ejb(deployment-id=MonitoringManager, ejb-name=MonitoringManager, container=Default Singleton Container)
+INFORMACIÓN - Started Ejb(deployment-id=CommonConfigurationManager, ejb-name=CommonConfigurationManager, container=Default Singleton Container)
+[Level: INFO] 2019 oct 07 16:43:59,224 (hn.com.tigo.josm.orchestrator.adapter.mobiquity.MobiquityAdapter:56) - Init MobiquityAdapter singleton
+[Level: ERROR] 2019 oct 07 16:43:59,239 (hn.com.tigo.josm.common.adapter.AbstractAdapter:246) - Error getting jndi service: JNDI not found java:global/Common-Configuration-2.0.0/ConfigurationJosm
+GRAVE - EjbTransactionUtil.handleSystemException: null
+java.lang.NullPointerException
+	at hn.com.tigo.josm.common.adapter.AbstractAdapter.loadConfiguration(AbstractAdapter.java:250)
+	at hn.com.tigo.josm.common.adapter.AbstractAdapter.loadProperties(AbstractAdapter.java:262)
+	at hn.com.tigo.josm.common.adapter.AbstractAdapter.getProperties(AbstractAdapter.java:278)
+	at hn.com.tigo.josm.common.adapter.AbstractAdapter.registerInJMX(AbstractAdapter.java:575)
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:57)
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.lang.reflect.Method.invoke(Method.java:606)
+	at org.apache.openejb.core.interceptor.ReflectionInvocationContext$Invocation.invoke(ReflectionInvocationContext.java:192)
+	at org.apache.openejb.core.interceptor.ReflectionInvocationContext$LifecycleInvocation.invoke(ReflectionInvocationContext.java:223)
+	at org.apache.openejb.core.interceptor.ReflectionInvocationContext.proceed(ReflectionInvocationContext.java:173)
+	at org.apache.openejb.monitoring.StatsInterceptor.record(StatsInterceptor.java:181)
+	at org.apache.openejb.monitoring.StatsInterceptor.PostConstruct(StatsInterceptor.java:109)
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:57)
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.lang.reflect.Method.invoke(Method.java:606)
+	at org.apache.openejb.core.interceptor.ReflectionInvocationContext$Invocation.invoke(ReflectionInvocationContext.java:192)
+	at org.apache.openejb.core.interceptor.ReflectionInvocationContext.proceed(ReflectionInvocationContext.java:173)
+	at org.apache.openejb.core.interceptor.InterceptorStack.invoke(InterceptorStack.java:85)
+	at org.apache.openejb.BeanContext.newInstance(BeanContext.java:1590)
+	at org.apache.openejb.core.singleton.SingletonInstanceManager.createInstance(SingletonInstanceManager.java:179)
+	at org.apache.openejb.core.singleton.SingletonInstanceManager.access$100(SingletonInstanceManager.java:69)
+	at org.apache.openejb.core.singleton.SingletonInstanceManager$1.call(SingletonInstanceManager.java:120)
+	at org.apache.openejb.core.singleton.SingletonInstanceManager$1.call(SingletonInstanceManager.java:118)
+	at java.util.concurrent.FutureTask.run(FutureTask.java:262)
+	at org.apache.openejb.core.singleton.SingletonInstanceManager.getInstance(SingletonInstanceManager.java:129)
+	at org.apache.openejb.core.singleton.SingletonInstanceManager.initialize(SingletonInstanceManager.java:93)
+	at org.apache.openejb.core.singleton.SingletonInstanceManager.start(SingletonInstanceManager.java:84)
+	at org.apache.openejb.core.singleton.SingletonContainer.start(SingletonContainer.java:125)
+	at org.apache.openejb.assembler.classic.Assembler.startEjbs(Assembler.java:1428)
+	at org.apache.openejb.assembler.classic.Assembler.createApplication(Assembler.java:788)
+	at org.apache.openejb.assembler.classic.Assembler.createApplication(Assembler.java:677)
+	at org.apache.openejb.OpenEjbContainer$Provider.createEJBContainer(OpenEjbContainer.java:389)
+	at javax.ejb.embeddable.EJBContainer.createEJBContainer(EJBContainer.java:56)
+	at hn.com.tigo.josm.orchestrator.adapter.mobiquity.test.EjbContainerContext.<init>(EjbContainerContext.java:81)
+	at hn.com.tigo.josm.orchestrator.adapter.mobiquity.test.EjbContainerContext.<clinit>(EjbContainerContext.java:25)
+	at hn.com.tigo.josm.orchestrator.adapter.mobiquity.test.AbstractTest.<init>(AbstractTest.java:24)
+	at hn.com.tigo.josm.orchestrator.adapter.mobiquity.test.AdapterTest.<init>(AdapterTest.java:71)
+	at sun.reflect.NativeConstructorAccessorImpl.newInstance0(Native Method)
+	at sun.reflect.NativeConstructorAccessorImpl.newInstance(NativeConstructorAccessorImpl.java:57)
+	at sun.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45)
+	at java.lang.reflect.Constructor.newInstance(Constructor.java:526)
+	at org.junit.runners.BlockJUnit4ClassRunner.createTest(BlockJUnit4ClassRunner.java:217)
+	at org.junit.runners.BlockJUnit4ClassRunner$1.runReflectiveCall(BlockJUnit4ClassRunner.java:266)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.BlockJUnit4ClassRunner.methodBlock(BlockJUnit4ClassRunner.java:263)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:78)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:57)
+	at org.junit.runners.ParentRunner$3.run(ParentRunner.java:290)
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:71)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:288)
+	at org.junit.runners.ParentRunner.access$000(ParentRunner.java:58)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:268)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:363)
+	at org.junit.runners.Suite.runChild(Suite.java:128)
+	at org.junit.runners.Suite.runChild(Suite.java:27)
+	at org.junit.runners.ParentRunner$3.run(ParentRunner.java:290)
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:71)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:288)
+	at org.junit.runners.ParentRunner.access$000(ParentRunner.java:58)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:268)
+	at org.junit.internal.runners.statements.RunAfters.evaluate(RunAfters.java:27)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:363)
+	at org.apache.maven.surefire.junit4.JUnit4Provider.execute(JUnit4Provider.java:264)
+	at org.apache.maven.surefire.junit4.JUnit4Provider.executeTestSet(JUnit4Provider.java:153)
+	at org.apache.maven.surefire.junit4.JUnit4Provider.invoke(JUnit4Provider.java:124)
+	at org.apache.maven.surefire.booter.ForkedBooter.invokeProviderInSameClassLoader(ForkedBooter.java:200)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:153)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:103)
+GRAVE - The bean instance MobiquityAdapter threw a system exception:org.apache.openejb.InvalidateReferenceException: java.rmi.RemoteException: The bean encountered a non-application exception; nested exception is: 
+	java.lang.NullPointerException: The bean encountered a non-application exception; nested exception is: 
+	java.lang.NullPointerException
+org.apache.openejb.InvalidateReferenceException: java.rmi.RemoteException: The bean encountered a non-application exception; nested exception is: 
+	java.lang.NullPointerException: The bean encountered a non-application exception; nested exception is: 
+	java.lang.NullPointerException
+	at org.apache.openejb.core.transaction.EjbTransactionUtil.handleSystemException(EjbTransactionUtil.java:156)
+	at org.apache.openejb.BeanContext.newInstance(BeanContext.java:1593)
+	at org.apache.openejb.core.singleton.SingletonInstanceManager.createInstance(SingletonInstanceManager.java:179)
+	at org.apache.openejb.core.singleton.SingletonInstanceManager.access$100(SingletonInstanceManager.java:69)
+	at org.apache.openejb.core.singleton.SingletonInstanceManager$1.call(SingletonInstanceManager.java:120)
+	at org.apache.openejb.core.singleton.SingletonInstanceManager$1.call(SingletonInstanceManager.java:118)
+	at java.util.concurrent.FutureTask.run(FutureTask.java:262)
+	at org.apache.openejb.core.singleton.SingletonInstanceManager.getInstance(SingletonInstanceManager.java:129)
+	at org.apache.openejb.core.singleton.SingletonInstanceManager.initialize(SingletonInstanceManager.java:93)
+	at org.apache.openejb.core.singleton.SingletonInstanceManager.start(SingletonInstanceManager.java:84)
+	at org.apache.openejb.core.singleton.SingletonContainer.start(SingletonContainer.java:125)
+	at org.apache.openejb.assembler.classic.Assembler.startEjbs(Assembler.java:1428)
+	at org.apache.openejb.assembler.classic.Assembler.createApplication(Assembler.java:788)
+	at org.apache.openejb.assembler.classic.Assembler.createApplication(Assembler.java:677)
+	at org.apache.openejb.OpenEjbContainer$Provider.createEJBContainer(OpenEjbContainer.java:389)
+	at javax.ejb.embeddable.EJBContainer.createEJBContainer(EJBContainer.java:56)
+	at hn.com.tigo.josm.orchestrator.adapter.mobiquity.test.EjbContainerContext.<init>(EjbContainerContext.java:81)
+	at hn.com.tigo.josm.orchestrator.adapter.mobiquity.test.EjbContainerContext.<clinit>(EjbContainerContext.java:25)
+	at hn.com.tigo.josm.orchestrator.adapter.mobiquity.test.AbstractTest.<init>(AbstractTest.java:24)
+	at hn.com.tigo.josm.orchestrator.adapter.mobiquity.test.AdapterTest.<init>(AdapterTest.java:71)
+	at sun.reflect.NativeConstructorAccessorImpl.newInstance0(Native Method)
+	at sun.reflect.NativeConstructorAccessorImpl.newInstance(NativeConstructorAccessorImpl.java:57)
+	at sun.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45)
+	at java.lang.reflect.Constructor.newInstance(Constructor.java:526)
+	at org.junit.runners.BlockJUnit4ClassRunner.createTest(BlockJUnit4ClassRunner.java:217)
+	at org.junit.runners.BlockJUnit4ClassRunner$1.runReflectiveCall(BlockJUnit4ClassRunner.java:266)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.BlockJUnit4ClassRunner.methodBlock(BlockJUnit4ClassRunner.java:263)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:78)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:57)
+	at org.junit.runners.ParentRunner$3.run(ParentRunner.java:290)
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:71)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:288)
+	at org.junit.runners.ParentRunner.access$000(ParentRunner.java:58)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:268)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:363)
+	at org.junit.runners.Suite.runChild(Suite.java:128)
+	at org.junit.runners.Suite.runChild(Suite.java:27)
+	at org.junit.runners.ParentRunner$3.run(ParentRunner.java:290)
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:71)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:288)
+	at org.junit.runners.ParentRunner.access$000(ParentRunner.java:58)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:268)
+	at org.junit.internal.runners.statements.RunAfters.evaluate(RunAfters.java:27)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:363)
+	at org.apache.maven.surefire.junit4.JUnit4Provider.execute(JUnit4Provider.java:264)
+	at org.apache.maven.surefire.junit4.JUnit4Provider.executeTestSet(JUnit4Provider.java:153)
+	at org.apache.maven.surefire.junit4.JUnit4Provider.invoke(JUnit4Provider.java:124)
+	at org.apache.maven.surefire.booter.ForkedBooter.invokeProviderInSameClassLoader(ForkedBooter.java:200)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:153)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:103)
+Caused by: java.rmi.RemoteException: The bean encountered a non-application exception; nested exception is: 
+	java.lang.NullPointerException
+	at org.apache.openejb.core.transaction.EjbTransactionUtil.handleSystemException(EjbTransactionUtil.java:155)
+	... 50 more
+Caused by: java.lang.NullPointerException
+	at hn.com.tigo.josm.common.adapter.AbstractAdapter.loadConfiguration(AbstractAdapter.java:250)
+	at hn.com.tigo.josm.common.adapter.AbstractAdapter.loadProperties(AbstractAdapter.java:262)
+	at hn.com.tigo.josm.common.adapter.AbstractAdapter.getProperties(AbstractAdapter.java:278)
+	at hn.com.tigo.josm.common.adapter.AbstractAdapter.registerInJMX(AbstractAdapter.java:575)
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:57)
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.lang.reflect.Method.invoke(Method.java:606)
+	at org.apache.openejb.core.interceptor.ReflectionInvocationContext$Invocation.invoke(ReflectionInvocationContext.java:192)
+	at org.apache.openejb.core.interceptor.ReflectionInvocationContext$LifecycleInvocation.invoke(ReflectionInvocationContext.java:223)
+	at org.apache.openejb.core.interceptor.ReflectionInvocationContext.proceed(ReflectionInvocationContext.java:173)
+	at org.apache.openejb.monitoring.StatsInterceptor.record(StatsInterceptor.java:181)
+	at org.apache.openejb.monitoring.StatsInterceptor.PostConstruct(StatsInterceptor.java:109)
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:57)
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.lang.reflect.Method.invoke(Method.java:606)
+	at org.apache.openejb.core.interceptor.ReflectionInvocationContext$Invocation.invoke(ReflectionInvocationContext.java:192)
+	at org.apache.openejb.core.interceptor.ReflectionInvocationContext.proceed(ReflectionInvocationContext.java:173)
+	at org.apache.openejb.core.interceptor.InterceptorStack.invoke(InterceptorStack.java:85)
+	at org.apache.openejb.BeanContext.newInstance(BeanContext.java:1590)
+	... 49 more
+INFORMACIÓN - Undeploying app: C:\Users\yunir\eclipse-workspace\MobiquityAdapter
+INFORMACIÓN - Using 'openjpa.Log=org.apache.openejb.openjpa.JULOpenJPALogFactory'
+INFORMACIÓN - Undeployed app: C:\Users\yunir\eclipse-workspace\MobiquityAdapter
+INFORMACIÓN - Scheduler OpenEJB-TimerService-Scheduler_$_OpenEJB shutting down.
+INFORMACIÓN - Scheduler OpenEJB-TimerService-Scheduler_$_OpenEJB paused.
+INFORMACIÓN - Scheduler unregistered from name 'quartz:type=QuartzScheduler,name=OpenEJB-TimerService-Scheduler,instance=OpenEJB' in the local MBeanServer.
+INFORMACIÓN - Scheduler OpenEJB-TimerService-Scheduler_$_OpenEJB shutdown complete.
+INFORMACIÓN - Closing DataSource: tigomoney
+INFORMACIÓN - Closing DataSource: ConfigurationDS2
+INFORMACIÓN - Closing DataSource: ConfigurationDS
+[Level: ERROR] 2019 oct 07 16:43:59,294 (hn.com.tigo.josm.orchestrator.adapter.mobiquity.test.EjbContainerContext:84) - org.apache.openejb.OpenEJBException: Creating application failed: C:\Users\yunir\eclipse-workspace\MobiquityAdapter: Error starting 'MobiquityAdapter'.  Exception: class org.apache.openejb.OpenEJBException: Singleton startup failed: MobiquityAdapter: javax.ejb.NoSuchEJBException: Singleton failed to initialize: Singleton failed to initialize: Singleton startup failed: MobiquityAdapter: javax.ejb.NoSuchEJBException: Singleton failed to initialize: Singleton failed to initialize
+org.apache.openejb.OpenEjbContainer$AssembleApplicationException: org.apache.openejb.OpenEJBException: Creating application failed: C:\Users\yunir\eclipse-workspace\MobiquityAdapter: Error starting 'MobiquityAdapter'.  Exception: class org.apache.openejb.OpenEJBException: Singleton startup failed: MobiquityAdapter: javax.ejb.NoSuchEJBException: Singleton failed to initialize: Singleton failed to initialize: Singleton startup failed: MobiquityAdapter: javax.ejb.NoSuchEJBException: Singleton failed to initialize: Singleton failed to initialize
+	at org.apache.openejb.OpenEjbContainer$Provider.createEJBContainer(OpenEjbContainer.java:393)
+	at javax.ejb.embeddable.EJBContainer.createEJBContainer(EJBContainer.java:56)
+	at hn.com.tigo.josm.orchestrator.adapter.mobiquity.test.EjbContainerContext.<init>(EjbContainerContext.java:81)
+	at hn.com.tigo.josm.orchestrator.adapter.mobiquity.test.EjbContainerContext.<clinit>(EjbContainerContext.java:25)
+	at hn.com.tigo.josm.orchestrator.adapter.mobiquity.test.AbstractTest.<init>(AbstractTest.java:24)
+	at hn.com.tigo.josm.orchestrator.adapter.mobiquity.test.AdapterTest.<init>(AdapterTest.java:71)
+	at sun.reflect.NativeConstructorAccessorImpl.newInstance0(Native Method)
+	at sun.reflect.NativeConstructorAccessorImpl.newInstance(NativeConstructorAccessorImpl.java:57)
+	at sun.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45)
+	at java.lang.reflect.Constructor.newInstance(Constructor.java:526)
+	at org.junit.runners.BlockJUnit4ClassRunner.createTest(BlockJUnit4ClassRunner.java:217)
+	at org.junit.runners.BlockJUnit4ClassRunner$1.runReflectiveCall(BlockJUnit4ClassRunner.java:266)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.BlockJUnit4ClassRunner.methodBlock(BlockJUnit4ClassRunner.java:263)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:78)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:57)
+	at org.junit.runners.ParentRunner$3.run(ParentRunner.java:290)
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:71)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:288)
+	at org.junit.runners.ParentRunner.access$000(ParentRunner.java:58)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:268)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:363)
+	at org.junit.runners.Suite.runChild(Suite.java:128)
+	at org.junit.runners.Suite.runChild(Suite.java:27)
+	at org.junit.runners.ParentRunner$3.run(ParentRunner.java:290)
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:71)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:288)
+	at org.junit.runners.ParentRunner.access$000(ParentRunner.java:58)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:268)
+	at org.junit.internal.runners.statements.RunAfters.evaluate(RunAfters.java:27)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:363)
+	at org.apache.maven.surefire.junit4.JUnit4Provider.execute(JUnit4Provider.java:264)
+	at org.apache.maven.surefire.junit4.JUnit4Provider.executeTestSet(JUnit4Provider.java:153)
+	at org.apache.maven.surefire.junit4.JUnit4Provider.invoke(JUnit4Provider.java:124)
+	at org.apache.maven.surefire.booter.ForkedBooter.invokeProviderInSameClassLoader(ForkedBooter.java:200)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:153)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:103)
+Caused by: org.apache.openejb.OpenEJBException: Creating application failed: C:\Users\yunir\eclipse-workspace\MobiquityAdapter: Error starting 'MobiquityAdapter'.  Exception: class org.apache.openejb.OpenEJBException: Singleton startup failed: MobiquityAdapter: javax.ejb.NoSuchEJBException: Singleton failed to initialize: Singleton failed to initialize: Singleton startup failed: MobiquityAdapter: javax.ejb.NoSuchEJBException: Singleton failed to initialize: Singleton failed to initialize
+	at org.apache.openejb.assembler.classic.Assembler.createApplication(Assembler.java:843)
+	at org.apache.openejb.assembler.classic.Assembler.createApplication(Assembler.java:677)
+	at org.apache.openejb.OpenEjbContainer$Provider.createEJBContainer(OpenEjbContainer.java:389)
+	... 36 more
+Caused by: org.apache.openejb.OpenEJBException: Error starting 'MobiquityAdapter'.  Exception: class org.apache.openejb.OpenEJBException: Singleton startup failed: MobiquityAdapter: javax.ejb.NoSuchEJBException: Singleton failed to initialize: Singleton failed to initialize: Singleton startup failed: MobiquityAdapter: javax.ejb.NoSuchEJBException: Singleton failed to initialize: Singleton failed to initialize
+	at org.apache.openejb.assembler.classic.Assembler.startEjbs(Assembler.java:1434)
+	at org.apache.openejb.assembler.classic.Assembler.createApplication(Assembler.java:788)
+	... 38 more
+Caused by: org.apache.openejb.OpenEJBException: Singleton startup failed: MobiquityAdapter: javax.ejb.NoSuchEJBException: Singleton failed to initialize: Singleton failed to initialize
+	at org.apache.openejb.core.singleton.SingletonInstanceManager.initialize(SingletonInstanceManager.java:98)
+	at org.apache.openejb.core.singleton.SingletonInstanceManager.start(SingletonInstanceManager.java:84)
+	at org.apache.openejb.core.singleton.SingletonContainer.start(SingletonContainer.java:125)
+	at org.apache.openejb.assembler.classic.Assembler.startEjbs(Assembler.java:1428)
+	... 39 more
+Caused by: org.apache.openejb.ApplicationException: javax.ejb.NoSuchEJBException: Singleton failed to initialize: Singleton failed to initialize
+	at org.apache.openejb.core.singleton.SingletonInstanceManager.createInstance(SingletonInstanceManager.java:210)
+	at org.apache.openejb.core.singleton.SingletonInstanceManager.access$100(SingletonInstanceManager.java:69)
+	at org.apache.openejb.core.singleton.SingletonInstanceManager$1.call(SingletonInstanceManager.java:120)
+	at org.apache.openejb.core.singleton.SingletonInstanceManager$1.call(SingletonInstanceManager.java:118)
+	at java.util.concurrent.FutureTask.run(FutureTask.java:262)
+	at org.apache.openejb.core.singleton.SingletonInstanceManager.getInstance(SingletonInstanceManager.java:129)
+	at org.apache.openejb.core.singleton.SingletonInstanceManager.initialize(SingletonInstanceManager.java:93)
+	... 42 more
+Caused by: javax.ejb.NoSuchEJBException: Singleton failed to initialize
+	... 49 more
+Caused by: org.apache.openejb.InvalidateReferenceException: java.rmi.RemoteException: The bean encountered a non-application exception; nested exception is: 
+	java.lang.NullPointerException: The bean encountered a non-application exception; nested exception is: 
+	java.lang.NullPointerException
+	at org.apache.openejb.core.transaction.EjbTransactionUtil.handleSystemException(EjbTransactionUtil.java:156)
+	at org.apache.openejb.BeanContext.newInstance(BeanContext.java:1593)
+	at org.apache.openejb.core.singleton.SingletonInstanceManager.createInstance(SingletonInstanceManager.java:179)
+	... 48 more
+Caused by: java.rmi.RemoteException: The bean encountered a non-application exception; nested exception is: 
+	java.lang.NullPointerException
+	at org.apache.openejb.core.transaction.EjbTransactionUtil.handleSystemException(EjbTransactionUtil.java:155)
+	... 50 more
+Caused by: java.lang.NullPointerException
+	at hn.com.tigo.josm.common.adapter.AbstractAdapter.loadConfiguration(AbstractAdapter.java:250)
+	at hn.com.tigo.josm.common.adapter.AbstractAdapter.loadProperties(AbstractAdapter.java:262)
+	at hn.com.tigo.josm.common.adapter.AbstractAdapter.getProperties(AbstractAdapter.java:278)
+	at hn.com.tigo.josm.common.adapter.AbstractAdapter.registerInJMX(AbstractAdapter.java:575)
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:57)
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.lang.reflect.Method.invoke(Method.java:606)
+	at org.apache.openejb.core.interceptor.ReflectionInvocationContext$Invocation.invoke(ReflectionInvocationContext.java:192)
+	at org.apache.openejb.core.interceptor.ReflectionInvocationContext$LifecycleInvocation.invoke(ReflectionInvocationContext.java:223)
+	at org.apache.openejb.core.interceptor.ReflectionInvocationContext.proceed(ReflectionInvocationContext.java:173)
+	at org.apache.openejb.monitoring.StatsInterceptor.record(StatsInterceptor.java:181)
+	at org.apache.openejb.monitoring.StatsInterceptor.PostConstruct(StatsInterceptor.java:109)
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:57)
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.lang.reflect.Method.invoke(Method.java:606)
+	at org.apache.openejb.core.interceptor.ReflectionInvocationContext$Invocation.invoke(ReflectionInvocationContext.java:192)
+	at org.apache.openejb.core.interceptor.ReflectionInvocationContext.proceed(ReflectionInvocationContext.java:173)
+	at org.apache.openejb.core.interceptor.InterceptorStack.invoke(InterceptorStack.java:85)
+	at org.apache.openejb.BeanContext.newInstance(BeanContext.java:1590)
+	... 49 more
+]]></system-out>
+    <system-err><![CDATA[log4j:WARN No appenders could be found for logger (hn.com.tigo.josm.common.configuration.jmx.CommonConfigurationManager).
+log4j:WARN Please initialize the log4j system properly.
+log4j:WARN See http://logging.apache.org/log4j/1.2/faq.html#noconfig for more info.
+]]></system-err>
+  </testcase>
+  <testcase name="executeTaskMock" classname="hn.com.tigo.josm.orchestrator.adapter.mobiquity.test.AdapterTest" time="0">
+    <error type="java.lang.NullPointerException:"><![CDATA[java.lang.NullPointerException: null
+	at hn.com.tigo.josm.orchestrator.adapter.mobiquity.test.AdapterTest.<init>(AdapterTest.java:72)
+]]></error>
+  </testcase>
+  <testcase name="executeTaskMerchantPaymentOk" classname="hn.com.tigo.josm.orchestrator.adapter.mobiquity.test.AdapterTest" time="0">
+    <error type="java.lang.NullPointerException:"><![CDATA[java.lang.NullPointerException: null
+	at hn.com.tigo.josm.orchestrator.adapter.mobiquity.test.AdapterTest.<init>(AdapterTest.java:72)
+]]></error>
+  </testcase>
+  <testcase name="executeTaskCashInMsisdn1Bad" classname="hn.com.tigo.josm.orchestrator.adapter.mobiquity.test.AdapterTest" time="0">
+    <error type="java.lang.NullPointerException:"><![CDATA[java.lang.NullPointerException: null
+	at hn.com.tigo.josm.orchestrator.adapter.mobiquity.test.AdapterTest.<init>(AdapterTest.java:72)
+]]></error>
+  </testcase>
+  <testcase name="executeTaskCashInMsisdn2Bad" classname="hn.com.tigo.josm.orchestrator.adapter.mobiquity.test.AdapterTest" time="0">
+    <error type="java.lang.NullPointerException:"><![CDATA[java.lang.NullPointerException: null
+	at hn.com.tigo.josm.orchestrator.adapter.mobiquity.test.AdapterTest.<init>(AdapterTest.java:72)
+]]></error>
+  </testcase>
+  <testcase name="executeTaskCashInMsisdn3Bad" classname="hn.com.tigo.josm.orchestrator.adapter.mobiquity.test.AdapterTest" time="0">
+    <error type="java.lang.NullPointerException:"><![CDATA[java.lang.NullPointerException: null
+	at hn.com.tigo.josm.orchestrator.adapter.mobiquity.test.AdapterTest.<init>(AdapterTest.java:72)
+]]></error>
+  </testcase>
+  <testcase name="executeTaskMerchantPaymentFault" classname="hn.com.tigo.josm.orchestrator.adapter.mobiquity.test.AdapterTest" time="0.001">
+    <error type="java.lang.NullPointerException:"><![CDATA[java.lang.NullPointerException: null
+	at hn.com.tigo.josm.orchestrator.adapter.mobiquity.test.AdapterTest.<init>(AdapterTest.java:72)
+]]></error>
+  </testcase>
+  <testcase name="executeTaskReverseNoLang" classname="hn.com.tigo.josm.orchestrator.adapter.mobiquity.test.AdapterTest" time="0">
+    <error type="java.lang.NullPointerException:"><![CDATA[java.lang.NullPointerException: null
+	at hn.com.tigo.josm.orchestrator.adapter.mobiquity.test.AdapterTest.<init>(AdapterTest.java:72)
+]]></error>
+  </testcase>
+  <testcase name="pruebasDeClases" classname="hn.com.tigo.josm.orchestrator.adapter.mobiquity.test.AdapterTest" time="0">
+    <error type="java.lang.NullPointerException:"><![CDATA[java.lang.NullPointerException: null
+	at hn.com.tigo.josm.orchestrator.adapter.mobiquity.test.AdapterTest.<init>(AdapterTest.java:72)
+]]></error>
+  </testcase>
+  <testcase name="executeTaskCashIn" classname="hn.com.tigo.josm.orchestrator.adapter.mobiquity.test.AdapterTest" time="0.001">
+    <error type="java.lang.NullPointerException:"><![CDATA[java.lang.NullPointerException: null
+	at hn.com.tigo.josm.orchestrator.adapter.mobiquity.test.AdapterTest.<init>(AdapterTest.java:72)
+]]></error>
+  </testcase>
+  <testcase name="executeTaskCusReg" classname="hn.com.tigo.josm.orchestrator.adapter.mobiquity.test.AdapterTest" time="0.001">
+    <error type="java.lang.NullPointerException:"><![CDATA[java.lang.NullPointerException: null
+	at hn.com.tigo.josm.orchestrator.adapter.mobiquity.test.AdapterTest.<init>(AdapterTest.java:72)
+]]></error>
+  </testcase>
+  <testcase name="executeTaskCashInAmountBad" classname="hn.com.tigo.josm.orchestrator.adapter.mobiquity.test.AdapterTest" time="0.001">
+    <error type="java.lang.NullPointerException:"><![CDATA[java.lang.NullPointerException: null
+	at hn.com.tigo.josm.orchestrator.adapter.mobiquity.test.AdapterTest.<init>(AdapterTest.java:72)
+]]></error>
+  </testcase>
+  <testcase name="executeTaskMerchantPaymentLess" classname="hn.com.tigo.josm.orchestrator.adapter.mobiquity.test.AdapterTest" time="0.005">
+    <error type="java.lang.NullPointerException:"><![CDATA[java.lang.NullPointerException: null
+	at hn.com.tigo.josm.orchestrator.adapter.mobiquity.test.AdapterTest.<init>(AdapterTest.java:72)
+]]></error>
+  </testcase>
+</testsuite>

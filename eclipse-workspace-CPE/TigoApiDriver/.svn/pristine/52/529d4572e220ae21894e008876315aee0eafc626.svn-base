@@ -1,0 +1,352 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../.resources/report.css" type="text/css"/><link rel="shortcut icon" href="../.resources/report.gif" type="image/gif"/><title>GetUserDetailsRequest.java</title><link rel="stylesheet" href="../.resources/prettify.css" type="text/css"/><script type="text/javascript" src="../.resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../.sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">TigoApiDriver</a> &gt; <a href="index.source.html" class="el_package">hn.com.tigo.josm.tigoapi.xmlns.mfs.getuserdetailsrequest.v1.schema</a> &gt; <span class="el_source">GetUserDetailsRequest.java</span></div><h1>GetUserDetailsRequest.java</h1><pre class="source lang-java linenums">package hn.com.tigo.josm.tigoapi.xmlns.mfs.getuserdetailsrequest.v1.schema;
+
+
+import hn.com.tigo.josm.tigoapi.xmlns.parametertype.v2.ParameterType;
+import hn.com.tigo.josm.tigoapi.xmlns.requestheader.v3.RequestHeader;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import javax.xml.bind.annotation.XmlAccessType;
+import javax.xml.bind.annotation.XmlAccessorType;
+import javax.xml.bind.annotation.XmlElement;
+import javax.xml.bind.annotation.XmlRootElement;
+import javax.xml.bind.annotation.XmlType;
+
+
+
+/**
+ * &lt;p&gt;Java class for anonymous complex type at its request it contains the Master Account, pin, subscriber Account and additionalParameters.
+ * 
+ * &lt;p&gt;The following schema fragment specifies the expected content contained within this class.
+ * 
+ * &lt;pre&gt;
+ * &amp;lt;complexType&gt;
+ *   &amp;lt;complexContent&gt;
+ *     &amp;lt;restriction base=&quot;{http://www.w3.org/2001/XMLSchema}anyType&quot;&gt;
+ *       &amp;lt;sequence&gt;
+ *         &amp;lt;element ref=&quot;{http://xmlns.tigo.com/RequestHeader/V3}RequestHeader&quot;/&gt;
+ *         &amp;lt;element name=&quot;requestBody&quot;&gt;
+ *           &amp;lt;complexType&gt;
+ *             &amp;lt;complexContent&gt;
+ *               &amp;lt;restriction base=&quot;{http://www.w3.org/2001/XMLSchema}anyType&quot;&gt;
+ *                 &amp;lt;sequence&gt;
+ *                   &amp;lt;element name=&quot;MasterAccount&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot; minOccurs=&quot;0&quot;/&gt;
+ *                   &amp;lt;element name=&quot;Pin&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot; minOccurs=&quot;0&quot;/&gt;
+ *                   &amp;lt;element name=&quot;SubscriberAccount&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot;/&gt;
+ *                   &amp;lt;element name=&quot;additionalParameters&quot; minOccurs=&quot;0&quot;&gt;
+ *                     &amp;lt;complexType&gt;
+ *                       &amp;lt;complexContent&gt;
+ *                         &amp;lt;restriction base=&quot;{http://www.w3.org/2001/XMLSchema}anyType&quot;&gt;
+ *                           &amp;lt;sequence&gt;
+ *                             &amp;lt;element ref=&quot;{http://xmlns.tigo.com/ParameterType/V2}ParameterType&quot; maxOccurs=&quot;unbounded&quot; minOccurs=&quot;0&quot;/&gt;
+ *                           &amp;lt;/sequence&gt;
+ *                         &amp;lt;/restriction&gt;
+ *                       &amp;lt;/complexContent&gt;
+ *                     &amp;lt;/complexType&gt;
+ *                   &amp;lt;/element&gt;
+ *                 &amp;lt;/sequence&gt;
+ *               &amp;lt;/restriction&gt;
+ *             &amp;lt;/complexContent&gt;
+ *           &amp;lt;/complexType&gt;
+ *         &amp;lt;/element&gt;
+ *       &amp;lt;/sequence&gt;
+ *     &amp;lt;/restriction&gt;
+ *   &amp;lt;/complexContent&gt;
+ * &amp;lt;/complexType&gt;
+ * &lt;/pre&gt;
+ *
+ * @author Hsabillon &lt;mailto:hsabillon@stefaninicolombia.com/&gt;
+ * @version 1.0.0
+ * @since 27-abr-2016
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = &quot;&quot;, propOrder = {
+    &quot;requestHeader&quot;,
+    &quot;requestBody&quot;
+})
+@XmlRootElement(name = &quot;getUserDetailsRequest&quot;, namespace = &quot;http://xmlns.tigo.com/MFS/GetUserDetailsRequest/V1/schema&quot; )
+<span class="fc" id="L69">public class GetUserDetailsRequest {</span>
+
+    /** The request header. */
+    @XmlElement(name = &quot;RequestHeader&quot;, namespace = &quot;http://xmlns.tigo.com/RequestHeader/V3&quot;, required = true)
+    protected RequestHeader requestHeader;
+    
+    /** The request body. */
+    @XmlElement(name=&quot;requestBody&quot;, required = true, namespace=&quot;http://xmlns.tigo.com/MFS/GetUserDetailsRequest/V1/schema&quot;)
+    protected GetUserDetailsRequest.RequestBody requestBody;
+
+    /**
+     * Gets the value of the requestHeader property.
+     * 
+     * @return
+     *     possible object is
+     *     {@link RequestHeader }
+     *     
+     */
+    public RequestHeader getRequestHeader() {
+<span class="nc" id="L88">        return requestHeader;</span>
+    }
+
+    /**
+     * Sets the value of the requestHeader property.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link RequestHeader }
+     *     
+     */
+    public void setRequestHeader(RequestHeader value) {
+<span class="fc" id="L100">        this.requestHeader = value;</span>
+<span class="fc" id="L101">    }</span>
+
+    /**
+     * Gets the value of the requestBody property.
+     * 
+     * @return
+     *     possible object is
+     *     {@link GetUserDetailsRequest.RequestBody }
+     *     
+     */
+    public GetUserDetailsRequest.RequestBody getRequestBody() {
+<span class="nc" id="L112">        return requestBody;</span>
+    }
+
+    /**
+     * Sets the value of the requestBody property.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link GetUserDetailsRequest.RequestBody }
+     *     
+     */
+    public void setRequestBody(GetUserDetailsRequest.RequestBody value) {
+<span class="fc" id="L124">        this.requestBody = value;</span>
+<span class="fc" id="L125">    }</span>
+
+
+    /**
+     * &lt;p&gt;Java class for anonymous complex type at its request it contains the Master Account, pin, subscriber Account and additionalParameters.
+     * 
+     * &lt;p&gt;The following schema fragment specifies the expected content contained within this class.
+     * 
+     * &lt;pre&gt;
+     * &amp;lt;complexType&gt;
+     *   &amp;lt;complexContent&gt;
+     *     &amp;lt;restriction base=&quot;{http://www.w3.org/2001/XMLSchema}anyType&quot;&gt;
+     *       &amp;lt;sequence&gt;
+     *         &amp;lt;element name=&quot;MasterAccount&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot; minOccurs=&quot;0&quot;/&gt;
+     *         &amp;lt;element name=&quot;Pin&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot; minOccurs=&quot;0&quot;/&gt;
+     *         &amp;lt;element name=&quot;SubscriberAccount&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot;/&gt;
+     *         &amp;lt;element name=&quot;additionalParameters&quot; minOccurs=&quot;0&quot;&gt;
+     *           &amp;lt;complexType&gt;
+     *             &amp;lt;complexContent&gt;
+     *               &amp;lt;restriction base=&quot;{http://www.w3.org/2001/XMLSchema}anyType&quot;&gt;
+     *                 &amp;lt;sequence&gt;
+     *                   &amp;lt;element ref=&quot;{http://xmlns.tigo.com/ParameterType/V2}ParameterType&quot; maxOccurs=&quot;unbounded&quot; minOccurs=&quot;0&quot;/&gt;
+     *                 &amp;lt;/sequence&gt;
+     *               &amp;lt;/restriction&gt;
+     *             &amp;lt;/complexContent&gt;
+     *           &amp;lt;/complexType&gt;
+     *         &amp;lt;/element&gt;
+     *       &amp;lt;/sequence&gt;
+     *     &amp;lt;/restriction&gt;
+     *   &amp;lt;/complexContent&gt;
+     * &amp;lt;/complexType&gt;
+     * &lt;/pre&gt;
+     *
+     * @author Hsabillon &lt;mailto:hsabillon@stefaninicolombia.com/&gt;
+     * @version 1.0.0
+     * @since 27-abr-2016
+     */
+    @XmlAccessorType(XmlAccessType.FIELD)
+    @XmlType(name = &quot;&quot;, propOrder = {
+        &quot;masterAccount&quot;,
+        &quot;pin&quot;,
+        &quot;subscriberAccount&quot;,
+        &quot;additionalParameters&quot;
+    })
+<span class="fc" id="L169">    public static class RequestBody {</span>
+
+        /** The master account. */
+        @XmlElement(name = &quot;MasterAccount&quot;, namespace=&quot;http://xmlns.tigo.com/MFS/GetUserDetailsRequest/V1/schema&quot;)
+        protected String masterAccount;
+        
+        /** The pin. */
+        @XmlElement(name = &quot;Pin&quot;, namespace=&quot;http://xmlns.tigo.com/MFS/GetUserDetailsRequest/V1/schema&quot;)
+        protected String pin;
+        
+        /** The subscriber account. */
+        
+
+        @XmlElement(name = &quot;SubscriberAccount&quot;, namespace=&quot;http://xmlns.tigo.com/MFS/GetUserDetailsRequest/V1/schema&quot;, required = true)
+        protected String subscriberAccount;
+        
+        /** The additional parameters. */
+        
+        @XmlElement(name = &quot;additionalParameters&quot;, namespace=&quot;http://xmlns.tigo.com/MFS/GetUserDetailsRequest/V1/schema&quot;, required = false)
+        protected GetUserDetailsRequest.RequestBody.AdditionalParameters additionalParameters;
+
+        /**
+         * Gets the value of the masterAccount property.
+         * 
+         * @return
+         *     possible object is
+         *     {@link String }
+         *     
+         */
+        public String getMasterAccount() {
+<span class="nc" id="L199">            return masterAccount;</span>
+        }
+
+        /**
+         * Sets the value of the masterAccount property.
+         * 
+         * @param value
+         *     allowed object is
+         *     {@link String }
+         *     
+         */
+        public void setMasterAccount(String value) {
+<span class="nc" id="L211">            this.masterAccount = value;</span>
+<span class="nc" id="L212">        }</span>
+
+        /**
+         * Gets the value of the pin property.
+         * 
+         * @return
+         *     possible object is
+         *     {@link String }
+         *     
+         */
+        public String getPin() {
+<span class="nc" id="L223">            return pin;</span>
+        }
+
+        /**
+         * Sets the value of the pin property.
+         * 
+         * @param value
+         *     allowed object is
+         *     {@link String }
+         *     
+         */
+        public void setPin(String value) {
+<span class="fc" id="L235">            this.pin = value;</span>
+<span class="fc" id="L236">        }</span>
+
+        /**
+         * Gets the value of the subscriberAccount property.
+         * 
+         * @return
+         *     possible object is
+         *     {@link String }
+         *     
+         */
+        public String getSubscriberAccount() {
+<span class="nc" id="L247">            return subscriberAccount;</span>
+        }
+
+        /**
+         * Sets the value of the subscriberAccount property.
+         * 
+         * @param value
+         *     allowed object is
+         *     {@link String }
+         *     
+         */
+        public void setSubscriberAccount(String value) {
+<span class="fc" id="L259">            this.subscriberAccount = value;</span>
+<span class="fc" id="L260">        }</span>
+
+        /**
+         * Gets the value of the additionalParameters property.
+         * 
+         * @return
+         *     possible object is
+         *     {@link GetUserDetailsRequest.RequestBody.AdditionalParameters }
+         *     
+         */
+        public GetUserDetailsRequest.RequestBody.AdditionalParameters getAdditionalParameters() {
+<span class="nc" id="L271">            return additionalParameters;</span>
+        }
+
+        /**
+         * Sets the value of the additionalParameters property.
+         * 
+         * @param value
+         *     allowed object is
+         *     {@link GetUserDetailsRequest.RequestBody.AdditionalParameters }
+         *     
+         */
+        public void setAdditionalParameters(GetUserDetailsRequest.RequestBody.AdditionalParameters value) {
+<span class="nc" id="L283">            this.additionalParameters = value;</span>
+<span class="nc" id="L284">        }</span>
+
+
+        /**
+         * &lt;p&gt;Java class for anonymous complex type at its request it contains list Parameters.
+         * 
+         * &lt;p&gt;The following schema fragment specifies the expected content contained within this class.
+         * 
+         * &lt;pre&gt;
+         * &amp;lt;complexType&gt;
+         *   &amp;lt;complexContent&gt;
+         *     &amp;lt;restriction base=&quot;{http://www.w3.org/2001/XMLSchema}anyType&quot;&gt;
+         *       &amp;lt;sequence&gt;
+         *         &amp;lt;element ref=&quot;{http://xmlns.tigo.com/ParameterType/V2}ParameterType&quot; maxOccurs=&quot;unbounded&quot; minOccurs=&quot;0&quot;/&gt;
+         *       &amp;lt;/sequence&gt;
+         *     &amp;lt;/restriction&gt;
+         *   &amp;lt;/complexContent&gt;
+         * &amp;lt;/complexType&gt;
+         * &lt;/pre&gt;
+         *
+         * @author Hsabillon &lt;mailto:hsabillon@stefaninicolombia.com/&gt;
+         * @version 1.0.0
+         * @since 27-abr-2016
+         */
+        @XmlAccessorType(XmlAccessType.FIELD)
+        @XmlType(name = &quot;&quot;, propOrder = {
+            &quot;parameterType&quot;
+        })
+<span class="nc" id="L312">        public static class AdditionalParameters {</span>
+
+            /** The parameter type. */
+            @XmlElement(name = &quot;ParameterType&quot;, namespace = &quot;http://xmlns.tigo.com/ParameterType/V2&quot;)
+            protected List&lt;ParameterType&gt; parameterType;
+
+            /**
+             * Gets the value of the parameterType property.
+             * 
+             * &lt;p&gt;
+             * This accessor method returns a reference to the live list,
+             * not a snapshot. Therefore any modification you make to the
+             * returned list will be present inside the JAXB object.
+             * This is why there is not a &lt;CODE&gt;set&lt;/CODE&gt; method for the parameterType property.
+             * 
+             * &lt;p&gt;
+             * For example, to add a new item, do as follows:
+             * &lt;pre&gt;
+             *    getParameterType().add(newItem);
+             * &lt;/pre&gt;
+             * 
+             * 
+             * &lt;p&gt;
+             * Objects of the following type(s) are allowed in the list
+             * {@link ParameterType }
+             *
+             * @return the parameter type
+             */
+            public List&lt;ParameterType&gt; getParameterType() {
+<span class="nc bnc" id="L341" title="All 2 branches missed.">                if (parameterType == null) {</span>
+<span class="nc" id="L342">                    parameterType = new ArrayList&lt;ParameterType&gt;();</span>
+                }
+<span class="nc" id="L344">                return this.parameterType;</span>
+            }
+
+        }
+
+    }
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.eclemma.org/jacoco">JaCoCo</a> 0.7.1.201405082137</span></div></body></html>

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema targetNamespace="http://tigo.com/commons/resources/serviceHome/v1/schema" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="http://www.example.org" xmlns:gen="http://tigo.com/commons/generalResponse/v1/schema" xmlns:sch="http://tigo.com/commons/resources/serviceHome/v1/schema" xmlns:params="http://tigo.com/enterprise/resources/parameters/simple/v1/schema" xmlns:bs="http://tigo.com/commons/basicRequest/v1/schema" xmlns:rsc="http://tigo.com/commons/resources/additional/v1/schema">
+  <xsd:import namespace="http://tigo.com/commons/basicRequest/v1/schema" schemaLocation="v1_1.xsd"/>
+  <xsd:import namespace="http://tigo.com/commons/generalResponse/v1/schema" schemaLocation="v1_2.xsd"/>
+  <xsd:import namespace="http://tigo.com/commons/resources/additional/v1/schema" schemaLocation="v1_3.xsd"/>
+  <xsd:import namespace="http://tigo.com/enterprise/resources/parameters/simple/v1/schema" schemaLocation="v1_4.xsd"/>
+  <xsd:element name="CreateOrderRequest" type="sch:CreateOrderRequestType"/>
+  <xsd:element name="CreateOrderResponse" type="sch:CreateOrderResponse"/>
+  <xsd:complexType name="CreateOrderRequestType">
+    <xsd:sequence>
+      <xsd:element ref="bs:basicRequest" minOccurs="1" maxOccurs="1"/>
+      <xsd:element ref="rsc:additionals" minOccurs="0"/>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="CreateOrderResponse">
+    <xsd:sequence>
+      <xsd:element ref="gen:GeneralResponse"/>
+      <xsd:element ref="params:parameters"/>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:element name="CloseOrderRequest" type="sch:CloseOrderRequestType"/>
+  <xsd:element name="CloseOrderResponse" type="sch:CloseOrderResponse"/>
+  <xsd:complexType name="CloseOrderRequestType">
+    <xsd:sequence>
+      <xsd:element ref="bs:basicRequest" minOccurs="1" maxOccurs="1"/>
+      <xsd:element ref="rsc:additionals" minOccurs="0"/>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="CloseOrderResponse">
+    <xsd:sequence>
+      <xsd:element ref="gen:GeneralResponse"/>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:element name="CancelOrderRequest" type="sch:CancelOrderRequestType"/>
+  <xsd:element name="CancelOrderResponse" type="sch:CancelOrderResponse"/>
+  <xsd:complexType name="CancelOrderRequestType">
+    <xsd:sequence>
+      <xsd:element ref="bs:basicRequest" minOccurs="1" maxOccurs="1"/>
+      <xsd:element ref="rsc:additionals" minOccurs="0"/>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="CancelOrderResponse">
+    <xsd:sequence>
+      <xsd:element ref="gen:GeneralResponse"/>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:element name="UninstallOrderRequest" type="sch:UninstallOrderRequestType"/>
+  <xsd:element name="UninstallOrderResponse" type="sch:UninstallOrderResponse"/>
+  <xsd:complexType name="UninstallOrderRequestType">
+    <xsd:sequence>
+      <xsd:element ref="bs:basicRequest" minOccurs="1" maxOccurs="1"/>
+      <xsd:element ref="rsc:additionals" minOccurs="0"/>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="UninstallOrderResponse">
+    <xsd:sequence>
+      <xsd:element ref="gen:GeneralResponse"/>
+      <xsd:element ref="params:parameters"/>
+    </xsd:sequence>
+  </xsd:complexType>
+</xsd:schema>

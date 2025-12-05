@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tns="http://servicios.tigo.com.hn/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="Service" targetNamespace="http://servicios.tigo.com.hn/">
+   <wsdl:types>
+      <schema xmlns="http://www.w3.org/2001/XMLSchema">
+         <import namespace="http://servicios.tigo.com.hn/" schemaLocation="http://192.168.109.65:8080/RNPServiceV2/services/ServicePort?xsd=service_schema1.xsd" />
+      </schema>
+   </wsdl:types>
+   <wsdl:message name="recuperacion">
+      <wsdl:part element="tns:recuperacion" name="parameters" />
+   </wsdl:message>
+   <wsdl:message name="IdAppException">
+      <wsdl:part element="tns:IdAppException" name="IdAppException" />
+   </wsdl:message>
+   <wsdl:message name="WsContextNullException">
+      <wsdl:part element="tns:WsContextNullException" name="WsContextNullException" />
+   </wsdl:message>
+   <wsdl:message name="recuperacionResponse">
+      <wsdl:part element="tns:recuperacionResponse" name="parameters" />
+   </wsdl:message>
+   <wsdl:portType name="Service">
+      <wsdl:operation name="recuperacion">
+         <wsdl:input message="tns:recuperacion" name="recuperacion" />
+         <wsdl:output message="tns:recuperacionResponse" name="recuperacionResponse" />
+         <wsdl:fault message="tns:IdAppException" name="IdAppException" />
+         <wsdl:fault message="tns:WsContextNullException" name="WsContextNullException" />
+      </wsdl:operation>
+   </wsdl:portType>
+   <wsdl:binding name="ServiceSoapBinding" type="tns:Service">
+      <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http" />
+      <wsdl:operation name="recuperacion">
+         <soap:operation soapAction="urn:Recuperacion" style="document" />
+         <wsdl:input name="recuperacion">
+            <soap:body use="literal" />
+         </wsdl:input>
+         <wsdl:output name="recuperacionResponse">
+            <soap:body use="literal" />
+         </wsdl:output>
+         <wsdl:fault name="IdAppException">
+            <soap:fault name="IdAppException" use="literal" />
+         </wsdl:fault>
+         <wsdl:fault name="WsContextNullException">
+            <soap:fault name="WsContextNullException" use="literal" />
+         </wsdl:fault>
+      </wsdl:operation>
+   </wsdl:binding>
+   <wsdl:service name="Service">
+      <wsdl:port binding="tns:ServiceSoapBinding" name="ServicePort">
+         <soap:address location="http://192.168.109.65:8080/RNPServiceV2/services/ServicePort" />
+      </wsdl:port>
+   </wsdl:service>
+</wsdl:definitions>

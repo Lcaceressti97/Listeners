@@ -1,0 +1,161 @@
+<!-- edited with XMLSpy v2011 (http://www.altova.com) by TeaM DJiNN (TeaM DJiNN) -->
+<definitions xmlns="http://schemas.xmlsoap.org/wsdl/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:cbscommon="http://www.huawei.com/bme/cbsinterface/cbscommon" xmlns:bccust="http://www.huawei.com/bme/cbsinterface/bccustomizedservices" targetNamespace="http://www.huawei.com/bme/cbsinterface/bccustomizedservices">
+	<types>
+		<xs:schema xmlns="http://www.w3.org/2001/XMLSchema" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" targetNamespace="http://www.huawei.com/bme/cbsinterface/bccustomizedservices">
+			<import namespace="http://www.huawei.com/bme/cbsinterface/cbscommon" schemaLocation="CBSInterface_MessageHeader.xsd"/>
+			<include schemaLocation="CBSInterface_BC_SyncExchangeRate.xsd"/>
+			<include schemaLocation="CBSInterface_BC_QueryStatement.xsd"/>
+			<include schemaLocation="CBSInterface_BC_QueryOfferingInfo.xsd"/>
+			<include schemaLocation="CBSInterface_BC_QueryBalFUType.xsd"/>
+			<element name="SyncExchangeRateRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="SyncExchangeRateRequest" type="bccust:SyncExchangeRateRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="SyncExchangeRateResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="QueryStatementRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="QueryStatementRequest" type="bccust:QueryStatementRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="QueryStatementResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+						<xs:element name="QueryStatementResult" type="bccust:QueryStatementResult"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="QueryOfferingInfoRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="QueryOfferingInfoRequest" type="bccust:QueryOfferingInfoRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="QueryOfferingInfoResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+						<xs:element name="QueryOfferingInfoResult" type="bccust:QueryOfferingInfoResult"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="QueryBalFUTypeRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="QueryBalFUTypeRequest" type="bccust:QueryBalFUTypeRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="QueryBalFUTypeResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+						<xs:element name="QueryBalFUTypeResult" type="bccust:QueryBalFUTypeResult"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+		</xs:schema>
+	</types>
+	<message name="SyncExchangeRateRequestMessage">
+		<part name="SyncExchangeRateRequestMsg" element="bccust:SyncExchangeRateRequestMsg"/>
+	</message>
+	<message name="SyncExchangeRateResultMessage">
+		<part name="SyncExchangeRateResultMsg" element="bccust:SyncExchangeRateResultMsg"/>
+	</message>
+	<message name="QueryStatementRequestMessage">
+		<part name="QueryStatementRequestMsg" element="bccust:QueryStatementRequestMsg"/>
+	</message>
+	<message name="QueryStatementResultMessage">
+		<part name="QueryStatementResultMsg" element="bccust:QueryStatementResultMsg"/>
+	</message>
+	<message name="QueryOfferingInfoRequestMessage">
+		<part name="QueryOfferingInfoRequestMsg" element="bccust:QueryOfferingInfoRequestMsg"/>
+	</message>
+	<message name="QueryOfferingInfoResultMessage">
+		<part name="QueryOfferingInfoResultMsg" element="bccust:QueryOfferingInfoResultMsg"/>
+	</message>
+	<message name="QueryBalFUTypeRequestMessage">
+		<part name="QueryBalFUTypeRequestMsg" element="bccust:QueryBalFUTypeRequestMsg"/>
+	</message>
+	<message name="QueryBalFUTypeResultMessage">
+		<part name="QueryBalFUTypeResultMsg" element="bccust:QueryBalFUTypeResultMsg"/>
+	</message>
+	<portType name="BCCustomizedServices">
+		<operation name="SyncExchangeRate">
+			<input message="bccust:SyncExchangeRateRequestMessage"/>
+			<output message="bccust:SyncExchangeRateResultMessage"/>
+		</operation>
+		<operation name="QueryStatement">
+			<input message="bccust:QueryStatementRequestMessage"/>
+			<output message="bccust:QueryStatementResultMessage"/>
+		</operation>
+		<operation name="QueryOfferingInfo">
+			<input message="bccust:QueryOfferingInfoRequestMessage"/>
+			<output message="bccust:QueryOfferingInfoResultMessage"/>
+		</operation>
+		<operation name="QueryBalFUType">
+			<input message="bccust:QueryBalFUTypeRequestMessage"/>
+			<output message="bccust:QueryBalFUTypeResultMessage"/>
+		</operation>
+	</portType>
+	<binding name="BCCustomizedServicesBinding" type="bccust:BCCustomizedServices">
+		<soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+		<operation name="SyncExchangeRate">
+			<soap:operation soapAction="SyncExchangeRate" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="QueryStatement">
+			<soap:operation soapAction="QueryStatement" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="QueryOfferingInfo">
+			<soap:operation soapAction="QueryOfferingInfo" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="QueryBalFUType">
+			<soap:operation soapAction="QueryBalFUType" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+	</binding>
+	<service name="BCCustomizedServices">
+		<port name="BCCustomizedServicesPort" binding="bccust:BCCustomizedServicesBinding">
+			<soap:address location="http://www.huawei.com/bme/cbsinterface/bcservices/wsdl/CBSInterface_BC_CustomizedServices.wsdl"/>
+		</port>
+	</service>
+</definitions>

@@ -1,0 +1,27 @@
+package hn.com.tigo.josm.orchestrator.driver.constants;
+
+public class CheckDefaultRequest {
+
+	private String MSISDN;
+	private String FAMILY;
+	
+	public String getMSISDN() {
+		return MSISDN;
+	}
+	public void setMSISDN(String mSISDN) {
+		MSISDN = mSISDN;
+	}
+	/**
+	 * @return the fAMILY
+	 */
+	public final String getFAMILY() {
+		return FAMILY;
+	}
+	/**
+	 * @param fAMILY the fAMILY to set
+	 */
+	public final void setFAMILY(String fAMILY) {
+		FAMILY = fAMILY;
+	}
+
+}

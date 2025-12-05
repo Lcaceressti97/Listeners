@@ -1,0 +1,33 @@
+{
+	"RegisterCustKey": "UT2018051250121748",
+	"Account": {
+		"AcctKey": "2018051250121758",
+		"AcctInfo": {
+			"AcctCode": "2018051250121758",
+			"AcctBasicInfo": {
+				"AcctName": "cpe cbs junit",
+				"BillLang": "2047",
+				"DunningFlag": "3",
+				"ContactInfo": {
+					"Title": "1",
+					"FirstName": "cpe",
+					"MiddleName": "cbs",
+					"LastName": "junit"
+				}
+			},
+			"BillCycleType": "25",
+			"AcctType": "1",
+			"PaymentType": "0",
+			"AcctClass": "1",
+			"CurrencyID": 1061,
+			"InitBalance": 10000000000,
+			"CreditLimit": [
+				{
+					"LimitType": "C_DEFAULT_INIT_CREDIT_LMT_POS",
+					"LimitValue": 0
+				}
+			],
+			"AcctPayMethod": "1"
+		}
+	}
+}

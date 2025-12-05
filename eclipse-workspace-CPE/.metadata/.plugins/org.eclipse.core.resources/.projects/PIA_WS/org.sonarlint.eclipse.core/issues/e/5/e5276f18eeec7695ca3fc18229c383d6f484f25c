@@ -1,0 +1,5 @@
+
+…squid:S1149½"VReplace the synchronized class "Hashtable" by an unsynchronized one such as "HashMap".(Ï‹¯ØH ÌRMAJORZ
+CODE_SMELL
+ˆsquid:S2293½"YReplace the type specification in this constructor call with the diamond operator ("<>").(Ï‹¯ØH¡ÌRMINORZ
+CODE_SMELL

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Copy 2 packages to &apos;TigoSports-Forwarder/src/main/java&apos;&#x0D;&#x0A;- Original project: &apos;App_EIR_Forwarder&apos;&#x0D;&#x0A;- Destination element: &apos;TigoSports-Forwarder/src/main/java&apos;&#x0D;&#x0A;- Original elements:&#x0D;&#x0A;     App_EIR_Forwarder/src/main/java/hn.com.tigo.ne.handler&#x0D;&#x0A;     App_EIR_Forwarder/src/main/java/hn.com.tigo.ne.bean" description="Copy packages" destination="=TigoSports-Forwarder/src\/main\/java" element1="/src\/main\/java&lt;hn.com.tigo.ne.handler" element2="/src\/main\/java&lt;hn.com.tigo.ne.bean" flags="589830" fragments="2" id="org.eclipse.jdt.ui.copy" policy="org.eclipse.jdt.ui.copyPackages" stamp="1551903127184" version="1.0"/>
+</session>

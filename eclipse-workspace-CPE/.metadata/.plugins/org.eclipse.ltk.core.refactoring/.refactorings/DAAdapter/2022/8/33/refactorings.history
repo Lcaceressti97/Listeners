@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Copy element &apos;DAAdapter.java&apos; to &apos;OTHomeProvisioningAdapter/ejbModule/hn.com.tigo.josm.orchestrator.othomeprov.adapter.core&apos;&#x0D;&#x0A;- Original project: &apos;DAAdapter&apos;&#x0D;&#x0A;- Destination element: &apos;OTHomeProvisioningAdapter/ejbModule/hn.com.tigo.josm.orchestrator.othomeprov.adapter.core&apos;&#x0D;&#x0A;- Original element: &apos;hn.com.tigo.josm.orchestrator.da.adapter.core.DAAdapter.java&apos;" description="Copy compilation unit" destination="=OTHomeProvisioningAdapter/ejbModule&lt;hn.com.tigo.josm.orchestrator.othomeprov.adapter.core" element1="/ejbModule&lt;hn.com.tigo.josm.orchestrator.da.adapter.core{DAAdapter.java" files="0" flags="589830" folders="0" id="org.eclipse.jdt.ui.copy" policy="org.eclipse.jdt.ui.copyResources" stamp="1659977461861" units="1" version="1.0"/>
+</session>

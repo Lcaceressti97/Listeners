@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="warn" monitorInterval="3600">
+
+	<Properties>
+		<Property name="path-file-log">./upsell-portal/log/upsell-auth-api.log</Property>
+	</Properties>
+
+	<Appenders>
+		<RollingFile name="fileLogger" fileName="${path-file-log}"
+			filePattern="${basePath}/app-info-%d{yyyy-MM-dd}.log">
+			<PatternLayout>
+				<!-- For more visit https://logging.apache.org/log4j/log4j-2.0/manual/layouts.html 
+					[%-5level] %d{yyyy-MM-dd HH:mm:ss.SSS} [%t] %c{1} - %msg%n -->
+				<pattern>%d{yyMMdd|HH:mm:ss.SSS}|%level{WARN=W, DEBUG=D, ERROR=E,
+					TRACE=T, INFO=I}|%t|%X{transactionId}|%c{2}|%msg%n</pattern>
+			</PatternLayout>
+
+			<Policies>
+				<TimeBasedTriggeringPolicy interval="1"
+					modulate="true" />
+			</Policies>
+		</RollingFile>
+		<Console name="console" target="SYSTEM_OUT">
+			<PatternLayout
+				pattern="[%-5level] %d{yyyy-MM-dd HH:mm:ss.SSS} [%t] %c{1} - %msg%n" />
+		</Console>
+	</Appenders>
+
+
+	<Loggers>
+		<Logger name="hn.com.tigo.api.upsell" level="trace"
+			additivity="true">
+			<appender-ref ref="fileLogger" level="trace" />
+		</Logger>
+		<Root level="debug" additivity="false">
+			<appender-ref ref="console" />
+		</Root>
+	</Loggers>
+
+</Configuration>

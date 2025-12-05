@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:osgi="http://www.springframework.org/schema/osgi"
+	xmlns:wlevs="http://www.bea.com/ns/wlevs/spring" xmlns:jdbc="http://www.oracle.com/ns/ocep/jdbc"
+	xmlns:hadoop="http://www.oracle.com/ns/oep/hadoop" xmlns:nosqldb="http://www.oracle.com/ns/oep/nosqldb"
+	xsi:schemaLocation="
+  http://www.springframework.org/schema/beans
+  http://www.springframework.org/schema/beans/spring-beans.xsd
+  http://www.springframework.org/schema/osgi
+  http://www.springframework.org/schema/osgi/spring-osgi.xsd
+  http://www.bea.com/ns/wlevs/spring
+  http://www.bea.com/ns/wlevs/spring/ocep-epn.xsd
+  http://www.oracle.com/ns/ocep/jdbc
+  http://www.oracle.com/ns/ocep/jdbc/ocep-jdbc.xsd
+  http://www.oracle.com/ns/oep/hadoop
+  http://www.oracle.com/ns/oep/hadoop/oep-hadoop.xsd
+  http://www.oracle.com/ns/oep/nosqldb
+  http://www.oracle.com/ns/oep/nosqldb/oep-nosqldb.xsd">
+
+	<wlevs:event-type-repository>
+		<wlevs:event-type type-name="As400Event">
+			<wlevs:class>hn.com.tigo.ne.as400.event.As400Event</wlevs:class>
+		</wlevs:event-type>
+	</wlevs:event-type-repository>
+	
+	<!-- SERVICE REST -->
+    <osgi:reference id="httpServiceR" interface="org.osgi.service.http.HttpService"></osgi:reference>
+    
+    <!-- MBEAN -->
+    <bean id="mbean" class="hn.com.tigo.ne.jmx.monitoring.NotificationManager" scope="singleton"/>
+    
+    <!-- Bean declaration with properties for the RESTful service root context and OSGi HTTP service. -->
+    <wlevs:event-bean id="amsysRestAdapter" class="hn.com.tigo.ne.rest.As400RestImpl">
+        <wlevs:instance-property name="rootContext" value="/amsysEvent"></wlevs:instance-property>
+        <wlevs:instance-property name="httpService" ref="httpServiceR"></wlevs:instance-property>
+        <wlevs:listener ref="as400Channel" />
+    </wlevs:event-bean>
+        	
+	<wlevs:channel id="as400Channel" event-type="As400Event">		
+		<wlevs:listener>
+			<bean class="hn.com.tigo.ne.bean.AmsysGateway">
+				<property name="notificationManager" ref="mbean"/>
+			</bean>
+		</wlevs:listener>
+	</wlevs:channel>
+
+</beans>

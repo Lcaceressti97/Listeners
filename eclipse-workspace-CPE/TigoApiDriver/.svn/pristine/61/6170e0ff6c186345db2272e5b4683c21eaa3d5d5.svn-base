@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../.resources/report.css" type="text/css"/><link rel="shortcut icon" href="../.resources/report.gif" type="image/gif"/><title>OperationTypes.java</title><link rel="stylesheet" href="../.resources/prettify.css" type="text/css"/><script type="text/javascript" src="../.resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../.sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">TigoApiDriver</a> &gt; <a href="index.source.html" class="el_package">hn.com.tigo.josm.tigoapi.rulesengine.operators</a> &gt; <span class="el_source">OperationTypes.java</span></div><h1>OperationTypes.java</h1><pre class="source lang-java linenums"><span class="nc" id="L1">/*</span>
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package hn.com.tigo.josm.tigoapi.rulesengine.operators;
+
+
+/**
+ * The enum OperationTypes contains the operationTypes for TigoApiDriver project.
+ *
+ * @author Peter Galdamez,Hsabillon &lt;mailto:hsabillon@stefaninicolombia.com/&gt;
+ * @version 1.0.0
+ * @since 27/04/2016
+ */
+public enum OperationTypes {
+	
+<span class="fc" id="L18">	/** The equal. */</span>
+<span class="fc" id="L19">	EQUAL(&quot;==&quot;),</span>
+	
+<span class="fc" id="L21">	/** The distinct. */</span>
+<span class="fc" id="L22">	DISTINCT(&quot;!=&quot;),</span>
+	
+<span class="fc" id="L24">	/** The greater. */</span>
+<span class="fc" id="L25">	GREATER(&quot;&gt;&quot;),</span>
+        
+<span class="fc" id="L27">        /** The less. */</span>
+<span class="fc" id="L28">        LESS(&quot;&lt;&quot;),</span>
+        
+<span class="fc" id="L30">        /** The greaterequal. */</span>
+<span class="fc" id="L31">        GREATEREQUAL (&quot;&gt;=&quot;),</span>
+        
+<span class="fc" id="L33">        /** The lessequal. */</span>
+<span class="fc" id="L34">        LESSEQUAL(&quot;&lt;=&quot;),</span>
+        
+<span class="fc" id="L36">        /** The in. */</span>
+<span class="fc" id="L37">        IN(&quot;IN&quot;),</span>
+        
+<span class="fc" id="L39">        /** The notin. */</span>
+<span class="fc" id="L40">        NOTIN(&quot;!IN&quot;);</span>
+        
+	/** The value. */
+	private final String value;
+        
+        /** The Constant PREFIXNOT. */
+        private final static String PREFIXNOT = &quot;NOT&quot;;
+        
+        /** The Constant IGUAL. */
+        private final static String IGUAL = &quot;EQUAL&quot;;
+	
+	/** The Constant DISTINTO. */
+	private final static String DISTINTO = &quot;DISTINCT&quot;;
+        
+        /** The Constant MAYORQUE. */
+        private final static String MAYORQUE = &quot;GREATER&quot;;
+        
+        /** The Constant MAYORIGUALQUE. */
+        private final static String MAYORIGUALQUE = &quot;GREATEREQUAL&quot;;
+        
+        /** The Constant MENORQUE. */
+        private final static String MENORQUE = &quot;LESS&quot;;
+        
+        /** The Constant MENORIGUALQUE. */
+<span class="fc" id="L64">        private final static String MENORIGUALQUE = &quot;LESSEQUAL&quot;;</span>
+        
+	/**
+	 * Instantiates a new operation types.
+	 *
+	 * @param value the value
+	 */
+<span class="fc" id="L71">	private OperationTypes(String value){</span>
+<span class="fc" id="L72">		this.value = value;</span>
+<span class="fc" id="L73">	}</span>
+	
+        /**	Method responsible to the resulting value overwrite the toString
+         * @see java.lang.Enum#toString()
+         */
+        @Override
+	public String toString(){
+<span class="fc" id="L80">		return value;</span>
+	}
+	
+	/**
+	 * Method responsible to Parses the string received.
+	 *
+	 * @param s the s
+	 * @return the operation types
+	 */
+	public static OperationTypes parse(String s) {
+<span class="fc" id="L90">		s = s.trim().toUpperCase();</span>
+<span class="pc bpc" id="L91" title="2 of 4 branches missed.">		if (s.equals(EQUAL.toString()) || s.equals(IGUAL) || </span>
+<span class="nc bnc" id="L92" title="All 4 branches missed.">                    s.equals(PREFIXNOT + DISTINCT.toString()) || s.equals(PREFIXNOT + DISTINTO))</span>
+<span class="fc" id="L93">			return EQUAL;</span>
+<span class="nc bnc" id="L94" title="All 4 branches missed.">		else if (s.equals(GREATER.toString()) || s.equals(MAYORQUE) || </span>
+<span class="nc bnc" id="L95" title="All 4 branches missed.">                         s.equals(PREFIXNOT + LESSEQUAL.toString()) || s.equals(PREFIXNOT + MENORIGUALQUE))</span>
+<span class="nc" id="L96">			return GREATER;</span>
+<span class="nc bnc" id="L97" title="All 4 branches missed.">                else if (s.equals(LESS.toString()) || s.equals(MENORQUE) || </span>
+<span class="nc bnc" id="L98" title="All 4 branches missed.">                         s.equals(PREFIXNOT + GREATEREQUAL.toString()) || s.equals(PREFIXNOT + MAYORIGUALQUE))</span>
+<span class="nc" id="L99">			return LESS;</span>
+<span class="nc bnc" id="L100" title="All 4 branches missed.">                else if (s.equals(GREATEREQUAL.toString()) || s.equals(MAYORIGUALQUE) || </span>
+<span class="nc bnc" id="L101" title="All 4 branches missed.">                         s.equals(PREFIXNOT + LESS.toString()) || s.equals(PREFIXNOT + MENORQUE))</span>
+<span class="nc" id="L102">			return GREATEREQUAL;</span>
+<span class="nc bnc" id="L103" title="All 4 branches missed.">                else if (s.equals(LESSEQUAL.toString()) || s.equals(MENORIGUALQUE) || </span>
+<span class="nc bnc" id="L104" title="All 4 branches missed.">                         s.equals(PREFIXNOT + GREATER.toString()) || s.equals(PREFIXNOT + GREATER.toString()))</span>
+<span class="nc" id="L105">			return LESSEQUAL;</span>
+<span class="nc bnc" id="L106" title="All 4 branches missed.">                else if (s.equals(DISTINCT.toString()) || s.equals(DISTINTO) || </span>
+<span class="nc bnc" id="L107" title="All 4 branches missed.">                         s.equals(PREFIXNOT + EQUAL.toString()) || s.equals(PREFIXNOT + IGUAL))</span>
+<span class="nc" id="L108">			return DISTINCT;</span>
+<span class="nc bnc" id="L109" title="All 2 branches missed.">                else if (s.equals(IN.toString()))</span>
+<span class="nc" id="L110">                        return IN;</span>
+<span class="nc bnc" id="L111" title="All 2 branches missed.">                else if (s.equals(NOTIN.toString()) || </span>
+<span class="nc bnc" id="L112" title="All 2 branches missed.">                         s.equals(PREFIXNOT + IN.toString()))</span>
+<span class="nc" id="L113">			return NOTIN;</span>
+		else
+<span class="nc" id="L115">			return EQUAL;</span>
+	}
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.eclemma.org/jacoco">JaCoCo</a> 0.7.1.201405082137</span></div></body></html>

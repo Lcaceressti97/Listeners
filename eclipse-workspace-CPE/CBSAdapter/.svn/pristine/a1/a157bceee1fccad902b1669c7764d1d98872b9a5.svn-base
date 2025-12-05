@@ -1,0 +1,12 @@
+{
+	"SubAccessCode": {
+		"PrimaryIdentity": "85830920"
+	},
+	"ModifySubIdentity": [
+		{
+			"OldSubIdentity": "85830920_MSISDN",
+			"OldSubIdentityType": "1",
+			"NewSubIdentity": "858309202_MSISDN"
+		}
+	]
+}

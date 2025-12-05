@@ -1,0 +1,10 @@
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+PretupsAdapter,hn.com.tigo.josm.orchestrator.adapter.pretups,GetBalancePretupsTask,17,173,1,1,1,40,1,4,0,4
+PretupsAdapter,hn.com.tigo.josm.orchestrator.adapter.pretups,PretupsDirectTransferMockTask,0,11,0,0,0,3,0,2,0,2
+PretupsAdapter,hn.com.tigo.josm.orchestrator.adapter.pretups,PretupsApplyRechargeMockTask,0,11,0,0,0,3,0,2,0,2
+PretupsAdapter,hn.com.tigo.josm.orchestrator.adapter.pretups,PretupsDirectTransferTask,6,234,0,0,1,55,1,3,1,3
+PretupsAdapter,hn.com.tigo.josm.orchestrator.adapter.pretups,GetBalancePretupsMockTask,0,11,0,0,0,3,0,2,0,2
+PretupsAdapter,hn.com.tigo.josm.orchestrator.adapter.pretups,ApplyRechargeTask,0,256,0,0,0,59,0,4,0,4
+PretupsAdapter,hn.com.tigo.josm.orchestrator.adapter.pretups,PretupsAdapter,0,113,0,0,0,16,0,3,0,3
+PretupsAdapter,hn.com.tigo.josm.orchestrator.adapter.pretups,ResponseMock,17,37,1,1,5,11,2,2,1,2
+PretupsAdapter,hn.com.tigo.josm.orchestrator.adapter.constants,PretupsConstantsAdapter,22,0,0,0,8,0,2,0,2,0

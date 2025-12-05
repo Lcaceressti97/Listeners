@@ -1,0 +1,70 @@
+package hn.com.tigo.josm.orchestrator.adapter.calllocking;
+
+import javax.ejb.ConcurrencyManagement;
+import javax.ejb.ConcurrencyManagementType;
+import javax.ejb.DependsOn;
+import javax.ejb.Singleton;
+import javax.ejb.Startup;
+
+import hn.com.tigo.josm.calllocking.driver.core.CallLockingDriver;
+import hn.com.tigo.josm.common.adapter.AbstractAdapter;
+import hn.com.tigo.josm.common.configuration.dto.AdapterConfigType;
+import hn.com.tigo.josm.common.configuration.dto.CallLockingAdapterConfigType;
+import hn.com.tigo.josm.common.exceptions.AdapterException;
+
+/**
+ * The CallLockingAdapter is a singleton responsible to manage the driver pool
+ * and adapter configuration. Loads when starting the application and loads the
+ * adapter configuration.
+ * 
+ * @author HectorFernando <mailto:hsabillon@stefaninicolombia.com/>
+ * @version 1.0.0
+ * @since 09-ago-2017
+ */
+@Singleton
+@Startup
+@DependsOn("MonitoringManager")
+@ConcurrencyManagement(ConcurrencyManagementType.BEAN)
+public class CallLockingAdapter extends AbstractAdapter<CallLockingDriver> {
+
+	/** The config. */
+	private CallLockingAdapterConfigType config;
+
+	/**
+	 * Construct method that instantiates a new call locking adapter.
+	 */
+	public CallLockingAdapter() {
+		super();
+	}
+
+	/**
+	 * Method that generalizes the driver retrieval logic.
+	 *
+	 * @return Returns an adapter's driver
+	 * @throws AdapterException
+	 *             the adapter exception
+	 */
+	@Override
+	protected CallLockingDriver createDriver() throws AdapterException {
+		final int port = config.getPort();
+		final String usernameM2000 = config.getUserM2000();
+		final String passwordM2000 = config.getPassM2000();
+		final int portM2000 = config.getPortM2000();
+
+		return new CallLockingDriver(_endpoint, port, _username, _password, usernameM2000, passwordM2000, portM2000);
+
+	}
+
+	/*
+	 * (non-Javadoc)
+	 * 
+	 * @see
+	 * hn.com.tigo.josm.common.adapter.AbstractAdapter#setAdapterProperties(hn.
+	 * com.tigo.josm.common.configuration.dto.AdapterConfigType)
+	 */
+	@Override
+	public void setAdapterProperties(AdapterConfigType arg0) {
+		config = (CallLockingAdapterConfigType) arg0;
+	}
+
+}

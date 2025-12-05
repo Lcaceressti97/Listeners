@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../.resources/report.css" type="text/css"/><link rel="shortcut icon" href="../.resources/report.gif" type="image/gif"/><title>TTAbstractDriver.java</title><link rel="stylesheet" href="../.resources/prettify.css" type="text/css"/><script type="text/javascript" src="../.resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../.sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">TigoApiDriver</a> &gt; <a href="index.source.html" class="el_package">hn.com.tigo.josm.abstractsdriver</a> &gt; <span class="el_source">TTAbstractDriver.java</span></div><h1>TTAbstractDriver.java</h1><pre class="source lang-java linenums">package hn.com.tigo.josm.abstractsdriver;
+
+import hn.com.tigo.josm.common.adapter.dto.ParameterArray;
+import hn.com.tigo.josm.common.adapter.dto.TaskResponseType;
+import hn.com.tigo.josm.common.cache.ObjectFactoryCache;
+import hn.com.tigo.josm.common.exceptions.AdapterException;
+import hn.com.tigo.josm.common.exceptions.enumerators.AdapterErrorCode;
+import hn.com.tigo.josm.constans.ConstansTagAndTrigger;
+import hn.com.tigo.josm.constans.TigoApiDriverConstants;
+import hn.com.tigo.josm.http.HttpConnector;
+import hn.com.tigo.josm.tigoapi.util.ResponseUtil;
+
+import java.io.IOException;
+import java.io.StringReader;
+
+import javax.xml.parsers.DocumentBuilder;
+import javax.xml.parsers.DocumentBuilderFactory;
+import javax.xml.parsers.ParserConfigurationException;
+import javax.xml.soap.MessageFactory;
+
+import org.apache.log4j.Logger;
+import org.w3c.dom.DOMException;
+import org.w3c.dom.Document;
+import org.w3c.dom.Element;
+import org.w3c.dom.Node;
+import org.w3c.dom.NodeList;
+import org.xml.sax.InputSource;
+import org.xml.sax.SAXException;
+
+/**
+ * The Class TTAbstractDriver, defines the drivers operations instance TigoApiDriver project.
+ * 
+ * @author ana.sorto
+ * @version 1.0.0
+ * @param &lt;T&gt; the generic type
+ * @since 2/10/2018
+ */
+<span class="fc" id="L38">public abstract class TTAbstractDriver&lt;T&gt; {</span>
+
+	/** The Constant LOGGER. */
+<span class="fc" id="L41">	protected static final transient Logger LOGGER = Logger.getLogger(TTAbstractDriver.class);</span>
+
+	/** The message factory. */
+<span class="fc" id="L44">	protected static MessageFactory messageFactory = ObjectFactoryCache.getInstance().getMessageFactory();</span>
+
+	/** The http connector. */
+	protected HttpConnector httpConnector;
+
+	/**
+	 * The {@link DocumentBuilderFactory} instance, it's used for create a
+	 * {@link Document} objects from a specific XML string.
+	 */
+<span class="fc" id="L53">	protected static final DocumentBuilderFactory DOCUMENT_BUILDER= DocumentBuilderFactory.newInstance();</span>
+
+
+	/**
+	 * Method that allows to execute a specific driver.
+	 *
+	 * @return the task response type
+	 * @throws AdapterException
+	 *             the adapter exception
+	 */
+	public abstract TaskResponseType execute() throws AdapterException;
+
+
+	/**
+	 * Generate a response for a CPE's adapter compliance.
+	 *
+	 * @param serviceResponse the service response
+	 * @return the task response type
+	 * @throws AdapterException the adapter exception
+	 */
+	protected TaskResponseType generateResponse(final String serviceResponse) throws AdapterException {
+<span class="fc" id="L74">		final TaskResponseType taskResponseType = new TaskResponseType();</span>
+		final DocumentBuilder builder;
+<span class="fc" id="L76">		String txid=null;</span>
+<span class="fc" id="L77">		String code =null;</span>
+<span class="fc" id="L78">		String message=null;</span>
+<span class="fc" id="L79">		ParameterArray arrayParam = new ParameterArray();</span>
+		try {
+<span class="fc" id="L81">			builder = DOCUMENT_BUILDER.newDocumentBuilder();</span>
+<span class="fc" id="L82">			StringReader sr = new StringReader(serviceResponse);</span>
+<span class="fc" id="L83">			InputSource is = new InputSource(sr);</span>
+<span class="fc" id="L84">			final Document document = builder.parse(is);</span>
+<span class="fc" id="L85">			final NodeList nodes = document.getElementsByTagName(ConstansTagAndTrigger.TAG_NAME_BODY);</span>
+<span class="fc bfc" id="L86" title="All 2 branches covered.">			for (int i = 0; i &lt; nodes.getLength(); i++) {</span>
+<span class="fc" id="L87">				final Node node = nodes.item(i);</span>
+<span class="pc bpc" id="L88" title="1 of 2 branches missed.">				if (node.getNodeType() == Node.ELEMENT_NODE) {</span>
+<span class="fc" id="L89">					final Element element = (Element) node;</span>
+<span class="fc" id="L90">					code = getTagValue(ConstansTagAndTrigger.TAG_CODE, element);</span>
+<span class="fc" id="L91">					message = getTagValue(ConstansTagAndTrigger.TAG_MESSAGE, element);</span>
+<span class="fc" id="L92">					txid = getTagValue(ConstansTagAndTrigger.TAG_TRXID, element);</span>
+				}
+			}
+<span class="fc bfc" id="L95" title="All 2 branches covered.">			if (code!= null){</span>
+<span class="fc bfc" id="L96" title="All 2 branches covered.">				if (code.equals(ConstansTagAndTrigger.CODE_SUCESS_TT)){</span>
+<span class="fc" id="L97">					taskResponseType.setResponseCode(0);</span>
+<span class="fc" id="L98">					taskResponseType.setResponseDescription(ConstansTagAndTrigger.OPERATION_SUCCESS);</span>
+<span class="fc" id="L99">					arrayParam.getParameter().add(ResponseUtil.generateParam(ConstansTagAndTrigger.NAME_CODE_SERVICE_REPONSE, code));</span>
+<span class="fc" id="L100">					arrayParam.getParameter().add(ResponseUtil.generateParam(ConstansTagAndTrigger.NAME_MESSAGE_SERVICE_REPONSE, message));</span>
+<span class="fc" id="L101">					arrayParam.getParameter().add(ResponseUtil.generateParam(ConstansTagAndTrigger.NAME_TXID_SERVICE_REPONSE, txid));</span>
+<span class="fc" id="L102">					taskResponseType.setParameters(arrayParam);</span>
+<span class="fc" id="L103">				}else{</span>
+<span class="fc" id="L104">					throw new AdapterException(AdapterErrorCode.PLATFORM_ERROR,message, code, null);</span>
+				}
+
+			} else {
+<span class="fc" id="L108">				throw new AdapterException(AdapterErrorCode.PLATFORM_ERROR,TigoApiDriverConstants.FAILURE, TigoApiDriverConstants.ERROR_CODE_NODATA, null);</span>
+			}
+<span class="nc" id="L110">		} catch (ParserConfigurationException | SAXException | IOException |DOMException e) {</span>
+<span class="nc" id="L111">			LOGGER.error(e.getMessage(), e);</span>
+<span class="nc" id="L112">			throw new AdapterException(AdapterErrorCode.PLATFORM_ERROR,e.getMessage(), TigoApiDriverConstants.ERROR_CODE_CATCH, e);</span>
+		}
+<span class="fc" id="L114">		return taskResponseType;</span>
+	}
+
+
+	/**
+	 * Method responsible to get the tag value to element.
+	 *
+	 * @param tagName
+	 *            the tag name
+	 * @param element
+	 *            the element
+	 * @return the tag value
+	 */
+	private static String getTagValue(final String tagName,final Element element) {
+<span class="fc" id="L128">		final Node tagNode = element.getElementsByTagName(tagName).item(0);</span>
+<span class="fc bfc" id="L129" title="All 2 branches covered.">		if (tagNode == null) {</span>
+<span class="fc" id="L130">			return null;</span>
+		}
+<span class="fc" id="L132">		final NodeList nodes = tagNode.getChildNodes();</span>
+<span class="fc" id="L133">		final Node node = nodes.item(0);</span>
+<span class="fc" id="L134">		return node.getNodeValue();</span>
+	}
+
+	/**
+	 * Sets the http connector.
+	 *
+	 * @param httpConnector
+	 *            the new http connector
+	 */
+	public void setHttpConnector(final HttpConnector httpConnector) {
+<span class="fc" id="L144">		this.httpConnector = httpConnector;</span>
+<span class="fc" id="L145">	}</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.eclemma.org/jacoco">JaCoCo</a> 0.7.1.201405082137</span></div></body></html>

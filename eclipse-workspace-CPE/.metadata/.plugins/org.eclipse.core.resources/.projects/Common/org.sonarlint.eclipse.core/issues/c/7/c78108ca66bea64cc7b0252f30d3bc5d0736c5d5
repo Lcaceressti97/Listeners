@@ -1,0 +1,15 @@
+
+„squid:S00116"URename this field "_errorCode" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÓìøıHÊôRMINORZ
+CODE_SMELL
+fsquid:S1161…":Add the "@Override" annotation above this method signature(‡+HËôRMAJORZ
+CODE_SMELL
+squid:S00116"SRename this field "_message" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(øÉÿ%HÌôRMINORZ
+CODE_SMELL
+Qsquid:S1165"#Make this "_errorCode" field final.(ÓìøıHÍôRMINORZ
+CODE_SMELL
+Usquid:S1165"'Make this "_platformError" field final.(âÂ×öHÎôRMINORZ
+CODE_SMELL
+ˆsquid:S00116"YRename this field "_platformError" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(âÂ×öHÏôRMINORZ
+CODE_SMELL
+Nsquid:S1165"!Make this "_message" field final.(øÉÿ%HĞôRMINORZ
+CODE_SMELL

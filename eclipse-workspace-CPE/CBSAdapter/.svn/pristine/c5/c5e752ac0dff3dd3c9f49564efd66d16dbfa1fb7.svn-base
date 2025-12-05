@@ -1,0 +1,13 @@
+{
+	"SubAccessCode": {
+		"PrimaryIdentity": "92347705"
+	},
+	"SubBasicInfo": {
+		"SubProperty": [
+			{
+				"Code": "C_SUBSCRIBER_INFO_1",
+				"Value": "SAB"
+			}
+		]
+	}
+}

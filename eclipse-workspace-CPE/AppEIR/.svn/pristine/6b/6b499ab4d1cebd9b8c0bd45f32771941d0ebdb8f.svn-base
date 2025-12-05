@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:osgi="http://www.springframework.org/schema/osgi"
+	xmlns:wlevs="http://www.bea.com/ns/wlevs/spring" xmlns:jdbc="http://www.oracle.com/ns/ocep/jdbc"
+	xmlns:hadoop="http://www.oracle.com/ns/oep/hadoop" xmlns:nosqldb="http://www.oracle.com/ns/oep/nosqldb"
+	xsi:schemaLocation="
+  http://www.springframework.org/schema/beans
+  http://www.springframework.org/schema/beans/spring-beans.xsd
+  http://www.springframework.org/schema/osgi
+  http://www.springframework.org/schema/osgi/spring-osgi.xsd
+  http://www.bea.com/ns/wlevs/spring
+  http://www.bea.com/ns/wlevs/spring/ocep-epn.xsd
+  http://www.oracle.com/ns/ocep/jdbc
+  http://www.oracle.com/ns/ocep/jdbc/ocep-jdbc.xsd
+  http://www.oracle.com/ns/oep/hadoop
+  http://www.oracle.com/ns/oep/hadoop/oep-hadoop.xsd
+  http://www.oracle.com/ns/oep/nosqldb
+  http://www.oracle.com/ns/oep/nosqldb/oep-nosqldb.xsd">
+
+	<wlevs:event-type-repository>
+		<wlevs:event-type type-name="EirEvent">
+			<wlevs:class>hn.com.tigo.ne.common.nevents.EirEvent</wlevs:class>
+		</wlevs:event-type>
+	</wlevs:event-type-repository>
+
+	<!-- Rest Service -->
+	<bean id="eirJsonMapper" class="com.oracle.cep.mappers.jaxb.JAXBMapperFactory" factory-method="create">
+        <property name="eventTypeName" value="EirEvent"/>
+        <property name="mediaType" value="application/json"/>
+    </bean>
+    <wlevs:adapter id="eirRestAdapter" provider="rest-inbound">
+        <wlevs:listener ref="eirChannel"/>
+        <wlevs:instance-property name="eventTypeName" value="EirEvent"/>
+        <wlevs:instance-property name="contextPath" value="/eirEvent"/>
+        <wlevs:instance-property name="jsonMapper" ref="eirJsonMapper"/>
+    </wlevs:adapter>
+
+	<!-- Channel -->
+	<wlevs:channel id="eirChannel" event-type="EirEvent">
+		<wlevs:listener ref="eir-jms-outboundDQ" />
+	</wlevs:channel>
+
+	<!-- Eir Writter -->
+	<bean id="eirJmsWritter" class="hn.com.tigo.ne.common.jms.EirWirtter" />
+
+	<!-- Outbound Queue Adapter -->
+	<wlevs:adapter id="eir-jms-outboundDQ" provider="jms-outbound">
+		<wlevs:instance-property name="converterBean"
+			ref="eirJmsWritter" />
+	</wlevs:adapter>
+	
+</beans>

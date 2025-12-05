@@ -1,0 +1,339 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:rm="http://www.millicom.com/jsf/rm"
+	template="/layout/template.xhtml">
+
+	<ui:define name="body">
+		<rm:form id="formLaborReport">
+			<ui:define name="contentSection">
+
+
+				<p:fieldset legend="#{msg.label_filter}" toggleable="true"
+					toggleSpeed="500" collapsed="true" id="generalFilter">
+
+
+					<p:accordionPanel multiple="true">
+
+						<p:tab title="#{msg.label_filter_general_information}">
+							<h:panelGrid columns="2">
+
+
+								<ui:decorate template="/layout/display.xhtml">
+									<ui:define name="label">#{msg.label_labor_code}</ui:define>
+									<p:inputText style="width=150px" id="laborCode"
+										value="#{adminLaborReportView.adminLaborReportImpl.reportLaborFilter.labor.laborType.code}" />
+									<ui:param name="idField" value="laborCode" />
+								</ui:decorate>
+
+								<ui:decorate template="/layout/display.xhtml">
+									<ui:define name="label">#{msg.label_callId}</ui:define>
+									<p:inputText style="width=150px" id="taskCallId"
+										value="#{adminLaborReportView.adminLaborReportImpl.reportLaborFilter.labor.woNumber}" />
+									<ui:param name="idField" value="taskCallId" />
+								</ui:decorate>
+
+								<ui:decorate template="/layout/display.xhtml">
+									<ui:define name="label">#{msg.label_customer_name}</ui:define>
+									<p:inputText style="width=150px" id="taskCustomer"
+										value="#{adminLaborReportView.adminLaborReportImpl.reportLaborFilter.labor.task.customer}" />
+									<ui:param name="idField" value="taskCustomer" />
+								</ui:decorate>
+
+								<ui:decorate template="/layout/display.xhtml">
+									<ui:define name="label">#{msg.label_customer_code}</ui:define>
+									<p:inputText style="width=150px" id="taskCustomerCode"
+										value="#{adminLaborReportView.adminLaborReportImpl.reportLaborFilter.labor.task.mcCustomerCode}" />
+									<ui:param name="idField" value="taskCustomerCode" />
+								</ui:decorate>
+
+								<ui:decorate template="/layout/display.xhtml">
+									<ui:define name="label">#{msg.label_status}</ui:define>
+									<p:selectOneMenu id="status" style="width:150px;"
+										value="#{adminLaborReportView.adminLaborReportImpl.reportLaborFilter.labor.status}">
+										<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+										<f:selectItems value="#{handlerEnumValues.status}"
+											var="status" itemValue="#{status}"
+											itemLabel="#{msg[status.label]}" />
+										<p:ajax partialSubmit="true" event="blur" />
+									</p:selectOneMenu>
+									<ui:param name="idField" value="status" />
+								</ui:decorate>
+
+							</h:panelGrid>
+
+						</p:tab>
+						<p:tab title="#{msg.label_filter_location}">
+							<h:panelGrid columns="2">
+								<ui:decorate template="/layout/display.xhtml">
+									<ui:define name="label">#{msg.label_region}</ui:define>
+									<p:selectOneMenu id="taskRegions"
+										value="#{adminLaborReportView.adminLaborReportImpl.reportLaborFilter.labor.task.region}">
+										<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+										<f:selectItems
+											value="#{adminLaborReportView.adminLaborReportImpl.regionList}"
+											var="region" itemValue="#{region}" itemLabel="#{region.name}" />
+										<f:converter converterId="entityConverter" />
+										<p:ajax partialSubmit="true" event="blur" />
+										<p:ajax
+											listener="#{adminLaborReportView.adminLaborReportImpl.onRegionChange}"
+											update="taskDistricts" />
+									</p:selectOneMenu>
+									<ui:param name="idField" value="taskRegions" />
+								</ui:decorate>
+
+								<ui:decorate template="/layout/display.xhtml">
+									<ui:define name="label">#{msg.label_district}</ui:define>
+									<p:selectOneMenu id="taskDistricts"
+										value="#{adminLaborReportView.adminLaborReportImpl.reportLaborFilter.labor.task.district}">
+										<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+										<f:selectItems
+											value="#{adminLaborReportView.adminLaborReportImpl.districtList}"
+											var="district" itemValue="#{district}"
+											itemLabel="#{district.name}" />
+										<f:converter converterId="entityConverter" />
+										<p:ajax partialSubmit="true" event="blur" />
+									</p:selectOneMenu>
+									<ui:param name="idField" value="taskDistricts" />
+								</ui:decorate>
+							</h:panelGrid>
+
+						</p:tab>
+
+						<p:tab title="#{msg.label_filter_categoty_and_type}">
+							<h:panelGrid columns="2">
+								<ui:decorate template="/layout/display.xhtml">
+									<ui:define name="label">#{msg.label_task_type_category}</ui:define>
+
+									<p:selectOneMenu id="taskTypeCategory"
+										value="#{adminLaborReportView.adminLaborReportImpl.reportLaborFilter.labor.task.taskTypeCategory}">
+										<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+										<f:selectItems
+											value="#{adminLaborReportView.adminLaborReportImpl.taskTypeCategoryList}"
+											var="typesCategory" itemValue="#{typesCategory}"
+											itemLabel="#{typesCategory.name}" />
+										<f:converter converterId="entityConverter" />
+										<p:ajax partialSubmit="true" event="blur" />
+										<p:ajax
+											listener="#{adminLaborReportView.adminLaborReportImpl.onCategoryChange}"
+											update="pickListTaskType" />
+									</p:selectOneMenu>
+									<ui:param name="idField" value="taskTypeCategory" />
+								</ui:decorate>
+
+
+								<ui:decorate template="/layout/display.xhtml">
+									<ui:define name="label">#{msg.label_task_type}</ui:define>
+
+									<p:pickList id="pickListTaskType" effect="none"
+										value="#{adminLaborReportView.adminLaborReportImpl.taskTypeDualList}"
+										var="taskType" itemLabel="#{taskType.name}"
+										itemValue="#{taskType}" filter="true"
+										filterMatchMode="contains" showSourceFilter="true"
+										showTargetFilter="true">
+										<f:converter converterId="entityConverter" />
+									</p:pickList>
+
+									<ui:param name="idField" value="pickListTaskType" />
+								</ui:decorate>
+							</h:panelGrid>
+
+						</p:tab>
+
+						<p:tab title="#{msg.label_filter_provider_and_engineer}">
+							<h:panelGrid columns="2">
+								<ui:decorate template="/layout/display.xhtml">
+									<ui:define name="label">#{msg.label_provider}</ui:define>
+									<p:selectOneMenu style="width:150px;" id="taskProvider"
+										filter="true" filterMatchMode="contains"
+										value="#{adminLaborReportView.adminLaborReportImpl.providerSelected}">
+										<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+										<f:selectItems
+											value="#{adminLaborReportView.adminLaborReportImpl.providerList}"
+											var="provider" itemValue="#{provider}"
+											itemLabel="#{provider.name}" />
+										<f:converter converterId="entityConverter" />
+										<p:ajax partialSubmit="true" event="blur" />
+										<p:ajax
+											listener="#{adminLaborReportView.adminLaborReportImpl.onProviderChange}"
+											update="pickListEngineer" />
+									</p:selectOneMenu>
+									<ui:param name="idField" value="taskProvider" />
+								</ui:decorate>
+
+								<ui:decorate template="/layout/display.xhtml">
+									<ui:define name="label">#{msg.label_engineer}</ui:define>
+									<p:pickList id="pickListEngineer"
+										value="#{adminLaborReportView.adminLaborReportImpl.engineerDualList}"
+										var="engineer" itemLabel="#{engineer.name}"
+										itemValue="#{engineer}" filter="true"
+										filterMatchMode="contains" showSourceFilter="true"
+										showTargetFilter="true">
+										<f:converter converterId="entityConverter" />
+									</p:pickList>
+									<ui:param name="idField" value="pickListEngineer" />
+								</ui:decorate>
+
+							</h:panelGrid>
+
+						</p:tab>
+
+
+						<p:tab title="#{msg.label_filter_date}">
+							<h:panelGrid columns="2">
+								<ui:decorate template="/layout/display.xhtml">
+									<ui:define name="label">#{msg.label_creation_date}</ui:define>
+									<p:calendar id="taskCreationDate"
+										title="#{msg.label_creation_date} #{sessionScope.TIME_ZONE}"
+										placeholder="dd/MM/yyyy HH24:mm:ss"
+										value="#{adminLaborReportView.adminLaborReportImpl.reportLaborFilter.openDateStart}"
+										pattern="dd/MM/yyyy HH:mm:ss"
+										timeZone="#{sessionScope.TIME_ZONE}">
+										<f:convertDateTime pattern="dd/MM/yyyy HH:mm:ss" />
+									</p:calendar>
+									<p:calendar placeholder="dd/MM/yyyy HH24:mm:ss"
+										title="#{msg.label_creation_date} #{sessionScope.TIME_ZONE}"
+										value="#{adminLaborReportView.adminLaborReportImpl.reportLaborFilter.openDateEnd}"
+										pattern="dd/MM/yyyy HH:mm:ss"
+										timeZone="#{sessionScope.TIME_ZONE}">
+										<f:convertDateTime pattern="dd/MM/yyyy HH:mm:ss" />
+									</p:calendar>
+									<ui:param name="idField" value="taskCreationDate" />
+								</ui:decorate>
+
+								<ui:decorate template="/layout/display.xhtml">
+									<ui:define name="label">#{msg.label_closing_date}</ui:define>
+									<p:calendar id="taskClosingDate"
+										title="#{msg.label_closing_date} #{sessionScope.TIME_ZONE}"
+										placeholder="dd/MM/yyyy HH24:mm:ss"
+										value="#{adminLaborReportView.adminLaborReportImpl.reportLaborFilter.closingDateStart}"
+										pattern="dd/MM/yyyy HH:mm:ss"
+										timeZone="#{sessionScope.TIME_ZONE}">
+										<f:convertDateTime pattern="dd/MM/yyyy HH:mm:ss" />
+									</p:calendar>
+									<p:calendar placeholder="dd/MM/yyyy HH24:mm:ss"
+										title="#{msg.label_closing_date} #{sessionScope.TIME_ZONE}"
+										value="#{adminLaborReportView.adminLaborReportImpl.reportLaborFilter.closingDateFinish}"
+										pattern="dd/MM/yyyy HH:mm:ss"
+										timeZone="#{sessionScope.TIME_ZONE}">
+										<f:convertDateTime pattern="dd/MM/yyyy HH:mm:ss" />
+									</p:calendar>
+									<ui:param name="idField" value="taskClosingDate" />
+								</ui:decorate>
+
+								<ui:decorate template="/layout/display.xhtml">
+									<ui:define name="label">#{msg.label_labor_laborDate}</ui:define>
+									<p:calendar id="laborDate" placeholder="dd/MM/yyyy HH24:mm:ss"
+										title="#{msg.label_labor_laborDate} #{sessionScope.TIME_ZONE}"
+										value="#{adminLaborReportView.adminLaborReportImpl.reportLaborFilter.creationLaborDateStart}"
+										pattern="dd/MM/yyyy HH:mm:ss"
+										timeZone="#{sessionScope.TIME_ZONE}">
+										<f:convertDateTime pattern="dd/MM/yyyy HH:mm:ss" />
+									</p:calendar>
+									<p:calendar placeholder="dd/MM/yyyy HH24:mm:ss"
+										title="#{msg.label_labor_laborDate} #{sessionScope.TIME_ZONE}"
+										value="#{adminLaborReportView.adminLaborReportImpl.reportLaborFilter.creationLaborDateFinish}"
+										pattern="dd/MM/yyyy HH:mm:ss"
+										timeZone="#{sessionScope.TIME_ZONE}">
+										<f:convertDateTime pattern="dd/MM/yyyy HH:mm:ss" />
+									</p:calendar>
+									<ui:param name="idField" value="laborDate" />
+								</ui:decorate>
+
+							</h:panelGrid>
+
+						</p:tab>
+
+					</p:accordionPanel>
+
+					<br />
+
+					<p:commandButton id="buttonSearchSectionAdminLaborReport"
+						onstart="showBlockUI();" oncomplete="hideBlockUI();"
+						value="#{msg.label_common_search}"
+						title="#{msg.title_common_search}"
+						actionListener="#{handlerActionEvent.handleEventSearch}"
+						update="formLaborReport"
+						style="font-weight: normal; margin-right:4px;">
+						<f:attribute name="currentManagedBean"
+							value="adminLaborReportView" />
+					</p:commandButton>
+
+					<p:commandButton id="buttonCleanFilter"
+						value="#{msg.label_clean_filter}"
+						title="#{msg.label_clean_filter}"
+						action="#{adminLaborReportView.adminLaborReportImpl.clear}"
+						style="font-weight: normal; margin-right:4px;"
+						update="formLaborReport">
+					</p:commandButton>
+
+				</p:fieldset>
+
+				<rm:sectionFormTable idSection="sectionAdminLaborReport"
+					idForm="formLaborReport" managedBean="adminLaborReportView"
+					header="#{msg.message_header_labors}" render="tableLaborReport"
+					table="tableLaborReport"
+					dataModel="#{adminLaborReportView.adminLaborReportImpl.laborReportList}">
+
+
+					<p:dataTable rowKey="#{data.id}" rowKeyVar="rkv"
+						id="tableLaborReport"
+						value="#{adminLaborReportView.adminLaborReportImpl.laborReportList.resultList}"
+						var="data" editable="true" editMode="cell" height="350px"
+						emptyMessage="#{msg.label_common_noData}"
+						rows="#{adminLaborReportView.adminLaborReportImpl.laborReportList.pageSize}">
+
+
+						<p:column headerText="#{msg.label_wo_number}"
+							styleClass="nameColumn">
+							<h:outputText styleClass="textfield" value="#{data.otNumber}" />
+						</p:column>
+
+						<p:column headerText="#{msg.label_customer_name}"
+							styleClass="dscColumn">
+							<h:outputText styleClass="textfield"
+								value="#{data.otCustomerName}" />
+						</p:column>
+
+						<p:column headerText="#{msg.label_wo_type}"
+							styleClass="returnStatusColumn">
+							<h:outputText styleClass="textfield" value="#{data.taskType}" />
+						</p:column>
+
+						<p:column headerText="#{msg.label_provider}"
+							styleClass="dscColumn">
+							<h:outputText styleClass="textfield" value="#{data.providerName}" />
+						</p:column>
+
+						<p:column headerText="#{msg.label_labor_code}"
+							styleClass="codeColumn">
+							<h:outputText styleClass="textfield" value="#{data.laborCode}" />
+						</p:column>
+
+						<p:column headerText="#{msg.label_labor_description}"
+							styleClass="dscColumn">
+							<h:outputText value="#{data.laborDescription}"
+								styleClass="textfield" />
+						</p:column>
+
+						<p:column headerText="#{msg.label_labor_quantity}"
+							styleClass="availableColumn">
+							<h:outputText value="#{data.quantity}" styleClass="number">
+								<f:convertNumber integerOnly="true" groupingUsed="false"
+									type="number" maxFractionDigits="0" minFractionDigits="0" />
+							</h:outputText>
+						</p:column>
+
+					</p:dataTable>
+
+				</rm:sectionFormTable>
+
+			</ui:define>
+		</rm:form>
+	</ui:define>
+</ui:composition>

@@ -1,0 +1,51 @@
+/**
+ * AbstractComplexOrderRest.java
+ * Gateway-web
+ * Copyright (c) Tigo Honduras.
+ */
+package hn.com.tigo.josm.gateway.services.rest;
+
+import org.apache.log4j.Logger;
+
+import hn.com.tigo.josm.common.interfaces.GatewayRemote;
+import hn.com.tigo.josm.common.interfaces.producer.InterfaceFactory;
+import hn.com.tigo.josm.common.locator.ServiceLocator;
+import hn.com.tigo.josm.common.locator.ServiceLocatorException;
+
+/**
+ * AbstractComplexOrderRest.
+ * This implementation is used by ExecuteComplexProductOrder as an abstract class.
+ * 
+ * @author Juan Pablo Gomez <mailto:jgomezg@stefaninicolombia.com />
+ * @version  1.0.0
+ * @since 13/11/2014 09:02:09 AM 2014
+ */
+public abstract class AbstractComplexOrderRest implements ComplexOrderRest {
+
+	/** Attribute that determine a Constant of LOGGER. */
+	private static final Logger LOGGER = Logger.getLogger(ExecuteComplexProductOrderRest.class);
+
+	/** The Constant ATTRIBUTE_CODE. */
+	protected static final String ATTRIBUTE_CODE = "{\"code";
+
+	/** The Constant ATTRIBUTE_MESSAGE. */
+	protected static final String ATTRIBUTE_MESSAGE = "message";
+	
+	/**
+	 * Attribute that stores the interface of the implementation of
+	 * GatewayLocal.
+	 */
+	protected static GatewayRemote _gatewayRemote;
+	
+	/** This block initialize a implementation of GatewayLocal. **/
+	static {
+		try {
+			final ServiceLocator serviceLocator = ServiceLocator.getInstance();
+			_gatewayRemote = serviceLocator.getService(InterfaceFactory.GATEWAY_REMOTE);
+		} catch (ServiceLocatorException ex) {
+			LOGGER.error("Failed to initialize the ejb jndi Gateway ", ex);
+		}
+		
+	}
+
+}

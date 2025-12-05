@@ -1,0 +1,18 @@
+{
+	"SubAccessCode": {
+		"PrimaryIdentity": "31785681"
+	},
+	"SupplementaryOffering": {
+		"ModifyOffering": [
+			{
+				"OfferingKey": {
+					"OfferingID": 1348786196,
+					"PurchaseSeq": "CPECBS-tesd11"
+				},
+				"NewExpirationTime": {
+					"Mode": "N"
+				}
+			}
+		]
+	}
+}

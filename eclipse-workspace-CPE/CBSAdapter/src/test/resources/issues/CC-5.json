@@ -1,0 +1,33 @@
+{
+	"SubAccessCode": {
+		"PrimaryIdentity": "94452135"
+	},
+	"SupplementaryOffering": {
+		"AddOffering": [
+			{
+				"OfferingKey": {
+					"OfferingID": 569728761,
+					"PurchaseSeq": "pruebaAmigoTigo3"
+				},
+				"BundledFlag": "S",
+				"OfferingClass": "I",
+				"Status": "2",
+				"OInstProperty": [
+					{
+						"PropCode": "C_REMARKS",
+						"PropType": "1",
+						"Value": "CPE;1;prueba;0;"
+					}
+				],
+				"EffectiveTime": {
+					"Mode": "",
+					"Time": "20180519114500"
+				},
+				"ExpirationTime": "20180516000000",
+				"ActivationTime": {
+					"Mode": "A"
+				}
+			}
+		]
+	}
+}

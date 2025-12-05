@@ -1,0 +1,21 @@
+{
+	"config" : {
+		"hn.tigo.com.josm.bpmn.product:type=Product_21_PURCHASE" :{
+			"threshold" : 5,
+			"deltaTimeMillis" : 3600,
+			"productId" : 21,
+			"orderType" : "PURCHASE"
+		},
+		"hn.tigo.com.josm.bpmn.product:type=Product_22_PURCHASE" :{
+			"threshold" : 10,
+			"deltaTimeMillis" : 3600,
+			"productId" : 22,
+			"orderType" : "PURCHASE"
+		}, "hn.tigo.com.josm.bpmn.product:type=Product_23_PURCHASE" :{
+			"threshold" : 10,
+			"deltaTimeMillis" : 3600,
+			"productId" : 23,
+			"orderType" : "PURCHASE"
+		}
+	}
+}

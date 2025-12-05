@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../.resources/report.css" type="text/css"/><link rel="shortcut icon" href="../.resources/report.gif" type="image/gif"/><title>GeneralResponseType.java</title><link rel="stylesheet" href="../.resources/prettify.css" type="text/css"/><script type="text/javascript" src="../.resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../.sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">TigoApiDriver</a> &gt; <a href="index.source.html" class="el_package">hn.com.tigo.josm.tigoapi.xmlns.responseheader.v3</a> &gt; <span class="el_source">GeneralResponseType.java</span></div><h1>GeneralResponseType.java</h1><pre class="source lang-java linenums">package hn.com.tigo.josm.tigoapi.xmlns.responseheader.v3;
+
+
+import java.io.Serializable;
+import javax.xml.bind.JAXBElement;
+import javax.xml.bind.annotation.XmlAccessType;
+import javax.xml.bind.annotation.XmlAccessorType;
+import javax.xml.bind.annotation.XmlElementRef;
+import javax.xml.bind.annotation.XmlType;
+
+
+/**
+ * &lt;p&gt;Java class for GeneralResponseType complex type at its response it contains correlationId, status, code, codeType and description .
+ * 
+ * &lt;p&gt;The following schema fragment specifies the expected content contained within this class.
+ * 
+ * &lt;pre&gt;
+ * &amp;lt;complexType name=&quot;GeneralResponseType&quot;&gt;
+ *   &amp;lt;complexContent&gt;
+ *     &amp;lt;restriction base=&quot;{http://www.w3.org/2001/XMLSchema}anyType&quot;&gt;
+ *       &amp;lt;sequence&gt;
+ *         &amp;lt;element name=&quot;correlationID&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot; minOccurs=&quot;0&quot;/&gt;
+ *         &amp;lt;element name=&quot;status&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot; minOccurs=&quot;0&quot;/&gt;
+ *         &amp;lt;element name=&quot;code&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot; minOccurs=&quot;0&quot;/&gt;
+ *         &amp;lt;element name=&quot;codeType&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot; minOccurs=&quot;0&quot;/&gt;
+ *         &amp;lt;element name=&quot;description&quot; type=&quot;{http://www.w3.org/2001/XMLSchema}string&quot; minOccurs=&quot;0&quot;/&gt;
+ *       &amp;lt;/sequence&gt;
+ *     &amp;lt;/restriction&gt;
+ *   &amp;lt;/complexContent&gt;
+ * &amp;lt;/complexType&gt;
+ * &lt;/pre&gt;
+ *
+ * @author Hsabillon &lt;mailto:hsabillon@stefaninicolombia.com/&gt;
+ * @version 1.0.0
+ * @since 27-abr-2016
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = &quot;GeneralResponseType&quot;, propOrder = {
+    &quot;correlationID&quot;,
+    &quot;status&quot;,
+    &quot;code&quot;,
+    &quot;codeType&quot;,
+    &quot;description&quot;
+})
+<span class="fc" id="L45">public class GeneralResponseType implements Serializable {</span>
+
+    /** The correlation id. */
+    @XmlElementRef(name = &quot;correlationID&quot;, namespace = &quot;http://xmlns.tigo.com/ResponseHeader/V3&quot;, type = JAXBElement.class)
+    protected JAXBElement&lt;String&gt; correlationID;
+    
+    /** The status. */
+    @XmlElementRef(name = &quot;status&quot;, namespace = &quot;http://xmlns.tigo.com/ResponseHeader/V3&quot;, type = JAXBElement.class)
+    protected JAXBElement&lt;String&gt; status;
+    
+    /** The code. */
+    @XmlElementRef(name = &quot;code&quot;, namespace = &quot;http://xmlns.tigo.com/ResponseHeader/V3&quot;, type = JAXBElement.class)
+    protected JAXBElement&lt;String&gt; code;
+    
+    /** The code type. */
+    @XmlElementRef(name = &quot;codeType&quot;, namespace = &quot;http://xmlns.tigo.com/ResponseHeader/V3&quot;, type = JAXBElement.class)
+    protected JAXBElement&lt;String&gt; codeType;
+    
+    /** The description. */
+    @XmlElementRef(name = &quot;description&quot;, namespace = &quot;http://xmlns.tigo.com/ResponseHeader/V3&quot;, type = JAXBElement.class)
+    protected JAXBElement&lt;String&gt; description;
+    
+    /**
+     * Gets the value of the correlationID property.
+     * 
+     * @return
+     *     possible object is
+     *     {@link JAXBElement }{@code &lt;}{@link String }{@code &gt;}
+     *     
+     */
+    public JAXBElement&lt;String&gt; getCorrelationID() {
+<span class="nc bnc" id="L76" title="All 2 branches missed.">        if (correlationID == null){</span>
+<span class="nc" id="L77">            ObjectFactory factory = new ObjectFactory();</span>
+<span class="nc" id="L78">            correlationID = factory.createGeneralResponseTypeCorrelationID(&quot;&quot;);</span>
+        }
+<span class="nc" id="L80">        return correlationID;</span>
+    }
+
+    /**
+     * Sets the value of the correlationID property.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link JAXBElement }{@code &lt;}{@link String }{@code &gt;}
+     *     
+     */
+    public void setCorrelationID(JAXBElement&lt;String&gt; value) {
+<span class="nc" id="L92">        this.correlationID = value;</span>
+<span class="nc" id="L93">    }</span>
+
+    /**
+     * Gets the value of the status property.
+     * 
+     * @return
+     *     possible object is
+     *     {@link JAXBElement }{@code &lt;}{@link String }{@code &gt;}
+     *     
+     */
+    public JAXBElement&lt;String&gt; getStatus() {
+<span class="pc bpc" id="L104" title="1 of 2 branches missed.">        if (status == null){</span>
+<span class="nc" id="L105">            ObjectFactory factory = new ObjectFactory();</span>
+<span class="nc" id="L106">            status = factory.createGeneralResponseTypeStatus(&quot;&quot;);</span>
+        }
+<span class="fc" id="L108">        return status;</span>
+    }
+
+    /**
+     * Sets the value of the status property.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link JAXBElement }{@code &lt;}{@link String }{@code &gt;}
+     *     
+     */
+    public void setStatus(JAXBElement&lt;String&gt; value) {
+<span class="nc" id="L120">        this.status = value;</span>
+<span class="nc" id="L121">    }</span>
+
+    /**
+     * Gets the value of the code property.
+     * 
+     * @return
+     *     possible object is
+     *     {@link JAXBElement }{@code &lt;}{@link String }{@code &gt;}
+     *     
+     */
+    public JAXBElement&lt;String&gt; getCode() {
+<span class="nc bnc" id="L132" title="All 2 branches missed.">        if (code == null) {</span>
+<span class="nc" id="L133">            ObjectFactory factory = new ObjectFactory();</span>
+<span class="nc" id="L134">            code = factory.createGeneralResponseTypeCode(&quot;&quot;);</span>
+        }
+<span class="nc" id="L136">        return code;</span>
+    }
+
+    /**
+     * Sets the value of the code property.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link JAXBElement }{@code &lt;}{@link String }{@code &gt;}
+     *     
+     */
+    public void setCode(JAXBElement&lt;String&gt; value) {
+<span class="nc" id="L148">        this.code = value;</span>
+<span class="nc" id="L149">    }</span>
+
+    /**
+     * Gets the value of the codeType property.
+     * 
+     * @return
+     *     possible object is
+     *     {@link JAXBElement }{@code &lt;}{@link String }{@code &gt;}
+     *     
+     */
+    public JAXBElement&lt;String&gt; getCodeType() {
+<span class="nc bnc" id="L160" title="All 2 branches missed.">        if (codeType == null) {</span>
+<span class="nc" id="L161">            ObjectFactory factory = new ObjectFactory();</span>
+<span class="nc" id="L162">            codeType = factory.createGeneralResponseTypeCodeType(&quot;&quot;);</span>
+        }
+<span class="nc" id="L164">        return codeType;</span>
+    }
+
+    /**
+     * Sets the value of the codeType property.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link JAXBElement }{@code &lt;}{@link String }{@code &gt;}
+     *     
+     */
+    public void setCodeType(JAXBElement&lt;String&gt; value) {
+<span class="nc" id="L176">        this.codeType = value;</span>
+<span class="nc" id="L177">    }</span>
+
+    /**
+     * Gets the value of the description property.
+     * 
+     * @return
+     *     possible object is
+     *     {@link JAXBElement }{@code &lt;}{@link String }{@code &gt;}
+     *     
+     */
+    public JAXBElement&lt;String&gt; getDescription() {
+<span class="pc bpc" id="L188" title="1 of 2 branches missed.">        if (description == null) {</span>
+<span class="nc" id="L189">            ObjectFactory factory = new ObjectFactory();</span>
+<span class="nc" id="L190">            description = factory.createGeneralResponseTypeDescription(&quot;&quot;);</span>
+        }
+<span class="fc" id="L192">        return description;</span>
+    }
+
+    /**
+     * Sets the value of the description property.
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link JAXBElement }{@code &lt;}{@link String }{@code &gt;}
+     *     
+     */
+    public void setDescription(JAXBElement&lt;String&gt; value) {
+<span class="nc" id="L204">        this.description = value;</span>
+<span class="nc" id="L205">    }</span>
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.eclemma.org/jacoco">JaCoCo</a> 0.7.1.201405082137</span></div></body></html>

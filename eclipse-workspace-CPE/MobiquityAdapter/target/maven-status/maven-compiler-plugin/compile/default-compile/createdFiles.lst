@@ -1,0 +1,12 @@
+hn\com\tigo\josm\orchestrator\adapter\mobiquity\utils\PaymentTransactionEntity.class
+hn\com\tigo\josm\orchestrator\adapter\mobiquity\MobiquityCashInMockTask.class
+hn\com\tigo\josm\orchestrator\adapter\mobiquity\utils\PaymentTransactionDto.class
+hn\com\tigo\josm\orchestrator\adapter\mobiquity\MerchantPaymentTask.class
+hn\com\tigo\josm\orchestrator\adapter\mobiquity\utils\DataRow.class
+hn\com\tigo\josm\orchestrator\adapter\mobiquity\MobiquityAdapter.class
+hn\com\tigo\josm\orchestrator\adapter\mobiquity\MobiquityCusRegTask.class
+hn\com\tigo\josm\orchestrator\adapter\mobiquity\ReverseTransactionTask.class
+hn\com\tigo\josm\orchestrator\adapter\mobiquity\MobiquityAdapterConstants.class
+hn\com\tigo\josm\orchestrator\adapter\mobiquity\MobiquityCashInTask.class
+hn\com\tigo\josm\orchestrator\adapter\mobiquity\utils\GenericEntity.class
+hn\com\tigo\josm\orchestrator\adapter\mobiquity\utils\MobiquityDriverConfig.class

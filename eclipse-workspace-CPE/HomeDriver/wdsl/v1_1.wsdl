@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WL5G3N0:definitions name="ServiceHomeOtCreator" targetNamespace="http://tigo.com/commons/resources/serviceHome" xmlns:WL5G3N0="http://schemas.xmlsoap.org/wsdl/" xmlns:WL5G3N1="http://tigo.com/commons/resources/serviceHome/v1/schema" xmlns:WL5G3N2="http://tigo.com/commons/generalResponse/v1/schema" xmlns:WL5G3N3="http://tigo.com/commons/resources/serviceHome" xmlns:WL5G3N4="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:WL5G3N5="http://schemas.xmlsoap.org/wsdl/soap/">
+  <WL5G3N0:types>
+    <xsd:schema targetNamespace="http://tigo.com/commons/resources/serviceHome/v1" xmlns:gen="http://tigo.com/commons/generalResponse/v1/schema" xmlns:sch="http://tigo.com/commons/resources/serviceHome/v1/schema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:tns="http://tigo.com/commons/resources/serviceHome" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+      <xsd:import namespace="http://tigo.com/commons/resources/serviceHome/v1/schema" schemaLocation="v1.xsd"/>
+      <xsd:import namespace="http://tigo.com/commons/generalResponse/v1/schema" schemaLocation="v1_2.xsd"/>
+    </xsd:schema>
+  </WL5G3N0:types>
+  <WL5G3N0:message name="CreateOrderRequest">
+    <WL5G3N0:part element="WL5G3N1:CreateOrderRequest" name="body"/>
+  </WL5G3N0:message>
+  <WL5G3N0:message name="CreateOrderResponse">
+    <WL5G3N0:part element="WL5G3N1:CreateOrderResponse" name="body"/>
+  </WL5G3N0:message>
+  <WL5G3N0:message name="CloseOrderRequest">
+    <WL5G3N0:part element="WL5G3N1:CloseOrderRequest" name="body"/>
+  </WL5G3N0:message>
+  <WL5G3N0:message name="CloseOrderResponse">
+    <WL5G3N0:part element="WL5G3N1:CloseOrderResponse" name="body"/>
+  </WL5G3N0:message>
+  <WL5G3N0:message name="CancelOrderRequest">
+    <WL5G3N0:part element="WL5G3N1:CancelOrderRequest" name="body"/>
+  </WL5G3N0:message>
+  <WL5G3N0:message name="CancelOrderResponse">
+    <WL5G3N0:part element="WL5G3N1:CancelOrderResponse" name="body"/>
+  </WL5G3N0:message>
+  <WL5G3N0:message name="UninstallOrderRequest">
+    <WL5G3N0:part element="WL5G3N1:UninstallOrderRequest" name="body"/>
+  </WL5G3N0:message>
+  <WL5G3N0:message name="UninstallOrderResponse">
+    <WL5G3N0:part element="WL5G3N1:UninstallOrderResponse" name="body"/>
+  </WL5G3N0:message>
+  <WL5G3N0:message name="GeneralResponseMessage">
+    <WL5G3N0:part element="WL5G3N2:GeneralResponse" name="fault"/>
+  </WL5G3N0:message>
+  <WL5G3N0:portType name="ServiceHomePort">
+    <WL5G3N0:operation name="CreateOrder">
+      <WL5G3N0:input message="WL5G3N3:CreateOrderRequest"/>
+      <WL5G3N0:output message="WL5G3N3:CreateOrderResponse"/>
+      <WL5G3N0:fault message="WL5G3N3:GeneralResponseMessage" name="fault"/>
+    </WL5G3N0:operation>
+    <WL5G3N0:operation name="CloseOrder">
+      <WL5G3N0:input message="WL5G3N3:CloseOrderRequest"/>
+      <WL5G3N0:output message="WL5G3N3:CloseOrderResponse"/>
+      <WL5G3N0:fault message="WL5G3N3:GeneralResponseMessage" name="fault"/>
+    </WL5G3N0:operation>
+    <WL5G3N0:operation name="CancelOrder">
+      <WL5G3N0:input message="WL5G3N3:CancelOrderRequest"/>
+      <WL5G3N0:output message="WL5G3N3:CancelOrderResponse"/>
+      <WL5G3N0:fault message="WL5G3N3:GeneralResponseMessage" name="fault"/>
+    </WL5G3N0:operation>
+    <WL5G3N0:operation name="UninstallOrder">
+      <WL5G3N0:input message="WL5G3N3:UninstallOrderRequest"/>
+      <WL5G3N0:output message="WL5G3N3:UninstallOrderResponse"/>
+      <WL5G3N0:fault message="WL5G3N3:GeneralResponseMessage" name="fault"/>
+    </WL5G3N0:operation>
+  </WL5G3N0:portType>
+  <WL5G3N0:binding name="ServiceHome_wsSOAP" type="WL5G3N3:ServiceHomePort">
+    <WL5G3N4:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <WL5G3N0:operation name="CreateOrder">
+      <WL5G3N4:operation soapAction="http://tigo.com/commons/resources/serviceHome/CreateOrder" style="document"/>
+      <WL5G3N0:input>
+        <WL5G3N4:body parts="body" use="literal"/>
+      </WL5G3N0:input>
+      <WL5G3N0:output>
+        <WL5G3N4:body parts="body" use="literal"/>
+      </WL5G3N0:output>
+      <WL5G3N0:fault name="fault">
+        <WL5G3N5:fault name="fault" use="literal"/>
+      </WL5G3N0:fault>
+    </WL5G3N0:operation>
+    <WL5G3N0:operation name="CloseOrder">
+      <WL5G3N4:operation soapAction="http://tigo.com/commons/resources/serviceHome/CloseOrder" style="document"/>
+      <WL5G3N0:input>
+        <WL5G3N4:body parts="body" use="literal"/>
+      </WL5G3N0:input>
+      <WL5G3N0:output>
+        <WL5G3N4:body parts="body" use="literal"/>
+      </WL5G3N0:output>
+      <WL5G3N0:fault name="fault">
+        <WL5G3N5:fault name="fault" use="literal"/>
+      </WL5G3N0:fault>
+    </WL5G3N0:operation>
+    <WL5G3N0:operation name="CancelOrder">
+      <WL5G3N4:operation soapAction="http://tigo.com/commons/resources/serviceHome/CancelOrder" style="document"/>
+      <WL5G3N0:input>
+        <WL5G3N4:body parts="body" use="literal"/>
+      </WL5G3N0:input>
+      <WL5G3N0:output>
+        <WL5G3N4:body parts="body" use="literal"/>
+      </WL5G3N0:output>
+      <WL5G3N0:fault name="fault">
+        <WL5G3N5:fault name="fault" use="literal"/>
+      </WL5G3N0:fault>
+    </WL5G3N0:operation>
+    <WL5G3N0:operation name="UninstallOrder">
+      <WL5G3N4:operation soapAction="http://tigo.com/commons/resources/serviceHome/UninstallOrder" style="document"/>
+      <WL5G3N0:input>
+        <WL5G3N4:body parts="body" use="literal"/>
+      </WL5G3N0:input>
+      <WL5G3N0:output>
+        <WL5G3N4:body parts="body" use="literal"/>
+      </WL5G3N0:output>
+      <WL5G3N0:fault name="fault">
+        <WL5G3N5:fault name="fault" use="literal"/>
+      </WL5G3N0:fault>
+    </WL5G3N0:operation>
+  </WL5G3N0:binding>
+  <WL5G3N0:service name="ServiceHome_wsSOAPQSService">
+    <WL5G3N0:documentation>OSB Service</WL5G3N0:documentation>
+    <WL5G3N0:port binding="WL5G3N3:ServiceHome_wsSOAP" name="ServiceHome_wsSOAPQSPort">
+      <WL5G3N4:address location="http://192.168.105.47:8003/home/tigo/hn/digital/homeotcreator/v1"/>
+    </WL5G3N0:port>
+  </WL5G3N0:service>
+</WL5G3N0:definitions>

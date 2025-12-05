@@ -1,0 +1,124 @@
+package hn.com.tigo.amsys.operations;
+
+import java.nio.charset.StandardCharsets;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import com.tigo.commons.basicrequest.v1.schema.BasicRequestType;
+import com.tigo.platform.activationsservices.getinactivenumberbymsisdnrequest.v1.schema.GetInactiveNumberByMSISDNType;
+
+import hn.com.tigo.amsys.common.AmsysParameters;
+import hn.com.tigo.amsys.core.AbstractHttpDriver;
+import hn.com.tigo.amsys.util.AmsysConstantsDriver;
+import hn.com.tigo.amsys.util.ClientInactive;
+import hn.com.tigo.josm.common.adapter.dto.ParameterArray;
+import hn.com.tigo.josm.common.adapter.dto.TaskResponseType;
+import hn.com.tigo.josm.common.exceptions.AdapterException;
+import hn.com.tigo.josm.common.exceptions.HttpClientException;
+import hn.com.tigo.josm.common.exceptions.enumerators.AdapterErrorCode;
+
+/**
+ * Client generation class and Inactive number operation.
+ *
+ * @author Yuny Rene Rodriguez Perez <mailto:yunirene@hotmail.com />
+ * @version 
+ * @see 
+ * @since 05-14-2018 10:38:15 AM 2018
+ */
+public class InactiveNumberOperation extends AbstractHttpDriver<GetInactiveNumberByMSISDNType> {
+
+	/** Attribute that determine request. */
+	private final GetInactiveNumberByMSISDNType request;
+
+	/**
+	 * Instantiates a new inactive number operation.
+	 *
+	 * @param request the request
+	 */
+	public InactiveNumberOperation(final GetInactiveNumberByMSISDNType request) {
+		this.request = request;
+	}
+
+	/* (non-Javadoc)
+	 * @see hn.com.tigo.amsys.core.AbstractHttpDriver#execute()
+	 */
+	@Override
+	public TaskResponseType execute() throws AdapterException {
+		TaskResponseType response = null;
+
+		try {
+			final BasicRequestType basic = new BasicRequestType();
+			basic.setExternalApplicationID("ActivationsUser");
+			basic.setExternalTransactionID("1");
+			basic.setUtiReference("");
+
+			this.request.setBasicRequest(basic);
+
+			final ParameterArray arrayParam = new ParameterArray();
+			String requestStr = createHttpRequest(this.request, GetInactiveNumberByMSISDNType.class,
+					AmsysParameters.NAMESPACE_URI_INACTIVE_NUMBER.getValue(),
+					AmsysParameters.GET_INACTIVE_NUMBER_BY_MSISDN_REQUEST.getValue());
+			requestStr = this.replaceHeader(requestStr);
+
+			final String result = this.activationsServices.invoke(requestStr, StandardCharsets.UTF_8);
+
+			final JSONObject jsonResponse = getJsonResponse(result);
+			final JSONObject getInactiveNumberByMSISDNResponse = jsonResponse
+					.getJSONObject(AmsysParameters.GET_INACTIVE_NUMBER_BY_MSISDN_RESPONSE.getValue());
+			final JSONObject generalResponse = getInactiveNumberByMSISDNResponse
+					.getJSONObject(AmsysParameters.GENERAL_RESPONSE_INACTIVE_NUMBER.getValue());
+			final JSONObject detailsResponse = getInactiveNumberByMSISDNResponse
+					.getJSONObject(AmsysParameters.DETAILS_RESPONSE.getValue());
+			final JSONObject clients = detailsResponse.getJSONObject(AmsysParameters.CLIENTS.getValue());
+			final JSONArray clientsArray = clients.getJSONArray(AmsysParameters.CLIENT.getValue());
+			final ClientInactive clientInactive = this.generateClients(clientsArray);
+			
+			final String code = generalResponse.getString(AmsysParameters.CODE.getValue());
+			final String uti = generalResponse.getString(AmsysParameters.UTI.getValue());
+			final String status = generalResponse.getString(AmsysParameters.STATUS.getValue());
+			final String message = generalResponse.getString(AmsysParameters.MESSAGE.getValue());
+			final int counter = detailsResponse.getInt(AmsysParameters.COUNTER.getValue());
+
+			if (AmsysConstantsDriver.CODE_EXITO.equals(code)) {
+				arrayParam.getParameter().add(buildNewParameter(AmsysConstantsDriver.PARAM_UTIL, uti));
+				arrayParam.getParameter().add(buildNewParameter(AmsysConstantsDriver.PARAM_CODE, code));
+				arrayParam.getParameter().add(buildNewParameter(AmsysConstantsDriver.PARAM_MESSAGE, message));
+				arrayParam.getParameter().add(buildNewParameter(AmsysConstantsDriver.PARAM_STATUS, status));
+				arrayParam.getParameter().add(buildNewParameter(AmsysConstantsDriver.COUNTER, String.valueOf(counter)));
+				arrayParam.getParameter().add(buildNewParameter(AmsysConstantsDriver.JSONRESPONSE, clientInactive.getCliente()));
+				response = createResponse(AmsysConstantsDriver.CODE_SUCCESSFUL, AmsysConstantsDriver.TITLE_SUCCESSFUL,
+						arrayParam);
+			} else {
+				LOGGER.error(message);
+				throw new AdapterException(AdapterErrorCode.PLATFORM_ERROR, message, code, null);
+			}
+
+		} catch (HttpClientException e) {
+			LOGGER.error(AmsysConstantsDriver.LOW_PROCESS_METHOD + AmsysConstantsDriver.ERROR_TOKEN + e.getMessage());
+			throw new AdapterException(AdapterErrorCode.PLATFORM_ERROR, e.getMessage());
+		}
+		this.validateResponse(response);
+		return response;
+	}
+	
+	/**
+	 * Generate clients.
+	 *
+	 * @param clientsArray the clients array
+	 * @return the client inactive
+	 */
+	private ClientInactive generateClients(final JSONArray clientsArray) {
+		final StringBuilder clientsNumbers = new StringBuilder();
+		for(int i = 0; i < clientsArray.length(); i++) {
+			final JSONObject clientType = (JSONObject) clientsArray.get(i);
+			clientsNumbers.append(clientType.get("ID"));
+			clientsNumbers.append(",");
+		}
+		final ClientInactive clientInactive = new ClientInactive();
+		final String str = clientsNumbers.toString();
+		clientInactive.setCliente(str.substring(0, str.length() - 1));
+		return clientInactive;
+	}
+
+}

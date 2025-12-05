@@ -1,0 +1,76 @@
+package hn.com.tigo.josm.orchestrator.adapter.driver;
+
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.util.Map;
+
+import javax.ws.rs.core.Response;
+import javax.xml.soap.SOAPBody;
+import javax.xml.soap.SOAPConstants;
+import javax.xml.soap.SOAPException;
+import javax.xml.soap.SOAPFault;
+import javax.xml.soap.SOAPMessage;
+
+import org.apache.http.HttpStatus;
+
+import hn.com.tigo.josm.common.cache.ObjectFactoryCache;
+import hn.com.tigo.josm.common.exceptions.AdapterException;
+import hn.com.tigo.josm.common.exceptions.HttpClientException;
+import hn.com.tigo.josm.common.exceptions.enumerators.AdapterErrorCode;
+import hn.com.tigo.josm.common.http.Buildable;
+import hn.com.tigo.josm.common.http.PoolingBuilder;
+import hn.com.tigo.josm.common.http.PostMethod;
+
+/**
+ * This class makes use of the PostMethod class, 
+ * which makes http connection with the server, 
+ * owns the legacy method getResponse that gets a response from the server.
+ *
+ * @author Gary Gonzalez Zepeda <mailto:ggzepeda@stefanini.com />
+ * @version 2.0.1
+ * @see
+ * @since 2/03/2018 09:19:22 AM 2018
+ */
+public class HttpConnector extends PostMethod<String> {
+
+	/** The instance of a {@link Buildable} object. */
+	private static Buildable buildable = PoolingBuilder.getInstance("Notify");
+
+	/**
+	 * Instantiates a new http connector.
+	 *
+	 * @param url            the url
+	 * @param properties the properties
+	 */
+	public HttpConnector(final String url, final Map<String, String> properties) {
+		super(url, buildable, properties);
+	}
+
+	/* (non-Javadoc)
+	 * @see hn.com.tigo.josm.common.http.ServiceInvoker#getResponse(java.lang.String, int, java.lang.String)
+	 */
+	@Override
+	protected String getResponse(String response, int responseCode, String responseMessage) throws HttpClientException {
+		if (responseCode == Response.Status.OK.getStatusCode()) {
+			return response;
+		} else if (response != null && !response.isEmpty()) {
+			try (final ByteArrayInputStream byteArrayInputStream = new ByteArrayInputStream(
+					response.getBytes(StandardCharsets.UTF_8))) {
+				final SOAPMessage message = ObjectFactoryCache.getInstance()
+						.getMessageFactory(SOAPConstants.SOAP_1_2_PROTOCOL).createMessage(null, byteArrayInputStream);
+				final SOAPBody body = message.getSOAPBody();
+				if (body.hasFault()) {
+					final SOAPFault fault = body.getFault();
+					throw new AdapterException(AdapterErrorCode.PLATFORM_ERROR, fault.getFaultString(),
+							String.valueOf(HttpStatus.SC_INTERNAL_SERVER_ERROR), null);
+				}
+			} catch (SOAPException | IOException | AdapterException e) {
+				throw new HttpClientException(e.getMessage(), e);
+			}
+		}
+
+		throw new HttpClientException(responseMessage);
+	}
+
+}

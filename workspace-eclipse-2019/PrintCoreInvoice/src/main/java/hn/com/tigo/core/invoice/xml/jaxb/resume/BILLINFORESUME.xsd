@@ -1,0 +1,696 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 编辑使用 XMLSpy v2006 U (http://www.altova.com) 由 any (any) -->
+<!-- 编辑使用 XMLSpy v2006 U (http://www.altova.com) 由 any (any) -->
+<!-- 编辑使用 XMLSpy v2006 U (http://www.altova.com) 由 any (any) -->
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+	<xsd:element name="BILL_LIST">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="OUT_PATH" type="xsd:string"/>
+				<xsd:element name="RPT_FILE" type="xsd:string"/>
+				<xsd:element name="SIG_FILE" type="xsd:string"/>
+				<xsd:element name="BILL_INFO" maxOccurs="unbounded">
+					<xsd:complexType>
+						<xsd:sequence>
+							<xsd:element name="XML_INFO" minOccurs="0">
+								<xsd:complexType>
+									<xsd:sequence>
+										<xsd:element name="RELEASE" type="xsd:string" minOccurs="0"/>
+										<xsd:element name="RELEASE_DT" type="xsd:string" minOccurs="0"/>
+									</xsd:sequence>
+								</xsd:complexType>
+							</xsd:element>
+							<xsd:element name="OPER_INFO" minOccurs="0">
+								<xsd:complexType>
+									<xsd:sequence>
+										<xsd:element name="OPER_NAME" type="xsd:string" minOccurs="0"/>
+										<xsd:element name="OPER_ADDR" type="xsd:string" minOccurs="0"/>
+										<xsd:element name="OPER_CITY" type="xsd:string" minOccurs="0"/>
+										<xsd:element name="OPER_COFC" type="xsd:string" minOccurs="0"/>
+										<xsd:element name="OPER_VATNO" type="xsd:string" minOccurs="0"/>
+										<xsd:element name="OPER_URL" type="xsd:string" minOccurs="0"/>
+										<xsd:element name="OPER_PHONE" type="xsd:string" minOccurs="0"/>
+										<xsd:element name="OPER_EMAIL" type="xsd:string" minOccurs="0"/>
+										<xsd:element name="OPER_CONTACT" type="xsd:string" minOccurs="0"/>
+										<xsd:element name="OPER_OPENHRS1" type="xsd:string" minOccurs="0" maxOccurs="unbounded"/>
+										<xsd:element name="OPER_OPENHRS2" type="xsd:string" minOccurs="0" maxOccurs="unbounded"/>
+										<xsd:element name="OPER_OPENHRS3" type="xsd:string" minOccurs="0" maxOccurs="unbounded"/>
+										<xsd:element name="OPER_BANKNO1" type="xsd:string" minOccurs="0"/>
+										<xsd:element name="OPER_BANKNO2" type="xsd:string" minOccurs="0"/>
+										<xsd:element name="OPER_BANKNAME" type="xsd:string" minOccurs="0"/>
+									</xsd:sequence>
+								</xsd:complexType>
+							</xsd:element>
+							<xsd:element name="BILL_CYCLE_INFO">
+								<xsd:complexType>
+									<xsd:sequence>
+										<xsd:element name="BILL_CYCLE_ID" type="xsd:string"/>
+										<xsd:element name="BILL_CYCLE_BEGIN" type="xsd:string"/>
+										<xsd:element name="BILL_CYCLE_END" type="xsd:string"/>
+										<xsd:element name="DUE_DATE" type="xsd:string" minOccurs="0"/>
+									</xsd:sequence>
+								</xsd:complexType>
+							</xsd:element>
+							<xsd:element name="BILL_RUN" maxOccurs="unbounded">
+								<xsd:complexType>
+									<xsd:sequence>
+										<xsd:element name="BILL_CYCLE_INFO">
+											<xsd:complexType>
+												<xsd:sequence>
+													<xsd:element name="BILL_CYCLE_ID" type="xsd:string"/>
+													<xsd:element name="BILL_CYCLE_BEGIN" type="xsd:string"/>
+													<xsd:element name="BILL_CYCLE_END" type="xsd:string"/>
+													<xsd:element name="DUE_DATE" type="xsd:string" minOccurs="0"/>
+												</xsd:sequence>
+											</xsd:complexType>
+										</xsd:element>
+										<xsd:element name="BILL_PROP">
+											<xsd:complexType>
+												<xsd:sequence>
+													<xsd:element name="INVOICE_ID" type="xsd:string"/>
+													<xsd:element name="INVOICE_DATE" type="xsd:string" minOccurs="0"/>
+													<xsd:element name="FROM_DATE" type="xsd:string" minOccurs="0"/>
+													<xsd:element name="TO_DATE" type="xsd:string" minOccurs="0"/>
+													<xsd:element name="DUE_DATE" type="xsd:string" minOccurs="0"/>
+													<xsd:element name="LANG" type="xsd:string" minOccurs="0"/>
+													<xsd:element name="CURRENCY" type="xsd:string" minOccurs="0"/>
+													<xsd:element name="BILL_MEDIUM" type="xsd:string" minOccurs="0"/>
+													<xsd:element name="FEE_PRECISION" type="xsd:string" minOccurs="0"/>
+													<xsd:element name="BILL_INSERT" type="xsd:string" minOccurs="0"/>
+													<xsd:element name="BILL_TYPE" type="xsd:string" minOccurs="0"/>
+												</xsd:sequence>
+											</xsd:complexType>
+										</xsd:element>
+										<xsd:element name="BILLSUM_INFO">
+											<xsd:complexType>
+												<xsd:sequence>
+													<xsd:element name="BILLSUM_TYPE" type="xsd:string"/>
+													<xsd:element name="BILLSUM_NEWCHARGE" type="xsd:string"/>
+													<xsd:element name="GROUP_DFT_ACCT_CODE" type="xsd:string" minOccurs="0">
+														<xsd:annotation>
+															<xsd:documentation>Tigo Honduras Bill Sum Requirement</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+												</xsd:sequence>
+											</xsd:complexType>
+										</xsd:element>
+										<xsd:element name="CUSTOM_INFO">
+											<xsd:complexType>
+												<xsd:sequence>
+													<xsd:element name="CUST_GENDER" type="xsd:string" minOccurs="0"/>
+													<xsd:element name="CUST_TYPE" type="xsd:string"/>
+													<xsd:element name="CUST_LEVEL" type="xsd:string"/>
+													<xsd:element name="CUST_ID" type="xsd:string"/>
+													<xsd:element name="VAT_NUMBER" type="xsd:string" minOccurs="0"/>
+													<xsd:element name="CUST_CODE" type="xsd:string"/>
+													<xsd:element name="CUST_NAME" minOccurs="0">
+														<xsd:complexType>
+															<xsd:sequence>
+																<xsd:element name="TITLE" type="xsd:string"/>
+																<xsd:element name="FIRST_NAME" type="xsd:string"/>
+																<xsd:element name="MIDDLE_NAME" type="xsd:string" minOccurs="0"/>
+																<xsd:element name="LAST_NAME" type="xsd:string" minOccurs="0"/>
+																<xsd:element name="FULL_NAME" type="xsd:string" minOccurs="0"/>
+															</xsd:sequence>
+														</xsd:complexType>
+													</xsd:element>
+													<xsd:element name="CUST_SUMFEE" minOccurs="0" maxOccurs="unbounded">
+														<xsd:complexType>
+															<xsd:sequence>
+																<xsd:element name="CHG_FEE" type="xsd:string"/>
+																<xsd:element name="DESC" type="xsd:string"/>
+																<xsd:element name="CURRENCY" type="xsd:string"/>
+															</xsd:sequence>
+														</xsd:complexType>
+													</xsd:element>
+												</xsd:sequence>
+											</xsd:complexType>
+										</xsd:element>
+										<xsd:element name="BILLSUM_CHARGE_SUMM">
+											<xsd:annotation>
+												<xsd:documentation>Tigo Honduras Bill Sum Requirement</xsd:documentation>
+											</xsd:annotation>
+											<xsd:complexType>
+												<xsd:sequence>
+													<xsd:element name="DISP_FEE_CATEGORY" maxOccurs="unbounded">
+														<xsd:complexType>
+															<xsd:sequence>
+																<xsd:element name="CATEGORY_CHARGE_SUMM" maxOccurs="unbounded">
+																	<xsd:complexType>
+																		<xsd:sequence>
+																			<xsd:element name="DISP_FEE_ITEM_GROUP"/>
+																			<xsd:element name="CHG_FEE_WOTAX"/>
+																			<xsd:element name="CHG_FEE_WTAX" minOccurs="0"/>
+																			<xsd:element name="DESC"/>
+																			<xsd:element name="CURRENCY"/>
+																			<xsd:element name="CYCLENO" minOccurs="0"/>
+																			<xsd:element name="STARTDATE" minOccurs="0"/>
+																			<xsd:element name="ENDDATE" minOccurs="0"/>
+																			<xsd:element name="RATINGTAX1" minOccurs="0"/>
+																			<xsd:element name="RATINGTAX2" minOccurs="0"/>
+																			<xsd:element name="RATINGTAX3" minOccurs="0"/>
+																			<xsd:element name="RATINGTAX4" minOccurs="0"/>
+																			<xsd:element name="DISC1" minOccurs="0"/>
+																			<xsd:element name="DISC2" minOccurs="0"/>
+																			<xsd:element name="DISC3" minOccurs="0"/>
+																			<xsd:element name="QUANTITY" minOccurs="0"/>
+																			<xsd:element name="DURATION_VOLUME" minOccurs="0"/>
+																			<xsd:element name="TOTALCYCLES" minOccurs="0">
+																				<xsd:annotation>
+																					<xsd:documentation>Tigo 1073 Requirement</xsd:documentation>
+																				</xsd:annotation>
+																			</xsd:element>
+																			<xsd:element name="ADDITIONAL_INFO" minOccurs="0">
+																				<xsd:annotation>
+																					<xsd:documentation>Tigo CO Requirement - 2014</xsd:documentation>
+																				</xsd:annotation>
+																			</xsd:element>
+																			<xsd:element name="BILLING_TAX" minOccurs="0" maxOccurs="unbounded">
+																				<xsd:complexType>
+																					<xsd:sequence>
+																						<xsd:element name="CHG_FEE" type="xsd:string"/>
+																						<xsd:element name="TAXID" type="xsd:string"/>
+																						<xsd:element name="DESC" type="xsd:string"/>
+																						<xsd:element name="CURRENCY" type="xsd:string"/>
+																					</xsd:sequence>
+																				</xsd:complexType>
+																			</xsd:element>
+																		</xsd:sequence>
+																	</xsd:complexType>
+																</xsd:element>
+																<xsd:element name="CATEGORY_CHARGE_SUMM_SUBTOTAL">
+																	<xsd:complexType>
+																		<xsd:sequence>
+																			<xsd:element name="CHG_FEE_SUBTOTAL"/>
+																			<xsd:element name="CURRENCY"/>
+																		</xsd:sequence>
+																	</xsd:complexType>
+																</xsd:element>
+																<xsd:element name="CATEGORY_BILLING_TAX" maxOccurs="unbounded">
+																	<xsd:complexType>
+																		<xsd:sequence>
+																			<xsd:element name="TAX_AMT"/>
+																			<xsd:element name="TAXID"/>
+																			<xsd:element name="DESC"/>
+																			<xsd:element name="CURRENCY"/>
+																		</xsd:sequence>
+																	</xsd:complexType>
+																</xsd:element>
+															</xsd:sequence>
+															<xsd:attribute name="DISP_FEE_CATEGORY"/>
+														</xsd:complexType>
+													</xsd:element>
+													<xsd:element name="CATEGORY_CHARGE_SUMM_TOTAL">
+														<xsd:complexType>
+															<xsd:sequence>
+																<xsd:element name="CHG_FEE_SUBTOTAL"/>
+																<xsd:element name="CURRENCY"/>
+															</xsd:sequence>
+														</xsd:complexType>
+													</xsd:element>
+												</xsd:sequence>
+											</xsd:complexType>
+										</xsd:element>
+										<xsd:element name="ACCT_INFO" minOccurs="0" maxOccurs="unbounded">
+											<xsd:complexType>
+												<xsd:sequence>
+													<xsd:element name="ACCT_ID" type="xsd:string"/>
+													<xsd:element name="ACCT_CODE" type="xsd:string"/>
+													<xsd:element name="ACCT_NAME" minOccurs="0">
+														<xsd:complexType>
+															<xsd:sequence>
+																<xsd:element name="TITLE" type="xsd:string"/>
+																<xsd:element name="FIRST_NAME" type="xsd:string"/>
+																<xsd:element name="MIDDLE_NAME" type="xsd:string" minOccurs="0"/>
+																<xsd:element name="LAST_NAME" type="xsd:string" minOccurs="0"/>
+																<xsd:element name="FULL_NAME" type="xsd:string" minOccurs="0"/>
+															</xsd:sequence>
+														</xsd:complexType>
+													</xsd:element>
+													<xsd:element name="ADDRESSTYPE">
+														<xsd:complexType>
+															<xsd:sequence>
+																<xsd:element name="ADDR_TYPE" type="xsd:string"/>
+																<xsd:element name="ADDR1" type="xsd:string" minOccurs="0"/>
+																<xsd:element name="ADDR2" type="xsd:string" minOccurs="0"/>
+																<xsd:element name="ADDR3" type="xsd:string" minOccurs="0"/>
+																<xsd:element name="ADDR4" type="xsd:string" minOccurs="0"/>
+																<xsd:element name="ADDR5" type="xsd:string" minOccurs="0"/>
+																<xsd:element name="ZIPCODE" type="xsd:string" minOccurs="0"/>
+																<xsd:element name="EMAILADDR" type="xsd:string" minOccurs="0"/>
+																<xsd:element name="SMSADDR" type="xsd:string" minOccurs="0"/>
+															</xsd:sequence>
+														</xsd:complexType>
+													</xsd:element>
+													<xsd:element name="CREDIT_LIMIT" type="xsd:string" minOccurs="0"/>
+													<xsd:element name="INVOICE_NO" type="xsd:string">
+														<xsd:annotation>
+															<xsd:documentation>Tigo Honduras Bill Sum Requirement</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="PRINT_VATNO" type="xsd:string">
+														<xsd:annotation>
+															<xsd:documentation>Tigo Honduras Bill Sum Requirement</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="PRINT_RTN" type="xsd:string">
+														<xsd:annotation>
+															<xsd:documentation>Tigo Honduras Bill Sum Requirement</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="ACC_PRIMARY_IDENTIFIER" type="xsd:string">
+														<xsd:annotation>
+															<xsd:documentation>Tigo Honduras Bill Sum Requirement</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="ACCOUNT_INFO_1" type="xsd:string">
+														<xsd:annotation>
+															<xsd:documentation>Tigo Honduras Bill Sum Requirement</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="ACCOUNT_INFO_2" type="xsd:string">
+														<xsd:annotation>
+															<xsd:documentation>Tigo Honduras Bill Sum Requirement</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="ACCOUNT_INFO_3" type="xsd:string">
+														<xsd:annotation>
+															<xsd:documentation>Tigo Honduras Bill Sum Requirement</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="ACCOUNT_INFO_4" type="xsd:string">
+														<xsd:annotation>
+															<xsd:documentation>Tigo Honduras Bill Sum Requirement</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="ACCOUNT_INFO_5" type="xsd:string">
+														<xsd:annotation>
+															<xsd:documentation>Tigo Honduras Bill Sum Requirement</xsd:documentation>
+														</xsd:annotation>
+													</xsd:element>
+													<xsd:element name="BILLED_CHARGE_SUMM">
+														<xsd:annotation>
+															<xsd:documentation>Tigo Honduras Bill Sum Requirement</xsd:documentation>
+														</xsd:annotation>
+														<xsd:complexType>
+															<xsd:sequence>
+																<xsd:element name="DISP_FEE_CATEGORY" maxOccurs="unbounded">
+																	<xsd:complexType>
+																		<xsd:sequence>
+																			<xsd:element name="CATEGORY_CHARGE_SUMM_SUBTOTAL">
+																				<xsd:complexType>
+																					<xsd:sequence>
+																						<xsd:element name="CHG_FEE_SUBTOTAL"/>
+																						<xsd:element name="CURRENCY"/>
+																					</xsd:sequence>
+																				</xsd:complexType>
+																			</xsd:element>
+																		</xsd:sequence>
+																		<xsd:attribute name="DISP_FEE_CATEGORY"/>
+																	</xsd:complexType>
+																</xsd:element>
+															</xsd:sequence>
+														</xsd:complexType>
+													</xsd:element>
+													<xsd:element name="ACCT_SUMFEE" maxOccurs="unbounded">
+														<xsd:complexType>
+															<xsd:sequence>
+																<xsd:element name="CHG_FEE" type="xsd:string"/>
+																<xsd:element name="DESC" type="xsd:string"/>
+																<xsd:element name="CURRENCY" type="xsd:string"/>
+															</xsd:sequence>
+														</xsd:complexType>
+													</xsd:element>
+													<xsd:element name="BILLING_TAX" minOccurs="0" maxOccurs="unbounded">
+														<xsd:complexType>
+															<xsd:sequence>
+																<xsd:element name="CHG_FEE" type="xsd:string"/>
+																<xsd:element name="TAXID" type="xsd:string"/>
+																<xsd:element name="DESC" type="xsd:string"/>
+																<xsd:element name="CURRENCY" type="xsd:string"/>
+															</xsd:sequence>
+														</xsd:complexType>
+													</xsd:element>
+													<xsd:element name="DETAIL_CHARGE" minOccurs="0" maxOccurs="unbounded">
+														<xsd:complexType>
+															<xsd:sequence>
+																<xsd:element name="CHG_FEE" type="xsd:string"/>
+																<xsd:element name="DESC" type="xsd:string"/>
+																<xsd:element name="CATEGORY" type="xsd:string"/>
+																<xsd:element name="SUBCATEGORY" type="xsd:string"/>
+																<xsd:element name="CYCLENO" type="xsd:string"/>
+																<xsd:element name="SERVICETYPE" type="xsd:string"/>
+																<xsd:element name="CHARGECODE" type="xsd:string"/>
+																<xsd:element name="ITEMID" type="xsd:string"/>
+																<xsd:element name="RATINGTAX1" type="xsd:string" minOccurs="0"/>
+																<xsd:element name="RATINGTAX2" type="xsd:string" minOccurs="0"/>
+																<xsd:element name="RATINGTAX3" type="xsd:string" minOccurs="0"/>
+																<xsd:element name="RATINGTAX4" type="xsd:string" minOccurs="0"/>
+																<xsd:element name="DISC1" type="xsd:string" minOccurs="0"/>
+																<xsd:element name="DISC2" type="xsd:string" minOccurs="0"/>
+																<xsd:element name="DISC3" type="xsd:string" minOccurs="0"/>
+																<xsd:element name="STARTDATE" type="xsd:string"/>
+																<xsd:element name="ENDDATE" type="xsd:string"/>
+																<xsd:element name="CURRENCY" type="xsd:string"/>
+															</xsd:sequence>
+														</xsd:complexType>
+													</xsd:element>
+													<xsd:element name="SUBS_INFO" minOccurs="0" maxOccurs="unbounded">
+														<xsd:complexType>
+															<xsd:sequence>
+																<xsd:element name="MSISDN" type="xsd:string"/>
+																<xsd:element name="ACCT_CODE" type="xsd:string" minOccurs="0"/>
+																<xsd:element name="CREDIT_LIMIT" type="xsd:string" minOccurs="0"/>
+																<xsd:element name="SUB_NAME" minOccurs="0">
+																	<xsd:complexType>
+																		<xsd:sequence>
+																			<xsd:element name="TITLE" type="xsd:string"/>
+																			<xsd:element name="FIRST_NAME" type="xsd:string"/>
+																			<xsd:element name="MIDDLE_NAME" type="xsd:string" minOccurs="0"/>
+																			<xsd:element name="LAST_NAME" type="xsd:string" minOccurs="0"/>
+																			<xsd:element name="FULL_NAME" type="xsd:string" minOccurs="0"/>
+																		</xsd:sequence>
+																	</xsd:complexType>
+																</xsd:element>
+																<xsd:element name="SUBS_SUMFEE" maxOccurs="unbounded">
+																	<xsd:complexType>
+																		<xsd:sequence>
+																			<xsd:element name="CHG_FEE" type="xsd:string"/>
+																			<xsd:element name="DESC" type="xsd:string"/>
+																			<xsd:element name="CURRENCY" type="xsd:string"/>
+																		</xsd:sequence>
+																	</xsd:complexType>
+																</xsd:element>
+																<xsd:element name="SUBS_CHARGE">
+																	<xsd:complexType>
+																		<xsd:sequence>
+																			<xsd:element name="FEE_CATEGORY" minOccurs="0" maxOccurs="unbounded">
+																				<xsd:complexType>
+																					<xsd:sequence>
+																						<xsd:element name="DETAIL_CHARGE" minOccurs="0" maxOccurs="unbounded">
+																							<xsd:complexType>
+																								<xsd:sequence>
+																									<xsd:element name="CHG_FEE" type="xsd:string"/>
+																									<xsd:element name="DESC" type="xsd:string"/>
+																									<xsd:element name="CATEGORY" type="xsd:string"/>
+																									<xsd:element name="SUBCATEGORY" type="xsd:string"/>
+																									<xsd:element name="CYCLENO" type="xsd:string"/>
+																									<xsd:element name="SERVICETYPE" type="xsd:string"/>
+																									<xsd:element name="CHARGECODE" type="xsd:string"/>
+																									<xsd:element name="ITEMID" type="xsd:string"/>
+																									<xsd:element name="RATINGTAX1" type="xsd:string" minOccurs="0"/>
+																									<xsd:element name="RATINGTAX2" type="xsd:string" minOccurs="0"/>
+																									<xsd:element name="RATINGTAX3" type="xsd:string" minOccurs="0"/>
+																									<xsd:element name="RATINGTAX4" type="xsd:string" minOccurs="0"/>
+																									<xsd:element name="DISC1" type="xsd:string" minOccurs="0"/>
+																									<xsd:element name="DISC2" type="xsd:string" minOccurs="0"/>
+																									<xsd:element name="DISC3" type="xsd:string" minOccurs="0"/>
+																									<xsd:element name="STARTDATE" type="xsd:string"/>
+																									<xsd:element name="ENDDATE" type="xsd:string"/>
+																									<xsd:element name="CURRENCY" type="xsd:string"/>
+																								</xsd:sequence>
+																							</xsd:complexType>
+																						</xsd:element>
+																					</xsd:sequence>
+																					<xsd:attribute name="PayAcctCode" type="xsd:string"/>
+																				</xsd:complexType>
+																			</xsd:element>
+																			<xsd:element name="FREEUNIT" minOccurs="0" maxOccurs="unbounded">
+																				<xsd:complexType>
+																					<xsd:sequence>
+																						<xsd:element name="OFFERNAME" type="xsd:string"/>
+																						<xsd:element name="FREEUNITDESC" type="xsd:string"/>
+																						<xsd:element name="ADDED" type="xsd:string"/>
+																						<xsd:element name="LASTROLL" type="xsd:string"/>
+																						<xsd:element name="ADJUSTED" type="xsd:string"/>
+																						<xsd:element name="USED" type="xsd:string"/>
+																						<xsd:element name="REMAINED" type="xsd:string"/>
+																						<xsd:element name="ROLLNEXT" type="xsd:string"/>
+																					</xsd:sequence>
+																				</xsd:complexType>
+																			</xsd:element>
+																		</xsd:sequence>
+																	</xsd:complexType>
+																</xsd:element>
+																<xsd:element name="CDR_INFO" minOccurs="0" maxOccurs="unbounded">
+																	<xsd:complexType>
+																		<xsd:sequence>
+																			<xsd:element name="CALL_FLOW" type="xsd:string"/>
+																			<xsd:element name="OTHER_NUM" type="xsd:string"/>
+																			<xsd:element name="CALL_MASK" type="xsd:string"/>
+																			<xsd:element name="DATE_TIME" type="xsd:string"/>
+																			<xsd:element name="CHG_AMT" type="xsd:string"/>
+																			<xsd:element name="TAX_AMT1" type="xsd:string" minOccurs="0" maxOccurs="unbounded"/>
+																			<xsd:element name="TAX_AMT2" type="xsd:string" minOccurs="0" maxOccurs="unbounded"/>
+																			<xsd:element name="TAX_AMT3" type="xsd:string" minOccurs="0" maxOccurs="unbounded"/>
+																			<xsd:element name="VOLUME" type="xsd:string"/>
+																			<xsd:element name="SERVICE_TYPE" type="xsd:string" minOccurs="0"/>
+																			<xsd:element name="START_TIME" type="xsd:string"/>
+																			<xsd:element name="END_TIME" type="xsd:string"/>
+																			<xsd:element name="RESULT_REASON" type="xsd:string" minOccurs="0"/>
+																		</xsd:sequence>
+																	</xsd:complexType>
+																</xsd:element>
+															</xsd:sequence>
+														</xsd:complexType>
+													</xsd:element>
+													<xsd:element name="SUBSGROUP_INFO" minOccurs="0" maxOccurs="unbounded">
+														<xsd:complexType>
+															<xsd:sequence>
+																<xsd:element name="GROUPID" type="xsd:string"/>
+																<xsd:element name="GROUP_NAME" type="xsd:string" minOccurs="0"/>
+																<xsd:element name="SUBSGROUP_CHARGE" minOccurs="0" maxOccurs="unbounded">
+																	<xsd:complexType>
+																		<xsd:sequence>
+																			<xsd:element name="FEE_CATEGORY" minOccurs="0" maxOccurs="unbounded">
+																				<xsd:complexType>
+																					<xsd:sequence>
+																						<xsd:element name="DETAIL_CHARGE" minOccurs="0" maxOccurs="unbounded">
+																							<xsd:complexType>
+																								<xsd:sequence>
+																									<xsd:element name="CHG_FEE" type="xsd:string"/>
+																									<xsd:element name="DESC" type="xsd:string"/>
+																									<xsd:element name="CATEGORY" type="xsd:string"/>
+																									<xsd:element name="SUBCATEGORY" type="xsd:string"/>
+																									<xsd:element name="CYCLENO" type="xsd:string"/>
+																									<xsd:element name="SERVICETYPE" type="xsd:string"/>
+																									<xsd:element name="CHARGECODE" type="xsd:string"/>
+																									<xsd:element name="ITEMID" type="xsd:string"/>
+																									<xsd:element name="RATINGTAX1" type="xsd:string" minOccurs="0"/>
+																									<xsd:element name="RATINGTAX2" type="xsd:string" minOccurs="0"/>
+																									<xsd:element name="RATINGTAX3" type="xsd:string" minOccurs="0"/>
+																									<xsd:element name="RATINGTAX4" type="xsd:string" minOccurs="0"/>
+																									<xsd:element name="DISC1" type="xsd:string" minOccurs="0"/>
+																									<xsd:element name="DISC2" type="xsd:string" minOccurs="0"/>
+																									<xsd:element name="DISC3" type="xsd:string" minOccurs="0"/>
+																									<xsd:element name="STARTDATE" type="xsd:string"/>
+																									<xsd:element name="ENDDATE" type="xsd:string"/>
+																									<xsd:element name="CURRENCY" type="xsd:string"/>
+																								</xsd:sequence>
+																							</xsd:complexType>
+																						</xsd:element>
+																					</xsd:sequence>
+																					<xsd:attribute name="PayAcctCode" type="xsd:string"/>
+																				</xsd:complexType>
+																			</xsd:element>
+																			<xsd:element name="FREEUNIT" minOccurs="0" maxOccurs="unbounded">
+																				<xsd:complexType>
+																					<xsd:sequence>
+																						<xsd:element name="OFFERNAME" type="xsd:string"/>
+																						<xsd:element name="FREEUNITDESC" type="xsd:string"/>
+																						<xsd:element name="ADDED" type="xsd:string"/>
+																						<xsd:element name="LASTROLL" type="xsd:string"/>
+																						<xsd:element name="ADJUSTED" type="xsd:string"/>
+																						<xsd:element name="USED" type="xsd:string"/>
+																						<xsd:element name="REMAINED" type="xsd:string"/>
+																						<xsd:element name="ROLLNEXT" type="xsd:string"/>
+																					</xsd:sequence>
+																				</xsd:complexType>
+																			</xsd:element>
+																		</xsd:sequence>
+																	</xsd:complexType>
+																</xsd:element>
+															</xsd:sequence>
+														</xsd:complexType>
+													</xsd:element>
+													<xsd:element name="AR_TRANS" minOccurs="0" maxOccurs="unbounded">
+														<xsd:complexType>
+															<xsd:sequence>
+																<xsd:element name="TRANS_ID" type="xsd:string"/>
+																<xsd:element name="TRANS_TYPE" type="xsd:string"/>
+																<xsd:element name="DESC" type="xsd:string"/>
+																<xsd:element name="PAY_METHOD" type="xsd:string"/>
+																<xsd:element name="TRANS_AMT" type="xsd:string"/>
+																<xsd:element name="TRANS_DATE" type="xsd:string"/>
+																<xsd:element name="BALANCE" type="xsd:string"/>
+																<xsd:element name="REASON_NAME" type="xsd:string"/>
+																<xsd:element name="TAX" type="xsd:string"/>
+																<xsd:element name="TAX2" type="xsd:string"/>
+																<xsd:element name="TAX3" type="xsd:string"/>
+																<xsd:element name="TAX4" type="xsd:string"/>
+															</xsd:sequence>
+														</xsd:complexType>
+													</xsd:element>
+													<xsd:element name="PREV_BILL">
+														<xsd:annotation>
+															<xsd:documentation>Tigo Honduras Bill Sum Requirement</xsd:documentation>
+														</xsd:annotation>
+														<xsd:complexType>
+															<xsd:sequence>
+																<xsd:element name="PREV_BAL" type="xsd:string"/>
+															</xsd:sequence>
+														</xsd:complexType>
+													</xsd:element>
+													<xsd:element name="CUR_BILL">
+														<xsd:annotation>
+															<xsd:documentation>Tigo Honduras Bill Sum Requirement</xsd:documentation>
+														</xsd:annotation>
+														<xsd:complexType>
+															<xsd:sequence>
+																<xsd:element name="NEW_CHARGE" type="xsd:string"/>
+																<xsd:element name="CHARGE" type="xsd:string"/>
+																<xsd:element name="DEBITS" type="xsd:string"/>
+																<xsd:element name="AR_CREDIT" type="xsd:string"/>
+															</xsd:sequence>
+														</xsd:complexType>
+													</xsd:element>
+												</xsd:sequence>
+											</xsd:complexType>
+										</xsd:element>
+										<xsd:element name="SUBS_INFO" minOccurs="0" maxOccurs="unbounded">
+											<xsd:complexType>
+												<xsd:sequence>
+													<xsd:element name="MSISDN" type="xsd:string"/>
+													<xsd:element name="ACCT_CODE" type="xsd:string" minOccurs="0"/>
+													<xsd:element name="CREDIT_LIMIT" type="xsd:string" minOccurs="0"/>
+													<xsd:element name="SUB_NAME" minOccurs="0">
+														<xsd:complexType>
+															<xsd:sequence>
+																<xsd:element name="TITLE" type="xsd:string"/>
+																<xsd:element name="FIRST_NAME" type="xsd:string"/>
+																<xsd:element name="MIDDLE_NAME" type="xsd:string" minOccurs="0"/>
+																<xsd:element name="LAST_NAME" type="xsd:string" minOccurs="0"/>
+																<xsd:element name="FULL_NAME" type="xsd:string" minOccurs="0"/>
+															</xsd:sequence>
+														</xsd:complexType>
+													</xsd:element>
+													<xsd:element name="CUR_BILL">
+														<xsd:complexType>
+															<xsd:sequence>
+																<xsd:element name="NEW_CHARGE" type="xsd:string"/>
+															</xsd:sequence>
+														</xsd:complexType>
+													</xsd:element>
+													<xsd:element name="SUBS_SUMFEE" minOccurs="0" maxOccurs="unbounded">
+														<xsd:complexType>
+															<xsd:sequence>
+																<xsd:element name="CHG_FEE" type="xsd:string"/>
+																<xsd:element name="DESC" type="xsd:string"/>
+																<xsd:element name="CURRENCY" type="xsd:string"/>
+															</xsd:sequence>
+														</xsd:complexType>
+													</xsd:element>
+													<xsd:element name="SUBS_CHARGE">
+														<xsd:complexType>
+															<xsd:sequence>
+																<xsd:element name="FEE_CATEGORY" minOccurs="0" maxOccurs="unbounded">
+																	<xsd:complexType>
+																		<xsd:sequence>
+																			<xsd:element name="DETAIL_CHARGE" minOccurs="0" maxOccurs="unbounded">
+																				<xsd:complexType>
+																					<xsd:sequence>
+																						<xsd:element name="CHG_FEE" type="xsd:string"/>
+																						<xsd:element name="DESC" type="xsd:string"/>
+																						<xsd:element name="CATEGORY" type="xsd:string"/>
+																						<xsd:element name="SUBCATEGORY" type="xsd:string"/>
+																						<xsd:element name="CYCLENO" type="xsd:string"/>
+																						<xsd:element name="SERVICETYPE" type="xsd:string"/>
+																						<xsd:element name="CHARGECODE" type="xsd:string"/>
+																						<xsd:element name="ITEMID" type="xsd:string"/>
+																						<xsd:element name="RATINGTAX1" type="xsd:string" minOccurs="0"/>
+																						<xsd:element name="RATINGTAX2" type="xsd:string" minOccurs="0"/>
+																						<xsd:element name="RATINGTAX3" type="xsd:string" minOccurs="0"/>
+																						<xsd:element name="RATINGTAX4" type="xsd:string" minOccurs="0"/>
+																						<xsd:element name="DISC1" type="xsd:string" minOccurs="0"/>
+																						<xsd:element name="DISC2" type="xsd:string" minOccurs="0"/>
+																						<xsd:element name="DISC3" type="xsd:string" minOccurs="0"/>
+																						<xsd:element name="STARTDATE" type="xsd:string"/>
+																						<xsd:element name="ENDDATE" type="xsd:string"/>
+																						<xsd:element name="CURRENCY" type="xsd:string"/>
+																					</xsd:sequence>
+																				</xsd:complexType>
+																			</xsd:element>
+																		</xsd:sequence>
+																		<xsd:attribute name="PayAcctCode" type="xsd:string"/>
+																	</xsd:complexType>
+																</xsd:element>
+																<xsd:element name="FREEUNIT" minOccurs="0" maxOccurs="unbounded">
+																	<xsd:complexType>
+																		<xsd:sequence>
+																			<xsd:element name="OFFERNAME" type="xsd:string"/>
+																			<xsd:element name="FREEUNITDESC" type="xsd:string"/>
+																			<xsd:element name="ADDED" type="xsd:string"/>
+																			<xsd:element name="LASTROLL" type="xsd:string"/>
+																			<xsd:element name="ADJUSTED" type="xsd:string"/>
+																			<xsd:element name="USED" type="xsd:string"/>
+																			<xsd:element name="REMAINED" type="xsd:string"/>
+																			<xsd:element name="ROLLNEXT" type="xsd:string"/>
+																		</xsd:sequence>
+																	</xsd:complexType>
+																</xsd:element>
+															</xsd:sequence>
+														</xsd:complexType>
+													</xsd:element>
+												</xsd:sequence>
+											</xsd:complexType>
+										</xsd:element>
+										<xsd:element name="PREV_BILL">
+											<xsd:annotation>
+												<xsd:documentation>Tigo Honduras Bill Sum Requirement</xsd:documentation>
+											</xsd:annotation>
+											<xsd:complexType>
+												<xsd:sequence>
+													<xsd:element name="PREV_BAL" type="xsd:string"/>
+												</xsd:sequence>
+											</xsd:complexType>
+										</xsd:element>
+										<xsd:element name="CUR_BILL">
+											<xsd:annotation>
+												<xsd:documentation>Tigo Honduras Bill Sum Requirement</xsd:documentation>
+											</xsd:annotation>
+											<xsd:complexType>
+												<xsd:sequence>
+													<xsd:element name="NEW_CHARGE" type="xsd:string"/>
+													<xsd:element name="CHARGE" type="xsd:string"/>
+													<xsd:element name="DEBITS" type="xsd:string"/>
+													<xsd:element name="AR_CREDIT" type="xsd:string"/>
+												</xsd:sequence>
+											</xsd:complexType>
+										</xsd:element>
+										<xsd:element name="MKT_MSG">
+											<xsd:complexType>
+												<xsd:sequence>
+													<xsd:element name="MSG_LINE" minOccurs="0" maxOccurs="unbounded">
+														<xsd:complexType>
+															<xsd:sequence>
+																<xsd:element name="CAPTION" type="xsd:string" minOccurs="0"/>
+																<xsd:element name="CONTENT" type="xsd:string" minOccurs="0"/>
+																<xsd:element name="FONT" type="xsd:string" minOccurs="0"/>
+																<xsd:element name="SIZE" type="xsd:string" minOccurs="0"/>
+																<xsd:element name="COLOR" type="xsd:string" minOccurs="0"/>
+															</xsd:sequence>
+														</xsd:complexType>
+													</xsd:element>
+												</xsd:sequence>
+											</xsd:complexType>
+										</xsd:element>
+									</xsd:sequence>
+								</xsd:complexType>
+							</xsd:element>
+						</xsd:sequence>
+					</xsd:complexType>
+				</xsd:element>
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+</xsd:schema>

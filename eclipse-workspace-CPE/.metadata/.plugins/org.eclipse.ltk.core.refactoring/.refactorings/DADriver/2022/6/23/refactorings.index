@@ -1,0 +1,14 @@
+1654198596190	Rename package 'hn.com.tigo.josm.orchestrator.da.driver'
+1654198602684	Delete element
+1654199095583	Rename type 'TertioDriver'
+1654199134920	Rename type 'HttpTertio'
+1654200720302	Delete element
+1654200788804	Rename type 'GetMPTask'
+1654200818547	Rename type 'DAGetMPTask'
+1654211359302	Rename type 'ServiceChangeOperationRequest'
+1654211541116	Rename type 'ServiceRequestResponse'
+1654212496683	Delete element
+1654212655749	Rename type 'GetMPRequestResponse'
+1654213187728	Rename type 'GetMPRequest'
+1654213728404	Delete element
+1654277228249	Delete element

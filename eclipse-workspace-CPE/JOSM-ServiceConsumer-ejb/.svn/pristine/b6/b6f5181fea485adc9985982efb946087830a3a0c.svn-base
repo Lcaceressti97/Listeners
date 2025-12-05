@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tns:ResponseJOSM xmlns:tns="http://www.tigo.com.hn/ResponseJOSM"
+	xmlns:tns15="http://tigo.com.hn/persistence/DatabaseErrorMapping/v1"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.tigo.com.hn/ResponseJOSM ResponseJOSM.xsd ">
+	<tns:Configurations>
+		<tns:configExpiration>3600000</tns:configExpiration>
+		<tns:DatabaseErrorCodeType>
+			
+		</tns:DatabaseErrorCodeType>
+	</tns:Configurations>
+	<tns:status>
+		<tns:status>0000</tns:status>
+		<tns:code>Load successful</tns:code>
+	</tns:status>
+</tns:ResponseJOSM>
+
+

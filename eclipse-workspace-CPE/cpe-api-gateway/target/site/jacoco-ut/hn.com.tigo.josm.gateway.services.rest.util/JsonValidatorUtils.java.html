@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../.resources/report.css" type="text/css"/><link rel="shortcut icon" href="../.resources/report.gif" type="image/gif"/><title>JsonValidatorUtils.java</title><link rel="stylesheet" href="../.resources/prettify.css" type="text/css"/><script type="text/javascript" src="../.resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../.sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">cpe-api-gateway</a> &gt; <a href="index.source.html" class="el_package">hn.com.tigo.josm.gateway.services.rest.util</a> &gt; <span class="el_source">JsonValidatorUtils.java</span></div><h1>JsonValidatorUtils.java</h1><pre class="source lang-java linenums">package hn.com.tigo.josm.gateway.services.rest.util;
+
+import org.apache.log4j.Logger;
+
+import com.github.fge.jsonschema.core.exceptions.ProcessingException;
+
+import hn.com.tigo.josm.common.exceptions.GatewayException;
+import hn.com.tigo.josm.gateway.services.rest.cache.JsonSchemaLoader;
+import hn.com.tigo.josm.gateway.services.rest.dto.JsonSchemaDTO;
+
+/**
+ * The JsonValidatorUtils is a util class responsible to validate the json request.
+ * 
+ * @author Andres Felipe Hinestroza &lt;mailto:afhinestroza@stefanini.com /&gt;
+ * @version 1.0
+ * @since 31/05/2019
+ */
+public final class JsonValidatorUtils {
+
+	/**
+	 * Attribute that determine the value of LOGGER.
+	 */
+<span class="fc" id="L23">	private static final Logger LOGGER = Logger.getLogger(JsonValidatorUtils.class);</span>
+	
+	/**
+	 * Construct method responsible to create the JsonValidatorUtils.java object.
+	 *
+	 */
+<span class="nc" id="L29">	private  JsonValidatorUtils() {</span>
+<span class="nc" id="L30">	}</span>
+
+	/**
+	 * Method responsible to validate the json request.
+	 * 
+	 * @param jsonData
+	 * @param isComplex
+	 * @throws GatewayException
+	 */
+	public static void validateJsonInput(final String jsonData, final boolean isComplex) throws GatewayException {
+		try {
+<span class="fc" id="L41">			final JsonSchemaDTO jsonSchemaDTO = JsonSchemaLoader.getInstance().retrieve();</span>
+<span class="fc" id="L42">			String schema = jsonSchemaDTO.getSimpleSchema();</span>
+<span class="fc bfc" id="L43" title="All 2 branches covered.">			if(isComplex) {</span>
+<span class="fc" id="L44">				schema = jsonSchemaDTO.getComplexSchema();</span>
+			} 
+			
+<span class="nc" id="L47">			ValidationUtils.isJsonValidSchema(schema, jsonData);</span>
+<span class="fc" id="L48">		} catch (ProcessingException e) {</span>
+<span class="fc" id="L49">			LOGGER.error(e.getMessage(), e);</span>
+<span class="fc" id="L50">			throw new GatewayException(e.getMessage(), e);</span>
+<span class="nc" id="L51">		}</span>
+<span class="nc" id="L52">	}</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.eclemma.org/jacoco">JaCoCo</a> 0.7.1.201405082137</span></div></body></html>

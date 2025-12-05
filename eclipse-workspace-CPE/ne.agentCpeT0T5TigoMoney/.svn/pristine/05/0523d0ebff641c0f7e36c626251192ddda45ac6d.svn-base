@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wlevs:config xmlns:wlevs="http://www.bea.com/ns/wlevs/config/application">
+  <jms-adapter>
+        <name>adapter-tigoMoneyT0T5-jms</name>
+        <jndi-provider-url>t3://${queue.url}</jndi-provider-url>
+        <jndi-factory>weblogic.jndi.WLInitialContextFactory</jndi-factory>
+        <connection-jndi-name>jms/TmyT0T5CF</connection-jndi-name>
+        <destination-jndi-name>jms/TmyT0T5DQ</destination-jndi-name>
+        <session-transacted>false</session-transacted>
+    </jms-adapter>
+    <jms-adapter>
+        <name>adapter-tigoMoneyT0T5R-jms</name>
+        <jndi-provider-url>t3://${queue.url}</jndi-provider-url>
+        <jndi-factory>weblogic.jndi.WLInitialContextFactory</jndi-factory>
+        <connection-jndi-name>jms/TmyT0T5CF</connection-jndi-name>
+        <destination-jndi-name>jms/TmyT0T5RQ</destination-jndi-name>
+        <session-transacted>false</session-transacted>
+    </jms-adapter>
+</wlevs:config>

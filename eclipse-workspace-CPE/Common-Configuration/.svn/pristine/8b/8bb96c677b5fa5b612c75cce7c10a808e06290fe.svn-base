@@ -1,0 +1,185 @@
+/**
+ * 
+ */
+package hn.com.tigo.josm.common.configuration.test;
+
+import java.io.FileNotFoundException;
+import java.io.IOException;
+
+import javax.xml.bind.JAXBException;
+
+import org.apache.log4j.Logger;
+import org.junit.Test;
+
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
+
+import hn.com.tigo.josm.common.configuration.dto.ComplexPartitioning;
+import hn.com.tigo.josm.common.configuration.dto.Partition;
+import hn.com.tigo.josm.common.configuration.dto.Partitioning;
+import hn.com.tigo.josm.common.configuration.dto.ResponseJOSM;
+import hn.com.tigo.josm.common.exceptions.ConfigurationException;
+import hn.com.tigo.josm.common.interfaces.ConfigurationJosmRemote;
+
+/**
+ * The class ConfigurationTest contains the <Usage of this class> for
+ * Common-Configuration project.
+ *
+ * @author Gary Gonzalez Zepeda <mailto:ggzepeda@stefanini.com/>
+ * @version 1.0.0
+ * @since Mar 20, 2017
+ */
+public class ConfigurationTest extends AbstractTest {
+
+	/**
+	 * This attribute will store an instance of log4j for ConfigurationJosm
+	 * class.
+	 */
+	private static final transient Logger LOGGER = Logger.getLogger(ConfigurationTest.class);
+
+	/** The Constant FILE_NAME. */
+	private static final String FILE_NAME = "Test";
+
+	/** The i configuration josm. */
+	private static ConfigurationJosmRemote iConfigurationJosm;
+
+	/**
+	 * Instantiates a new configuration test.
+	 *
+	 * @throws Exception
+	 *             the exception
+	 */
+	public ConfigurationTest() throws Exception {
+		super();
+		iConfigurationJosm = (ConfigurationJosmRemote) AbstractTest.getContainer().getContext()
+				.lookup("java:global/Common-Configuration/ConfigurationJosm");
+	}
+
+	/**
+	 * Gets the configuration test.
+	 *
+	 * @return the configuration test
+	 * @throws ConfigurationException
+	 *             the configuration exception
+	 */
+	@Test
+	public void getConfigurationTest() {
+		String response;
+		try {
+			response = iConfigurationJosm.getCurrentConfiguration(FILE_NAME);
+			LOGGER.info(response);
+
+		} catch (ConfigurationException e) {
+			LOGGER.error(e.getMessage());
+		}
+
+		/*try {
+			response = iConfigurationJosm.getCurrentConfiguration("dfdfdfd");
+			LOGGER.info(response);
+		} catch (ConfigurationException e) {
+			LOGGER.error(e.getMessage());
+		}
+
+		try {
+			response = iConfigurationJosm.getCurrentConfiguration(
+					"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+			LOGGER.info(response);
+		} catch (ConfigurationException e) {
+			LOGGER.error(e.getMessage());
+		}*/
+
+	}
+
+	/**
+	 * Persist configuration.
+	 *
+	 * @throws ConfigurationException
+	 *             the configuration exception
+	 */
+	@Test
+	public void persistConfiguration() {
+		String response;
+		try {
+			response = iConfigurationJosm.persistConfiguration(FILE_NAME, this.getConfigurationJSON());
+			LOGGER.info(response);
+
+			//response = iConfigurationJosm.persistConfiguration("Test Failed", "{'T'}");
+			//LOGGER.info(response);
+		} catch (ConfigurationException e) {
+			LOGGER.error(e.getMessage());
+		}
+
+		/*try {
+			response = iConfigurationJosm.persistConfiguration("?", this.getConfigurationJSON());
+			LOGGER.info(response);
+		} catch (ConfigurationException e) {
+			LOGGER.error(e.getMessage());
+		}*/
+
+	}
+
+	/**
+	 * Gets the configuration.
+	 *
+	 * @return the configuration
+	 * @throws JAXBException
+	 *             the JAXB exception
+	 * @throws IOException
+	 *             Signals that an I/O exception has occurred.
+	 * @throws FileNotFoundException
+	 *             the file not found exception
+	 */
+	//@Test
+	public void getConfiguration() throws JAXBException, IOException {
+		final ResponseJOSM response = iConfigurationJosm.getConfiguration("/persistence/partitions/ConfigurationJosm");
+		LOGGER.info(response.getStatus().getStatus());
+	}
+
+	/**
+	 * Gets the file from system.
+	 *
+	 * @return the file from system
+	 */
+	//@Test
+	public void getFileFromSystem() {
+		byte[] response = iConfigurationJosm.getFileFromSystem("./properties/monitoring/listener.json");
+		final String s = new String(response);
+		LOGGER.info(s);
+
+		response = iConfigurationJosm.getFileFromSystem("ConfigurationJosm.xml");
+		LOGGER.info(response.toString());
+	}
+
+	/**
+	 * Gets the configuration.
+	 *
+	 * @return the configuration
+	 */
+	private String getConfigurationJSON() {
+		String json = "";
+
+		final Partition partition = new Partition();
+		partition.setName("PROMOTION_ENGINE");
+		partition.setPosition(0);
+
+		final ComplexPartitioning value = new ComplexPartitioning();
+		value.getPartition().add(partition);
+
+		final Partitioning config = new Partitioning();
+		config.setTimeOut(36000000);
+		config.setMod(2);
+		config.setComplexPartitioning(value);
+
+		final ObjectMapper objectMapper = new ObjectMapper();
+		try {
+			json = objectMapper.writeValueAsString(config);
+			System.out.println(objectMapper.writerWithDefaultPrettyPrinter().writeValueAsString(config));
+		} catch (JsonProcessingException e) {
+			e.printStackTrace();
+		}
+
+		return json;
+
+	}
+
+}

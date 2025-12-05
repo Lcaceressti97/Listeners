@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring accessors="true" comment="Delete element from project &apos;Gateway-web&apos;&#x0D;&#x0A;- Original project: &apos;Gateway-web&apos;&#x0D;&#x0A;- Original element: &apos;Gateway-web/src/test.java.hn.com.tigo.josm.test&apos;" description="Delete element" element1="/src&lt;test.java.hn.com.tigo.josm.test" element2="/src&lt;test.java.hn.com.tigo.josm" element3="/src&lt;test.java.hn.com.tigo" element4="/src&lt;test.java.hn.com" element5="/src&lt;test.java.hn" element6="/src&lt;test.java" element7="/src&lt;test" elements="7" flags="589830" id="org.eclipse.jdt.ui.delete" resources="0" stamp="1535584042614" subPackages="false" version="1.0"/>
+</session>

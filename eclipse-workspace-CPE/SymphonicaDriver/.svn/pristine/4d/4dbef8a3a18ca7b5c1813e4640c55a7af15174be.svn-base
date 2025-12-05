@@ -1,0 +1,67 @@
+
+package hn.com.tigo.josm.orchestrator.driver.symphonica.model;
+
+import javax.annotation.Generated;
+import com.google.gson.annotations.Expose;
+import com.google.gson.annotations.SerializedName;
+
+@Generated("jsonschema2pojo")
+public class Session {
+
+    @SerializedName("token")
+    @Expose
+    private String token;
+    @SerializedName("created")
+    @Expose
+    private String created;
+    @SerializedName("ttl")
+    @Expose
+    private String ttl;
+    @SerializedName("user")
+    @Expose
+    private User user;
+    @SerializedName("_links")
+    @Expose
+    private Links__1 links;
+
+    public String getToken() {
+        return token;
+    }
+
+    public void setToken(String token) {
+        this.token = token;
+    }
+
+    public String getCreated() {
+        return created;
+    }
+
+    public void setCreated(String created) {
+        this.created = created;
+    }
+
+    public String getTtl() {
+        return ttl;
+    }
+
+    public void setTtl(String ttl) {
+        this.ttl = ttl;
+    }
+
+    public User getUser() {
+        return user;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
+    }
+
+    public Links__1 getLinks() {
+        return links;
+    }
+
+    public void setLinks(Links__1 links) {
+        this.links = links;
+    }
+
+}

@@ -1,0 +1,54 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:rm="http://www.millicom.com/jsf/rm">
+
+	<p:dialog id="dialogExportDataModel" resizable="false"
+		position="center" header="#{msg.header_panel_exportDataModel}"
+		widgetVar="exportDataModel" modal="true" width="460" height="380"
+		style="text-align:center;">
+
+		<rm:form id="formExportDataModel">
+			<ui:define name="contentSection">
+				<h:panelGrid columns="2">
+					<ui:decorate template="/layout/edit.xhtml">
+						<ui:define name="label">#{msg.label_export_rowStart}</ui:define>
+						<p:inputText id="rowStart"
+							value="#{exportDataModelView.exportDataModelImpl.rowStart}"
+							onkeypress="return numbersOnly(this,event)" maxlength="20">
+							<p:ajax partialSubmit="true" event="blur" />
+						</p:inputText>
+						<ui:param name="idField" value="rowStart" />
+					</ui:decorate>
+
+					<ui:decorate template="/layout/edit.xhtml">
+						<ui:define name="label">#{msg.label_export_rowEnd}</ui:define>
+						<p:inputText id="rowEnd"
+							value="#{exportDataModelView.exportDataModelImpl.rowEnd}"
+							onkeypress="return numbersOnly(this,event)" maxlength="20">
+							<p:ajax partialSubmit="true" event="blur" />
+						</p:inputText>
+						<ui:param name="idField" value="rowEnd" />
+					</ui:decorate>
+				</h:panelGrid>
+
+				<p:pickList id="pickListFields" style="text-align:left;"
+					value="#{exportDataModelView.exportDataModelImpl.fieldsExportList}"
+					var="field" itemLabel="#{msg[field.label]}" itemValue="#{field}"
+					filter="true" filterMatchMode="contains">
+					<f:converter converterId="exportConverter"/>
+					<p:ajax event="transfer" update="buttonExport" />
+				</p:pickList>
+
+				<h:commandButton id="buttonExport" value="#{msg.label_common_export}"
+					action="#{exportDataModelView.export}" disabled="#{empty exportDataModelView.exportDataModelImpl.fieldsExportList.target}"/>
+
+			</ui:define>
+		</rm:form>
+	</p:dialog>
+</ui:composition>

@@ -1,0 +1,51 @@
+package hn.com.tigo.josm.orchestrator.adapter.zerobalance.constants;
+
+public enum Parameter {
+	
+	MSISDN("MSISDN"),
+	
+	ID_PRESTAMO("ID_PRESTAMO"),
+	
+	REASON("REASON"),
+	
+	ID_TRANSACTION("ID_TRANSACTION"),
+	
+	ID_RECOVERY("ID_RECOVERY"),
+	
+	MSISDN_OLD("MSISDN_OLD"),
+	
+	MSISDN_NEW("MSISDN_NEW"),
+	
+	FAMILY("FAMILY"),
+	
+	PRODUCT("PRODUCT"),
+	
+	COMMISSION("COMMISSION"),
+	
+	AMOUNT("AMOUNT"),
+	
+	CHARTYPE("CHARTYPE"),
+	
+	CHARGE_AMOUNT("CHARGE_AMOUNT"),
+	
+	DEBT("DEBT"),
+	
+	SUBSCRIBER_ID("SUBSCRIBER_ID"),
+	
+	OLD_STATUS("OLD_STATUS"),
+	
+	NEW_STATUS("NEW_STATUS"),
+	
+	SUCCESS("SUCCESS");
+	
+	private String value;
+	
+	private Parameter(final String value) {
+		this.value = value;
+	}
+	
+	public String getValue() {
+		return value;
+	}
+
+}

@@ -1,0 +1,64 @@
+package hn.com.tigo.josm.orchestrator.adapter.calllocking.dto;
+
+/**
+ * The class CallLockingAdapterRequest contains 
+ * the attributes that map the CallLockingAdapter request.
+ *
+ * @author HectorFernando <mailto:hsabillon@stefaninicolombia.com/>
+ * @version 1.0.0
+ * @since 09-ago-2017
+ */
+public class CallLockingAdapterRequest {
+	
+	/** The number. */
+	private String number;
+	
+	/** The company. */
+	private String companyId;
+	
+	/**
+	 * Instantiates a new call locking adapter request.
+	 */
+	public CallLockingAdapterRequest(){
+		
+	}
+
+	/**
+	 * Gets the number.
+	 *
+	 * @return the number
+	 */
+	public String getNumber() {
+		return number;
+	}
+
+	/**
+	 * Sets the number.
+	 *
+	 * @param number the new number
+	 */
+	public void setNumber(final String number) {
+		this.number = number;
+	}
+
+	/**
+	 * Gets the company.
+	 *
+	 * @return the company
+	 */
+	public String getCompanyId() {
+		return companyId;
+	}
+
+	/**
+	 * Sets the company.
+	 *
+	 * @param company the new company
+	 */
+	public void setCompanyId(final String companyId) {
+		this.companyId = companyId;
+	}
+	
+	
+	
+}

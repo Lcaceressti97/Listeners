@@ -1,0 +1,11 @@
+{
+	"SubAccessCode": {
+		"PrimaryIdentity": "61135143"
+	},
+	"DelSubIdentity": [
+		{
+			"SubIdentityType": "1",
+			"SubIdentity": "611351432_MSISDN"
+		}
+	]
+}

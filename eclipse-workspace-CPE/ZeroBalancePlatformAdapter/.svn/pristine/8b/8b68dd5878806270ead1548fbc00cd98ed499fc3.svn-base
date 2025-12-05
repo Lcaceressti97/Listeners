@@ -1,0 +1,904 @@
+/**
+ * ZeroBalancePlatformRegisterLoanTaskTest.java
+ * ZeroBalancePlatformAdapter
+ * Copyright (c) Tigo Honduras.
+ */
+package hn.com.tigo.josm.orchestrator.adapter.zbp.test;
+
+import hn.com.tigo.josm.common.adapter.dto.ParameterArray;
+import hn.com.tigo.josm.common.adapter.dto.ParameterType;
+import hn.com.tigo.josm.common.adapter.dto.TaskRequestType;
+import hn.com.tigo.josm.common.adapter.task.Task;
+import hn.com.tigo.josm.common.configuration.dto.ConfigurationType;
+import hn.com.tigo.josm.common.configuration.dto.DriverType;
+import hn.com.tigo.josm.common.configuration.dto.TaskMockDelayListType;
+import hn.com.tigo.josm.common.configuration.dto.TaskMockDelayType;
+import hn.com.tigo.josm.common.configuration.dto.ZeroBalancePlatformAdapterConfigType;
+import hn.com.tigo.josm.common.exceptions.AdapterException;
+import hn.com.tigo.josm.common.interfaces.producer.InterfaceFactory;
+import hn.com.tigo.josm.common.configuration.dto.ObjectFactory;
+import hn.com.tigo.josm.orchestrator.adapter.zbp.ZeroBalancePlatformAdapter;
+import hn.com.tigo.josm.orchestrator.adapter.zbp.ZeroBalancePlatformCancelLoanMockTask;
+import hn.com.tigo.josm.orchestrator.adapter.zbp.ZeroBalancePlatformCancelLoanRecoveryMockTask;
+import hn.com.tigo.josm.orchestrator.adapter.zbp.ZeroBalancePlatformChangeNumberMockTask;
+import hn.com.tigo.josm.orchestrator.adapter.zbp.ZeroBalancePlatformCheckDefaultMockTask;
+import hn.com.tigo.josm.orchestrator.adapter.zbp.ZeroBalancePlatformGetActiveLoansChargesMockTask;
+import hn.com.tigo.josm.orchestrator.adapter.zbp.ZeroBalancePlatformGetActiveLoansMockTask;
+import hn.com.tigo.josm.orchestrator.adapter.zbp.ZeroBalancePlatformGetAllScoringMockTask;
+import hn.com.tigo.josm.orchestrator.adapter.zbp.ZeroBalancePlatformGetFamiliesMockTask;
+import hn.com.tigo.josm.orchestrator.adapter.zbp.ZeroBalancePlatformGetPaidLoansChargesMockTask;
+import hn.com.tigo.josm.orchestrator.adapter.zbp.ZeroBalancePlatformGetPaidLoansMockTask;
+import hn.com.tigo.josm.orchestrator.adapter.zbp.ZeroBalancePlatformGetTotalDebtMockTask;
+import hn.com.tigo.josm.orchestrator.adapter.zbp.ZeroBalancePlatformRecycleSubscriberMockTask;
+import hn.com.tigo.josm.orchestrator.adapter.zbp.ZeroBalancePlatformRegisterDefaultScoringMockTask;
+import hn.com.tigo.josm.orchestrator.adapter.zbp.ZeroBalancePlatformRegisterLoanMockTask;
+import hn.com.tigo.josm.orchestrator.adapter.zbp.ZeroBalancePlatformRegisterLoanRecoveryMockTask;
+
+import javax.ejb.embeddable.EJBContainer;
+import javax.naming.NamingException;
+import javax.xml.bind.JAXBElement;
+
+import org.apache.log4j.Logger;
+import org.junit.AfterClass;
+import org.junit.BeforeClass;
+
+/**
+ * The Class ZeroBalancePlatformTest.
+ *
+ * @author Leonardo Vijil <mailto:lvijil@hngsystems.com />
+ * @version 
+ * @since 03/03/2017
+ */	
+public class ZeroBalancePlatformTest {
+	
+	/** Attribute that determine log. */
+	private static final transient Logger LOGGER = Logger.getLogger(ZeroBalancePlatformAdapter.class);
+	
+	//private static final String MAVEN_VERSION= "-1.0.0";
+	private static final String MAVEN_VERSION= "-1.0.0";
+	
+	/** Attribute that determine a Constant of MONITORING_MANAGER_JNDI_URL. */
+	private static final String MONITORING_MANAGER_JNDI_URL = "java:global/MonitoringManager" + MAVEN_VERSION +"/"
+			+ "MonitoringManagerExternal!hn.com.tigo.josm.common.interfaces.MonitoringManagerRemote";
+	
+	/** Attribute that determine a constant of COMMON CONFIGURATION REMOTE. */
+	private static final String COMMON_CONFIGURATION_JNDI_URL = "java:global/Common-Configuration" + MAVEN_VERSION +"/"
+			+ "ConfigurationJosm!hn.com.tigo.josm.common.interfaces.ConfigurationJosmRemote";
+
+	/** Attribute that determine _ejbContainer. */
+	private static EJBContainer _ejbContainer;
+	
+	/** Attribute that determine the ejb container. */
+	private static ZeroBalancePlatformAdapter _adapter;
+	
+	/** The Constant REQUEST_TIMEOUT. */
+	private static final int CONFIG_EXPIRATION = 60000;
+	
+	/** The Constant REQUEST_TIMEOUT. */
+	private static final int REQUEST_TIMEOUT = 300000000;
+	
+	/** Attribute that determine the Constant DRIVER_POOL_SIZE. */
+	private static final int DRIVER_POOL_SIZE = 1;
+	
+	/** Attribute that determine the Constant MAX_THROUGHPUT. */
+	private static final int MAX_THROUGHPUT = 100;
+	
+	public ZeroBalancePlatformTest(){
+	}
+	
+	/**
+	 * Start the container.
+	 *
+	 * @throws NamingException the naming exception
+	 */
+	@BeforeClass
+	public static void startTheContainer() throws NamingException  {
+		
+		InterfaceFactory.MONITORING_MANAGER_REMOTE = MONITORING_MANAGER_JNDI_URL;
+		InterfaceFactory.COMMON_CONFIGURATION_REMOTE = COMMON_CONFIGURATION_JNDI_URL;
+		_ejbContainer = EJBContainer.createEJBContainer();
+		_adapter = (ZeroBalancePlatformAdapter) _ejbContainer.getContext().lookup(
+				"java:global/ZeroBalancePlatformAdapter/ZeroBalancePlatformAdapter!hn.com.tigo.josm.orchestrator.adapter.zbp.ZeroBalancePlatformAdapter");
+	}
+	
+	/**
+	 * Tear down after class.
+	 *
+	 * @throws Exception
+	 *             the exception
+	 */
+	@AfterClass
+	public static void tearDownAfterClass() throws Exception {
+
+		if (_ejbContainer != null) {
+			_ejbContainer.close();
+		}
+
+	}
+	//RegisterLoan
+	/**
+	 * Method responsible to execute ZeroBalancePlatformRegisterLoanTaskTest.
+	 * @throws NamingException 
+	 */
+	@org.junit.Test
+	public void testRegisterLoan() throws NamingException {
+		try {
+			setConfiguration(Boolean.TRUE,ZeroBalancePlatformRegisterLoanMockTask.class);
+			final Task sp = (Task) _ejbContainer.getContext().lookup("java:global/ZeroBalancePlatformAdapter/ZeroBalancePlatformRegisterLoanTask!hn.com.tigo.josm.common.adapter.task.Task");
+			sp.executeTask(createRequestRegisterLoan("96593838"));
+		} catch (AdapterException e) {
+			LOGGER.error(e);
+			return;
+		}
+	}
+	
+	/**
+	 * Method responsible to execute ZeroBalancePlatformRegisterLoanTaskTest.
+	 * @throws NamingException 
+	 */
+	@org.junit.Test
+	public void testMockRegisterLoan() throws NamingException {
+		try {
+			setConfiguration(Boolean.TRUE,ZeroBalancePlatformRegisterLoanMockTask.class);
+			final Task sp = (Task) _ejbContainer.getContext().lookup("java:global/ZeroBalancePlatformAdapter/ZeroBalancePlatformRegisterLoanMockTask!hn.com.tigo.josm.common.adapter.task.Task");
+			sp.executeTask(createRequestRegisterLoan("96593838"));
+		} catch (AdapterException e) {
+			LOGGER.error(e);
+			return;
+		}
+	}
+	
+	/**
+	 * Method responsible to create request for ZeroBalancePlatformRegisterLoanTaskTest task.
+	 *
+	 * @param number the idPrestamo
+	 * @return the task request type
+	 */
+	private TaskRequestType createRequestRegisterLoan(final String msisdn){
+		final TaskRequestType req = new TaskRequestType();
+		req.setTransactionId("123");
+		final ParameterArray parr = new ParameterArray();
+		parr.getParameter().add(createParameter("MSISDN", msisdn));
+		parr.getParameter().add(createParameter("PRODUCT", "12"));
+		parr.getParameter().add(createParameter("AMOUNT", "5.0"));
+		parr.getParameter().add(createParameter("COMMISSION", "5.0"));
+		parr.getParameter().add(createParameter("FAMILY", "1"));
+		parr.getParameter().add(createParameter("ID_TRANSACTION", "50505"));
+		req.setParameters(parr);
+		return req;
+	}
+	
+	//RegisterLoanRecovery
+	/**
+	 * Method responsible to execute ZeroBalancePlatformRegisterLoanRecoveryTaskTest.
+	 * @throws NamingException 
+	 */
+	@org.junit.Test
+	public void testRegisterLoanRecovery() throws NamingException {
+		try {
+			setConfiguration(Boolean.TRUE, ZeroBalancePlatformRegisterLoanRecoveryMockTask.class);
+			final Task sp = (Task) _ejbContainer.getContext().lookup("java:global/ZeroBalancePlatformAdapter/ZeroBalancePlatformRegisterLoanRecoveryMockTask!hn.com.tigo.josm.common.adapter.task.Task");
+			sp.executeTask(createRequestRegisterLoanRecovery("96593838"));
+		} catch (AdapterException e) {
+			LOGGER.error(e);
+			return;
+		}
+	}
+	
+	/**
+	 * Method responsible to execute ZeroBalancePlatformRegisterLoanRecoveryTaskTest.
+	 * @throws NamingException 
+	 */
+	@org.junit.Test
+	public void testMockRegisterLoanRecovery() throws NamingException {
+		try {
+			setConfiguration(Boolean.TRUE, ZeroBalancePlatformRegisterLoanRecoveryMockTask.class);
+			final Task sp = (Task) _ejbContainer.getContext().lookup("java:global/ZeroBalancePlatformAdapter/ZeroBalancePlatformRegisterLoanRecoveryMockTask!hn.com.tigo.josm.common.adapter.task.Task");
+			sp.executeTask(createRequestRegisterLoanRecovery("96593838"));
+		} catch (AdapterException e) {
+			LOGGER.error(e);
+			return;
+		}
+	}
+	
+	/**
+	 * Method responsible to create request for ZeroBalancePlatformRegisterLoanRecoveryTaskTest task.
+	 *
+	 * @param number the idPrestamo
+	 * @return the task request type
+	 */
+	private TaskRequestType createRequestRegisterLoanRecovery(final String msisdn){
+		final TaskRequestType req = new TaskRequestType();
+		req.setTransactionId("123");
+		final ParameterArray parr = new ParameterArray();
+		parr.getParameter().add(createParameter("MSISDN", msisdn));
+		parr.getParameter().add(createParameter("ID_PRESTAMO", "1018934"));
+		parr.getParameter().add(createParameter("CHARTYPE", "C"));
+		parr.getParameter().add(createParameter("AMOUNT", "5.0"));
+		parr.getParameter().add(createParameter("DEBT", "5.0"));
+		parr.getParameter().add(createParameter("CHARGE_AMOUNT", "5.0"));
+		parr.getParameter().add(createParameter("FAMILY", "6"));
+		parr.getParameter().add(createParameter("ID_TRANSACTION", "50505"));
+		req.setParameters(parr);
+		return req;
+	}
+	
+	//RecycleSubscriber
+	/**
+	 * Method responsible to execute ZeroBalancePlatformRecycleSubscriberTaskTest.
+	 * @throws NamingException 
+	 */
+	@org.junit.Test
+	public void testRecycleSubscriber() throws NamingException {
+		try {
+			setConfiguration(Boolean.TRUE, ZeroBalancePlatformRecycleSubscriberMockTask.class);
+			final Task sp = (Task) _ejbContainer.getContext().lookup("java:global/ZeroBalancePlatformAdapter/ZeroBalancePlatformRecycleSubscriberTask!hn.com.tigo.josm.common.adapter.task.Task");
+			sp.executeTask(createRequestRecycleSubscriber("96593838"));
+		} catch (AdapterException e) {
+			LOGGER.error(e);
+			return;
+		}
+	}
+	
+	/**
+	 * Method responsible to execute ZeroBalancePlatformRecycleSubscriberTaskTest.
+	 * @throws NamingException 
+	 */
+	@org.junit.Test
+	public void testMockRecycleSubscriber() throws NamingException {
+		try {
+			setConfiguration(Boolean.TRUE,ZeroBalancePlatformRecycleSubscriberMockTask.class);
+			final Task sp = (Task) _ejbContainer.getContext().lookup("java:global/ZeroBalancePlatformAdapter/ZeroBalancePlatformRecycleSubscriberMockTask!hn.com.tigo.josm.common.adapter.task.Task");
+			sp.executeTask(createRequestRecycleSubscriber("96593838"));
+		} catch (AdapterException e) {
+			LOGGER.error(e);
+			return;
+		}
+	}
+	
+	/**
+	 * Method responsible to create request for ZeroBalancePlatformRecycleSubscriberTaskTest task.
+	 *
+	 * @param number the idPrestamo
+	 * @return the task request type
+	 */
+	private TaskRequestType createRequestRecycleSubscriber(final String msisdn){
+		final TaskRequestType req = new TaskRequestType();
+		req.setTransactionId("123");
+		final ParameterArray parr = new ParameterArray();
+		parr.getParameter().add(createParameter("MSISDN", msisdn));
+		req.setParameters(parr);
+		return req;
+	}
+	
+	//GetTotalDebt
+	/**
+	 * Method responsible to execute ZeroBalancePlatformGetTotalDebtTaskTest.
+	 * @throws NamingException 
+	 */
+	@org.junit.Test
+	public void testGetTotalDebt() throws NamingException {
+		try {
+			setConfiguration(Boolean.TRUE,ZeroBalancePlatformGetTotalDebtMockTask.class);
+			final Task sp = (Task) _ejbContainer.getContext().lookup("java:global/ZeroBalancePlatformAdapter/ZeroBalancePlatformGetTotalDebtTask!hn.com.tigo.josm.common.adapter.task.Task");
+			sp.executeTask(createRequestGetTotalDebt("96593838"));
+		} catch (AdapterException e) {
+			LOGGER.error(e);
+			return;
+		}
+	}
+	
+	/**
+	 * Method responsible to execute ZeroBalancePlatformGetTotalDebtTaskTest.
+	 * @throws NamingException 
+	 */
+	@org.junit.Test
+	public void testMockGetTotalDebt() throws NamingException {
+		try {
+			setConfiguration(Boolean.TRUE,ZeroBalancePlatformGetTotalDebtMockTask.class);
+			final Task sp = (Task) _ejbContainer.getContext().lookup("java:global/ZeroBalancePlatformAdapter/ZeroBalancePlatformGetTotalDebtMockTask!hn.com.tigo.josm.common.adapter.task.Task");
+			sp.executeTask(createRequestGetTotalDebt("96593838"));
+		} catch (AdapterException e) {
+			LOGGER.error(e);
+			return;
+		}
+	}
+	
+	/**
+	 * Method responsible to create request for ZeroBalancePlatformGetTotalDebtTaskTest task.
+	 *
+	 * @param number the idPrestamo
+	 * @return the task request type
+	 */
+	private TaskRequestType createRequestGetTotalDebt(final String msisdn){
+		final TaskRequestType req = new TaskRequestType();
+		req.setTransactionId("123");
+		final ParameterArray parr = new ParameterArray();
+		parr.getParameter().add(createParameter("MSISDN", msisdn));
+		req.setParameters(parr);
+		return req;
+	}
+	
+	//GetPaidLoans
+	/**
+	 * Method responsible to execute ZeroBalancePlatformGetPaidLoansTaskTest.
+	 * @throws NamingException 
+	 */
+	@org.junit.Test
+	public void testGetPaidLoans() throws NamingException {
+		try {
+			setConfiguration(Boolean.TRUE, ZeroBalancePlatformGetPaidLoansMockTask.class);
+			final Task sp = (Task) _ejbContainer.getContext().lookup("java:global/ZeroBalancePlatformAdapter/ZeroBalancePlatformGetPaidLoansTask!hn.com.tigo.josm.common.adapter.task.Task");
+			sp.executeTask(createRequestGetPaidLoans("96593838"));
+		} catch (AdapterException e) {
+			LOGGER.error(e);
+			return;
+		}
+	}
+	
+	/**
+	 * Method responsible to execute ZeroBalancePlatformGetPaidLoansTaskTest.
+	 * @throws NamingException 
+	 */
+	@org.junit.Test
+	public void testMockGetPaidLoans() throws NamingException {
+		try {
+			setConfiguration(Boolean.TRUE, ZeroBalancePlatformGetPaidLoansMockTask.class);
+			final Task sp = (Task) _ejbContainer.getContext().lookup("java:global/ZeroBalancePlatformAdapter/ZeroBalancePlatformGetPaidLoansMockTask!hn.com.tigo.josm.common.adapter.task.Task");
+			sp.executeTask(createRequestGetPaidLoans("96593838"));
+		} catch (AdapterException e) {
+			LOGGER.error(e);
+			return;
+		}
+	}
+	
+	/**
+	 * Method responsible to create request for ZeroBalancePlatformGetPaidLoansTaskTest task.
+	 *
+	 * @param number the idPrestamo
+	 * @return the task request type
+	 */
+	private TaskRequestType createRequestGetPaidLoans(final String msisdn){
+		final TaskRequestType req = new TaskRequestType();
+		req.setTransactionId("123");
+		final ParameterArray parr = new ParameterArray();
+		parr.getParameter().add(createParameter("MSISDN", msisdn));
+		req.setParameters(parr);
+		return req;
+	}
+	//GetPaidLoansCharges
+	/**
+	 * Method responsible to execute ZeroBalancePlatformGetPaidLoansChargesTaskTest.
+	 * @throws NamingException 
+	 */
+	@org.junit.Test
+	public void testGetPaidLoansCharges() throws NamingException {
+		try {
+			setConfiguration(Boolean.TRUE, ZeroBalancePlatformGetPaidLoansChargesMockTask.class);
+			final Task sp = (Task) _ejbContainer.getContext().lookup("java:global/ZeroBalancePlatformAdapter/ZeroBalancePlatformGetPaidLoansChargesTask!hn.com.tigo.josm.common.adapter.task.Task");
+			sp.executeTask(createRequestGetPaidLoansCharges("96593838"));
+		} catch (AdapterException e) {
+			LOGGER.error(e);
+			return;
+		}
+	}
+	
+	/**
+	 * Method responsible to execute ZeroBalancePlatformGetPaidLoansChargesTaskTest.
+	 * @throws NamingException 
+	 */
+	@org.junit.Test
+	public void testMockGetPaidLoansCharges() throws NamingException {
+		try {
+			setConfiguration(Boolean.TRUE,ZeroBalancePlatformGetPaidLoansChargesMockTask.class);
+			final Task sp = (Task) _ejbContainer.getContext().lookup("java:global/ZeroBalancePlatformAdapter/ZeroBalancePlatformGetPaidLoansChargesMockTask!hn.com.tigo.josm.common.adapter.task.Task");
+			sp.executeTask(createRequestGetPaidLoansCharges("96593838"));
+		} catch (AdapterException e) {
+			LOGGER.error(e);
+			return;
+		}
+	}
+	
+	/**
+	 * Method responsible to create request for ZeroBalancePlatformGetPaidLoansChargesTaskTest task.
+	 *
+	 * @param number the idPrestamo
+	 * @return the task request type
+	 */
+	private TaskRequestType createRequestGetPaidLoansCharges(final String msisdn){
+		final TaskRequestType req = new TaskRequestType();
+		req.setTransactionId("123");
+		final ParameterArray parr = new ParameterArray();
+		parr.getParameter().add(createParameter("MSISDN", msisdn));
+		req.setParameters(parr);
+		return req;
+	}
+	//GetFamilies
+	/**
+	 * Method responsible to execute ZeroBalancePlatformGetFamiliesTaskTest.
+	 * @throws NamingException 
+	 */
+	@org.junit.Test
+	public void testGetFamilies() throws NamingException {
+		try {
+			setConfiguration(Boolean.TRUE, ZeroBalancePlatformGetFamiliesMockTask.class);
+			final Task sp = (Task) _ejbContainer.getContext().lookup("java:global/ZeroBalancePlatformAdapter/ZeroBalancePlatformGetFamiliesTask!hn.com.tigo.josm.common.adapter.task.Task");
+			sp.executeTask(createRequestGetFamilies("96593838"));
+		} catch (AdapterException e) {
+			LOGGER.error(e);
+			return;
+		}
+	}
+	
+	/**
+	 * Method responsible to execute ZeroBalancePlatformGetFamiliesTaskTest.
+	 * @throws NamingException 
+	 */
+	@org.junit.Test
+	public void testMockGetFamilies() throws NamingException {
+		try {
+			setConfiguration(Boolean.TRUE, ZeroBalancePlatformGetFamiliesMockTask.class);
+			final Task sp = (Task) _ejbContainer.getContext().lookup("java:global/ZeroBalancePlatformAdapter/ZeroBalancePlatformGetFamiliesMockTask!hn.com.tigo.josm.common.adapter.task.Task");
+			sp.executeTask(createRequestGetFamilies("96593838"));
+		} catch (AdapterException e) {
+			LOGGER.error(e);
+			return;
+		}
+	}
+	
+	/**
+	 * Method responsible to create request for ZeroBalancePlatformGetFamiliesTaskTest task.
+	 *
+	 * @param number the idPrestamo
+	 * @return the task request type
+	 */
+	private TaskRequestType createRequestGetFamilies(final String msisdn){
+		final TaskRequestType req = new TaskRequestType();
+		req.setTransactionId("123");
+		final ParameterArray parr = new ParameterArray();
+		parr.getParameter().add(createParameter("MSISDN", msisdn));
+		req.setParameters(parr);
+		return req;
+	}
+	
+	//GetAllScoring
+	/**
+	 * Method responsible to execute ZeroBalancePlatformGetAllScoringTaskTest.
+	 * @throws NamingException 
+	 */
+	@org.junit.Test
+	public void testGetAllScoring() throws NamingException {
+		try {
+			setConfiguration(Boolean.TRUE, ZeroBalancePlatformGetAllScoringMockTask.class);
+			final Task sp = (Task) _ejbContainer.getContext().lookup("java:global/ZeroBalancePlatformAdapter/ZeroBalancePlatformGetAllScoringTask!hn.com.tigo.josm.common.adapter.task.Task");
+			sp.executeTask(createRequestGetAllScoring("96593838"));
+		} catch (AdapterException e) {
+			LOGGER.error(e);
+			return;
+		}
+	}
+	
+	/**
+	 * Method responsible to execute ZeroBalancePlatformGetAllScoringTaskTest.
+	 * @throws NamingException 
+	 */
+	@org.junit.Test
+	public void testMockGetAllScoring() throws NamingException {
+		try {
+			setConfiguration(Boolean.TRUE, ZeroBalancePlatformGetAllScoringMockTask.class);
+			final Task sp = (Task) _ejbContainer.getContext().lookup("java:global/ZeroBalancePlatformAdapter/ZeroBalancePlatformGetAllScoringMockTask!hn.com.tigo.josm.common.adapter.task.Task");
+			sp.executeTask(createRequestGetAllScoring("96593838"));
+		} catch (AdapterException e) {
+			LOGGER.error(e);
+			return;
+		}
+	}
+	
+	/**
+	 * Method responsible to create request for ZeroBalancePlatformGetAllScoringTaskTest task.
+	 *
+	 * @param number the idPrestamo
+	 * @return the task request type
+	 */
+	private TaskRequestType createRequestGetAllScoring(final String msisdn){
+		final TaskRequestType req = new TaskRequestType();
+		req.setTransactionId("123");
+		final ParameterArray parr = new ParameterArray();
+		parr.getParameter().add(createParameter("MSISDN", msisdn));
+		req.setParameters(parr);
+		return req;
+	}
+	
+	//GetActiveLoans
+	
+	/**
+	 * Method responsible to execute ZeroBalancePlatformGetActiveLoansTaskTest.
+	 * @throws NamingException 
+	 */
+	@org.junit.Test
+	public void testGetActiveLoans() throws NamingException {
+		try {
+			setConfiguration(Boolean.TRUE, ZeroBalancePlatformGetActiveLoansMockTask.class);
+			final Task sp = (Task) _ejbContainer.getContext().lookup("java:global/ZeroBalancePlatformAdapter/ZeroBalancePlatformGetActiveLoansTask!hn.com.tigo.josm.common.adapter.task.Task");
+			sp.executeTask(createRequestGetActiveLoans("96593838"));
+		} catch (AdapterException e) {
+			LOGGER.error(e);
+			return;
+		}
+	}
+	
+	/**
+	 * Method responsible to execute ZeroBalancePlatformGetActiveLoansTaskTest.
+	 * @throws NamingException 
+	 */
+	@org.junit.Test
+	public void testMockGetActiveLoans() throws NamingException {
+		try {
+			setConfiguration(Boolean.TRUE, ZeroBalancePlatformGetActiveLoansMockTask.class);
+			final Task sp = (Task) _ejbContainer.getContext().lookup("java:global/ZeroBalancePlatformAdapter/ZeroBalancePlatformGetActiveLoansMockTask!hn.com.tigo.josm.common.adapter.task.Task");
+			sp.executeTask(createRequestGetActiveLoans("96593838"));
+		} catch (AdapterException e) {
+			LOGGER.error(e);
+			return;
+		}
+	}
+	
+	/**
+	 * Method responsible to create request for ZeroBalancePlatformGetActiveLoansTaskTest task.
+	 *
+	 * @param number the idPrestamo
+	 * @return the task request type
+	 */
+	private TaskRequestType createRequestGetActiveLoans(final String msisdn){
+		final TaskRequestType req = new TaskRequestType();
+		req.setTransactionId("123");
+		final ParameterArray parr = new ParameterArray();
+		parr.getParameter().add(createParameter("MSISDN", msisdn));
+		req.setParameters(parr);
+		return req;
+	}
+	
+	//GetActiveLoansCharges
+	/**
+	 * Method responsible to execute ZeroBalancePlatformGetActiveLoansChargesTaskTest.
+	 * @throws NamingException 
+	 */
+	@org.junit.Test
+	public void testGetActiveLoansCharges() throws NamingException {
+		try {
+			setConfiguration(Boolean.TRUE, ZeroBalancePlatformGetActiveLoansChargesMockTask.class);
+			final Task sp = (Task) _ejbContainer.getContext().lookup("java:global/ZeroBalancePlatformAdapter/ZeroBalancePlatformGetActiveLoansChargesTask!hn.com.tigo.josm.common.adapter.task.Task");
+			sp.executeTask(createRequestGetActiveLoansCharges("96593838"));
+		} catch (AdapterException e) {
+			LOGGER.error(e);
+			return;
+		}
+	}
+	
+	/**
+	 * Method responsible to execute ZeroBalancePlatformGetActiveLoansChargesTaskTest.
+	 * @throws NamingException 
+	 */
+	@org.junit.Test
+	public void testMockGetActiveLoansCharges() throws NamingException {
+		try {
+			setConfiguration(Boolean.TRUE, ZeroBalancePlatformGetActiveLoansChargesMockTask.class);
+			final Task sp = (Task) _ejbContainer.getContext().lookup("java:global/ZeroBalancePlatformAdapter/ZeroBalancePlatformGetActiveLoansChargesMockTask!hn.com.tigo.josm.common.adapter.task.Task");
+			sp.executeTask(createRequestGetActiveLoansCharges("96593838"));
+		} catch (AdapterException e) {
+			LOGGER.error(e);
+			return;
+		}
+	}
+	
+	/**
+	 * Method responsible to create request for ZeroBalancePlatformCheckDefaultTaskTest task.
+	 *
+	 * @param number the idPrestamo
+	 * @return the task request type
+	 */
+	private TaskRequestType createRequestGetActiveLoansCharges(final String msisdn){
+		final TaskRequestType req = new TaskRequestType();
+		req.setTransactionId("123");
+		final ParameterArray parr = new ParameterArray();
+		parr.getParameter().add(createParameter("MSISDN", msisdn));
+		req.setParameters(parr);
+		return req;
+	}
+	
+	//CheckDefault
+	
+	/**
+	 * Method responsible to execute ZeroBalancePlatformCheckDefaultTaskTest.
+	 * @throws NamingException 
+	 */
+	@org.junit.Test
+	public void testCheckDefault() throws NamingException {
+		try {
+			setConfiguration(Boolean.TRUE, ZeroBalancePlatformCheckDefaultMockTask.class);
+			final Task sp = (Task) _ejbContainer.getContext().lookup("java:global/ZeroBalancePlatformAdapter/ZeroBalancePlatformCheckDefaultTask!hn.com.tigo.josm.common.adapter.task.Task");
+			sp.executeTask(createRequestCheckDefault("96593838"));
+		} catch (AdapterException e) {
+			LOGGER.error(e);
+			return;
+		}
+	}
+	
+	/**
+	 * Method responsible to execute ZeroBalancePlatformCheckDefaultTaskTest.
+	 * @throws NamingException 
+	 */
+	@org.junit.Test
+	public void testMockCheckDefault() throws NamingException {
+		try {
+			setConfiguration(Boolean.TRUE, ZeroBalancePlatformCheckDefaultMockTask.class);
+			final Task sp = (Task) _ejbContainer.getContext().lookup("java:global/ZeroBalancePlatformAdapter/ZeroBalancePlatformCheckDefaultMockTask!hn.com.tigo.josm.common.adapter.task.Task");
+			sp.executeTask(createRequestCheckDefault("96593838"));
+		} catch (AdapterException e) {
+			LOGGER.error(e);
+			return;
+		}
+	}
+	
+	/**
+	 * Method responsible to create request for ZeroBalancePlatformCheckDefaultTaskTest task.
+	 *
+	 * @param number the idPrestamo
+	 * @return the task request type
+	 */
+	private TaskRequestType createRequestCheckDefault(final String msisdn){
+		final TaskRequestType req = new TaskRequestType();
+		req.setTransactionId("123");
+		final ParameterArray parr = new ParameterArray();
+		parr.getParameter().add(createParameter("MSISDN", msisdn));
+		req.setParameters(parr);
+		return req;
+	}
+	
+	//ChangeNumber
+	
+	/**
+	 * Method responsible to execute ZeroBalancePlatformChangeNumberTaskTest.
+	 * @throws NamingException 
+	 */
+	@org.junit.Test
+	public void testChangeNumber() throws NamingException {
+		try {
+			setConfiguration(Boolean.TRUE, ZeroBalancePlatformChangeNumberMockTask.class);
+			final Task sp = (Task) _ejbContainer.getContext().lookup("java:global/ZeroBalancePlatformAdapter/ZeroBalancePlatformChangeNumberTask!hn.com.tigo.josm.common.adapter.task.Task");
+			sp.executeTask(createRequestChangeNumber());
+		} catch (AdapterException e) {
+			LOGGER.error(e);
+			return;
+		}
+	}
+	
+	/**
+	 * Method responsible to execute ZeroBalancePlatformChangeNumberTaskTest.
+	 * @throws NamingException 
+	 */
+	@org.junit.Test
+	public void testMockChangeNumber() throws NamingException {
+		try {
+			setConfiguration(Boolean.TRUE, ZeroBalancePlatformChangeNumberMockTask.class);
+			final Task sp = (Task) _ejbContainer.getContext().lookup("java:global/ZeroBalancePlatformAdapter/ZeroBalancePlatformChangeNumberMockTask!hn.com.tigo.josm.common.adapter.task.Task");
+			sp.executeTask(createRequestChangeNumber());
+		} catch (AdapterException e) {
+			LOGGER.error(e);
+			return;
+		}
+	}
+	
+	/**
+	 * Method responsible to create request for MSISDN_OLD task.
+	 *
+	 * @param number the idPrestamo
+	 * @return the task request type
+	 */
+	private TaskRequestType createRequestChangeNumber(){
+		final TaskRequestType req = new TaskRequestType();
+		req.setTransactionId("123");
+		final ParameterArray parr = new ParameterArray();
+		parr.getParameter().add(createParameter("MSISDN_OLD", "97790828"));
+		parr.getParameter().add(createParameter("MSISDN_NEW", "97791066"));
+		req.setParameters(parr);
+		return req;
+	}
+	
+	//CancelLoan
+	
+	/**
+	 * Method responsible to execute ZeroBalancePlatformCancelLoanTaskTest.
+	 * @throws NamingException 
+	 */
+	@org.junit.Test
+	public void testCancelLoan() throws NamingException {
+		try {
+			setConfiguration(Boolean.TRUE, ZeroBalancePlatformCancelLoanMockTask.class);
+			final Task sp = (Task) _ejbContainer.getContext().lookup("java:global/ZeroBalancePlatformAdapter/ZeroBalancePlatformCancelLoanTask!hn.com.tigo.josm.common.adapter.task.Task");
+			sp.executeTask(createRequestCancelLoan("1019195"));
+		} catch (AdapterException e) {
+			LOGGER.error(e);
+			return;
+		}
+	}
+	
+	/**
+	 * Method responsible to execute ZeroBalancePlatformCancelLoanTaskTest.
+	 * @throws NamingException 
+	 */
+	@org.junit.Test
+	public void testMockCancelLoan() throws NamingException {
+		try {
+			setConfiguration(Boolean.TRUE, ZeroBalancePlatformCancelLoanMockTask.class);
+			final Task sp = (Task) _ejbContainer.getContext().lookup("java:global/ZeroBalancePlatformAdapter/ZeroBalancePlatformCancelLoanMockTask!hn.com.tigo.josm.common.adapter.task.Task");
+			sp.executeTask(createRequestCancelLoan("1019195"));
+		} catch (AdapterException e) {
+			LOGGER.error(e);
+			return;
+		}
+	}
+	
+	/**
+	 * Method responsible to create request for ZeroBalancePlatformCancelLoanRecoveryTask task.
+	 *
+	 * @param number the idPrestamo
+	 * @return the task request type
+	 */
+	private TaskRequestType createRequestCancelLoan(final String idPrestamo){
+		final TaskRequestType req = new TaskRequestType();
+		req.setTransactionId("123");
+		final ParameterArray parr = new ParameterArray();
+		parr.getParameter().add(createParameter("MSISDN", "96593838"));
+		parr.getParameter().add(createParameter("ID_PRESTAMO", idPrestamo));
+		parr.getParameter().add(createParameter("ID_TRANSACTION", "100"));
+		req.setParameters(parr);
+		return req;
+	}
+	
+	//CancelLoanRecovery
+	
+	/**
+	 * Method responsible to execute ZeroBalancePlatformCancelLoanRecoveryTask.
+	 * @throws NamingException 
+	 */
+	@org.junit.Test
+	public void testCancelLoanRecovery() throws NamingException {
+		try {
+			setConfiguration(Boolean.TRUE, ZeroBalancePlatformCancelLoanRecoveryMockTask.class);
+			final Task sp = (Task) _ejbContainer.getContext().lookup("java:global/ZeroBalancePlatformAdapter/ZeroBalancePlatformCancelLoanRecoveryTask!hn.com.tigo.josm.common.adapter.task.Task");
+			sp.executeTask(createRequestCancelLoanRecovery("4977"));
+		} catch (AdapterException e) {
+			LOGGER.error(e);
+			return;
+		}
+	}
+	
+	/**
+	 * Method responsible to execute ZeroBalancePlatformCancelLoanRecoveryMockTask.
+	 * @throws NamingException 
+	 */
+	@org.junit.Test
+	public void testMockCancelLoanRecovery() throws NamingException {
+		try {
+			setConfiguration(Boolean.TRUE, ZeroBalancePlatformCancelLoanRecoveryMockTask.class);
+			final Task sp = (Task) _ejbContainer.getContext().lookup("java:global/ZeroBalancePlatformAdapter/ZeroBalancePlatformCancelLoanRecoveryMockTask!hn.com.tigo.josm.common.adapter.task.Task");
+			sp.executeTask(createRequestCancelLoanRecovery("4977"));
+		} catch (AdapterException e) {
+			LOGGER.error(e);
+			return;
+		}
+	}
+	
+	/**
+	 * Method responsible to create request for ZeroBalancePlatformCancelLoanRecoveryTask task.
+	 *
+	 * @param number the idRecovery
+	 * @return the task request type
+	 */
+	private TaskRequestType createRequestCancelLoanRecovery(final String idRecovery){
+		final TaskRequestType req = new TaskRequestType();
+		req.setTransactionId("123");
+		final ParameterArray parr = new ParameterArray();
+		parr.getParameter().add(createParameter("MSISDN", "96593838"));
+		parr.getParameter().add(createParameter("ID_RECOVERY", idRecovery));
+		parr.getParameter().add(createParameter("ID_TRANSACTION", "100"));
+		req.setParameters(parr);
+		return req;
+	}
+	
+	//RegisterDefaultScoring
+	
+	/**
+	 * Method responsible to execute ZeroBalancePlatformCancelLoanRecoveryTask.
+	 * @throws NamingException 
+	 */
+	@org.junit.Test
+	public void testRegisterDefaultScoring() throws NamingException {
+		try {
+			setConfiguration(Boolean.TRUE, ZeroBalancePlatformRegisterDefaultScoringMockTask.class);
+			final Task sp = (Task) _ejbContainer.getContext().lookup("java:global/ZeroBalancePlatformAdapter/ZeroBalancePlatformRegisterDefaultScoringTask!hn.com.tigo.josm.common.adapter.task.Task");
+			sp.executeTask(createRequestRegisterDefaultScoring());
+		} catch (AdapterException e) {
+			LOGGER.error(e);
+			return;
+		}
+	}
+	
+	/**
+	 * Method responsible to execute ZeroBalancePlatformCancelLoanRecoveryMockTask.
+	 * @throws NamingException 
+	 */
+	@org.junit.Test
+	public void testMockRegisterDefaultScoring() throws NamingException {
+		try {
+			setConfiguration(Boolean.TRUE, ZeroBalancePlatformRegisterDefaultScoringMockTask.class);
+			final Task sp = (Task) _ejbContainer.getContext().lookup("java:global/ZeroBalancePlatformAdapter/ZeroBalancePlatformRegisterDefaultScoringMockTask!hn.com.tigo.josm.common.adapter.task.Task");
+			sp.executeTask(createRequestRegisterDefaultScoring());
+		} catch (AdapterException e) {
+			LOGGER.error(e);
+			return;
+		}
+	}
+	
+	/**
+	 * Method responsible to create request for ZeroBalancePlatformCancelLoanRecoveryTask task.
+	 *
+	 * @param number the idRecovery
+	 * @return the task request type
+	 */
+	private TaskRequestType createRequestRegisterDefaultScoring(){
+		final TaskRequestType req = new TaskRequestType();
+		req.setTransactionId("123");
+		final ParameterArray parr = new ParameterArray();
+		parr.getParameter().add(createParameter("MSISDN", "99999988"));
+		req.setParameters(parr);
+		return req;
+	}
+	
+	/**
+	 * Creates the parameter type object.
+	 *
+	 * @param name the name
+	 * @param value the value
+	 * @return the parameter type
+	 */
+	private ParameterType createParameter(final String name, final String value){
+		final ParameterType pt = new ParameterType();
+		pt.setName(name);
+		pt.setValue(value);
+		return pt;
+	}
+	
+	/**
+	 * Method responsible to test the configuration general.
+	 */
+	private void setConfiguration(final Boolean hasMock, final Class<?> clase){
+		LOGGER.info("Running setConfiguration()");
+		_adapter.getProperties();
+		final ConfigurationType configType = new ConfigurationType();
+		configType.setConfigExpiration(CONFIG_EXPIRATION);
+		final ZeroBalancePlatformAdapterConfigType adapterConfig = new ZeroBalancePlatformAdapterConfigType();
+		adapterConfig.setMaxThroughput(MAX_THROUGHPUT);
+		adapterConfig.setDriverPoolSize(DRIVER_POOL_SIZE);
+		adapterConfig.setTotalNodes("3");
+		final DriverType driverConfig = new DriverType();
+		driverConfig.setEndPoint("http://192.168.159.192:7003/ZBPGateway/zbpgw/api/v1/{{action}}/{{method}}{{parameters}}");
+		driverConfig.setRequestTimeOut(REQUEST_TIMEOUT);
+		adapterConfig.setDriverConfig(driverConfig);
+		final TaskMockDelayListType mockList = new TaskMockDelayListType();
+		final TaskMockDelayType mockType = new TaskMockDelayType();
+		if (hasMock) {
+			mockType.setTaskName(clase.getSimpleName());
+			mockList.getTaskList().add(mockType);
+		} else {
+			mockType.setTaskName("");
+			mockList.getTaskList().add(mockType);
+		}
+		adapterConfig.setTaskMockDelayList(mockList);
+		final ObjectFactory objFac = new ObjectFactory();
+		final JAXBElement<ZeroBalancePlatformAdapterConfigType> adc = objFac.createZeroBalancePlatformAdapterConfig(adapterConfig);
+		configType.setAdapterConfig(adc);
+		_adapter.setProperties(configType);
+	}
+}

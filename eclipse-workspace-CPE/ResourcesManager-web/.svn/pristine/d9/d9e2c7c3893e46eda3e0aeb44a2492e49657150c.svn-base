@@ -1,0 +1,177 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:rm="http://www.millicom.com/jsf/rm"
+	template="/layout/template.xhtml">
+
+	<ui:define name="body">
+		<rm:form id="formAdminClosingReasons">
+			<ui:define name="contentSection">
+				<rm:sectionFormTable idSection="sectionAdminClosingReasons"
+					managedBean="adminClosingReasonView"
+					header="#{msg.header_panel_adminCloseReason}"
+					render="tableAdminClosingReasons" table="tableAdminClosingReasons"
+					idForm="formAdminClosingReasons"
+					dataModel="#{adminClosingReasonView.adminClosingReasonImpl.closingReasonList}">
+
+					<p:dataTable rowKey="#{data.id}" rowKeyVar="rkv"
+						id="tableAdminClosingReasons"
+						value="#{adminClosingReasonView.adminClosingReasonImpl.closingReasonList.resultList}"
+						var="data" editable="true" editMode="cell" height="350px"
+						rows="#{adminClosingReasonView.adminClosingReasonImpl.closingReasonList.pageSize + 1}">
+
+						<p:column style="width:16px;text-align:center">
+							<h:selectBooleanCheckbox value="#{data.selected}"
+								rendered="#{!data.isLastTable}">
+								<p:ajax event="change"
+									update=":formAdminClosingReasons:buttonDelete" ajax="true" />
+							</h:selectBooleanCheckbox>
+						</p:column>
+
+						<p:column headerText="#{msg.label_common_key}">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputKey" value="#{data.key}" />
+									<p:message id="msgKey" for="outputKey" />
+								</f:facet>
+								<f:facet name="input">
+									<p:inputText id="inputKey" value="#{data.key}"
+										style="width:50%"
+										readonly="#{!data.isLastTable or !adminClosingReasonView.adminClosingReasonImpl.closingReasonList.exclusiveInsertionActivaded}">
+										<p:ajax partialSubmit="true" event="blur" />
+									</p:inputText>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+
+						<p:column headerText="#{msg.label_common_name}">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputName" value="#{data.name}" />
+									<p:message id="msgName" for="outputName" />
+								</f:facet>
+								<f:facet name="input">
+									<p:inputText id="inputName" value="#{data.name}"
+										style="width:50%">
+										<p:ajax partialSubmit="true" event="blur" />
+									</p:inputText>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+
+
+						<p:column headerText="#{msg.label_common_description}">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputDescription"
+										value="#{data.description}" />
+									<p:message id="msgDescription" for="outputDescription" />
+								</f:facet>
+								<f:facet name="input">
+									<p:inputText id="inputDescription" value="#{data.description}"
+										style="width:50%">
+										<p:ajax partialSubmit="true" event="blur" />
+									</p:inputText>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+
+						<p:column headerText="#{msg.label_common_taskType}">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputTaskType"
+										value="#{data.parentTaskType.name}" />
+									<p:message id="msgTaskType" for="outputTaskType" />
+								</f:facet>
+								<f:facet name="input">
+									<h:selectOneMenu id="inputTaskType"
+										value="#{data.parentTaskType}">
+										<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+										<f:selectItems value="#{handlerEntityValues.taskTypes}"
+											var="taskType" itemValue="#{taskType}"
+											itemLabel="#{taskType.name}" />
+										<f:converter converterId="entityConverter" />
+										<p:ajax partialSubmit="true" event="blur" />
+									</h:selectOneMenu>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+
+						<p:column headerText="#{msg.label_common_revision}">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputRevision" value="#{data.revision}" />
+									<p:message id="msgRevision" for="outputRevision" />
+								</f:facet>
+								<f:facet name="input">
+									<p:inputText id="inputRevision" value="#{data.revision}"
+										style="width:50%"
+										readonly="#{!data.isLastTable or !adminClosingReasonView.adminClosingReasonImpl.closingReasonList.exclusiveInsertionActivaded}">
+										<p:ajax partialSubmit="true" event="blur" />
+									</p:inputText>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+
+						<p:column headerText="#{msg.label_common_type}">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputType" value="#{msg[data.type.message]}" />
+									<p:message id="msgType" for="outputType" />
+								</f:facet>
+								<f:facet name="input">
+									<h:selectOneMenu id="inputType" value="#{data.type}">
+										<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+										<f:selectItems
+											value="#{handlerEntityValues.closingReasonTypes}" var="type"
+											itemValue="#{type}" itemLabel="#{msg[type.message]}" />
+										<f:converter converterId="entityConverter" />
+										<p:ajax partialSubmit="true" event="blur" />
+									</h:selectOneMenu>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+
+						<p:column headerText="#{msg.label_common_status}">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputStatus"
+										value="#{msg[data.status.label]}" />
+									<p:message id="msgStatus" for="outputStatus" />
+								</f:facet>
+								<f:facet name="input">
+									<h:outputText id="inputStatus"
+										value="#{msg[data.status.label]}" 
+										rendered="#{!data.isLastTable or adminClosingReasonView.adminClosingReasonImpl.closingReasonList.exclusiveInsertionActivaded}"/>
+									<h:selectOneMenu id="status" value="#{data.status}"
+										rendered="#{data.isLastTable and adminClosingReasonView.adminClosingReasonImpl.closingReasonList.exclusiveInsertionActivaded}">
+										<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+										<f:selectItems value="#{handlerEnumValues.status}"
+											var="status" itemValue="#{status}"
+											itemLabel="#{msg[status.label]}" />
+										<p:ajax partialSubmit="true" event="blur" />
+									</h:selectOneMenu>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+
+						<rm:columnEmpty />
+
+					</p:dataTable>
+				</rm:sectionFormTable>
+				<rm:sectionActions
+					render="formAdminClosingReasons,tableAdminClosingReasons"
+					dataModel="#{adminClosingReasonView.adminClosingReasonImpl.closingReasonList}"
+					idForm="formAdminClosingReasons" idBlock="sectionAdminClosingReasons"
+					managedBean="adminClosingReasonView" showButtonCreate="false"
+					showButtonEdit="false" showButtonBack="false"
+					showButtonImport="true"/>
+			</ui:define>
+		</rm:form>
+	</ui:define>
+</ui:composition>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema targetNamespace="http://www.tigo.com/enterprise/businessEntity/client/Collection/schema" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="http://www.example.org" xmlns:clt="http://tigo.com/enterprise/businessEntity/client/basic/v1/schema" xmlns:tns="http://www.tigo.com/enterprise/businessEntity/client/Collection/schema">
+            
+<xsd:import namespace="http://tigo.com/enterprise/businessEntity/client/basic/v1/schema" schemaLocation="http://192.168.161.61:8003/platform/activationsServices/getInactiveNumberByMSISDN/v1?SCHEMA%2FTigoBusiness%2FXSD%2FEntity%2FBusiness%2Fclient%2FBasicClient_schema"/>
+
+  <xsd:complexType name="clients">
+    <xsd:sequence>
+      <xsd:element ref="clt:client" minOccurs="0" maxOccurs="unbounded"/>
+    </xsd:sequence>
+  </xsd:complexType>
+  
+</xsd:schema>

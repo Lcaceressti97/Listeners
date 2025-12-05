@@ -1,0 +1,15 @@
+
+csquid:S2065-"0Remove the "transient" modifier from this field.(ÀŒÇãýÿÿÿÿH®ØRMINORZ
+CODE_SMELL
+~squid:S1192Ö"LDefine a constant instead of duplicating this literal "MSG_SUCCESS" 3 times.(€Ä½ªHªØRCRITICALZ
+CODE_SMELL
+‰squid:S14509"[Remove the "messageError" field and declare it as a local variable in the relevant methods.(“øöÜH¯ØRMINORZ
+CODE_SMELL
+šsquid:S4165¦"fRemove this useless assignment; "response" already holds the assigned value along all execution paths.(â°ï–ýÿÿÿÿH¬ØRMAJORZ
+CODE_SMELL
+•squid:S4165½"fRemove this useless assignment; "response" already holds the assigned value along all execution paths.(ø–€ŠH«ØRMAJORZ
+CODE_SMELL
+ˆsquid:S2293…"YReplace the type specification in this constructor call with the diamond operator ("<>").(Ô¡Ï”H°ØRMINORZ
+CODE_SMELL
+•squid:S4165º"fRemove this useless assignment; "response" already holds the assigned value along all execution paths.(ø–€ŠH­ØRMAJORZ
+CODE_SMELL

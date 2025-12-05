@@ -1,0 +1,203 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:rm="http://www.millicom.com/jsf/rm"
+	template="/layout/template.xhtml">
+
+	<ui:define name="body">
+
+		<rm:form id="formAdminLocations">
+
+			<ui:define name="contentSection">
+
+				<rm:sectionFormTable idSection="sectionAdminLocations"
+					idForm="formAdminLocations" managedBean="adminLocationView"
+					table="tableAdminLocations" header="#{msg.header_panel_admin_location}"
+					render="tableAdminLocations"
+					dataModel="#{adminLocationView.adminLocationImpl.locationList}">
+
+					<p:dataTable rowKey="#{data.id}" rowKeyVar="rkv"
+						id="tableAdminLocations"
+						value="#{adminLocationView.adminLocationImpl.locationList.resultList}"
+						var="data" editable="true" editMode="cell" height="350px"
+						rows="#{adminLocationView.adminLocationImpl.locationList.pageSize + 1}">
+
+						<p:column style="width:16px;text-align:center">
+							<h:selectBooleanCheckbox value="#{data.selected}"
+								rendered="#{!data.isLastTable}">
+								<p:ajax event="change" update=":formAdminLocations:buttonDelete,:formAdminLocations:buttonEdit"
+									ajax="true" />
+							</h:selectBooleanCheckbox>
+						</p:column>
+
+						<p:column headerText="#{msg.label_common_name}">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputName" value="#{data.name}" />
+									<p:message id="msgName" for="outputName" />
+								</f:facet>
+								<f:facet name="input">
+									<p:inputText id="inputName" value="#{data.name}"
+										style="width:50%">
+										<p:ajax partialSubmit="true" event="blur" />
+									</p:inputText>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+						
+						<p:column headerText="#{msg.label_area}">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputAreaName" value="#{data.area.name}" />									
+								</f:facet>
+								<f:facet name="input">
+									
+									<h:selectOneMenu id="area" value="#{data.area}"
+										>
+										<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+										<f:selectItems value="#{handlerEntityValues.area}"
+											var="area" itemValue="#{area}"
+											itemLabel="#{area.name}" />
+											<f:converter converterId="entityConverter" />
+										<p:ajax partialSubmit="true" event="blur" />
+									</h:selectOneMenu>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+						
+						<p:column headerText="#{msg.label_region}">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputRegionName" value="#{data.region.name}" />									
+								</f:facet>
+								<f:facet name="input">									
+									<h:selectOneMenu id="region" value="#{data.region}"
+										>
+										<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+										<f:selectItems value="#{handlerEntityValues.region}"
+											var="region" itemValue="#{region}"
+											itemLabel="#{region.name}" />
+											<f:converter converterId="entityConverter" />
+										<p:ajax partialSubmit="true" event="blur" />
+									</h:selectOneMenu>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+						
+						<p:column headerText="#{msg.label_common_district}">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputDistrictName" value="#{data.district.name}" />									
+								</f:facet>
+								<f:facet name="input">
+									
+									<h:selectOneMenu id="district" value="#{data.district}"
+										>
+										<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+										<f:selectItems value="#{handlerEntityValues.district}"
+											var="district" itemValue="#{district}"
+											itemLabel="#{district.name}" />
+											<f:converter converterId="entityConverter" />
+										<p:ajax partialSubmit="true" event="blur" />
+									</h:selectOneMenu>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+						
+						<p:column headerText="#{msg.label_city}">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputCity" value="#{data.city}" />									
+								</f:facet>
+								<f:facet name="input">
+									<p:inputText id="inputCity" value="#{data.city}"
+										style="width:50%">
+										<p:ajax partialSubmit="true" event="blur" />
+									</p:inputText>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+						
+						<p:column headerText="#{msg.label_street}">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputStreet" value="#{data.street}" />									
+								</f:facet>
+								<f:facet name="input">
+									<p:inputText id="inputStreet" value="#{data.street}"
+										style="width:50%">
+										<p:ajax partialSubmit="true" event="blur" />
+									</p:inputText>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+						
+						<p:column headerText="#{msg.label_node}">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputNodeName" value="#{data.node.name}" />									
+								</f:facet>
+								<f:facet name="input">									
+									<h:selectOneMenu id="node" value="#{data.node}"
+										>
+										<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+										<f:selectItems value="#{handlerEntityValues.node}"
+											var="node" itemValue="#{node}"
+											itemLabel="#{node.name}" />
+											<f:converter converterId="entityConverter" />
+										<p:ajax partialSubmit="true" event="blur" />
+									</h:selectOneMenu>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+						
+
+						<p:column headerText="#{msg.label_common_status}">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputStatus"
+										value="#{msg[data.status.label]}" />
+									<p:message id="msgStatus" for="outputStatus" />
+								</f:facet>
+								<f:facet name="input">
+									<h:outputText id="inputStatus"
+										value="#{msg[data.status.label]}" 
+										rendered="#{!data.isLastTable or adminLocationView.adminLocationImpl.locationList.exclusiveInsertionActivaded}"/>
+									<h:selectOneMenu id="status" value="#{data.status}"
+										rendered="#{data.isLastTable and adminLocationView.adminLocationImpl.locationList.exclusiveInsertionActivaded}">
+										<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+										<f:selectItems value="#{handlerEnumValues.status}"
+											var="status" itemValue="#{status}"
+											itemLabel="#{msg[status.label]}" />
+										<p:ajax partialSubmit="true" event="blur" />
+									</h:selectOneMenu>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+
+						<rm:columnEmpty />
+
+					</p:dataTable>
+				</rm:sectionFormTable>
+
+				<rm:sectionActions
+					render="formAdminLocations,tableAdminLocations"
+					dataModel="#{adminLocationView.adminLocationImpl.locationList}"
+					idForm="formAdminLocations" managedBean="adminLocationView"
+					showButtonSave="false" showButtonBack="false" idBlock="sectionAdminLocations"
+					showButtonImport="true"/>
+
+			</ui:define>
+
+		</rm:form>
+
+	</ui:define>
+
+
+</ui:composition>

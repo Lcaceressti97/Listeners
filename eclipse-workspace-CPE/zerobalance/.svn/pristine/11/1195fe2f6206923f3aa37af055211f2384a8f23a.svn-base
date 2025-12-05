@@ -1,0 +1,54 @@
+package hn.com.tigo.josm.orchestrator.adapter.zerobalance;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.fail;
+
+import org.junit.Test;
+
+import hn.com.tigo.josm.common.adapter.dto.ParameterArray;
+import hn.com.tigo.josm.common.adapter.dto.ParameterType;
+import hn.com.tigo.josm.common.adapter.dto.TaskRequestType;
+import hn.com.tigo.josm.common.exceptions.AdapterException;
+
+public class GetPaidLoansChargesTaskTest extends AbstractTest{
+
+	public GetPaidLoansChargesTaskTest() throws Exception {
+		super("java:global/zerobalance-ejb/ZeroBalancePlatformGetPaidLoansChargesTask");
+	}
+
+	@Test
+	public void successTest() throws AdapterException {
+		task.executeTask(createRequestGetPaidLoansCharges("99569702"));
+	}
+
+	@Test
+	public void failTest() throws AdapterException {
+		
+			task.executeTask(createRequestGetPaidLoansCharges("99569703"));
+		
+	}
+
+	@Test
+	public void noMSISDNTest() {
+		try {
+			task.executeTask(createRequestGetPaidLoansCharges(null));
+			fail("Test failed, must catch exception.");
+		} catch (AdapterException e) {
+			assertEquals(202, e.getErrorCode());
+		}
+	}
+
+	private TaskRequestType createRequestGetPaidLoansCharges(final String msisdn) {
+		final ParameterArray params = new ParameterArray();
+		final TaskRequestType request = new TaskRequestType();
+		request.setTransactionId("123");
+		if (msisdn != null) {
+			ParameterType param = new ParameterType();
+			param.setName("MSISDN");
+			param.setValue(msisdn);
+			params.getParameter().add(param);
+		}
+		request.setParameters(params);
+		return request;
+	}
+}

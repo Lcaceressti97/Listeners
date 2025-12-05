@@ -1,0 +1,29 @@
+{
+	"configExpiration": 84000000,
+	"maxThroughput": 30,
+	"driverPoolSize": 30,
+	"driverConfig": {
+		"timeout": 5000,
+		"connections": {
+			"CKGService": {
+				"parameters": {
+					"endpoint": "http://localhost:8003/CKG/PS/CKGService?wsdl"
+				}
+			}
+		}
+	},
+	"mockTaskDelay": [
+		{
+			"taskName": "CkgGetMockTask",
+			"taskDelay": 200
+		},
+		{
+			"taskName": "CkgGetKeyMockTask",
+			"taskDelay": 200
+		},
+		{
+			"taskName": "CkgSetMockTask",
+			"taskDelay": 200
+		}
+	]
+}

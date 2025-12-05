@@ -1,0 +1,170 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:rm="http://www.millicom.com/jsf/rm"
+	template="/layout/template.xhtml">
+
+	<ui:define name="body">
+		<rm:form id="formUpdateOMSatatus">
+			<ui:define name="contentSection">
+
+				<p:fieldset legend="#{msg.label_filter}" toggleable="true"
+					toggleSpeed="500" collapsed="true" id="generalFilter">
+
+					<p:fragment autoUpdate="true">
+
+						<p:accordionPanel multiple="true">
+
+
+							<p:tab title="#{msg.label_filter_date}">
+								<h:panelGrid columns="2">
+									<ui:decorate template="/layout/edit.xhtml">
+										<ui:define name="label">#{msg.label_initialDate}</ui:define>
+										<p:calendar id="taskCreationDate" required="true"
+											requiredMessage="#{msg['message.error.common.valueRequired']}"
+											value="#{adminReExecuteView.wOutgoingMessagesViewDTO.initialDate}"
+											pattern="MM/dd/yyyy HH:mm:ss" />
+										<ui:param name="idField" value="taskCreationDate" />
+									</ui:decorate>
+
+									<ui:decorate template="/layout/edit.xhtml">
+										<ui:define name="label">#{msg.label_finalDate}</ui:define>
+										<p:calendar id="taskClosingDate" required="true"
+											requiredMessage="#{msg['message.error.common.valueRequired']}"
+											value="#{adminReExecuteView.wOutgoingMessagesViewDTO.finalDate}"
+											pattern="MM/dd/yyyy HH:mm:ss" />
+										<ui:param name="idField" value="taskCreationDate" />
+									</ui:decorate>
+
+								</h:panelGrid>
+
+							</p:tab>
+
+						</p:accordionPanel>
+
+					</p:fragment>
+
+					<br />
+
+					<p:commandButton id="buttonSearchOutgoing" onstart="showBlockUI();"
+						oncomplete="hideBlockUI();" value="#{msg.label_common_search}"
+						title="#{msg.title_common_search}"
+						action="#{adminReExecuteView.searchRejectedMessages}"
+						style="font-weight: normal; margin-right:4px;"
+						update=":formUpdateOMSatatus">
+						<f:attribute name="currentManagedBean" value="adminReExecuteView" />
+					</p:commandButton>
+
+					<p:commandButton id="buttonCleanFilter"
+						value="#{msg.label_clean_filter}"
+						title="#{msg.label_clean_filter}"
+						action="#{adminReExecuteView.cleanFilter}"
+						style="font-weight: normal; margin-right:4px;"
+						update=":formUpdateOMSatatus">
+					</p:commandButton>
+
+				</p:fieldset>
+
+				<p:fragment autoUpdate="true">
+
+					<rm:sectionFormTableNoDataFromEntity idSection="sectionAdminOMS"
+						idForm="formUpdateOMSatatus" managedBean="adminReExecuteView"
+						showButtonExport="true"
+						header="#{msg.header_panel_outgoinMessages}"
+						render="tableUpdateOMSatatus" table="tableUpdateOMSatatus"
+						dataModel="#{adminReExecuteView.outgoingMessagesList}">
+
+
+
+						<p:dataTable var="data" height="350px" rowKey="#{data.wKey}"
+							rowKeyVar="rkv" id="tableUpdateOMSatatus"
+							value="#{adminReExecuteView.outgoingMessagesList.resultList}"
+							rows="#{adminReExecuteView.outgoingMessagesList.pageSize}"
+							emptyMessage="#{msg.label_common_noData}">
+
+							<p:column>
+								<p:selectBooleanCheckbox value="#{data.selected}">
+									<p:ajax event="change" update=":formUpdateOMSatatus:updateMessagesStatus"
+										listener="#{adminReExecuteView.addMessageToUpdate}">
+									</p:ajax>
+									<f:attribute name="messageSelected" value="#{data}" />
+								</p:selectBooleanCheckbox>
+							</p:column>
+
+							<p:column headerText="#{msg.label_key}">
+								<h:outputText value="#{data.wKey}" />
+							</p:column>
+
+							<p:column headerText="#{msg.label_timeCreated}">
+								<h:outputText value="#{data.timeCreated}" />
+							</p:column>
+
+							<p:column headerText="#{msg.label_messageStatus}">
+								<h:outputText value="#{data.messageStatus}" />
+							</p:column>
+
+							<p:column headerText="#{msg.label_body}">
+								<p:commandLink id="linkAdjustDetail" value="#{msg.label_body}"
+									action="#{adminReExecuteView.initShowBodyDetail}"
+									update=":formViewDetail" oncomplete="PF('viewDetail').show()"
+									style="margin-right:20px;">
+									<f:setPropertyActionListener value="#{data.body}"
+										target="#{adminReExecuteView.bodyDetail}" />
+								</p:commandLink>
+							</p:column>
+
+							<p:column headerText="#{msg.label_destination}">
+								<h:outputText value="#{data.destination}" />
+							</p:column>
+
+						</p:dataTable>
+					</rm:sectionFormTableNoDataFromEntity>
+
+					<h:panelGroup style="width:30%;">
+
+						<p:commandButton id="updateMessagesStatus"
+							onstart="showBlockUI();" oncomplete="hideBlockUI();"
+							value="#{msg.label_actionMenu_reExecute}"
+							title="#{msg.label_actionMenu_reExecute}"
+							action="#{adminReExecuteView.updateMessagesStatus}"
+							style="font-weight: normal; margin-right:4px;"
+							disabled="#{!adminReExecuteView.outgoingMessagesSelected}"
+							update=":formUpdateOMSatatus">
+							<f:attribute name="currentManagedBean" value="adminReExecuteView" />
+						</p:commandButton>
+
+					</h:panelGroup>
+
+				</p:fragment>
+
+			</ui:define>
+		</rm:form>
+
+		<p:dialog id="dialogViewDetail" resizable="false" position="300,100"
+			closable="false" header="#{msg.label_body}" widgetVar="viewDetail"
+			modal="true" height="435" width="747">
+
+			<h:form id="formViewDetail">
+				<p:panel style="margin-bottom:10px;">
+					<h:panelGrid columns="2">
+						<p:inputTextarea value="#{adminReExecuteView.bodyDetail}"
+							cols="93" readonly="true" />
+					</h:panelGrid>
+				</p:panel>
+
+				<h:panelGrid>
+					<p:commandButton id="cancelmodalViewBodyDetail"
+						value="#{msg.label_common_cancel}" immediate="true"
+						action="#{adminReExecuteView.cancelViewDetail}"
+						update=":formUpdateOMSatatus"
+						oncomplete="PF('viewDetail').hide();" />
+				</h:panelGrid>
+			</h:form>
+		</p:dialog>
+	</ui:define>
+</ui:composition>

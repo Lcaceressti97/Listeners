@@ -1,0 +1,35 @@
+{
+	"configDistFiles": [{
+			"thread": 0,
+			"folders": "0-99"
+		},
+		{
+			"thread": 1,
+			"folders": "100-199"
+		}, {
+			"thread": 2,
+			"folders": "200-299"
+		}, {
+			"thread": 3,
+			"folders": "300-399"
+		}, {
+			"thread": 4,
+			"folders": "400-499"
+		}, {
+			"thread": 5,
+			"folders": "500-599"
+		}, {
+			"thread": 6,
+			"folders": "600-699"
+		}, {
+			"thread": 7,
+			"folders": "700-799"
+		}, {
+			"thread": 8,
+			"folders": "800-899"
+		}, {
+			"thread": 9,
+			"folders": "900-999"
+		}
+	]
+}

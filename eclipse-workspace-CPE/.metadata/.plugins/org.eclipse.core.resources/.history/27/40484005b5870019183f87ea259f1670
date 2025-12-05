@@ -1,0 +1,5 @@
+package hn.com.tigo.josm.orchestrator.adapter.siebel.mock;
+
+public class SiebelGetScoringMockTask {
+
+}

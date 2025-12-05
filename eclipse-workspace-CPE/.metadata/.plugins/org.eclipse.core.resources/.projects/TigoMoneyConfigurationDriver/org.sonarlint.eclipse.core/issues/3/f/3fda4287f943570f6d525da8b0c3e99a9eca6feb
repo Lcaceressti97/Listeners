@@ -1,0 +1,15 @@
+
+rsquid:S2147^"DCombine this catch with the one at line 92, which has the same body.(°òÒ¬HúÃRMINORZ
+CODE_SMELL
+‡squid:S2293t"YReplace the type specification in this constructor call with the diamond operator ("<>").(Í˜‰¥HøÃRMINORZ
+CODE_SMELL
+squid:S2293­"YReplace the type specification in this constructor call with the diamond operator ("<>").(Á³ëùÿÿÿÿHûÃRMINORZ
+CODE_SMELL
+½%squid:RedundantThrowsDeclarationCheck«"nRemove the declaration of thrown exception 'java.sql.SQLException', as it cannot be thrown from method's body.(üªü8îï¼ŒÛ-HüÃRMINORZ
+CODE_SMELL
+squid:S2293Ğ"YReplace the type specification in this constructor call with the diamond operator ("<>").(¥Î¾‚ÿÿÿÿÿHıÃRMINORZ
+CODE_SMELL
+Ã%squid:RedundantThrowsDeclarationCheck¾"nRemove the declaration of thrown exception 'java.sql.SQLException', as it cannot be thrown from method's body.(ˆ‹®âûÿÿÿÿ8îï¼ŒÛ-HùÃRMINORZ
+CODE_SMELL
+squid:S2293À"YReplace the type specification in this constructor call with the diamond operator ("<>").(Á³ëùÿÿÿÿH÷ÃRMINORZ
+CODE_SMELL

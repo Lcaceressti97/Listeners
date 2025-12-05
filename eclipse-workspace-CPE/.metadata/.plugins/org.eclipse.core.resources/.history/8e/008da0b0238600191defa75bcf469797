@@ -1,0 +1,5 @@
+package hn.com.tigo.josm.orchestrator.adapter.siebel.task;
+
+public class GetSimcardInfoTask {
+
+}

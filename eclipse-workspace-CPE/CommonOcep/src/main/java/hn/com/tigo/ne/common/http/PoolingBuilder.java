@@ -1,0 +1,70 @@
+package hn.com.tigo.ne.common.http;
+
+import org.apache.http.client.config.RequestConfig;
+import org.apache.http.client.config.RequestConfig.Builder;
+import org.apache.http.impl.client.HttpClientBuilder;
+import org.apache.http.impl.client.HttpClients;
+import org.apache.http.impl.conn.PoolingHttpClientConnectionManager;
+
+/**
+ * PoolingBuilder.
+ *
+ * @author Gary Gonzalez Zepeda <mailto:ggzepeda@stefanini.com />
+ * @version
+ * @see
+ * @since 22/03/2018 10:27:46 AM 2018
+ */
+public class PoolingBuilder extends AbstractBuilder {
+
+	/** The pooling builder. */
+	private static PoolingBuilder poolingBuilder;
+
+	/**
+	 * Instantiates a new pooling builder.
+	 *
+	 * @param httpConfigName
+	 *            the http config name
+	 */
+	private PoolingBuilder(final String httpConfigName) {
+		super(httpConfigName);
+	}
+
+	/**
+	 * Gets the single instance of PoolingBuilder.
+	 *
+	 * @param httpConfigName
+	 *            the HTTP configuration name
+	 * @return single instance of PoolingBuilder
+	 */
+	public static PoolingBuilder getInstance(final String httpConfigName) {
+
+		if (poolingBuilder == null) {
+			poolingBuilder = new PoolingBuilder(httpConfigName);
+		}
+
+		return PoolingBuilder.poolingBuilder;
+	}
+
+	/*
+	 * (non-Javadoc)
+	 * 
+	 * @see hn.com.tigo.josm.common.http.AbstractBuilder#createHttpClient()
+	 */
+	protected void createHttpClient() {
+
+		httpClientConfiguration = httpClientConfigurationCache.retrieve();
+		final PoolingHttpClientConnectionManager connManager = new PoolingHttpClientConnectionManager();
+		connManager.setMaxTotal(httpClientConfiguration.getMaxTotal());
+		connManager.setDefaultMaxPerRoute(httpClientConfiguration.getDefaultMaxPerRoute());
+		final Builder builder = RequestConfig.custom();
+		builder.setConnectTimeout(httpClientConfiguration.getConnectTimeout());
+		builder.setConnectionRequestTimeout(httpClientConfiguration.getConnectionRequestTimeout());
+		builder.setSocketTimeout(httpClientConfiguration.getSocketTimeout());
+		requestConfig = builder.build();
+		final HttpClientBuilder httpClientBuilder = HttpClients.custom();
+		httpClientBuilder.setConnectionManager(connManager);
+		httpclient = httpClientBuilder.build();
+
+	}
+
+}

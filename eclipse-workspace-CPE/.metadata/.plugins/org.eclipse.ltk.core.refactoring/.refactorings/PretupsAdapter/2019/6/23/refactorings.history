@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Copy element &apos;EjbContainerContext.java&apos; to &apos;siebel-ejb/src/test/java/hn.com.tigo.cpe.siebel.adapter.test&apos;&#x0D;&#x0A;- Original project: &apos;PretupsAdapter&apos;&#x0D;&#x0A;- Destination element: &apos;siebel-ejb/src/test/java/hn.com.tigo.cpe.siebel.adapter.test&apos;&#x0D;&#x0A;- Original element: &apos;hn.com.tigo.josm.orchestrator.pretups.test.EjbContainerContext.java&apos;" description="Copy compilation unit" destination="=siebel-ejb/src\/test\/java&lt;hn.com.tigo.cpe.siebel.adapter.test" element1="/src\/test\/java&lt;hn.com.tigo.josm.orchestrator.pretups.test{EjbContainerContext.java" files="0" flags="589830" folders="0" id="org.eclipse.jdt.ui.copy" policy="org.eclipse.jdt.ui.copyResources" stamp="1559922400893" units="1" version="1.0"/>
+</session>

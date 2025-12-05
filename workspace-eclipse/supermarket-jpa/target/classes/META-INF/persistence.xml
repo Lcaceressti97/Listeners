@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence version="2.1"
+	xmlns="http://xmlns.jcp.org/xml/ns/persistence"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/persistence http://xmlns.jcp.org/xml/ns/persistence/persistence_2_1.xsd">
+	<persistence-unit name="digitalJpa"
+		transaction-type="RESOURCE_LOCAL">
+		<non-jta-data-source>OSB_DbConnection</non-jta-data-source>
+	</persistence-unit>
+	<persistence-unit name="AMSYSJPAAPI"
+		transaction-type="RESOURCE_LOCAL">
+		<non-jta-data-source>jdbc/TigoHomeOrdersDb</non-jta-data-source>
+	</persistence-unit>
+	<persistence-unit name="AMSYSJPAAGENT"
+		transaction-type="RESOURCE_LOCAL">
+		<non-jta-data-source>TigoHomeOrdersDb</non-jta-data-source>
+	</persistence-unit>
+	<persistence-unit name="AMSYSJPAXA"
+		transaction-type="RESOURCE_LOCAL">
+		<non-jta-data-source>jdbc/TigoHomeOrdersDbXA</non-jta-data-source>
+	</persistence-unit>
+	<persistence-unit name="As400Jpa"
+		transaction-type="RESOURCE_LOCAL">
+		<non-jta-data-source>AS400DB2Src</non-jta-data-source>
+	</persistence-unit>
+	<persistence-unit name="DigitalNonXA"
+		transaction-type="RESOURCE_LOCAL">
+		<non-jta-data-source>eis/DB/DBConnectionNonXA</non-jta-data-source>
+	</persistence-unit>
+
+	<persistence-unit name="tigomoney"
+		transaction-type="RESOURCE_LOCAL">
+		<non-jta-data-source>jdbc/tigomoney</non-jta-data-source>
+	</persistence-unit>
+	<persistence-unit name="digitalJpaNonXA"
+		transaction-type="RESOURCE_LOCAL">
+		<non-jta-data-source>DBConnectionNonXA</non-jta-data-source>
+	</persistence-unit>
+	<persistence-unit name="bocjpa"
+		transaction-type="RESOURCE_LOCAL">
+		<non-jta-data-source>jdbc/boc</non-jta-data-source>
+	</persistence-unit>
+
+</persistence>

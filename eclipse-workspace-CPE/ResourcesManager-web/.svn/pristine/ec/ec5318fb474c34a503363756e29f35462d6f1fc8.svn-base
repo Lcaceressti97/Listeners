@@ -1,0 +1,95 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:rm="http://www.millicom.com/jsf/rm">
+
+	<p:dialog id="dialogViewDetail" resizable="false" position="300,100"
+		header="#{msg.header_panel_viewDetail} - #{adminLogAuditView.adminLogAuditImpl.logAudit.entity.name}" widgetVar="viewDetail"
+		modal="true" height="400" width="750">
+
+		<h:form id="formViewDetail">
+			<p:panel style="margin-bottom:10px;">
+				
+				<h:panelGrid columns="2">				
+					<ui:decorate template="/layout/display.xhtml">
+						<ui:define name="label">#{msg.label_audit_user}</ui:define>
+						<p:inputText id="user"
+							value="#{adminLogAuditView.adminLogAuditImpl.logAudit.userExecutor}"
+							readonly="true">
+						</p:inputText>	
+						<ui:param name="idField" value="user" />
+					</ui:decorate>
+					
+					<ui:decorate template="/layout/display.xhtml">
+						<ui:define name="label">#{msg.label_audit_sourceHost}</ui:define>
+						<p:inputText id="sourceHost"
+							value="#{adminLogAuditView.adminLogAuditImpl.logAudit.sourceHost}"
+							readonly="true">
+						</p:inputText>	
+						<ui:param name="idField" value="sourceHost" />
+					</ui:decorate>
+					
+					<ui:decorate template="/layout/display.xhtml">
+						<ui:define name="label">#{msg.label_audit_typeAction}</ui:define>
+						<p:inputText id="typeAction"
+							value="#{msg[adminLogAuditView.adminLogAuditImpl.logAudit.typeAction.label]}"
+							readonly="true">
+						</p:inputText>	
+						<ui:param name="idField" value="typeAction" />
+					</ui:decorate>
+					
+					<ui:decorate template="/layout/display.xhtml">
+						<ui:define name="label">#{msg.label_common_entity}</ui:define>
+						<p:inputText id="entity"
+							value="#{adminLogAuditView.adminLogAuditImpl.logAudit.entity.name}"
+							readonly="true">
+						</p:inputText>	
+						<ui:param name="idField" value="entity" />
+					</ui:decorate>
+					
+					<ui:decorate template="/layout/display.xhtml">
+						<ui:define name="label">#{msg.label_common_fieldName}</ui:define>
+						<p:inputText id="fieldName"
+							value="#{adminLogAuditView.adminLogAuditImpl.logAudit.fieldName}"
+							readonly="true">
+						</p:inputText>	
+						<ui:param name="idField" value="fieldName" />
+					</ui:decorate>
+					
+				</h:panelGrid>
+			</p:panel>	
+			
+			<p:panel>
+				<h:panelGrid columns="1">
+						
+					<ui:decorate template="/layout/display.xhtml">
+						<ui:define name="label">#{msg.label_audit_beforeData}</ui:define>
+						<p:inputTextarea id="beforeData" rows="7" cols="70" 
+							style="height: 100px; overflow:auto;" autoResize="false"
+							value="#{adminLogAuditView.adminLogAuditImpl.logAudit.beforeData}"
+							readonly="true">
+						</p:inputTextarea>	
+						<ui:param name="idField" value="beforeData" />
+					</ui:decorate>			
+					
+					<ui:decorate template="/layout/display.xhtml">
+						<ui:define name="label">#{msg.label_audit_newData}</ui:define>
+						<p:inputTextarea id="newData" rows="7" cols="70" 
+							style="height: 100px; overflow:auto;" autoResize="false"
+							value="#{adminLogAuditView.adminLogAuditImpl.logAudit.newData}"
+							readonly="true">
+						</p:inputTextarea>	
+						<ui:param name="idField" value="newData" />
+					</ui:decorate>		
+																							
+				</h:panelGrid>
+			</p:panel>			
+				
+		</h:form>
+	</p:dialog>
+</ui:composition>

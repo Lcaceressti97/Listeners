@@ -1,0 +1,22 @@
+
+osquid:S2209K"5Change this instance-reference to a static reference.(úÇ€ÿùÿÿÿÿ8æÛñÖ-HõÊRMAJORZ
+CODE_SMELL
+osquid:S22095"5Change this instance-reference to a static reference.(æ¾÷¿ûÿÿÿÿ8æÛñÖ-HöÊRMAJORZ
+CODE_SMELL
+jsquid:S2209+"5Change this instance-reference to a static reference.(„ûö¯8¸ÃšÕÖ-H÷ÊRMAJORZ
+CODE_SMELL
+jsquid:S22092"5Change this instance-reference to a static reference.(…Ùïş8æÛñÖ-HøÊRMAJORZ
+CODE_SMELL
+jsquid:S2209%"5Change this instance-reference to a static reference.(©¹Ğ²8¸ÃšÕÖ-HùÊRMAJORZ
+CODE_SMELL
+osquid:S2209I"5Change this instance-reference to a static reference.(æ¾÷¿ûÿÿÿÿ8æÛñÖ-HúÊRMAJORZ
+CODE_SMELL
+osquid:S2209H"5Change this instance-reference to a static reference.(ÿ™âøÿÿÿÿ8æÛñÖ-HûÊRMAJORZ
+CODE_SMELL
+osquid:S22094"5Change this instance-reference to a static reference.(Ğ…¦ùÿÿÿÿ8æÛñÖ-HüÊRMAJORZ
+CODE_SMELL
+jsquid:S2209F"5Change this instance-reference to a static reference.(…Ùïş8æÛñÖ-HıÊRMAJORZ
+CODE_SMELL
+m
+squid:S106D"9Replace this use of System.out or System.err by a logger.(–¿â8æÛñÖ-HşÊRMAJORZ
+CODE_SMELL

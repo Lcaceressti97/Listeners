@@ -1,0 +1,136 @@
+package hn.com.tigo.josm.orchestrator.adapter.pool;
+
+import java.util.UUID;
+
+import org.apache.log4j.Logger;
+
+import hn.com.tigo.josm.common.exceptions.AdapterException;
+import hn.com.tigo.josm.orchestrator.ms.driver.cassandra.ConnectionFactory;
+import hn.com.tigo.josm.orchestrator.ms.driver.config.AttributeDetail;
+import hn.com.tigo.josm.orchestrator.ms.driver.config.ProfileDetail;
+import hn.com.tigo.josm.orchestrator.ms.driver.core.Driver;
+import hn.com.tigo.josm.orchestrator.ms.driver.entities.SubscriberEntity;
+import hn.com.tigo.josm.orchestrator.ms.driver.entities.SubscriberProfileEntity;
+import hn.com.tigo.josm.orchestrator.ms.driver.operations.CreateSubscriberOperation;
+import hn.com.tigo.josm.orchestrator.ms.driver.operations.CreateSubscriberProfileOperation;
+
+/**
+ * This class has the subscriber and profile test insertion processing.
+ *
+ * @author Gary Gonzalez Zepeda <mailto:ggzepeda@stefanini.com />
+ * @author Yuny Rene Rodriguez Perez <mailto: yrperez@stefanini.com />
+ * @version 1.0.0
+ * @see
+ * @since 07-06-2018 01:45:48 PM 2018
+ */
+public class WorkerProfileThread implements Runnable {
+
+	/** The Constant LOGGER. */
+	private static final transient Logger LOGGER = Logger.getLogger(WorkerProfileThread.class);
+
+	/** Attribute that determine value. */
+	private final int value;
+
+	/**
+	 * Instantiates a new worker profile thread.
+	 *
+	 * @param value
+	 *            the value
+	 */
+	public WorkerProfileThread(int value) {
+		super();
+		this.value = value;
+	}
+
+	/* (non-Javadoc)
+	 * @see java.lang.Runnable#run()
+	 */
+	@Override
+	public void run() {
+
+		try {
+
+			insert(value, "Amsys");
+			attribute(value);
+			LOGGER.info(value);
+		} catch (AdapterException e) {
+			e.printStackTrace();
+		}
+	}
+
+	/**
+	 * Insert.
+	 *
+	 * @param subscriber
+	 *            the subscriber
+	 * @param subscriber_type
+	 *            the subscriber type
+	 * @throws AdapterException
+	 *             the adapter exception
+	 */
+	private void insert(long subscriber, String subscriber_type) throws AdapterException {
+		final SubscriberEntity entity = new SubscriberEntity(ConnectionFactory.getConnectionManager());
+
+		entity.setSubscriberNumber(subscriber);
+		entity.setType(subscriber_type);
+		final Driver driver = new Driver();
+		driver.execute(new CreateSubscriberOperation(entity));
+
+	}
+
+	/**
+	 * Insert.
+	 *
+	 * @param number
+	 *            the number
+	 * @param attribute
+	 *            the attribute
+	 * @param letter
+	 *            the letter
+	 * @param profile
+	 *            the profile
+	 * @param value
+	 *            the value
+	 * @throws AdapterException
+	 *             the adapter exception
+	 */
+	private void insertProfile(long number, String attribute, String letter, String comments, String profile, String value)
+			throws AdapterException {
+
+		final SubscriberProfileEntity entity = new SubscriberProfileEntity(ConnectionFactory.getConnectionManager());
+		entity.setComments(comments);
+		entity.setProfile(profile);
+		entity.setProfileType(letter);
+		entity.setSubscriberNumber(number);
+		entity.setTransactionId(UUID.randomUUID().toString());
+
+		final AttributeDetail attributeDetail = new AttributeDetail();
+		attributeDetail.setName(attribute);
+		attributeDetail.setValue(value);
+
+		final ProfileDetail profileDetail = new ProfileDetail();
+		profileDetail.getAtributeList().add(attributeDetail);
+
+		final Driver driver = new Driver();
+		driver.execute(new CreateSubscriberProfileOperation(entity, profileDetail));
+
+	}
+
+
+	/**
+	 * Method that assigns types of profiles per subscriber.
+	 *
+	 * @param number
+	 *            the number
+	 * @throws AdapterException
+	 *             the adapter exception
+	 */
+	public void attribute(long number) throws AdapterException {
+
+
+				insertProfile(number, "IdPrograma", "Cliente", "Cliente Home", "Amsys", "H1ACD030");
+				
+	}
+
+
+}

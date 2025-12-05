@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<n1:config xmlns:n1="http://www.bea.com/ns/wlevs/config/application">
+	<jms-adapter>
+		<name>eirf-jms-inboundDQ</name>
+		<jndi-provider-url>t3://192.168.159.199:7004</jndi-provider-url>
+		<jndi-factory>weblogic.jndi.WLInitialContextFactory</jndi-factory>
+		<connection-jndi-name>jms/eirtriggerCF</connection-jndi-name>
+		<destination-jndi-name>jms/eirtriggerDQ</destination-jndi-name>
+		<session-transacted>false</session-transacted>
+		<concurrent-consumers>5</concurrent-consumers>
+	</jms-adapter>	
+	<jms-adapter>
+		<name>eirf-jms-inboundRQ</name>
+		<jndi-provider-url>t3://192.168.159.199:7004</jndi-provider-url>
+		<jndi-factory>weblogic.jndi.WLInitialContextFactory</jndi-factory>
+		<connection-jndi-name>jms/eirtriggerCF</connection-jndi-name>
+		<destination-jndi-name>jms/eirtriggerRQ</destination-jndi-name>
+		<session-transacted>false</session-transacted>
+		<concurrent-consumers>5</concurrent-consumers>
+	</jms-adapter>
+	<jms-adapter>
+		<name>eirf-jms-outboundDQ</name>
+		<jndi-provider-url>t3://192.168.159.199:7004</jndi-provider-url>
+		<jndi-factory>weblogic.jndi.WLInitialContextFactory</jndi-factory>
+		<connection-jndi-name>jms/eirAs400CF</connection-jndi-name>
+		<destination-jndi-name>jms/eirAs400DQ</destination-jndi-name>
+		<session-transacted>false</session-transacted>
+		<concurrent-consumers>5</concurrent-consumers>
+	</jms-adapter>
+	<jms-adapter>
+		<name>eirf-jms-outboundRQ</name>
+		<jndi-provider-url>t3://192.168.159.199:7004</jndi-provider-url>
+		<jndi-factory>weblogic.jndi.WLInitialContextFactory</jndi-factory>
+		<connection-jndi-name>jms/eirAs400CF</connection-jndi-name>
+		<destination-jndi-name>jms/eirAs400RQ</destination-jndi-name>
+		<session-transacted>false</session-transacted>
+		<concurrent-consumers>5</concurrent-consumers>
+	</jms-adapter>
+	<processor>
+		<name>eirForwarderProcessor</name>
+		<rules>
+			<query id="eirGeneral" active="true">
+        <![CDATA[ select asf.transactionId, asf.imei, asf.imsi, asf.msisdn from eirForwarderInputChannel [now] as asf ]]>
+			</query>
+		</rules>
+	</processor>
+	<channel>
+		<name>eirForwarderOutputChannel</name>
+		<selector>eirGeneral</selector>
+	</channel>
+</n1:config>

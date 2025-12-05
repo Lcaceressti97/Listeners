@@ -1,0 +1,138 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:rm="http://www.millicom.com/jsf/rm"
+	template="/layout/template.xhtml">
+
+	<ui:define name="body">
+		<rm:form id="formAdminLaborTypes">
+			<ui:define name="contentSection">
+
+				<rm:sectionFormTable idSection="sectionAdminLaborTypes"
+					idForm="formAdminLaborTypes" managedBean="adminLaborTypeView"
+					header="#{msg.header_panel_adminLaborType}"
+					render="tableAdminLaborTypes" table="tableAdminLaborTypes"
+					dataModel="#{adminLaborTypeView.adminLaborTypeImpl.laborTypeList}">
+
+					<p:dataTable rowKey="#{data.id}" rowKeyVar="rkv" 
+						id="tableAdminLaborTypes"
+						value="#{adminLaborTypeView.adminLaborTypeImpl.laborTypeList.resultList}"
+						var="data" editable="true" editMode="cell" height="350px"
+						rows="#{adminLaborTypeView.adminLaborTypeImpl.laborTypeList.pageSize + 1}">
+
+						<p:column style="width:16px;text-align:center">
+							<h:selectBooleanCheckbox value="#{data.selected}"
+								rendered="#{!data.isLastTable}">
+								<p:ajax event="change"
+									update=":formAdminLaborTypes:buttonDelete, :formAdminLaborTypes:buttonEdit"
+									ajax="true" />
+							</h:selectBooleanCheckbox>
+						</p:column>
+
+						<p:column headerText="#{msg.label_common_code}">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputCode" value="#{data.code}" />
+									<p:message id="msgCode" for="outputCode" />
+								</f:facet>
+								<f:facet name="input">
+									<p:inputText id="inputCode" value="#{data.code}"
+										style="width:50%"
+										readonly="#{!data.isLastTable or !adminLaborTypeView.adminLaborTypeImpl.laborTypeList.exclusiveInsertionActivaded}" >
+										<p:ajax partialSubmit="true" event="blur" />
+									</p:inputText>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+
+						<p:column headerText="#{msg.label_common_name}">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputName" value="#{data.name}" />
+									<p:message id="msgName" for="outputName" />
+								</f:facet>
+								<f:facet name="input">
+									<p:inputText id="inputName" value="#{data.name}"
+										style="width:50%" readonly="#{!data.isLastTable}" >
+										<p:ajax partialSubmit="true" event="blur" />
+									</p:inputText>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+
+						<p:column headerText="#{msg.label_common_description}">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputDescription" value="#{data.description}" style="width:90%; word-break: break-word;" />
+									<p:message id="msgDescription" for="outputDescription" />
+								</f:facet>
+								<f:facet name="input">
+									<p:inputText id="inputDescription" value="#{data.description}"
+											style="width:90%; word-break: break-word;" readonly="#{!data.isLastTable}" >
+										<p:ajax partialSubmit="true" event="blur" />
+									</p:inputText>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+
+						<p:column headerText="#{msg.label_common_price}">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputPrice" style="text-align: right;" value="#{data.price}">
+										<f:convertNumber type="number" groupingUsed="false" minFractionDigits="2" maxFractionDigits="2" />
+									</h:outputText>
+									<p:message id="msgPrice" for="outputPrice" />
+								</f:facet>
+								<f:facet name="input">
+									<p:inputText id="inputPrice" value="#{data.price}" converterMessage="#{msg['message.error.nonNumber']}"
+											style="width:90%" styleClass="decimal" readonly="#{!data.isLastTable}">
+										<p:ajax partialSubmit="true" event="blur" />
+										<f:convertNumber type="number" groupingUsed="false" maxFractionDigits="2" maxIntegerDigits="10"  />
+										<f:validateDoubleRange minimum="0.01" />
+									</p:inputText>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+
+						<p:column headerText="#{msg.label_common_status}">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputStatus"
+										value="#{msg[data.status.label]}" />
+									<p:message id="msgStatus" for="outputStatus" />
+								</f:facet>
+								<f:facet name="input">
+									<h:outputText id="inputStatus"
+										value="#{msg[data.status.label]}" />
+									<p:message id="msgInputStatus" for="inputStatus"
+										rendered="#{!data.isLastTable or !adminLaborTypeView.adminLaborTypeImpl.laborTypeList.exclusiveInsertionActivaded}" />
+									<h:selectOneMenu id="status" value="#{data.status}"
+										rendered="#{data.isLastTable and adminLaborTypeView.adminLaborTypeImpl.laborTypeList.exclusiveInsertionActivaded}">
+										<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+										<f:selectItems value="#{handlerEnumValues.status}"
+											var="status" itemValue="#{status}"
+											itemLabel="#{msg[status.label]}" />
+										<p:ajax partialSubmit="true" event="blur" />
+									</h:selectOneMenu>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+						
+						<rm:columnEmpty />
+					</p:dataTable>
+				</rm:sectionFormTable>
+
+				<rm:sectionActions render="formAdminLaborTypes,tableAdminLaborTypes"
+					dataModel="#{adminLaborTypeView.adminLaborTypeImpl.laborTypeList}"
+					idForm="formAdminLaborTypes" managedBean="adminLaborTypeView"
+					showButtonBack="false" idBlock="sectionAdminLaborTypes"
+					showButtonSave="false" />
+			</ui:define>
+		</rm:form>
+	</ui:define>
+</ui:composition>

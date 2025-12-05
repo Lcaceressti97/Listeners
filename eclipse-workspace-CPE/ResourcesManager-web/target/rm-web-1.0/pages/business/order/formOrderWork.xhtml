@@ -1,0 +1,575 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core" xmlns:h="http://java.sun.com/jsf/html" xmlns:p="http://primefaces.org/ui"
+	xmlns:rm="http://www.millicom.com/jsf/rm" template="/layout/template.xhtml">
+
+	<ui:define name="body">
+
+		<rm:form id="formOrderWork">
+			<ui:define name="contentSection">
+				<p:panel header="#{workOrder.newOrder? msg.label_actionMenu_createOt:msg.label_actionMenu_editOt}">
+					<p:spacer width="10" />
+					<!-- 		start			section general info wo -->
+					<p:panel header="#{msg.label_general}">
+
+						<h:panelGrid columns="4">
+							<ui:decorate template="/layout/edit.xhtml">
+								<ui:define name="label">#{msg.label_number_ot}</ui:define>
+								<p:inputText styleClass="fieldForForm" id="numberOt" readonly="true" value="#{workOrder.orderNumber}"
+									required="true">
+									<p:ajax partialSubmit="true" event="blur" />
+								</p:inputText>
+								<ui:param name="idField" value="numberOt" />
+								<ui:param name="required" value="false" />
+							</ui:decorate>
+
+							<ui:decorate template="/layout/edit.xhtml">
+								<ui:define name="label">#{msg.label_reference_external}</ui:define>
+								<p:inputText styleClass="fieldForForm" id="extRef" value="#{workOrder.externalRefId}"
+									readonly="#{!workOrder.newOrder}" maxlength="30" validatorMessage="#{msg.message_validation_alphanumeric}">
+									<f:validateRegex pattern="^[a-zA-Z0-9ñÑ_\-]+$" />
+									<p:ajax partialSubmit="true" event="blur" />
+								</p:inputText>
+								<ui:param name="idField" value="extRef" />
+								<ui:param name="required" value="false" />
+							</ui:decorate>
+
+							<ui:decorate template="/layout/edit.xhtml">
+								<ui:define name="label">#{msg.label_type_work}</ui:define>
+								<p:selectOneMenu id="workType" styleClass="fieldForForm" value="#{workOrder.taskTypeCategory}" required="true"
+									filter="true" filterMatchMode="contains" disabled="#{!workOrder.newOrder}">
+									<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+									<f:selectItems value="#{workOrder.workTypeList}" var="workTypes" itemValue="#{workTypes}"
+										itemLabel="#{workTypes.name}" />
+									<f:converter converterId="entityConverter" />
+									<p:ajax partialSubmit="true" event="blur" />
+									<p:ajax listener="#{workOrder.onCategoryChange}" update="taskType" />
+
+								</p:selectOneMenu>
+								<ui:param name="idField" value="workType" />
+								<ui:param name="required" value="false" />
+							</ui:decorate>
+							<ui:decorate template="/layout/edit.xhtml">
+								<ui:define name="label">#{msg.label_type_task}</ui:define>
+								<p:selectOneMenu id="taskType" styleClass="fieldForForm" value="#{workOrder.taskType}" required="true"
+									filter="true" filterMatchMode="contains" disabled="#{!workOrder.newOrder}">
+									<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+									<f:selectItems value="#{workOrder.taskTypeList}" var="taskType" itemValue="#{taskType}"
+										itemLabel="#{taskType.name}" />
+									<f:converter converterId="entityConverter" />
+									<p:ajax partialSubmit="true" event="blur" />
+									<p:ajax listener="#{workOrder.onTaskChange}" update="earlytDate searchInit searchEnd durationTask" />
+
+								</p:selectOneMenu>
+								<ui:param name="idField" value="taskType" />
+								<ui:param name="required" value="false" />
+							</ui:decorate>
+
+
+							<ui:decorate template="/layout/edit.xhtml">
+								<ui:define name="label">#{msg.label_common_duration}</ui:define>
+								<p:inputText id="durationTask" value="#{workOrder.taskType.duration}" readonly="true" styleClass="fieldForForm" />
+								<ui:param name="idField" value="durationTask" />
+								<ui:param name="required" value="false" />
+							</ui:decorate>
+
+							<ui:decorate template="/layout/edit.xhtml">
+								<ui:define name="label">#{msg.label_description_ot}</ui:define>
+								<p:inputTextarea styleClass="fieldForForm" id="description" maxlength="800" value="#{workOrder.description}"
+									rows="4" autoResize="false" validatorMessage="#{msg.message_validation_alphanumeric}">
+									<f:validateRegex pattern="^[a-zA-Z0-9\*_\-\[\]\?¡¿!#\$%/\(\)=\{\}\+\|\.,;:áéíóú \(\n\r\|\n\|\r\)]+$" />
+									<p:ajax partialSubmit="true" event="blur" />
+								</p:inputTextarea>
+								<ui:param name="idField" value="description" />
+								<ui:param name="required" value="false" />
+							</ui:decorate>
+							<ui:decorate template="/layout/edit.xhtml">
+								<ui:define name="label">#{msg.label_crm_comment}</ui:define>
+								<p:inputTextarea styleClass="fieldForForm" id="Crmcomment" maxlength="256" value="#{workOrder.crmComment}"
+									rows="4" autoResize="false" validatorMessage="#{msg.message_validation_alphanumeric}">
+									<f:validateRegex pattern="^[a-zA-Z0-9\*_\-\[\]\?¡¿!#\$%/\(\)=\{\}\+\|\.,;:áéíóú \(\n\r\|\n\|\r\)]+$" />
+									<p:ajax partialSubmit="true" event="blur" />
+								</p:inputTextarea>
+								<ui:param name="idField" value="Crmcomment" />
+								<ui:param name="required" value="false" />
+							</ui:decorate>
+							<ui:decorate template="/layout/display.xhtml">
+								<ui:define name="label">#{msg.label_task_signContract}</ui:define>
+								<h:selectBooleanCheckbox id="taskSignContract" value="#{workOrder.task.signContract}" />
+								<ui:param name="idField" value="taskSignContract" />
+							</ui:decorate>
+							<ui:decorate template="/layout/edit.xhtml">
+								<ui:define name="label">#{msg.label_task_mc_building_type}</ui:define>
+								<p:inputText styleClass="fieldForForm" id="building_type"
+									value="#{workOrder.task.mcBuildingType}" required="false" maxlength="64">
+								</p:inputText>
+								<ui:param name="idField" value="building_type" />
+								<ui:param name="required" value="false" />
+							</ui:decorate>
+
+						</h:panelGrid>
+					</p:panel>
+					<!-- 			end section general info		 -->
+					<!-- start section client info -->
+					<p:panel header="#{msg.label_client}">
+						<h:panelGrid columns="3">
+							<ui:decorate template="/layout/edit.xhtml">
+								<ui:define name="label">#{msg.label_client_name}</ui:define>
+								<p:inputText styleClass="fieldForForm" id="nameClient" readonly="#{!workOrder.newOrder}"
+									value="#{workOrder.clientName}" required="true" maxlength="255"
+									validatorMessage="#{msg.message_validation_alphanumeric}">
+									<f:validateRegex pattern="^[a-zA-Z0-9ñÑáéíóúÁÉÍÓÚ\\s ]+$" />
+								</p:inputText>
+								<ui:param name="idField" value="nameClient" />
+								<ui:param name="required" value="false" />
+							</ui:decorate>
+							<ui:decorate template="/layout/edit.xhtml">
+								<ui:define name="label">#{msg.label_client_code}</ui:define>
+								<p:inputText styleClass="fieldForForm" id="codClient" readonly="#{!workOrder.newOrder}"
+									value="#{workOrder.clientCode}" required="true" maxlength="30"
+									validatorMessage="#{msg.message_validation_alphanumeric}">
+									<f:validateRegex pattern="^[a-zA-Z0-9ñÑáéíóúÁÉÍÓÚ\\s ]+$" />
+								</p:inputText>
+								<ui:param name="idField" value="codClient" />
+								<ui:param name="required" value="false" />
+							</ui:decorate>
+							<ui:decorate template="/layout/edit.xhtml">
+								<ui:define name="label">#{msg.label_client_phone}</ui:define>
+								<p:inputText styleClass="fieldForForm" id="phoneClient" value="#{workOrder.clientPhone}" maxlength="64"
+									validatorMessage="#{msg.message_validation_numeric}" required="true">
+									<f:validateRegex pattern="^[0-9]+$" />
+								</p:inputText>
+								<ui:param name="idField" value="phoneClient" />
+								<ui:param name="required" value="false" />
+							</ui:decorate>
+						</h:panelGrid>
+						<h:panelGrid columns="3">
+							<ui:decorate template="/layout/edit.xhtml">
+								<ui:define name="label">#{msg.label_client_contact}</ui:define>
+								<p:inputText styleClass="fieldForForm" id="contactClient" value="#{workOrder.contactName}" required="true"
+									maxlength="128" validatorMessage="#{msg.message_validation_alphanumeric}">
+									<f:validateRegex pattern="^[a-zA-Z0-9ñÑáéíóúÁÉÍÓÚ\\s ]+$" />
+								</p:inputText>
+								<ui:param name="idField" value="contactClient" />
+								<ui:param name="required" value="false" />
+							</ui:decorate>
+							<ui:decorate template="/layout/edit.xhtml">
+								<ui:define name="label">#{msg.label_client_phone_contact}</ui:define>
+								<p:inputText styleClass="fieldForForm" id="phoneContact" value="#{workOrder.contactPhone}" maxlength="64"
+									validatorMessage="#{msg.message_validation_numeric}">
+									<f:validateRegex pattern="^[0-9]+$" />
+								</p:inputText>
+								<ui:param name="idField" value="phoneContact" />
+								<ui:param name="required" value="false" />
+							</ui:decorate>
+							<ui:decorate template="/layout/edit.xhtml">
+								<ui:define name="label">#{msg.label_client_email}</ui:define>
+								<p:inputText styleClass="fieldForForm" id="emailClient" value="#{workOrder.contactEmail}" maxlength="100"
+									validatorMessage="#{msg.message_validation_email}">
+
+									<f:validateRegex pattern="[\w\.-]*[a-zA-Z0-9_]@[\w\.-]*[a-zA-Z0-9]\.[a-zA-Z][a-zA-Z\.]*[a-zA-Z]" />
+								</p:inputText>
+								<ui:param name="idField" value="emailClient" />
+								<ui:param name="required" value="false" />
+							</ui:decorate>
+							<ui:decorate template="/layout/edit.xhtml">
+								<ui:define name="label">#{msg.label_client_segmentation}</ui:define>
+								<p:selectOneMenu id="segmentation" style="width:125px;" value="#{workOrder.task.contractType}">
+									<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+									<f:selectItems value="#{adminWorkOrderView.adminWorkOrderImpl.listContracts}" var="contract"
+										itemLabel="#{contract.name}" itemValue="#{contract}" />
+									<f:converter converterId="entityConverter" />
+								</p:selectOneMenu>
+								<ui:param name="idField" value="segmentation" />
+								<ui:param name="required" value="false" />
+							</ui:decorate>
+						</h:panelGrid>
+					</p:panel>
+					<!-- 				end section client info	 -->
+					<!-- 					start section ubication info -->
+					<p:panel header="#{msg.label_location}">
+						<h:panelGrid columns="3">
+							<ui:decorate template="/layout/edit.xhtml">
+								<ui:define name="label">#{msg.label_location_region}</ui:define>
+								<p:selectOneMenu id="region" styleClass="fieldForForm" value="#{workOrder.region}" required="true" filter="true"
+									filterMatchMode="contains" disabled="#{!workOrder.newOrder}">
+									<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+									<f:selectItems value="#{workOrder.regionList}" var="region" itemValue="#{region}" itemLabel="#{region.name}" />
+									<f:converter converterId="entityConverter" />
+									<p:ajax partialSubmit="true" event="blur" />
+									<p:ajax listener="#{workOrder.onRegionChange}" update="district, node" />
+								</p:selectOneMenu>
+								<ui:param name="idField" value="region" />
+								<ui:param name="required" value="false" />
+							</ui:decorate>
+							<ui:decorate template="/layout/edit.xhtml">
+								<ui:define name="label">#{msg.label_location_district}</ui:define>
+								<p:selectOneMenu id="district" styleClass="fieldForForm" value="#{workOrder.district}" required="true"
+									filter="true" filterMatchMode="contains" disabled="#{!workOrder.newOrder}">
+									<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+									<f:selectItems value="#{workOrder.districtList}" var="district" itemValue="#{district}"
+										itemLabel="#{district.name}" />
+									<p:ajax listener="#{workOrder.onDisctrictChange}" update="city,node" />
+									<f:converter converterId="entityConverter" />
+									<p:ajax partialSubmit="true" event="blur" />
+								</p:selectOneMenu>
+								<ui:param name="idField" value="district" />
+								<ui:param name="required" value="false" />
+							</ui:decorate>
+
+							<ui:decorate template="/layout/edit.xhtml">
+								<ui:define name="label">#{msg.label_location_city}</ui:define>
+								<p:selectOneMenu id="city" styleClass="fieldForForm" panelStyle="width:400px" value="#{workOrder.node}"
+									required="true" filter="true" filterMatchMode="startsWith" disabled="#{!workOrder.newOrder}">
+
+									<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+									<f:selectItems value="#{workOrder.nodeList}" var="node" itemValue="#{node}" itemLabel="#{node.city}" />
+									<f:converter converterId="entityConverter" />
+									<p:ajax partialSubmit="true" event="blur" update="longitude,latitude,node" />
+									<p:ajax listener="#{workOrder.onCityChanged}" update="node,longitude,latitude" />
+								</p:selectOneMenu>
+								<ui:param name="idField" value="city" />
+								<ui:param name="required" value="false" />
+							</ui:decorate>
+
+						</h:panelGrid>
+
+						<h:panelGrid columns="3">
+							<ui:decorate template="/layout/edit.xhtml">
+								<ui:define name="label">#{msg.new_work_oder_node}</ui:define>
+								<p:selectOneMenu id="node" styleClass="fieldForForm" value="#{workOrder.node}" required="false" filter="true"
+									filterMatchMode="contains" disabled="#{!workOrder.newOrder}">
+									<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+									<f:selectItems value="#{workOrder.nodeList}" var="node" itemValue="#{node}" itemLabel="#{node.name}" />
+									<p:ajax partialSubmit="true" event="select" />
+									<p:ajax listener="#{workOrder.onNodeChange}" update="longitude, latitude" />
+									<f:converter converterId="entityConverter" />
+								</p:selectOneMenu>
+								<ui:param name="idField" value="node" />
+								<ui:param name="required" value="false" />
+							</ui:decorate>
+
+							<ui:decorate template="/layout/edit.xhtml">
+								<ui:define name="label">#{msg.new_work_oder_longitude}</ui:define>
+								<p:inputText styleClass="fieldForForm" id="longitude" value="#{workOrder.longitude}" required="false"
+									maxlength="128">
+								</p:inputText>
+								<ui:param name="idField" value="longitude" />
+								<ui:param name="required" value="false" />
+							</ui:decorate>
+
+							<ui:decorate template="/layout/edit.xhtml">
+								<ui:define name="label">#{msg.new_work_oder_latitude}</ui:define>
+								<p:inputText styleClass="fieldForForm" id="latitude" value="#{workOrder.latitude}" required="false"
+									maxlength="128">
+								</p:inputText>
+								<ui:param name="idField" value="latitude" />
+								<ui:param name="required" value="false" />
+							</ui:decorate>
+
+						</h:panelGrid>
+						<h:panelGrid columns="1">
+							<ui:decorate template="/layout/edit.xhtml">
+								<ui:define name="label">#{msg.label_location_address}</ui:define>
+								<p:inputTextarea styleClass="fieldForForm" id="address" required="true" value="#{workOrder.clientAddress}"
+									maxlength="200" validatorMessage="#{msg.message_validation_alphanumeric}" rows="4" autoResize="false">
+									<f:validateRegex pattern="^[a-zA-Z0-9ñÑáéíóúÁÉÍÓÚ#.,-\\s ]+$" />
+								</p:inputTextarea>
+								<ui:param name="idField" value="address" />
+								<ui:param name="required" value="false" />
+							</ui:decorate>
+						</h:panelGrid>
+
+					</p:panel>
+
+					<!--  end section ubication -->
+					<!-- 	start section availability -->
+					<p:panel header="#{msg.label_availability}">
+						<h:panelGrid columns="2">
+							<ui:decorate template="/layout/edit.xhtml">
+								<ui:define name="label">#{msg.label_availability_startd_date}</ui:define>
+
+								<p:inputText id="startDate" value="#{workOrder.today}" readonly="true" styleClass="fieldForForm" required="true">
+									<f:convertDateTime pattern="dd/MM/yyyy HH:mm:ss" timeZone="#{sessionScope.TIME_ZONE}" />
+								</p:inputText>
+								<ui:param name="idField" value="startDate" />
+								<ui:param name="required" value="false" />
+							</ui:decorate>
+
+							<ui:decorate template="/layout/edit.xhtml">
+								<ui:define name="label">#{msg.label_availability_early_start}</ui:define>
+								<p:inputText id="earlytDate" styleClass="fieldForForm" value="#{workOrder.earlyStartDate}" readonly="true"
+									required="true" placeholder="dd/MM/yyyy HH24:mm:ss">
+									<f:convertDateTime pattern="dd/MM/yyyy HH:mm:ss" timeZone="#{sessionScope.TIME_ZONE}" />
+								</p:inputText>
+
+								<ui:param name="idField" value="earlytDate" />
+								<ui:param name="required" value="false" />
+							</ui:decorate>
+
+
+
+							<ui:fragment rendered="#{!workOrder.newOrder}">
+								<ui:decorate template="/layout/edit.xhtml">
+									<ui:define name="label">#{msg.label_availability_schedule_start_date}</ui:define>
+									<p:inputText id="scheduleStart" styleClass="fieldForForm" value="#{workOrder.dateTimeInitSchedule}"
+										readonly="true" required="true" placeholder="dd/MM/yyyy HH24:mm:ss" rendered="#{!workOrder.newOrder}">
+										<f:convertDateTime pattern="dd/MM/yyyy HH:mm:ss" timeZone="#{sessionScope.TIME_ZONE}" />
+									</p:inputText>
+									<ui:param name="idField" value="scheduleStart" />
+									<ui:param name="required" value="false" />
+								</ui:decorate>
+							</ui:fragment>
+							<ui:fragment rendered="#{!workOrder.newOrder}">
+								<ui:decorate template="/layout/edit.xhtml">
+									<ui:define name="label">#{msg.label_availability_schedule_end_date}</ui:define>
+									<p:inputText id="scheduleEnd" styleClass="fieldForForm" value="#{workOrder.dateTimeEndSchedule}"
+										readonly="true" required="true" placeholder="dd/MM/yyyy HH24:mm:ss" rendered="#{!workOrder.newOrder}">
+										<f:convertDateTime pattern="dd/MM/yyyy HH:mm:ss" timeZone="#{sessionScope.TIME_ZONE}" />
+									</p:inputText>
+									<ui:param name="idField" value="scheduleEnd" />
+									<ui:param name="required" value="false" />
+								</ui:decorate>
+							</ui:fragment>
+							<ui:decorate template="/layout/edit.xhtml">
+								<ui:define name="label">#{msg.label_availability_search_start}</ui:define>
+								<p:calendar id="searchInit" styleClass="fieldForForm" timeZone="#{sessionScope.TIME_ZONE}"
+									placeholder="dd/MM/yyyy HH24:mm:ss" pattern="dd/MM/yyyy HH:mm:ss" value="#{workOrder.dateInitSearch}"
+									required="true">
+									<p:ajax partialSubmit="true" event="blur" />
+
+									<f:convertDateTime pattern="dd/MM/yyyy HH:mm:ss" timeZone="#{sessionScope.TIME_ZONE}" />
+								</p:calendar>
+								<ui:param name="idField" value="searchInit" />
+								<ui:param name="required" value="false" />
+							</ui:decorate>
+							<ui:decorate template="/layout/edit.xhtml">
+								<ui:define name="label">#{msg.label_availability_search_end}</ui:define>
+								<p:calendar id="searchEnd" styleClass="fieldForForm" timeZone="#{sessionScope.TIME_ZONE}"
+									placeholder="dd/MM/yyyy HH24:mm:ss" pattern="dd/MM/yyyy HH:mm:ss" value="#{workOrder.dateEndSearch}"
+									required="true">
+
+									<p:ajax partialSubmit="true" event="blur" />
+									<f:convertDateTime pattern="dd/MM/yyyy HH:mm:ss" timeZone="#{sessionScope.TIME_ZONE}" />
+								</p:calendar>
+								<ui:param name="idField" value="searchEnd" />
+								<ui:param name="required" value="false" />
+							</ui:decorate>
+						</h:panelGrid>
+						<h:panelGrid>
+							<p:commandButton id="buttonAvailability" onstart="showBlockUI();" oncomplete="hideBlockUI();"
+								value="#{msg.label_availability_btn_consult}" title="#{msg.label_availability_btn_consult}"
+								style="font-weight: normal; margin-right:4px;" action="#{workOrder.consultAviability}" update="formOrderWork">
+							</p:commandButton>
+
+							<p:spacer height="5" />
+
+							<p:fieldset legend="#{msg.label_availability_slot}">
+								<ui:decorate template="/layout/edit.xhtml">
+									<ui:define name="label">#{msg.label_availability_slot}</ui:define>
+									<p:selectOneMenu id="slot" style="width:300px" value="#{workOrder.slot}">
+										<f:selectItem itemLabel="#{msg.label_common_noSelection}" itemValue="" />
+										<f:selectItems value="#{workOrder.slotsConvert}" var="slotTemp" itemValue="#{slotTemp}" />
+										<p:ajax partialSubmit="true" event="blur" />
+									</p:selectOneMenu>
+									<ui:param name="idField" value="slot" />
+									<ui:param name="required" value="false" />
+								</ui:decorate>
+
+							</p:fieldset>
+							<p:spacer height="5" />
+							<p:commandButton id="ShowModalCreateOT"
+								value="#{workOrder.newOrder? msg.label_btn_create_ot: msg.label_btn_edit_ot }"
+								title="#{workOrder.newOrder? msg.label_btn_create_ot: msg.label_btn_edit_ot }"
+								style="font-weight: normal; margin-right:4px;" action="#{workOrder.showModalConfirmation}"
+								onstart="showBlockUI();" oncomplete="hideBlockUI();" update="dialogConfirmForm formOrderWork">
+							</p:commandButton>
+						</h:panelGrid>
+
+					</p:panel>
+					<!-- end section availability -->
+				</p:panel>
+			</ui:define>
+		</rm:form>
+
+		<p:dialog id="modalOrderWork" modal="true" resizable="false" header="#{msg.header_dialog_confirmation}"
+			widgetVar="modalOrderWork" width="80%" height="600px" onShow="hideBlockUI();" style="overflow:scroll"
+			responsive="true" draggable="false">
+
+
+			<h:form id="dialogConfirmForm">
+				<p:panel header="#{msg.ot_create_dialog}">
+					<h:panelGrid columns="7">
+						<h:panelGrid>
+							<p:outputLabel value="#{msg.label_number_ot}" />
+							<p:outputLabel value="#{workOrder.orderNumber}" styleClass="textfield" />
+						</h:panelGrid>
+						<h:panelGrid>
+							<p:outputLabel value="#{msg.label_reference_external}" />
+							<p:outputLabel value="#{workOrder.externalRefId}" styleClass="textfield" />
+						</h:panelGrid>
+
+
+						<h:panelGrid>
+							<p:outputLabel value="#{msg.label_type_work}" />
+							<p:outputLabel value="#{workOrder.taskTypeCategory.name}" styleClass="textfield" />
+						</h:panelGrid>
+						<h:panelGrid>
+							<p:outputLabel value="#{msg.label_type_task}" />
+							<p:outputLabel value="#{workOrder.taskType.name}" styleClass="textfield" />
+						</h:panelGrid>
+
+
+						<h:panelGrid>
+							<p:outputLabel value="#{msg.label_description_ot}" />
+							<p:outputLabel value="#{workOrder.description}" styleClass="textfield" />
+						</h:panelGrid>
+
+						<h:panelGrid>
+							<p:outputLabel value="#{msg.label_crm_comment}" />
+							<p:outputLabel value="#{workOrder.crmComment}" styleClass="textfield" />
+						</h:panelGrid>
+
+						<h:panelGrid>
+							<p:outputLabel value="#{msg.label_task_signContract}" />
+							<h:selectBooleanCheckbox id="taskSignContract" value="#{workOrder.task.signContract}" readonly="true"
+								disabled="true" />
+						</h:panelGrid>
+						<h:panelGrid>
+							<p:outputLabel value="#{msg.label_task_mc_building_type}" />
+							<p:outputLabel value="#{workOrder.task.mcBuildingType}" styleClass="textfield" />
+						</h:panelGrid>
+					</h:panelGrid>
+				</p:panel>
+				<p:panel header="#{msg.label_client}">
+					<h:panelGrid columns="7">
+						<h:panelGrid>
+							<p:outputLabel value="#{msg.label_client_name}" />
+							<p:outputLabel value="#{workOrder.clientName}" styleClass="textfield" />
+						</h:panelGrid>
+						<h:panelGrid>
+							<p:outputLabel value="#{msg.label_client_code}" />
+							<p:outputLabel value="#{workOrder.clientCode}" styleClass="textfield" />
+						</h:panelGrid>
+						<h:panelGrid>
+							<p:outputLabel value="#{msg.label_client_phone}" />
+							<p:outputLabel value="#{workOrder.clientPhone}" styleClass="textfield" />
+						</h:panelGrid>
+
+
+						<h:panelGrid>
+							<p:outputLabel value="#{msg.label_client_contact}" />
+							<p:outputLabel value="#{workOrder.contactName}" styleClass="textfield" />
+						</h:panelGrid>
+						<h:panelGrid>
+							<p:outputLabel value="#{msg.label_client_phone_contact}" />
+							<p:outputLabel value="#{workOrder.contactPhone}" styleClass="textfield" />
+						</h:panelGrid>
+						<h:panelGrid>
+							<p:outputLabel value="#{msg.label_client_email}" />
+							<p:outputLabel value="#{workOrder.contactEmail}" styleClass="textfield" />
+						</h:panelGrid>
+						<h:panelGrid>
+							<p:outputLabel value="#{msg.label_client_segmentation}" />
+							<h:outputLabel value="#{workOrder.task.contractType.name}" styleClass="textfield" />
+						</h:panelGrid>
+					</h:panelGrid>
+				</p:panel>
+				<p:panel header="#{msg.label_location}">
+					<h:panelGrid columns="4">
+						<h:panelGrid>
+							<p:outputLabel value="#{msg.label_location_region}" />
+							<p:outputLabel value="#{workOrder.region.name}" styleClass="textfield" />
+						</h:panelGrid>
+						<h:panelGrid>
+							<p:outputLabel value="#{msg.label_location_district}" />
+							<p:outputLabel value="#{workOrder.district.name}" styleClass="textfield" />
+						</h:panelGrid>
+
+						<h:panelGrid>
+							<p:outputLabel value="#{msg.label_location_city}" />
+							<p:outputLabel value="#{workOrder.node.city}" styleClass="textfield" />
+						</h:panelGrid>
+						<h:panelGrid>
+							<p:outputLabel value="#{msg.label_location_address}" />
+							<p:outputLabel value="#{workOrder.clientAddress}" styleClass="textfield" />
+						</h:panelGrid>
+					</h:panelGrid>
+				</p:panel>
+				<p:panel header="#{msg.label_availability}">
+					<h:panelGrid columns="6">
+						<h:panelGrid>
+							<p:outputLabel value="#{msg.label_availability_startd_date}" />
+							<p:outputLabel value="#{workOrder.today}" styleClass="textfield">
+								<f:convertDateTime pattern="dd/MM/yyyy HH:mm:ss" timeZone="#{sessionScope.TIME_ZONE}" />
+							</p:outputLabel>
+						</h:panelGrid>
+						<h:panelGrid>
+							<p:outputLabel value="#{msg.label_availability_early_start}" />
+							<p:outputLabel value="#{workOrder.earlyStartDate}" styleClass="textfield">
+								<f:convertDateTime pattern="dd/MM/yyyy HH:mm:ss" timeZone="#{sessionScope.TIME_ZONE}" />
+							</p:outputLabel>
+						</h:panelGrid>
+
+						<h:panelGrid>
+							<p:outputLabel value="#{msg.label_availability_schedule_start_date}" />
+							<p:outputLabel value="#{workOrder.dateTimeInitSchedule}" styleClass="textfield">
+								<f:convertDateTime pattern="dd/MM/yyyy HH:mm:ss" timeZone="#{sessionScope.TIME_ZONE}" />
+							</p:outputLabel>
+						</h:panelGrid>
+						<h:panelGrid>
+							<p:outputLabel value="#{msg.label_availability_schedule_end_date}" />
+							<p:outputLabel value="#{workOrder.dateTimeEndSchedule}" styleClass="textfield">
+								<f:convertDateTime pattern="dd/MM/yyyy HH:mm:ss" timeZone="#{sessionScope.TIME_ZONE}" />
+							</p:outputLabel>
+						</h:panelGrid>
+
+
+						<h:panelGrid>
+							<p:outputLabel value="#{msg.label_availability_search_start}" />
+							<p:outputLabel value="#{workOrder.dateInitSearch}" styleClass="textfield">
+								<f:convertDateTime pattern="dd/MM/yyyy HH:mm:ss" timeZone="#{sessionScope.TIME_ZONE}" />
+							</p:outputLabel>
+						</h:panelGrid>
+						<h:panelGrid>
+							<p:outputLabel value="#{msg.label_availability_search_end}" />
+							<p:outputLabel value="#{workOrder.dateEndSearch}" styleClass="textfield">
+								<f:convertDateTime pattern="dd/MM/yyyy HH:mm:ss" timeZone="#{sessionScope.TIME_ZONE}" />
+							</p:outputLabel>
+						</h:panelGrid>
+					</h:panelGrid>
+					<h:panelGrid>
+						<h:panelGrid>
+							<p:outputLabel value="#{msg.label_availability_slot}" />
+							<p:outputLabel value="#{workOrder.slot}" styleClass="textfield" />
+						</h:panelGrid>
+					</h:panelGrid>
+
+				</p:panel>
+
+
+				<h:panelGrid columns="2">
+
+					<p:commandButton id="buttonCreateOT" onstart="showBlockUI();" oncomplete="hideBlockUI();"
+						styleClass="ui-confirmdialog-yes" icon="ui-icon-check"
+						value="#{workOrder.newOrder? msg.label_btn_create_ot: msg.label_btn_edit_ot }"
+						title="#{workOrder.newOrder? msg.label_btn_create_ot: msg.label_btn_edit_ot }" action="#{workOrder.saveOrder}"
+						update="formOrderWork" resetValues="true">
+
+					</p:commandButton>
+
+					<p:commandButton value="#{msg.label_common_cancel}" styleClass="ui-confirmdialog-no" icon="ui-icon-close"
+						actionListener="#{workOrder.cancelModal}" inmediate="true" oncomplete="PF('modalOrderWork').hide();"
+						update=":formOrderWork">
+					</p:commandButton>
+
+				</h:panelGrid>
+			</h:form>
+		</p:dialog>
+
+	</ui:define>
+
+</ui:composition>

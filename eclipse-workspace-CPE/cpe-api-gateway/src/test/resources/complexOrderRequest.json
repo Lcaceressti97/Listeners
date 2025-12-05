@@ -1,0 +1,18 @@
+{
+	"channelId": 1,
+	"externalTransacionId": "777",
+	"comment": "Prueba 0101QA1",
+	"allOrNothing": true,
+	"orderRequestDetail": [{
+		"subscriberId": "959110805466655554",
+		"prodsuctId": 131,
+		"quantity": 1,
+		"orderType": "ACTIVATE",
+		"additionalParameters": {
+			"parameter" : [{
+				"key": "SMSTOKEN",
+				"value": "consulta"
+			}]
+		}
+	}]
+}

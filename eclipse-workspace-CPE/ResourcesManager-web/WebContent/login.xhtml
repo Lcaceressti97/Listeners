@@ -1,0 +1,58 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:rm="http://www.millicom.com/jsf/rm">
+
+	<f:metadata>
+		<f:event
+			listener="#{invalidationSessionView.invalidateSessionAndNew}"
+			type="preRenderView" />
+	</f:metadata>
+
+
+	<ui:decorate template="/layout/templateLogin.xhtml">
+
+		<ui:define name="body">
+
+			<h:form id="formLogin">
+				<p:growl id="messages" closable="true" globalOnly="true" />
+
+				<p:outputPanel id="outputPanelLogin">
+					<h:panelGroup>
+						<p:watermark for="username" id="watermarkUser"
+							value="#{msg.label_login_username}" />
+						<p:inputText id="username" value="#{loginView.username}"
+							autocomplete="off" required="true"
+							requiredMessage="#{msg['message.error.login.usernameRequired']}" />
+						<p:growl id="msgUsername" sticky="true" />
+					</h:panelGroup>
+
+					<h:panelGroup>
+						<p:watermark for="password" id="watermarkPassword"
+							value="#{msg.label_login_password}" />
+						<p:password id="password" value="#{loginView.pass}"
+							autocomplete="off" required="true"
+							requiredMessage="#{msg['message.error.login.passwordRequired']}" />
+						<p:growl id="msgPassword" sticky="true" />
+					</h:panelGroup>
+
+					<p:commandButton id="buttonLogin" update="formLogin, messages"
+						value="#{msg.label_common_login}" action="#{loginView.login}"
+						styleClass="login login-submit" onstart="showBlockUI();"
+						oncomplete="hideBlockUI();" ajax="true" />
+				</p:outputPanel>
+
+				<rm:block idBlock="outputPanelLogin" />
+
+			</h:form>
+
+
+
+		</ui:define>
+	</ui:decorate>
+
+</ui:composition>

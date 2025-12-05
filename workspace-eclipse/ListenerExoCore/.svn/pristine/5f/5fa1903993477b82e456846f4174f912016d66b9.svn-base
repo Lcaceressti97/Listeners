@@ -1,0 +1,452 @@
+/**
+ * Class CallTables.
+ * 
+ * @author Leonardo Vijil
+ * @since 26/6/2020
+ */
+package hn.com.tigo.core.invoice.pdf;
+
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.Locale;
+
+import javax.xml.bind.JAXBException;
+import javax.xml.transform.TransformerConfigurationException;
+import javax.xml.transform.TransformerFactoryConfigurationError;
+
+import com.itextpdf.io.font.FontConstants;
+import com.itextpdf.kernel.font.PdfFont;
+import com.itextpdf.layout.border.GrooveBorder;
+import com.itextpdf.layout.element.Table;
+import com.itextpdf.layout.property.TextAlignment;
+
+import hn.com.tigo.core.invoice.pdf.structure.Calls;
+import hn.com.tigo.core.invoice.pdf.structure.Roaming;
+import hn.com.tigo.core.invoice.pdf.structure.RoamingNav;
+import hn.com.tigo.core.invoice.pdf.structure.SumConsumeDetail;
+import hn.com.tigo.core.invoice.pdf.structure.SumConsumeSpecific;
+import hn.com.tigo.core.invoice.utils.InvoiceConstantListener;
+import hn.com.tigo.core.invoice.utils.InvoiceUtils;
+import hn.com.tigo.core.invoice.xml.jaxb.resume.BILLLIST;
+import hn.com.tigo.core.invoice.xml.jaxb.resume.BILLLIST.BILLINFO.BILLRUN.BILLSUMCHARGESUMM.DISPFEECATEGORY.CATEGORYCHARGESUMM;
+
+public class CallTables {
+
+	Cells cell = new Cells();
+
+	/**
+	 * The header page invoice calls detail
+	 * 
+	 * @param titleNumber
+	 * @param number
+	 * @param titleNumberInvoice
+	 * @param NumberInvoice
+	 * @return headerInvoiceCallsDetail type Table itext
+	 */
+	public Table header(String titleNumber, String number, String titleNumberInvoice, String NumberInvoice) {
+		float[] pointColumnWidths = { 78F, 100F };
+		Table headerInvoiceCallsDetail = new Table(pointColumnWidths);
+
+		headerInvoiceCallsDetail.addCell(cell.cellGeneralEightLeft(titleNumber).setBold());
+		headerInvoiceCallsDetail.addCell(cell.cellGeneralEightLeft(number));
+		headerInvoiceCallsDetail.addCell(cell.cellGeneralEightLeft(titleNumberInvoice).setBold());
+		headerInvoiceCallsDetail.addCell(cell.cellGeneralEightLeft(NumberInvoice));
+
+		headerInvoiceCallsDetail.setFixedPosition(InvoiceConstantListener.paramXHeaderInvoiceCallsDetail,
+				765,
+				InvoiceConstantListener.paramWidthHeaderInvoiceCallsDetail);
+
+		return headerInvoiceCallsDetail;
+	}
+
+	/**
+	 * This information the body invoice calls detail
+	 * 
+	 * @param call
+	 * @return Table type Table itext
+	 */
+	public Table body(Calls call) {
+		float[] pointColumnWidths = { 100F, 100F, 100F, 100F, 100F };
+		Table bodyInformationInvoiceCallsDetail = new Table(pointColumnWidths);
+		bodyInformationInvoiceCallsDetail.setTextAlignment(TextAlignment.CENTER);
+		bodyInformationInvoiceCallsDetail.addCell(cell.cellCalls(call.getDateCall()));
+		bodyInformationInvoiceCallsDetail.addCell(cell.cellCalls(call.getHourCall()));
+		bodyInformationInvoiceCallsDetail.addCell(cell.cellCalls(call.getDestinationCall()));
+		bodyInformationInvoiceCallsDetail.addCell(cell.cellCallsDuration(call.getDurationCall()));
+		bodyInformationInvoiceCallsDetail.addCell(cell.cellCalls(call.getValeCall()));
+
+		bodyInformationInvoiceCallsDetail.setWidth(InvoiceConstantListener.paramWidthBodyInvoiceCallsDetail);
+		bodyInformationInvoiceCallsDetail.setMarginLeft(InvoiceConstantListener.marginLeftBodyInvoiceCallsDetail);
+
+		return bodyInformationInvoiceCallsDetail;
+	}
+	
+	public Table bodyUnified(SumConsumeDetail call) {
+		float[] pointColumnWidths = { 20F, 45F, 45F, 45F, 45F, 45F, 45F, 45F, 45F, 45F, 45F, 45F, 45F };
+		Table bodyInformationInvoiceCallsDetail = new Table(pointColumnWidths);
+		bodyInformationInvoiceCallsDetail.addCell(cell.cellCallsUnifiedNo(spaceEmpty(String.valueOf(call.getNumero()),3," "))).setTextAlignment(TextAlignment.LEFT);
+		bodyInformationInvoiceCallsDetail.addCell(cell.cellCallsUnified(spaceEmpty(call.getTelefono(),9," "))).setTextAlignment(TextAlignment.CENTER);
+		bodyInformationInvoiceCallsDetail.addCell(cell.cellCallsUnified("$"+spaceEmpty(call.getPlanOferPrimar(),9,""))).setTextAlignment(TextAlignment.RIGHT);
+		bodyInformationInvoiceCallsDetail.addCell(cell.cellCallsUnified("$"+spaceEmpty(call.getPlanServiVoz(),9,""))).setTextAlignment(TextAlignment.RIGHT);
+		bodyInformationInvoiceCallsDetail.addCell(cell.cellCallsUnified("$"+spaceEmpty(call.getMensjServicios(),9,""))).setTextAlignment(TextAlignment.RIGHT);
+		bodyInformationInvoiceCallsDetail.addCell(cell.cellCallsUnified("$"+spaceEmpty(call.getRifasEncue(),9,""))).setTextAlignment(TextAlignment.RIGHT);
+		bodyInformationInvoiceCallsDetail.addCell(cell.cellCallsUnified("$"+spaceEmpty(call.getPlanServInter(),9,""))).setTextAlignment(TextAlignment.RIGHT);
+		bodyInformationInvoiceCallsDetail.addCell(cell.cellCallsUnified("$"+spaceEmpty(call.getOtroCargosServ(),9,""))).setTextAlignment(TextAlignment.RIGHT);
+		bodyInformationInvoiceCallsDetail.addCell(cell.cellCallsUnified("$"+spaceEmpty(call.getOtroCargoServSinImp(),9,""))).setTextAlignment(TextAlignment.RIGHT);
+		bodyInformationInvoiceCallsDetail.addCell(cell.cellCallsUnified("$"+spaceEmpty(call.getRebajasDescuentos(),9,""))).setTextAlignment(TextAlignment.RIGHT);
+		bodyInformationInvoiceCallsDetail.addCell(cell.cellCallsUnified("$"+spaceEmpty(call.getImpuesto15(),9,""))).setTextAlignment(TextAlignment.RIGHT);
+		bodyInformationInvoiceCallsDetail.addCell(cell.cellCallsUnified("$"+spaceEmpty(call.getCuotaEquipo(),9,""))).setTextAlignment(TextAlignment.RIGHT);
+		bodyInformationInvoiceCallsDetail.addCell(cell.cellCallsUnifiedTotPagar("$"+spaceEmpty(call.getTotalPagar(),9,""))).setTextAlignment(TextAlignment.RIGHT);
+
+		bodyInformationInvoiceCallsDetail.setWidth(560);
+		bodyInformationInvoiceCallsDetail.setMarginLeft(10);
+
+		return bodyInformationInvoiceCallsDetail;
+	}
+	
+	private String spaceEmpty(String value, final int cantDigit, String chart) {
+
+		if (value.length() < cantDigit) {
+			for (int i = value.length(); i < cantDigit; i++) {
+				value = chart + value;
+			}
+		}
+		return value;
+	}
+	
+	public Table bodyRoaming(Roaming call) {
+		float[] pointColumnWidths = { 45F, 65F, 65F, 65F, 65F, 65F, 65F, 65F };
+		Table bodyInformationInvoiceCallsDetail = new Table(pointColumnWidths);
+		bodyInformationInvoiceCallsDetail.setTextAlignment(TextAlignment.CENTER);
+		bodyInformationInvoiceCallsDetail.addCell(cell.cellCalls(call.getNo()));
+		bodyInformationInvoiceCallsDetail.addCell(cell.cellCalls(call.getDate()));
+		bodyInformationInvoiceCallsDetail.addCell(cell.cellCalls(call.getHour()));
+		bodyInformationInvoiceCallsDetail.addCell(cell.cellCallsDuration(call.getDuration()));
+		bodyInformationInvoiceCallsDetail.addCell(cell.cellCalls(call.getNumero()));
+		bodyInformationInvoiceCallsDetail.addCell(cell.cellCalls(call.getDestination()));
+		bodyInformationInvoiceCallsDetail.addCell(cell.cellCalls(call.getOperador()));
+		bodyInformationInvoiceCallsDetail.addCell(cell.cellCalls(call.getValue()));
+
+		bodyInformationInvoiceCallsDetail.setWidth(InvoiceConstantListener.paramWidthBodyInvoiceCallsDetail);
+		bodyInformationInvoiceCallsDetail.setMarginLeft(InvoiceConstantListener.marginLeftBodyInvoiceCallsDetail);
+
+		return bodyInformationInvoiceCallsDetail;
+	}
+	
+	public Table bodyRoamingNav(RoamingNav call) {
+		float[] pointColumnWidths = { 50F, 75F, 75F, 75F, 75F, 75F, 75F };
+		Table bodyInformationInvoiceCallsDetail = new Table(pointColumnWidths);
+		bodyInformationInvoiceCallsDetail.setTextAlignment(TextAlignment.CENTER);
+		bodyInformationInvoiceCallsDetail.addCell(cell.cellCalls(call.getNo()));
+		bodyInformationInvoiceCallsDetail.addCell(cell.cellCalls(call.getDate()));
+		bodyInformationInvoiceCallsDetail.addCell(cell.cellCalls(call.getHour()));
+		bodyInformationInvoiceCallsDetail.addCell(cell.cellCallsRight(call.getDuration()));
+		bodyInformationInvoiceCallsDetail.addCell(cell.cellCalls(call.getApn()));
+		bodyInformationInvoiceCallsDetail.addCell(cell.cellCalls(call.getOperador()));
+		bodyInformationInvoiceCallsDetail.addCell(cell.cellCalls(call.getValue()));
+
+		bodyInformationInvoiceCallsDetail.setWidth(InvoiceConstantListener.paramWidthBodyInvoiceCallsDetail);
+		bodyInformationInvoiceCallsDetail.setMarginLeft(InvoiceConstantListener.marginLeftBodyInvoiceCallsDetail);
+
+		return bodyInformationInvoiceCallsDetail;
+	}
+	
+	/**
+	 * This information the body Total
+	 * 
+	 * @param title
+	 * @param totalMinutes
+	 * @param totalAmount
+	 * @return Table with totalAmount
+	 */
+	public Table bodyTotal(final String title, final String totalMinutes, final String totalAmount) {
+		float[] pointColumnWidths = { 100F, 40F, 158F, 100F, 100F };
+		Table bodyInformationInvoiceCallsDetail = new Table(pointColumnWidths);
+		bodyInformationInvoiceCallsDetail.setTextAlignment(TextAlignment.CENTER);
+		bodyInformationInvoiceCallsDetail.addCell(cell.cellCalls(""));
+		bodyInformationInvoiceCallsDetail.addCell(cell.cellCalls(""));
+		bodyInformationInvoiceCallsDetail.addCell(cell.cellCallsBold(title));
+		bodyInformationInvoiceCallsDetail.addCell(cell.cellCallsDuration(totalMinutes));
+		bodyInformationInvoiceCallsDetail.addCell(cell.cellCalls(totalAmount));
+
+		bodyInformationInvoiceCallsDetail.setWidth(InvoiceConstantListener.paramWidthBodyInvoiceCallsDetail);
+		bodyInformationInvoiceCallsDetail.setMarginLeft(InvoiceConstantListener.marginLeftBodyInvoiceCallsDetail);
+
+		return bodyInformationInvoiceCallsDetail;
+	}
+
+	/**
+	 * This title the body invoice calls detail
+	 * 
+	 * @param call
+	 * @return Table type Table itext
+	 */
+	public Table bodyTitle() {
+		float[] pointColumnWidths = { 100F, 100F, 100F, 100F, 100F };
+		Table bodyTitleInvoiceCallsDetail = new Table(pointColumnWidths);
+
+		// title table
+		bodyTitleInvoiceCallsDetail.addCell(cell.cellTitleCalls("Fecha"));
+		bodyTitleInvoiceCallsDetail.addCell(cell.cellTitleCalls("Hora"));
+		bodyTitleInvoiceCallsDetail.addCell(cell.cellTitleCalls("Destino"));
+		bodyTitleInvoiceCallsDetail.addCell(cell.cellTitleCallsDuracion("Duración"));
+		bodyTitleInvoiceCallsDetail.addCell(cell.cellTitleCalls("Valor"));
+
+		bodyTitleInvoiceCallsDetail.setWidth(InvoiceConstantListener.paramWidthBodyInvoiceCallsDetail);
+		bodyTitleInvoiceCallsDetail.setMarginTop(InvoiceConstantListener.marginTopBodyInvoiceCallsDetail);
+		bodyTitleInvoiceCallsDetail.setMarginLeft(InvoiceConstantListener.marginLeftBodyInvoiceCallsDetail);
+
+		return bodyTitleInvoiceCallsDetail;
+	}
+	
+	public Table bodyTitleUnified() {
+		float[] pointColumnWidths = { 20F, 45F, 45F, 45F, 45F, 45F, 45F, 45F, 45F, 45F, 45F, 45F, 45F };
+		Table bodyTitleInvoiceCallsDetail = new Table(pointColumnWidths).setBorder(new GrooveBorder(1));
+
+		// title table
+		bodyTitleInvoiceCallsDetail.addCell(cell.cellTitleCallsUnifiedNo("No")).setTextAlignment(TextAlignment.CENTER);
+		bodyTitleInvoiceCallsDetail.addCell(cell.cellTitleCallsUnifiedNoTel("No.\n" + "Telefono")).setTextAlignment(TextAlignment.CENTER);
+		bodyTitleInvoiceCallsDetail.addCell(cell.cellTitleCallsUnifiedPlanOferPri("Planes \n" + "Oferta \n" + "Primaria")).setTextAlignment(TextAlignment.CENTER);
+		bodyTitleInvoiceCallsDetail.addCell(cell.cellTitleCallsUnifiedPlanServoz("Planes y \n" + "Servicios \n" + "de Voz")).setTextAlignment(TextAlignment.CENTER);
+		bodyTitleInvoiceCallsDetail.addCell(cell.cellTitleCallsUnifiedMenServ("Mensajería\n" + "y\n" + " Servicios")).setTextAlignment(TextAlignment.CENTER);
+		bodyTitleInvoiceCallsDetail.addCell(cell.cellTitleCallsUnifiedRifEncu("Rifas y \n" + "Encuestas")).setTextAlignment(TextAlignment.CENTER);
+		bodyTitleInvoiceCallsDetail.addCell(cell.cellTitleCallsUnifiedPlanSerInter("Planes y \n" + "Servicios \n" + "de \n" + "Internet")).setTextAlignment(TextAlignment.CENTER);
+		bodyTitleInvoiceCallsDetail.addCell(cell.cellTitleCallsUnifiedOtroServ("Otros \n" + "Cargos y \n" + "Servicios")).setTextAlignment(TextAlignment.CENTER);
+		bodyTitleInvoiceCallsDetail.addCell(cell.cellTitleCallsUnifiedOtroServSinImp("Otros \n" + "Cargos y \n" + "Servicios \n" + "sin \n" + "Impuesto")).setTextAlignment(TextAlignment.CENTER);
+		bodyTitleInvoiceCallsDetail.addCell(cell.cellTitleCallsUnifiedRebDes("Rebajas \n" + "y \n" + "Descuentos\n" + "Otorgados")).setTextAlignment(TextAlignment.CENTER);
+		bodyTitleInvoiceCallsDetail.addCell(cell.cellTitleCallsUnifiedImp("Impuesto\n" + "15%")).setTextAlignment(TextAlignment.CENTER);
+		bodyTitleInvoiceCallsDetail.addCell(cell.cellTitleCallsUnifiedCoutaEquip("Cuota de \n" + "Equipo")).setTextAlignment(TextAlignment.CENTER);
+		bodyTitleInvoiceCallsDetail.addCell(cell.cellTitleCallsUnifiedTotPagar("Total \n" + "a \n" + "Pagar")).setTextAlignment(TextAlignment.CENTER);
+		
+
+		bodyTitleInvoiceCallsDetail.setWidth(560);
+		bodyTitleInvoiceCallsDetail.setMarginTop(125);
+		bodyTitleInvoiceCallsDetail.setMarginLeft(10);
+
+		return bodyTitleInvoiceCallsDetail;
+	}
+	
+	public Table bodyTitleRoaming() {
+		float[] pointColumnWidths = { 45F, 65F, 65F, 65F, 65F, 65F, 65F, 65F };
+		Table bodyTitleInvoiceCallsDetail = new Table(pointColumnWidths);
+
+		// title table
+		bodyTitleInvoiceCallsDetail.addCell(cell.cellTitleCalls("No."));
+		bodyTitleInvoiceCallsDetail.addCell(cell.cellTitleCalls("Fecha"));
+		bodyTitleInvoiceCallsDetail.addCell(cell.cellTitleCalls("Hora"));
+		bodyTitleInvoiceCallsDetail.addCell(cell.cellTitleCallsDuracion("Duración"));
+		bodyTitleInvoiceCallsDetail.addCell(cell.cellTitleCalls("Número"));
+		bodyTitleInvoiceCallsDetail.addCell(cell.cellTitleCalls("Destino"));
+		bodyTitleInvoiceCallsDetail.addCell(cell.cellTitleCalls("Operador"));
+		bodyTitleInvoiceCallsDetail.addCell(cell.cellTitleCalls("Valor"));
+
+		bodyTitleInvoiceCallsDetail.setWidth(InvoiceConstantListener.paramWidthBodyInvoiceCallsDetail);
+		bodyTitleInvoiceCallsDetail.setMarginTop(0);
+		bodyTitleInvoiceCallsDetail.setMarginLeft(InvoiceConstantListener.marginLeftBodyInvoiceCallsDetail);
+
+		return bodyTitleInvoiceCallsDetail;
+	}
+	
+	public Table bodyTitleRoamingMsj() {
+		float[] pointColumnWidths = { 45F, 65F, 65F, 65F, 65F, 65F, 65F, 65F };
+		Table bodyTitleInvoiceCallsDetail = new Table(pointColumnWidths);
+
+		// title table
+		bodyTitleInvoiceCallsDetail.addCell(cell.cellTitleCalls("No."));
+		bodyTitleInvoiceCallsDetail.addCell(cell.cellTitleCalls("Fecha"));
+		bodyTitleInvoiceCallsDetail.addCell(cell.cellTitleCalls("Hora"));
+		bodyTitleInvoiceCallsDetail.addCell(cell.cellTitleCalls("Cantidad"));
+		bodyTitleInvoiceCallsDetail.addCell(cell.cellTitleCalls("Número"));
+		bodyTitleInvoiceCallsDetail.addCell(cell.cellTitleCalls("Destino"));
+		bodyTitleInvoiceCallsDetail.addCell(cell.cellTitleCalls("Operador"));
+		bodyTitleInvoiceCallsDetail.addCell(cell.cellTitleCalls("Valor"));
+
+		bodyTitleInvoiceCallsDetail.setWidth(InvoiceConstantListener.paramWidthBodyInvoiceCallsDetail);
+		bodyTitleInvoiceCallsDetail.setMarginTop(0);
+		bodyTitleInvoiceCallsDetail.setMarginLeft(InvoiceConstantListener.marginLeftBodyInvoiceCallsDetail);
+
+		return bodyTitleInvoiceCallsDetail;
+	}
+
+	public Table bodyTitleRoamingApn() {
+		float[] pointColumnWidths = { 50F, 75F, 75F, 75F, 75F, 75F, 75F };
+		Table bodyTitleInvoiceCallsDetail = new Table(pointColumnWidths);
+
+		// title table
+		bodyTitleInvoiceCallsDetail.addCell(cell.cellTitleCalls("No."));
+		bodyTitleInvoiceCallsDetail.addCell(cell.cellTitleCalls("Fecha"));
+		bodyTitleInvoiceCallsDetail.addCell(cell.cellTitleCalls("Hora"));
+		bodyTitleInvoiceCallsDetail.addCell(cell.cellTitleCalls("Duración KB"));
+		bodyTitleInvoiceCallsDetail.addCell(cell.cellTitleCalls("APN"));
+		bodyTitleInvoiceCallsDetail.addCell(cell.cellTitleCalls("Operador"));
+		bodyTitleInvoiceCallsDetail.addCell(cell.cellTitleCalls("Valor"));
+
+		bodyTitleInvoiceCallsDetail.setWidth(InvoiceConstantListener.paramWidthBodyInvoiceCallsDetail);
+		bodyTitleInvoiceCallsDetail.setMarginTop(0);
+		bodyTitleInvoiceCallsDetail.setMarginLeft(InvoiceConstantListener.marginLeftBodyInvoiceCallsDetail);
+
+		return bodyTitleInvoiceCallsDetail;
+	}
+	
+	/**
+	 * This information total Minutes Plan
+	 * 
+	 * @param detail
+	 * @param totalDuration
+	 * @param totalValue
+	 * @return total Minutes Plan
+	 */
+	public Table totalMinutesPlan(String detail, String totalDuration, String totalValue) {
+		float[] pointColumnWidths = { 300F, 100F, 100F };
+		Table totalMinutesPlan = new Table(pointColumnWidths);
+
+		totalMinutesPlan.addCell(cell.cellGeneralEightRight(detail).setBold());
+		totalMinutesPlan.addCell(cell.cellGeneralSevenCenter(totalDuration));
+		totalMinutesPlan.addCell(cell.cellGeneralEightLeft(totalValue));
+
+		totalMinutesPlan.setMarginTop(InvoiceConstantListener.tenGeneral);
+		totalMinutesPlan.setWidth(InvoiceConstantListener.paramWidthBodyInvoiceCallsDetail);
+		totalMinutesPlan.setMarginLeft(InvoiceConstantListener.marginLeftBodyInvoiceCallsDetail);
+		// totalMinutesPlan.setMarginLeft(InvoiceConstantListener.marginTotalMinutesPlan);
+
+		return totalMinutesPlan;
+	}
+
+	/**
+	 * This information total Minutes all plans
+	 * 
+	 * @param count
+	 * @param title1
+	 * @param monto1
+	 * @param title2
+	 * @param monto2
+	 * @param title3
+	 * @param monto3
+	 * @return total Minutes all plans
+	 */
+	public Table totalMinutesPlanAll(final int count, final String title1, final String monto1, final String title2,
+			final String monto2, final String title3, final String monto3) {
+		float[] pointColumnWidths = { 50F, 40F, 30F, 30F, 50F, 40F };
+		Table totalMinutesPlanAll = new Table(pointColumnWidths);
+		if (count == 1) {
+			totalMinutesPlanAll.setMarginTop(InvoiceConstantListener.marginTopBodyInvoiceCallsDetail);
+		}
+
+		totalMinutesPlanAll.addCell(cell.cellGeneralEightLeft(title1).setBold());
+		totalMinutesPlanAll.addCell(cell.cellGeneralEightRight(monto1));
+		totalMinutesPlanAll.addCell(cell.cellGeneralEightLeft(title2).setBold());
+		totalMinutesPlanAll.addCell(cell.cellGeneralEightRight(monto2));
+		totalMinutesPlanAll.addCell(cell.cellGeneralEightLeft(title3).setBold());
+		totalMinutesPlanAll.addCell(cell.cellGeneralEightLeft(monto3));
+
+		totalMinutesPlanAll.setMarginTop(20);
+		totalMinutesPlanAll.setWidth(InvoiceConstantListener.paramWidthBodyInvoiceCallsDetailTotal);
+		totalMinutesPlanAll.setMarginLeft(InvoiceConstantListener.marginLeftBodyInvoiceCallsDetail);
+
+		return totalMinutesPlanAll;
+	}
+
+	public Table titleResume(final BILLLIST.BILLINFO request) throws ParseException {
+
+		float[] pointColumnWidths = { 60F, 60F, 80F, 10F, 60F, 20F, 60F };
+		Table bodyInformationInvoiceCallsDetail = new Table(pointColumnWidths);
+		Locale locale = new Locale("es", "ES");
+		SimpleDateFormat dfp = new SimpleDateFormat("dd-MM-yyyy", locale);
+		SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+		Date beginDate = sdf.parse(request.getBILLCYCLEINFO().getBILLCYCLEBEGIN());
+		Date endDate = sdf.parse(request.getBILLCYCLEINFO().getBILLCYCLEEND());
+		Date dueDate = sdf.parse(request.getBILLCYCLEINFO().getDUEDATE());
+		bodyInformationInvoiceCallsDetail
+				.addCell(cell.cellGeneralSevenCenter(request.getBILLRUN().get(0).getCUSTOMINFO().getCUSTID()));
+		bodyInformationInvoiceCallsDetail
+				.addCell(cell.cellGeneralSevenCenter(request.getBILLRUN().get(0).getBILLPROP().getINVOICEID()));
+		bodyInformationInvoiceCallsDetail
+				.addCell(cell.cellGeneralSevenCenter("Del " + dfp.format(beginDate) + " al " + dfp.format(endDate)));
+		bodyInformationInvoiceCallsDetail.addCell(cell.cellGeneralEightRight("."));
+		bodyInformationInvoiceCallsDetail
+				.addCell(cell.cellGeneralEightRight(request.getBILLRUN().get(0).getCURBILL().getCHARGE() + "00"));
+		bodyInformationInvoiceCallsDetail.addCell(cell.cellGeneralEightRight("."));
+		bodyInformationInvoiceCallsDetail.addCell(cell.cellGeneralEightRight(dfp.format(dueDate)));
+
+		bodyInformationInvoiceCallsDetail.setWidth(350);
+		bodyInformationInvoiceCallsDetail.setMarginLeft(198);
+
+		bodyInformationInvoiceCallsDetail.setMarginTop(60);
+		return bodyInformationInvoiceCallsDetail;
+	}
+
+	public Table titleResumePlans(final BILLLIST.BILLINFO request) throws ParseException {
+
+		float[] pointColumnWidths = { 100F };
+		Table bodyInformationInvoiceCallsDetail = new Table(pointColumnWidths);
+		int count = 0;
+		for (hn.com.tigo.core.invoice.xml.jaxb.resume.BILLLIST.BILLINFO.BILLRUN.BILLSUMCHARGESUMM.DISPFEECATEGORY obj : request.getBILLRUN().get(0).getBILLSUMCHARGESUMM().getDISPFEECATEGORY()) {
+			if("C_VOICE_PLAN_SERVICE".equalsIgnoreCase(obj.getDISPFEECATEGORY())) {
+				for (CATEGORYCHARGESUMM category : obj.getCATEGORYCHARGESUMM()) {
+					if("C_PRIMARY_VOICE".equalsIgnoreCase(category.getDISPFEEITEMGROUP())){
+						bodyInformationInvoiceCallsDetail.addCell(cell.cellGeneralSevenLeft(category.getDESC()));
+						count++;
+						if(count ==10) {
+							break;
+						}
+					}
+				}
+			}
+		}
+		bodyInformationInvoiceCallsDetail.setFixedPosition(40, 60, 100);
+		return bodyInformationInvoiceCallsDetail;
+	}
+	
+	public Table bodyUnifiedSummary(SumConsumeSpecific call, float width, float mLeft) throws TransformerConfigurationException, JAXBException, TransformerFactoryConfigurationError {
+		float[] pointColumnWidths = { 10F, 10F, 10F};
+		Table bodyInformationInvoiceCallsDetail = new Table(pointColumnWidths);
+		
+		InvoiceUtils utils = new InvoiceUtils();
+		
+		String[] completeDecimal = String.valueOf(call.getCantidad()).split("\\.");
+        String  cant = completeDecimal[0] + "." + utils.spaceCero(completeDecimal[1], 2 - completeDecimal[1].length());
+        cant = utils.formatAmount(utils.roundOutDecimal(Double.valueOf(cant), 2));
+        
+        String[] completeDecimal2 = String.valueOf(call.getValor()).split("\\.");
+        String  val = completeDecimal2[0] + "." + utils.spaceCero(completeDecimal2[1], 2 - completeDecimal2[1].length());
+        val = utils.formatAmount(utils.roundOutDecimal(Double.valueOf(val), 2));
+		
+		bodyInformationInvoiceCallsDetail.addCell(cell.cellCallsUnifiedDescrip(call.getDescription())).setTextAlignment(TextAlignment.CENTER);
+		bodyInformationInvoiceCallsDetail.addCell(cell.cellCallsUnifiedCant(cant)).setTextAlignment(TextAlignment.CENTER);
+		bodyInformationInvoiceCallsDetail.addCell(cell.cellCallsUnifiedVal(val)).setTextAlignment(TextAlignment.CENTER);
+
+		bodyInformationInvoiceCallsDetail.setWidth(width);
+		bodyInformationInvoiceCallsDetail.setMarginLeft(mLeft);
+
+		return bodyInformationInvoiceCallsDetail;
+	}
+	
+	public Table bodyTitleUnifiedSumm(float width, float mTop, float mLeft) {
+		float[] pointColumnWidths = { 10F, 10F, 10F };
+		Table bodyTitleInvoiceCallsDetail = new Table(pointColumnWidths).setBorder(new GrooveBorder(1));
+		// title table
+		bodyTitleInvoiceCallsDetail.addCell(cell.cellTitleCallsUnifiedDescrip("Descripcion")).setTextAlignment(TextAlignment.CENTER);
+		bodyTitleInvoiceCallsDetail.addCell(cell.cellTitleCallsUnifiedCant("Cant")).setTextAlignment(TextAlignment.CENTER);
+		bodyTitleInvoiceCallsDetail.addCell(cell.cellTitleCallsUnifiedVal("Valor")).setTextAlignment(TextAlignment.CENTER);
+		
+
+		bodyTitleInvoiceCallsDetail.setWidth(width);
+		bodyTitleInvoiceCallsDetail.setMarginTop(mTop);
+		bodyTitleInvoiceCallsDetail.setMarginLeft(mLeft);
+
+		return bodyTitleInvoiceCallsDetail;
+	}
+
+	public Table bodyTitleUnifiedSummHeader(String header, float width, float mTop, float mLeft) {
+		float[] pointColumnWidths = { 10F };
+		Table bodyTitleInvoiceCallsDetail = new Table(pointColumnWidths);
+		bodyTitleInvoiceCallsDetail.addCell(cell.cellTitleCallsUnifiedHeader(header)).setTextAlignment(TextAlignment.CENTER);
+		
+		bodyTitleInvoiceCallsDetail.setWidth(width);
+		bodyTitleInvoiceCallsDetail.setMarginTop(mTop);
+		bodyTitleInvoiceCallsDetail.setMarginLeft(mLeft);
+
+		return bodyTitleInvoiceCallsDetail;
+	}
+}

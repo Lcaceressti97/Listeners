@@ -1,0 +1,55 @@
+
+k
+squid:S106X"9Replace this use of System.out or System.err by a logger.(˜Š¿ÛüÿÿÿÿHŒ¥RMAJORZ
+CODE_SMELL
+|squid:S1192#"FDefine a constant instead of duplicating this literal "{\r\n" 7 times.(ì˜ÜûÿÿÿÿH†¥RCRITICALZ
+CODE_SMELL
+k
+squid:S106@"9Replace this use of System.out or System.err by a logger.(˜Š¿ÛüÿÿÿÿHŠ¥RMAJORZ
+CODE_SMELL
+l
+squid:S106»"9Replace this use of System.out or System.err by a logger.(˜Š¿ÛüÿÿÿÿH”¥RMAJORZ
+CODE_SMELL
+Šsquid:S1192$"YDefine a constant instead of duplicating this literal "  \"channelId\" : 1,\r\n" 5 times.(¿å‚ÍH„¥RCRITICALZ
+CODE_SMELL
+l
+squid:S106 "9Replace this use of System.out or System.err by a logger.(˜Š¿ÛüÿÿÿÿH’¥RMAJORZ
+CODE_SMELL
+squid:S1192'"WDefine a constant instead of duplicating this literal "  \"quantity\": 1,\r\n" 5 times.(™ì§ÓùÿÿÿÿHù¤RCRITICALZ
+CODE_SMELL
+‚squid:S1192."LDefine a constant instead of duplicating this literal "      }\r\n" 5 times.(–ØúÌûÿÿÿÿHû¤RCRITICALZ
+CODE_SMELL
+l
+squid:S106ˆ"9Replace this use of System.out or System.err by a logger.(˜Š¿ÛüÿÿÿÿH¥RMAJORZ
+CODE_SMELL
+k
+squid:S1066"9Replace this use of System.out or System.err by a logger.(˜Š¿ÛüÿÿÿÿHˆ¥RMAJORZ
+CODE_SMELL
+k
+squid:S106p"9Replace this use of System.out or System.err by a logger.(˜Š¿ÛüÿÿÿÿH¥RMAJORZ
+CODE_SMELL
+”squid:S1192,"cDefine a constant instead of duplicating this literal "        \"key\": \"SMSTOKEN\",\r\n" 5 times.(ó¤ˆèH…¥RCRITICALZ
+CODE_SMELL
+˜squid:S1192)"bDefine a constant instead of duplicating this literal "  \"additionalParameters\": {\r\n" 5 times.(“÷ü¨şÿÿÿÿH¥RCRITICALZ
+CODE_SMELL
+šsquid:S1192-"dDefine a constant instead of duplicating this literal "        \"value\": \"consulta\"\r\n" 5 times.(óò¹òıÿÿÿÿHü¤RCRITICALZ
+CODE_SMELL
+squid:S1192%"fDefine a constant instead of duplicating this literal "  \"subscriberId\": \"95911080\",\r\n" 5 times.(¤’Ê[8ò³íÏ²-HêºRCRITICALZ
+CODE_SMELL
+—squid:S1192&"ZDefine a constant instead of duplicating this literal "  \"productId\": 131,\r\n" 5 times.(ˆˆÍáıÿÿÿÿ8ò³íÏ²-HëºRCRITICALZ
+CODE_SMELL
+‰squid:S1192+"LDefine a constant instead of duplicating this literal "      {\r\n" 5 times.(¯˜Üøÿÿÿÿ8ò³íÏ²-HìºRCRITICALZ
+CODE_SMELL
+‡squid:S1192/"JDefine a constant instead of duplicating this literal "    ]\r\n" 5 times.(¾ÊÕºşÿÿÿÿ8ò³íÏ²-HíºRCRITICALZ
+CODE_SMELL
+‘squid:S1192*"YDefine a constant instead of duplicating this literal "    \"parameter\": [\r\n" 5 times.(—ßŞç8ò³íÏ²-HîºRCRITICALZ
+CODE_SMELL
+…squid:S11920"HDefine a constant instead of duplicating this literal "  }\r\n" 5 times.(–ØúÌûÿÿÿÿ8ò³íÏ²-HïºRCRITICALZ
+CODE_SMELL
+¦squid:S1192("nDefine a constant instead of duplicating this literal "  \"externalTransacionId\": \"XXXXXXXX\",\r\n" 5 times.(îø’ê8ò³íÏ²-HğºRCRITICALZ
+CODE_SMELL
+[squid:S3010"&Remove this assignment of "container".(‹â²ë8ò³íÏ²-HñºRMAJORZ
+CODE_SMELL
+s
+squid:S106Ö"9Replace this use of System.out or System.err by a logger.(˜Š¿Ûüÿÿÿÿ8ò³íÏ²-HòºRMAJORZ
+CODE_SMELL

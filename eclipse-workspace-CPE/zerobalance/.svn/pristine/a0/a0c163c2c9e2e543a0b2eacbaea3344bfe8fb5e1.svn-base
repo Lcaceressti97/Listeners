@@ -1,0 +1,24 @@
+package hn.com.tigo.josm.orchestrator.adapter.zerobalance;
+
+import static org.junit.Assert.*;
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+
+import org.junit.Test;
+
+public class ConnectionTest {
+
+	@Test
+	public void connectionTest() throws SQLException, ClassNotFoundException {
+		final String url = "jdbc:oracle:thin:@localhost:1521/orcl.itcol.com";
+		final String username = "C##CONFIGURATION2";
+		final String password = "j0sm";
+		Class.forName("oracle.jdbc.OracleDriver");
+		final Connection connection = DriverManager.getConnection(url, username, password);
+		assertTrue(!connection.isClosed());
+		connection.close();
+	}
+
+}

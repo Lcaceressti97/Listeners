@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../.resources/report.css" type="text/css"/><link rel="shortcut icon" href="../.resources/report.gif" type="image/gif"/><title>ObjectFactory.java</title><link rel="stylesheet" href="../.resources/prettify.css" type="text/css"/><script type="text/javascript" src="../.resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../.sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">TigoApiDriver</a> &gt; <a href="index.source.html" class="el_package">hn.com.tigo.josm.tigoapi.xmlns.responseheader.v3</a> &gt; <span class="el_source">ObjectFactory.java</span></div><h1>ObjectFactory.java</h1><pre class="source lang-java linenums">package hn.com.tigo.josm.tigoapi.xmlns.responseheader.v3;
+
+
+
+
+import javax.xml.bind.JAXBElement;
+import javax.xml.bind.annotation.XmlElementDecl;
+import javax.xml.bind.annotation.XmlRegistry;
+import javax.xml.namespace.QName;
+
+
+
+/**
+ * This object contains factory methods for each 
+ * Java content interface and Java element interface 
+ * generated in the com.tigo.xmlns.responseheader.v3 package. 
+ * &lt;p&gt;An ObjectFactory allows you to programatically 
+ * construct new instances of the Java representation 
+ * for XML content. The Java representation of XML 
+ * content can consist of schema derived interfaces 
+ * and classes representing the binding of schema 
+ * type definitions, element declarations and model 
+ * groups.  Factory methods for each of these are 
+ * provided in this class.
+ * 
+ * @author Hsabillon &lt;mailto:hsabillon@stefaninicolombia.com/&gt;
+ * @version 1.0.0
+ * @since 27-abr-2016
+ */
+@XmlRegistry
+public class ObjectFactory {
+
+    /** The Constant _GeneralResponseTypeCode_QNAME. */
+<span class="nc" id="L34">    private final static QName _GeneralResponseTypeCode_QNAME = new QName(&quot;http://xmlns.tigo.com/ResponseHeader/V3&quot;, &quot;code&quot;);</span>
+    
+    /** The Constant _GeneralResponseTypeCodeType_QNAME. */
+<span class="nc" id="L37">    private final static QName _GeneralResponseTypeCodeType_QNAME = new QName(&quot;http://xmlns.tigo.com/ResponseHeader/V3&quot;, &quot;codeType&quot;);</span>
+    
+    /** The Constant _GeneralResponseTypeCorrelationID_QNAME. */
+<span class="nc" id="L40">    private final static QName _GeneralResponseTypeCorrelationID_QNAME = new QName(&quot;http://xmlns.tigo.com/ResponseHeader/V3&quot;, &quot;correlationID&quot;);</span>
+    
+    /** The Constant _GeneralResponseTypeDescription_QNAME. */
+<span class="nc" id="L43">    private final static QName _GeneralResponseTypeDescription_QNAME = new QName(&quot;http://xmlns.tigo.com/ResponseHeader/V3&quot;, &quot;description&quot;);</span>
+    
+    /** The Constant _GeneralResponseTypeStatus_QNAME. */
+<span class="nc" id="L46">    private final static QName _GeneralResponseTypeStatus_QNAME = new QName(&quot;http://xmlns.tigo.com/ResponseHeader/V3&quot;, &quot;status&quot;);</span>
+
+    /**
+     * Create a new ObjectFactory that can be used to create new instances of schema derived classes for package: com.tigo.xmlns.responseheader.v3
+     * 
+     */
+<span class="nc" id="L52">    public ObjectFactory() {</span>
+<span class="nc" id="L53">    }</span>
+
+    /**
+     * Create an instance of {@link ResponseHeader }.
+     *
+     * @return the response header
+     */
+    public ResponseHeader createResponseHeader() {
+<span class="nc" id="L61">        return new ResponseHeader();</span>
+    }
+
+    /**
+     * Create an instance of {@link GeneralResponseType }.
+     *
+     * @return the general response type
+     */
+    public GeneralResponseType createGeneralResponseType() {
+<span class="nc" id="L70">        return new GeneralResponseType();</span>
+    }
+
+    /**
+     * Create an instance of {@link JAXBElement }{@code &lt;}{@link String }{@code &gt;}}.
+     *
+     * @param value the value
+     * @return the JAXB element&lt; string&gt;
+     */
+    @XmlElementDecl(namespace = &quot;http://xmlns.tigo.com/ResponseHeader/V3&quot;, name = &quot;code&quot;, scope = GeneralResponseType.class)
+    public JAXBElement&lt;String&gt; createGeneralResponseTypeCode(String value) {
+<span class="nc" id="L81">        return new JAXBElement&lt;String&gt;(_GeneralResponseTypeCode_QNAME, String.class, GeneralResponseType.class, value);</span>
+    }
+
+    /**
+     * Create an instance of {@link JAXBElement }{@code &lt;}{@link String }{@code &gt;}}.
+     *
+     * @param value the value
+     * @return the JAXB element&lt; string&gt;
+     */
+    @XmlElementDecl(namespace = &quot;http://xmlns.tigo.com/ResponseHeader/V3&quot;, name = &quot;codeType&quot;, scope = GeneralResponseType.class)
+    public JAXBElement&lt;String&gt; createGeneralResponseTypeCodeType(String value) {
+<span class="nc" id="L92">        return new JAXBElement&lt;String&gt;(_GeneralResponseTypeCodeType_QNAME, String.class, GeneralResponseType.class, value);</span>
+    }
+
+    /**
+     * Create an instance of {@link JAXBElement }{@code &lt;}{@link String }{@code &gt;}}.
+     *
+     * @param value the value
+     * @return the JAXB element&lt; string&gt;
+     */
+    @XmlElementDecl(namespace = &quot;http://xmlns.tigo.com/ResponseHeader/V3&quot;, name = &quot;correlationID&quot;, scope = GeneralResponseType.class)
+    public JAXBElement&lt;String&gt; createGeneralResponseTypeCorrelationID(String value) {
+<span class="nc" id="L103">        return new JAXBElement&lt;String&gt;(_GeneralResponseTypeCorrelationID_QNAME, String.class, GeneralResponseType.class, value);</span>
+    }
+
+    /**
+     * Create an instance of {@link JAXBElement }{@code &lt;}{@link String }{@code &gt;}}.
+     *
+     * @param value the value
+     * @return the JAXB element&lt; string&gt;
+     */
+    @XmlElementDecl(namespace = &quot;http://xmlns.tigo.com/ResponseHeader/V3&quot;, name = &quot;description&quot;, scope = GeneralResponseType.class)
+    public JAXBElement&lt;String&gt; createGeneralResponseTypeDescription(String value) {
+<span class="nc" id="L114">        return new JAXBElement&lt;String&gt;(_GeneralResponseTypeDescription_QNAME, String.class, GeneralResponseType.class, value);</span>
+    }
+
+    /**
+     * Create an instance of {@link JAXBElement }{@code &lt;}{@link String }{@code &gt;}}.
+     *
+     * @param value the value
+     * @return the JAXB element&lt; string&gt;
+     */
+    @XmlElementDecl(namespace = &quot;http://xmlns.tigo.com/ResponseHeader/V3&quot;, name = &quot;status&quot;, scope = GeneralResponseType.class)
+    public JAXBElement&lt;String&gt; createGeneralResponseTypeStatus(String value) {
+<span class="nc" id="L125">        return new JAXBElement&lt;String&gt;(_GeneralResponseTypeStatus_QNAME, String.class, GeneralResponseType.class, value);</span>
+    }
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.eclemma.org/jacoco">JaCoCo</a> 0.7.1.201405082137</span></div></body></html>

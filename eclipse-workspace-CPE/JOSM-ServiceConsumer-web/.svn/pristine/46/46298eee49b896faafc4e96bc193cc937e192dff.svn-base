@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:p="http://primefaces.org/ui">
+
+<h:inputHidden id="_fromMessageParent"
+	value="#{messageBean.setFromParent(fromParent)}" />
+
+<h:panelGroup id="_dataMessagePanelGroup">
+	<h:panelGrid styleClass="panelGrid" columns="1">
+		<h:panelGrid id="dataMessage" styleClass="panelGrid" columns="2">
+			<h:inputHidden />
+			<h:inputHidden id="_idValue" value="#{messageBean.idMessage}" />
+			
+			<h:outputText id="_messageTextTxt" value="#{txt['message.Text']}"
+				style="float: left; color: black;" />
+			<p:inputTextarea rows="3" cols="20" id="_messageTextVal"
+				value="#{messageBean.messageText}" required="true"
+				style="float:left;" label="#{txt['message.Text']}">
+				<f:validateLength minimum="1" maximum="500" />
+			</p:inputTextarea>
+
+			<h:outputText id="_messageFromTxt" value="#{txt['message.From']}"
+				style="float: left; color: black;" />
+			<p:inputText id="_messageFromVal" value="#{messageBean.messageFrom}"
+				label="#{txt['message.From']}">
+				<f:validateLength minimum="1" maximum="20" />
+			</p:inputText>
+		</h:panelGrid>
+		<h:panelGrid columns="2" styleClass="panelGrid">
+			<p:commandButton styleClass="panelButton"
+				actionListener="#{messageBean.saveMessage()}"
+				process="@this,
+                             _idValue,
+                             _messageTextVal,
+                             _messageFromVal"
+				id="_saveMessages" icon="#{txt['icons.save']}"
+				update="	#{parentForm}:_idValue
+                             #{parentForm}:_messageTextVal
+                             #{parentForm}:_messageFromVal
+                             #{parentForm}:_messageTable
+                             formJosm:_growlJOSM"
+				oncomplete="PF('_messageTableWidget').clearFilters()"
+				disabled="#{not messageBean.authorizations.contains(txt['authorization.create'])}" />
+
+			<p:commandButton styleClass="panelButton"
+				actionListener="#{messageBean.refreshMessageBean()}" process="@this"
+				id="_refreshMessage" icon="#{txt['icons.refresh']}"
+				update="#{parentForm}:_idValue
+                             #{parentForm}:_messageTextVal
+                             #{parentForm}:_messageFromVal
+                             #{parentForm}:_messageTable
+                             formJosm:_growlJOSM"
+				oncomplete="PF('_messageTableWidget').clearFilters();"
+				disabled="#{not messageBean.authorizations.contains(txt['authorization.clear'])}">
+				<p:resetInput target="#{parentForm}:dataMessage" />
+			</p:commandButton>
+			<p:tooltip id="_saveMessageTooltip" for="_saveMessages"
+				value="#{txt['tooltip.save']}" trackMouse="true" />
+			<p:tooltip id="_refreshMessageTooltip" for="_refreshMessage"
+				value="#{txt['tooltip.refresh']}" trackMouse="true" />
+		</h:panelGrid>
+	</h:panelGrid>
+</h:panelGroup>
+
+<p:dataTable id="_messageTable" var="message"
+	value="#{messageBean.messages}"
+	filteredValue="#{messageBean.messagesFiltered}" styleClass="wrapTable"
+	paginator="true" rows="5"
+	paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+	rowsPerPageTemplate="5,10,15" paginatorPosition="bottom"
+	emptyMessage="#{txt['emptyTbl']}" widgetVar="_messageTableWidget"
+	filterDelay="1000">
+
+	<f:facet name="header">
+		<h:outputLabel value="#{txt['message.Title']}" />
+	</f:facet>
+	<p:column headerText="#{txt['message.Id']}"
+		filterBy="#{message.idMessage}" filterMatchMode="exact"
+		styleClass="columnStyle" sortBy="#{message.idMessage}">
+		<h:outputText value="#{message.idMessage}" />
+	</p:column>
+
+	<p:column headerText="#{txt['message.Text']}"
+		filterBy="#{message.messageText}" filterMatchMode="contains"
+		styleClass="columnStyle" sortBy="#{message.idMessage}">
+		<h:outputText value="#{message.messageText}"
+			title="#{message.messageText}" />
+	</p:column>
+
+	<p:column headerText="#{txt['message.From']} "
+		filterBy="#{message.messageFrom}" filterMatchMode="contains"
+		styleClass="columnStyle" sortBy="#{message.idMessage}">
+		<h:outputText value="#{message.messageFrom}" />
+	</p:column>
+
+	<p:column styleClass="columnStyle">
+		<p:commandButton icon="#{txt['icons.pencil']}"
+			actionListener="#{messageBean.updateMessageDetails(message)}"
+			process="@this" id="_editMessages"
+			update="#{parentForm}:dataMessage
+                             formJosm:_growlJOSM"
+			disabled="#{not messageBean.authorizations.contains(txt['authorization.edit'])}">
+			<p:resetInput target="#{parentForm}:dataMessage" />
+		</p:commandButton>
+		<p:commandButton icon="#{txt['icons.close']}" immediate="true"
+			process="@this" onclick="PF('_ConfirmDeleteMessageWidget').show()"
+			id="_delete"
+			disabled="#{not messageBean.authorizations.contains(txt['authorization.delete'])}">
+			<p:resetInput target="#{parentForm}:dataMessage" />
+			<f:setPropertyActionListener value="#{message.idMessage}"
+				target="#{messageBean.idMessageDelete}" />
+		</p:commandButton>
+
+		<p:tooltip id="_deleteMessageTooltip" for="_delete"
+			value="#{txt['tooltip.delete']}" trackMouse="true" />
+		<p:tooltip id="_editMessageTooltip" for="_editMessages"
+			value="#{txt['tooltip.edit']}" trackMouse="true" />
+	</p:column>
+
+</p:dataTable>
+
+<p:confirmDialog id="_ConfirmDeleteMessage"
+	widgetVar="_ConfirmDeleteMessageWidget" global="true" showEffect="fade"
+	hideEffect="fade" closable="false" header="#{txt['confirmDel.header']}"
+	message="#{txt['confirmDel.message']}">
+
+	<p:commandButton value="#{txt['confirmDel.yes']}" immediate="true"
+		process="@this" actionListener="#{messageBean.deleteMessage()}"
+		icon="#{txt['icons.check']}"
+		oncomplete="PF('_ConfirmDeleteMessageWidget').hide()"
+		onsuccess="PF('_ConfirmDeleteMessageWidget').hide();
+                         PF('_messageTableWidget').clearFilters();"
+		style="margin-left: 70px;"
+		update="#{parentForm}:_messageTable
+                         formJosm:_growlJOSM" />
+	<p:commandButton value="#{txt['confirmDel.no']}" process="@this"
+		icon="#{txt['icons.close']}"
+		oncomplete="PF('_ConfirmDeleteMessageWidget').hide()"
+		onsuccess="PF('_ConfirmDeleteMessageWidget').hide()" />
+</p:confirmDialog>
+</html>

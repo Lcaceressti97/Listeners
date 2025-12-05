@@ -1,0 +1,7 @@
+eclipse.preferences.version=1
+externalMigrateFromAuthorizationDatabase/isMigrated=true
+migrateFromAuthorizationDatabase/isMigrated=true
+repositories/002ac2c9245900181c0e874a00a659ec=002ac2c9245900181c0e874a00a659ec;http\://192.168.7.202/OCEP-2.0;http\://192.168.7.202/OCEP-2.0;branches;tags;trunk;true;887467de-dd13-4cc0-b674-7e992b00a482;http\://192.168.7.202/OCEP-2.0;;false;;;0
+repositories/50e12e39d083001815d6a2c3fee986ac=50e12e39d083001815d6a2c3fee986ac;http\://192.168.7.202/OCEP;http\://192.168.7.202/OCEP;branches;tags;trunk;true;6233cad6-ac5d-4c82-b903-be57af30b30d;http\://192.168.7.202/OCEP;;false;<http\://192.168.7.202\:80> Subversion Repository;;0
+repositories/702ffafb955300181b3ee991d90d182e=702ffafb955300181b3ee991d90d182e;http\://192.168.7.202/JOSM;http\://192.168.7.202/JOSM;branches;tags;trunk;true;4689cb3b-6c36-4ea9-8459-7bc568268d13;http\://192.168.7.202/JOSM;;false;<http\://192.168.7.202\:80> Subversion Repository;;0
+repositories/c065e9ca71ce00181a31eda64990c4cf=c065e9ca71ce00181a31eda64990c4cf;https\://172.16.11.125/svn/FieldService_Administrador_de_Recursos/;https\://172.16.11.125/svn/FieldService_Administrador_de_Recursos/;branches;tags;trunk;true;1479bf7d-3fdb-7649-8969-cab620f9586d;https\://172.16.11.125/svn/FieldService_Administrador_de_Recursos;;false;<https\://172.16.11.125\:443> VisualSVN Server;;0

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:osgi="http://www.springframework.org/schema/osgi" xmlns:wlevs="http://www.bea.com/ns/wlevs/spring"
+       xmlns:jdbc="http://www.oracle.com/ns/ocep/jdbc" xmlns:hadoop="http://www.oracle.com/ns/oep/hadoop"
+       xmlns:nosqldb="http://www.oracle.com/ns/oep/nosqldb"
+       xsi:schemaLocation="   http://www.springframework.org/schema/beans   http://www.springframework.org/schema/beans/spring-beans.xsd   http://www.springframework.org/schema/osgi   http://www.springframework.org/schema/osgi/spring-osgi.xsd   http://www.bea.com/ns/wlevs/spring   http://www.bea.com/ns/wlevs/spring/ocep-epn.xsd   http://www.oracle.com/ns/ocep/jdbc   http://www.oracle.com/ns/ocep/jdbc/ocep-jdbc.xsd   http://www.oracle.com/ns/oep/hadoop   http://www.oracle.com/ns/oep/hadoop/oep-hadoop.xsd   http://www.oracle.com/ns/oep/nosqldb   http://www.oracle.com/ns/oep/nosqldb/oep-nosqldb.xsd">
+    <wlevs:event-type-repository>
+        <wlevs:event-type type-name="CpeEvent">
+            <wlevs:class>hn.com.tigo.ne.event.CpeEvent</wlevs:class>
+        </wlevs:event-type>
+    </wlevs:event-type-repository>
+   <bean id="JSONCpeJmsMessageConverter" class="hn.com.tigo.ne.common.converter.json.JSONCpeJmsMessageConverter" />
+  
+    <bean id="cpeJsonMapper" class="com.oracle.cep.mappers.jaxb.JAXBMapperFactory" factory-method="create">
+        <property name="eventTypeName" value="CpeEvent"/>
+        <property name="mediaType" value="application/json"/>
+    </bean>
+    <wlevs:adapter id="cpeRestAdapter" provider="rest-inbound">
+        <wlevs:listener ref="cpeChannel"/>
+        <wlevs:instance-property name="eventTypeName" value="CpeEvent"/>
+        <wlevs:instance-property name="contextPath" value="/cpeEvent"/>
+        <wlevs:instance-property name="jsonMapper" ref="cpeJsonMapper"/>
+    </wlevs:adapter>
+    <wlevs:channel id="cpeChannel" event-type="CpeEvent">
+        <wlevs:listener ref="cpedq-jms-outbound-adapter"/>
+    </wlevs:channel>
+    <wlevs:adapter id="cpedq-jms-outbound-adapter" provider="jms-outbound">
+            <wlevs:instance-property name="converterBean" ref="JSONCpeJmsMessageConverter"/>
+    </wlevs:adapter>
+</beans>

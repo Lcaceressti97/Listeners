@@ -1,0 +1,153 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:rm="http://www.millicom.com/jsf/rm"
+	template="/layout/template.xhtml">
+
+	<ui:define name="body">
+		<rm:form id="formTaskTypeActions">
+			<ui:define name="contentSection">
+				<rm:sectionForm idSection="sectionTaskTypeForm"
+					idForm="formTaskTypeActions" managedBean="adminTaskTypeView"
+					header="#{msg[adminTaskTypeView.actionForward.label]} #{msg.header_panel_taskType}">
+
+					<ui:decorate template="/layout/edit.xhtml">
+						<ui:define name="label">#{msg.label_common_name}</ui:define>
+						<p:inputText id="name" disabled="#{adminTaskTypeView.adminTaskTypeImpl.isEdit}"
+							value="#{adminTaskTypeView.adminTaskTypeImpl.taskType.name}">
+							<p:ajax partialSubmit="true" event="blur" />
+						</p:inputText>
+						<ui:param name="idField" value="name" />
+						<ui:param name="required" value="true" />
+					</ui:decorate>
+
+					<ui:decorate template="/layout/edit.xhtml">
+						<ui:define name="label">#{msg.label_priority}</ui:define>
+						<h:selectOneMenu id="priority"
+							value="#{adminTaskTypeView.adminTaskTypeImpl.taskType.priority}">
+							<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+							<f:selectItems value="#{handlerEnumValues.priority}" var="prio"
+								itemValue="#{prio.value}" itemLabel="#{msg[prio.label]}" />
+							<p:ajax partialSubmit="true" event="blur" />
+						</h:selectOneMenu>
+						<ui:param name="idField" value="priority" />
+						<ui:param name="required" value="true" />
+					</ui:decorate>
+
+					<ui:decorate template="/layout/edit.xhtml">
+						<ui:define name="label">#{msg.label_common_duration}</ui:define>
+						<p:inputText id="duration"
+							value="#{adminTaskTypeView.adminTaskTypeImpl.taskType.duration}"
+							onkeyup="acceptAlphanumericCharacters(this, event)" />
+						<ui:param name="idField" value="duration" />
+						<ui:param name="required" value="true" />
+					</ui:decorate>
+
+					<ui:decorate template="/layout/edit.xhtml">
+						<ui:define name="label">#{msg.label_common_categoryType}</ui:define>
+						<h:selectOneMenu id="categoryType"
+							value="#{adminTaskTypeView.adminTaskTypeImpl.taskType.taskTypeCategory}">
+							<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+							<f:selectItems value="#{handlerEntityValues.typesCategory}"
+								var="categoryType" itemValue="#{categoryType}"
+								itemLabel="#{categoryType.name}" />
+							<f:converter converterId="entityConverter" />
+							<p:ajax partialSubmit="true" event="blur" />
+						</h:selectOneMenu>
+						<ui:param name="idField" value="categoryType" />
+						<ui:param name="required" value="true" />
+					</ui:decorate>
+
+					<h:panelGrid columns="1">
+						<h:outputText value="#{msg.label_actionMenu_adminSkill}" />
+						<p:pickList id="pickListSkills"
+							value="#{adminTaskTypeView.adminTaskTypeImpl.skillDualList}"
+							var="skill" itemLabel="#{skill.name}" itemValue="#{skill}"
+							filter="true" filterMatchMode="contains">
+							<f:converter converterId="entityConverter" />
+						</p:pickList>
+					</h:panelGrid>
+
+					<h:panelGrid columns="2">
+						<ui:decorate template="/layout/edit.xhtml">
+							<ui:define name="label">#{msg.label_actionMenu_material}</ui:define>
+							<h:selectOneMenu id="materialSelectList" style="width:150px;"
+								value="#{adminTaskTypeView.adminTaskTypeImpl.materialSelected}">
+								<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+								<f:selectItems
+									value="#{handlerEntityValues.materialCompleteList}"
+									var="material" itemValue="#{material}"
+									itemLabel="#{material.name}" />
+								<f:converter converterId="entityConverter" />
+								<p:ajax event="change" update=":formTaskTypeActions:quantityPG" />
+							</h:selectOneMenu>
+							<ui:param name="idField" value="materialSelectList" />
+						</ui:decorate>
+
+						<h:panelGroup id="quantityPG">
+							<ui:decorate template="/layout/edit.xhtml">
+								<ui:define name="label">#{msg.label_material_quantity}</ui:define>
+								<p:inputText id="quantity" maxlength="6" converterMessage="#{msg['message.error.nonNumber']}"
+									value="#{adminTaskTypeView.adminTaskTypeImpl.quantity}">
+									<p:ajax partialSubmit="true" event="blur" />
+									<f:convertNumber integerOnly="true" />
+									<f:validateLongRange minimum="0" maximum="999999" />
+								</p:inputText>
+								<ui:param name="idField" value="quantity" />
+								<ui:param name="required"
+									value="#{adminTaskTypeView.adminTaskTypeImpl.materialSelected.id != null}" />
+							</ui:decorate>
+						</h:panelGroup>
+
+						<p:commandButton value="#{msg.label_add_material}"
+							action="#{adminTaskTypeView.addMaterial}"
+							update="formTaskTypeActions" />
+
+						<h:outputText value="" />
+						<p:dataTable
+							value="#{adminTaskTypeView.adminTaskTypeImpl.materialList}"
+							id="materialList" var="material">
+
+							<p:column headerText="#{msg.label_common_name}">
+								<h:outputText value="#{material.material.name}" />
+							</p:column>
+
+							<p:column headerText="#{msg.label_common_description}">
+								<h:outputText value="#{material.material.description}" />
+							</p:column>
+
+							<p:column headerText="#{msg.label_material_quantity}">
+								<h:outputText value="#{material.quantity}" />
+							</p:column>
+
+							<p:column>
+								<p:commandButton id="iconOnly" update="materialList"
+									icon="ui-icon-trash"
+									action="#{adminTaskTypeView.adminTaskTypeImpl.deleteMaterial}">
+									<f:setPropertyActionListener
+										target="#{adminTaskTypeView.adminTaskTypeImpl.materialDTOSelected}"
+										value="#{material}" />
+
+								</p:commandButton>
+							</p:column>
+						</p:dataTable>
+
+
+					</h:panelGrid>
+				</rm:sectionForm>
+
+				<rm:sectionActions render="formTaskTypeActions"
+					idForm="formTaskTypeActions" managedBean="adminTaskTypeView"
+					showButtonCreate="false" showButtonEdit="false"
+					showButtonClear="false" showButtonDelete="false"
+					showButtonSearch="false" idBlock="sectionTaskTypeForm" />
+
+			</ui:define>
+		</rm:form>
+	</ui:define>
+</ui:composition>

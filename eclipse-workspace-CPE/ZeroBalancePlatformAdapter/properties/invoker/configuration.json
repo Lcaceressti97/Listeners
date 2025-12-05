@@ -1,0 +1,202 @@
+{
+	"invoice": {
+		"connectionRequestTimeout": 15000,
+		"connectTimeout": 15000,
+		"defaultMaxPerRoute": 20,
+		"maxTotal": 100,
+		"socketTimeout": 15000,
+		"expirationTimeCache": 84000000
+	},
+	"pcc": {
+		"connectionRequestTimeout": 15000,
+		"connectTimeout": 15000,
+		"defaultMaxPerRoute": 20,
+		"maxTotal": 100,
+		"socketTimeout": 15000,
+		"expirationTimeCache": 84000000
+	},
+	"Scheduler": {
+		"connectionRequestTimeout": 15000,
+		"connectTimeout": 15000,
+		"defaultMaxPerRoute": 20,
+		"maxTotal": 100,
+		"socketTimeout": 30000,
+		"expirationTimeCache": 5000
+	},
+	"Cbs": {
+		"connectionRequestTimeout": 15000,
+		"connectTimeout": 15000,
+		"defaultMaxPerRoute": 20,
+		"maxTotal": 100,
+		"socketTimeout": 30000,
+		"expirationTimeCache": 5000
+	},
+	"Rbt": {
+		"connectionRequestTimeout": 15000,
+		"connectTimeout": 15000,
+		"defaultMaxPerRoute": 20,
+		"maxTotal": 100,
+		"socketTimeout": 30000,
+		"expirationTimeCache": 5000
+	},
+	"Mobiquity": {
+		"connectionRequestTimeout": 15000,
+		"connectTimeout": 15000,
+		"defaultMaxPerRoute": 20,
+		"maxTotal": 100,
+		"socketTimeout": 30000,
+		"expirationTimeCache": 5000
+	},
+	"Masisa": {
+		"connectionRequestTimeout": 15000,
+		"connectTimeout": 15000,
+		"defaultMaxPerRoute": 20,
+		"maxTotal": 200,
+		"socketTimeout": 30000,
+		"expirationTimeCache": 5000
+	},
+	"Hss": {
+		"connectionRequestTimeout": 15000,
+		"connectTimeout": 15000,
+		"defaultMaxPerRoute": 20,
+		"maxTotal": 200,
+		"socketTimeout": 30000,
+		"expirationTimeCache": 5000
+	},
+	"Vas": {
+		"connectionRequestTimeout": 15000,
+		"connectTimeout": 15000,
+		"defaultMaxPerRoute": 20,
+		"maxTotal": 200,
+		"socketTimeout": 30000,
+		"expirationTimeCache": 5000
+	},
+	"Amsys": {
+		"connectionRequestTimeout": 15000,
+		"connectTimeout": 15000,
+		"defaultMaxPerRoute": 20,
+		"maxTotal": 200,
+		"socketTimeout": 30000,
+		"expirationTimeCache": 5000
+	},
+	"Ckg": {
+		"connectionRequestTimeout": 15000,
+		"connectTimeout": 15000,
+		"defaultMaxPerRoute": 20,
+		"maxTotal": 200,
+		"socketTimeout": 30000,
+		"expirationTimeCache": 5000
+	},
+	"seachange": {
+		"connectionRequestTimeout": 15000,
+		"connectTimeout": 15000,
+		"defaultMaxPerRoute": 20,
+		"maxTotal": 100,
+		"socketTimeout": 15000,
+		"expirationTimeCache": 84000000
+	},
+	"sandvine": {
+		"connectionRequestTimeout": 15000,
+		"connectTimeout": 15000,
+		"defaultMaxPerRoute": 20,
+		"maxTotal": 100,
+		"socketTimeout": 15000,
+		"expirationTimeCache": 84000000
+	},
+	"fsot": {
+		"connectionRequestTimeout": 15000,
+		"connectTimeout": 15000,
+		"defaultMaxPerRoute": 20,
+		"maxTotal": 100,
+		"socketTimeout": 15000,
+		"expirationTimeCache": 84000000
+	},
+	"intrawaySatelitalPrepaid": {
+		"connectionRequestTimeout": 15000,
+		"connectTimeout": 15000,
+		"defaultMaxPerRoute": 20,
+		"maxTotal": 100,
+		"socketTimeout": 15000,
+		"expirationTimeCache": 84000000
+	},
+	"fieldservicestatus": {
+		"connectionRequestTimeout": 15000,
+		"connectTimeout": 15000,
+		"defaultMaxPerRoute": 20,
+		"maxTotal": 100,
+		"socketTimeout": 15000,
+		"expirationTimeCache": 84000000
+	},
+	"safari": {
+		"connectionRequestTimeout": 15000,
+		"connectTimeout": 15000,
+		"defaultMaxPerRoute": 20,
+		"maxTotal": 100,
+		"socketTimeout": 15000,
+		"expirationTimeCache": 84000000
+	},
+	"sne": {
+		"connectionRequestTimeout": 15000,
+		"connectTimeout": 15000,
+		"defaultMaxPerRoute": 20,
+		"maxTotal": 100,
+		"socketTimeout": 15000,
+		"expirationTimeCache": 84000000
+	},
+	"fieldservicecalendar": {
+		"connectionRequestTimeout": 15000,
+		"connectTimeout": 15000,
+		"defaultMaxPerRoute": 20,
+		"maxTotal": 100,
+		"socketTimeout": 15000,
+		"expirationTimeCache": 84000000
+	},
+	"billingDriver": {
+		"connectionRequestTimeout": 3000,
+		"connectTimeout": 3000,
+		"defaultMaxPerRoute": 20,
+		"maxTotal": 100,
+		"socketTimeout": 15000,
+		"expirationTimeCache": 60000
+	},
+	"subscriberLocation": {
+		"connectionRequestTimeout": 15000,
+		"connectTimeout": 15000,
+		"defaultMaxPerRoute": 20,
+		"maxTotal": 100,
+		"socketTimeout": 15000,
+		"expirationTimeCache": 84000000
+	},
+	"kannel": {
+		"connectionRequestTimeout": 15000,
+		"connectTimeout": 15000,
+		"defaultMaxPerRoute": 20,
+		"maxTotal": 100,
+		"socketTimeout": 15000,
+		"expirationTimeCache": 84000000
+	},
+	"siebel": {
+		"connectionRequestTimeout": 15000,
+		"connectTimeout": 15000,
+		"defaultMaxPerRoute": 20,
+		"maxTotal": 100,
+		"socketTimeout": 15000,
+		"expirationTimeCache": 84000000
+	},
+	"CommonConfiguration": {
+		"connectionRequestTimeout": 15000,
+		"connectTimeout": 15000,
+		"defaultMaxPerRoute": 20,
+		"maxTotal": 200,
+		"socketTimeout": 30000,
+		"expirationTimeCache": 5000
+	},
+	"ZeroBalanceAdapter": {
+		"connectionRequestTimeout": 15000,
+		"connectTimeout": 15000,
+		"defaultMaxPerRoute": 20,
+		"maxTotal": 100,
+		"socketTimeout": 30000,
+		"expirationTimeCache": 5000
+	}
+}

@@ -1,0 +1,8 @@
+hn\com\tigo\josm\orchestrator\adapter\rule\util\EnumRuleOperations.class
+hn\com\tigo\josm\orchestrator\adapter\rule\RuleEngineVerifyTask.class
+hn\com\tigo\josm\orchestrator\adapter\rule\RuleEngineTask.class
+hn\com\tigo\josm\orchestrator\adapter\rule\RuleEngineAbstractTask.class
+hn\com\tigo\josm\orchestrator\adapter\rule\RuleEngineAdapterConstants.class
+hn\com\tigo\josm\orchestrator\adapter\rule\RuleEngineCrudTask.class
+hn\com\tigo\josm\orchestrator\adapter\rule\driver\RuleEngineDriver.class
+hn\com\tigo\josm\orchestrator\adapter\rule\RuleEngineAdapter.class

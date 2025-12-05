@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema"
+	targetNamespace="http://www.tigo.com/TigoMoney/TagAndTrigger/RequestType/V1/schema"
+	xmlns:tns="http://www.tigo.com/TigoMoney/TagAndTrigger/RequestType/V1/schema"
+	xmlns:rsc="http://tigo.com/enterprise/resources/parameters/simple/v1/schema"
+	elementFormDefault="qualified">
+	<import
+		namespace="http://tigo.com/enterprise/resources/parameters/simple/v1/schema"
+		schemaLocation="Parameters.xsd" />
+	<complexType name="TagAndTriggerRequestType">
+		<sequence>
+			<element name="transactionID" type="string" />
+			<element name="channelID" type="string" />
+			<element name="subscriberID" type="string" />
+			<element name="productID" type="string" />
+			<element name="amount" type="string"></element>
+			<element name="serviceType" type="string"></element>
+			<element ref="rsc:parameters" />
+		</sequence>
+	</complexType>
+</schema>

@@ -1,0 +1,62 @@
+/**
+ * TertioServiceRequestTask.java
+ * TertioAdapter
+ * Copyright (c) Tigo Honduras.
+ */
+package hn.com.tigo.josm.orchestrator.adapter.tertio.task;
+
+import hn.com.tigo.josm.common.adapter.AbstractAdapter;
+import hn.com.tigo.josm.common.adapter.dto.TaskRequestType;
+import hn.com.tigo.josm.common.adapter.dto.TaskResponseType;
+import hn.com.tigo.josm.common.adapter.task.AbstractTask;
+import hn.com.tigo.josm.common.adapter.task.Task;
+import hn.com.tigo.josm.common.exceptions.AdapterException;
+import hn.com.tigo.josm.orchestrator.adapter.tertio.core.TertioAdapter;
+import hn.com.tigo.josm.orchestrator.adapter.tertio.driver.TertioDriver;
+import hn.com.tigo.josm.orchestrator.adapter.tertio.service.ServiceRequestAcknowledgement;
+
+import javax.ejb.EJB;
+import javax.ejb.Singleton;
+import javax.jws.WebService;
+
+/**
+ * TertioServiceRequestTask.
+ * 
+ * Class that determine the task of the service request testio.
+ *
+ * @author Harold Castillo
+ * @version 1.0
+ * @since 31/07/2015 12:10:01
+ */
+@WebService
+@Singleton(mappedName = "tertioServiceRequestTask")
+public class TertioServiceRequestTask extends AbstractTask<ServiceRequestAcknowledgement, TertioDriver>
+		implements Task {
+
+	@EJB
+	private TertioAdapter tertioAdapter;
+
+	/* (non-Javadoc)
+	 * @see hn.com.tigo.josm.common.adapter.task.AbstractTask#getSingletonAdapter()
+	 */
+	@Override
+	protected AbstractAdapter<TertioDriver> getSingletonAdapter() {
+		return tertioAdapter;
+	}
+
+	/* (non-Javadoc)
+	 * @see hn.com.tigo.josm.common.adapter.task.AbstractTask#createRequest(hn.com.tigo.josm.common.adapter.dto.TaskRequestType)
+	 */
+	@Override
+	protected ServiceRequestAcknowledgement createRequest(TaskRequestType taskType) throws AdapterException {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	protected TaskResponseType executeDriverTask(TertioDriver driver) throws AdapterException {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+}

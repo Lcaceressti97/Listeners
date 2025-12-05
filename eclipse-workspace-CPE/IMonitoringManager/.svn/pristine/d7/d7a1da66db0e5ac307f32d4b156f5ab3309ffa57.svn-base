@@ -1,0 +1,47 @@
+{
+	"config": {
+		"hn.tigo.com.josm.bpmn.product:type=Product_21_PURCHASE": {
+			"threshold": 5,
+			"deltaTimeMillis": 60000,
+			"productId": 21,
+			"orderType": "PURCHASE"
+		},
+		"hn.tigo.com.josm.bpmn.product:type=Product_510_ACTIVATE": {
+			"threshold": 4,
+			"deltaTimeMillis": 60000,
+			"productId": 510,
+			"orderType": "ACTIVATE"
+		},
+		"hn.tigo.com.josm.bpmn.product:type=Product_510_TRANSFER": {
+			"threshold": 3,
+			"deltaTimeMillis": 60000,
+			"productId": 510,
+			"orderType": "TRANSFER"
+		},
+		"hn.tigo.com.josm.bpmn.product:type=Product_361_TRANSFER": {
+			"threshold": 5,
+			"deltaTimeMillis": 60000,
+			"productId": 361,
+			"orderType": "TRANSFER"
+		},
+		"hn.tigo.com.josm.bpmn.product:type=Product_9874541257458_PURCHASE": {
+			"threshold": 1,
+			"deltaTimeMillis": 60000,
+			"productId": 9874541257458,
+			"orderType": "PURCHASE"
+		},
+		"hn.tigo.com.josm.bpmn.product:type=Product_361_PURCHASE": {
+			"threshold": 5,
+			"deltaTimeMillis": 60000,
+			"productId": 361,
+			"orderType": "PURCHASE"
+		},
+		"hn.tigo.com.josm.bpmn.product:type=Product_361_ACTIVATE": {
+			"threshold": 5,
+			"deltaTimeMillis": 60000,
+			"productId": 361,
+			"orderType": "ACTIVATE"
+		}
+
+	}
+}

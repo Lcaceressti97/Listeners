@@ -1,0 +1,66 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<groupId>com.millicom.rm.ejb</groupId>
+	<artifactId>rm-ejb</artifactId>
+	<packaging>ejb</packaging>
+
+	<description>Project Resources Manager EJB Module</description>
+	<build>
+		<sourceDirectory>ejbModule</sourceDirectory>
+		<resources>
+			<resource>
+				<directory>ejbModule</directory>
+				<excludes>
+					<exclude>**/*.java</exclude>
+				</excludes>
+				<includes>
+					<!--<include>**/*.java</include> -->
+					<include>**/*.properties</include>
+					<include>**/*.wsdl</include>
+					<include>**/*.xsd</include>
+					<include>**/*.xml</include>
+				</includes>
+			</resource>
+		</resources>
+		<plugins>
+			<plugin>
+				<artifactId>maven-ejb-plugin</artifactId>
+				<version>2.3</version>
+				<configuration>
+					<ejbVersion>3.0</ejbVersion>
+				</configuration>
+			</plugin>
+			<plugin>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<version>2.3.2</version>
+				<configuration>
+					<source>1.6</source>
+					<target>1.6</target>
+					<encoding>ISO-8859-1</encoding>
+				</configuration>
+			</plugin>
+		</plugins>
+	</build>
+
+
+	<parent>
+		<groupId>com.millicom.rm</groupId>
+		<artifactId>ResourcesManager</artifactId>
+		<version>1.0</version>
+		<relativePath>../ResourcesManager</relativePath>
+	</parent>
+
+	<repositories>
+		<repository>
+			<id>stefanini-archiva</id>
+			<name>stefanini archiva</name>
+			<layout>default</layout>
+			<url>http://fcamanizales:8091/repository/internal/</url>
+			<releases>
+				<enabled>true</enabled>
+			</releases>
+		</repository>
+	</repositories>
+
+</project>

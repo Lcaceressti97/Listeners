@@ -1,0 +1,623 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:rm="http://www.millicom.com/jsf/rm"
+	template="/layout/template.xhtml">
+
+	<ui:define name="body">
+		<rm:form id="formEngineerActions">	
+			<ui:define name="contentSection">
+				<rm:sectionForm idSection="sectionEngineerForm"
+					idForm="formEngineerActions" managedBean="adminEngineerView"
+					header="#{msg[adminEngineerView.actionForward.label]} #{msg.header_panel_engineer}">
+
+					<p:tabView id="engineerTab" orientation="left"
+						activeIndex="#{adminEngineerView.adminEngineerImpl.activeIndex}">
+
+						<p:tab title="#{msg.label_engineer_step1}"
+							disabled="#{adminEngineerView.adminEngineerImpl.activeIndex != 0}">
+
+							<ui:decorate template="/layout/edit.xhtml">
+								<ui:define name="label">#{msg.label_common_name}</ui:define>
+								<p:inputText id="name"
+									value="#{adminEngineerView.adminEngineerImpl.engineer.name}"
+									onkeyup="acceptAlphanumericCharacters(this, event)" />
+								<ui:param name="idField" value="name" />
+								<ui:param name="required" value="true" />
+							</ui:decorate>
+
+							<ui:decorate template="/layout/edit.xhtml">
+								<ui:define name="label">#{msg.label_engineer_loginlName}</ui:define>
+								<p:inputText id="loginName"
+									value="#{adminEngineerView.adminEngineerImpl.engineer.loginName}" />
+								<ui:param name="idField" value="loginName" />
+								<ui:param name="required" value="true" />
+							</ui:decorate>
+
+							<ui:decorate template="/layout/edit.xhtml">
+								<ui:define name="label">#{msg.label_engineer_identification}</ui:define>
+								<p:inputText id="identification"
+									value="#{adminEngineerView.adminEngineerImpl.engineer.engineerId}"
+									onkeyup="acceptAlphanumericCharacters(this, event)" />
+								<ui:param name="idField" value="identification" />
+								<ui:param name="required" value="true" />
+							</ui:decorate>
+
+							<ui:decorate template="/layout/edit.xhtml">
+								<ui:define name="label">#{msg.label_engineer_entry_date}</ui:define>
+								<p:calendar id="entryDate" yearRange="c-20:c"
+									value="#{adminEngineerView.adminEngineerImpl.engineer.dateOfEntry}"
+									navigator="true" popupIconOnly="true" pattern="yyyy-MM-dd"
+									maxdate="#{adminEngineerView.adminEngineerImpl.today}"
+									mask="true" />
+								<ui:param name="idField" value="entryDate" />
+								<ui:param name="required" value="false" />
+							</ui:decorate>
+
+							<ui:decorate template="/layout/edit.xhtml">
+								<ui:define name="label">#{msg.label_engineer_birthday}</ui:define>
+								<p:calendar id="birthday" yearRange="c-60:c"
+									maxdate="#{adminEngineerView.adminEngineerImpl.today}"
+									value="#{adminEngineerView.adminEngineerImpl.engineer.birthday}"
+									navigator="true" popupIconOnly="true" pattern="yyyy-MM-dd"
+									mask="true" />
+								<ui:param name="idField" value="birthday" />
+								<ui:param name="required" value="false" />
+							</ui:decorate>
+
+							<ui:decorate template="/layout/edit.xhtml">
+								<ui:define name="label">#{msg.label_engineer_phone1}</ui:define>
+								<p:inputText id="contactPhone1"
+									value="#{adminEngineerView.adminEngineerImpl.engineer.phoneContact1}"
+									onkeyup="acceptAlphanumericCharacters(this, event)" />
+								<ui:param name="idField" value="contactPhone1" />
+								<ui:param name="required" value="true" />
+							</ui:decorate>
+
+							<ui:decorate template="/layout/edit.xhtml">
+								<ui:define name="label">#{msg.label_engineer_phone2}</ui:define>
+								<p:inputText id="contactPhone2"
+									value="#{adminEngineerView.adminEngineerImpl.engineer.phoneContact2}"
+									onkeyup="acceptAlphanumericCharacters(this, event)" />
+								<ui:param name="idField" value="contactPhone2" />
+								<ui:param name="required" value="false" />
+							</ui:decorate>
+
+							<ui:decorate template="/layout/edit.xhtml">
+								<ui:define name="label">#{msg.label_engineer_email}</ui:define>
+								<p:inputText id="email"
+									value="#{adminEngineerView.adminEngineerImpl.engineer.email}" />
+								<ui:param name="idField" value="email" />
+								<ui:param name="required" value="true" />
+							</ui:decorate>
+
+							<div align="right">
+								<p:commandButton value="#{msg.label_btn_next}"
+									action="#{adminEngineerView.nextStep}" update="@form" />
+							</div>
+						</p:tab>
+
+						<p:tab title="#{msg.label_engineer_step2}"
+							disabled="#{adminEngineerView.adminEngineerImpl.activeIndex != 1}">
+							<h:panelGrid columns="10" cellpadding="5">
+								<p:selectBooleanCheckbox
+									value="#{adminEngineerView.adminEngineerImpl.engineer.active}" />
+								<h:outputText value="#{msg.label_engineer_is_activate}" />
+
+								<p:selectBooleanCheckbox
+									value="#{adminEngineerView.adminEngineerImpl.engineer.internal}" />
+								<h:outputText value="#{msg.label_engineer_is_internal}" />
+
+								<p:selectBooleanCheckbox id="sOLicenseInactive"
+									value="#{adminEngineerView.adminEngineerImpl.engineer.sOLicenseInactive}" />
+								<h:outputText
+									value="#{msg.label_engineer_is_so_Licence_Inactive}" />
+
+								<p:selectBooleanCheckbox
+									value="#{adminEngineerView.adminEngineerImpl.engineer.crew}">
+									<p:ajax update="crew" />
+								</p:selectBooleanCheckbox>
+								<h:outputText value="#{msg.label_engineer_is_crew}" />
+
+								<p:selectBooleanCheckbox
+									disabled="#{!adminEngineerView.adminEngineerImpl.engineer.crew}"
+									value="#{adminEngineerView.adminEngineerImpl.engineer.crewForInternalUse}"
+									id="crew" />
+								<h:outputText value="#{msg.label_engineer_is_use_intern_crew}" />
+
+							</h:panelGrid>
+
+							<h:panelGrid columns="1">
+								<ui:decorate template="/layout/edit.xhtml">
+									<ui:define name="label">#{msg.label_engineer_street}</ui:define>
+									<p:inputText id="street"
+										value="#{adminEngineerView.adminEngineerImpl.engineer.street}" />
+									<ui:param name="idField" value="street" />
+									<ui:param name="required" value="true" />
+								</ui:decorate>
+
+								<ui:decorate template="/layout/edit.xhtml">
+									<ui:define name="label">#{msg.label_engineer_post_code}</ui:define>
+									<p:inputText id="postalCode"
+										value="#{adminEngineerView.adminEngineerImpl.engineer.postCode}"
+										onkeyup="acceptAlphanumericCharacters(this, event)" />
+									<ui:param name="idField" value="postalCode" />
+									<ui:param name="required" value="false" />
+								</ui:decorate>
+
+								<ui:decorate template="/layout/edit.xhtml">
+									<ui:define name="label">#{msg.label_engineer_city}</ui:define>
+									<p:inputText id="city"
+										value="#{adminEngineerView.adminEngineerImpl.engineer.city}"
+										onkeyup="acceptAlphanumericCharacters(this, event)" />
+									<ui:param name="idField" value="city" />
+									<ui:param name="required" value="true" />
+								</ui:decorate>
+
+								<ui:decorate template="/layout/edit.xhtml">
+									<ui:define name="label">#{msg.label_engineer_city_sub_division}</ui:define>
+									<p:inputText id="citySubdivision"
+										value="#{adminEngineerView.adminEngineerImpl.engineer.citySubDivision}" />
+									<ui:param name="idField" value="citySubdivision" />
+									<ui:param name="required" value="false" />
+								</ui:decorate>
+
+								<ui:decorate template="/layout/edit.xhtml">
+									<ui:define name="label">#{msg.label_engineer_longitude}</ui:define>
+									<p:inputText id="longitude" maxlength="9"
+										value="#{adminEngineerView.adminEngineerImpl.engineer.longitudeLong}" />
+									<ui:param name="idField" value="longitude" />
+									<ui:param name="required" value="true" />
+								</ui:decorate>
+
+								<ui:decorate template="/layout/edit.xhtml">
+									<ui:define name="label">#{msg.label_engineer_latitude}</ui:define>
+									<p:inputText id="latitude" maxlength="9"
+										value="#{adminEngineerView.adminEngineerImpl.engineer.latitudeLong}" />
+									<ui:param name="idField" value="latitude" />
+									<ui:param name="required" value="true" />
+								</ui:decorate>
+
+								<br />
+								<p:outputLabel value="#{msg.label_engineer_home}" />
+
+
+
+								<ui:decorate template="/layout/edit.xhtml">
+									<ui:define name="label">#{msg.label_engineer_region}</ui:define>
+									<p:selectOneMenu id="region" converter="entityConverter"
+										style="width:150px;"
+										value="#{adminEngineerView.adminEngineerImpl.engineer.region}">
+										<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+										<f:selectItems
+											value="#{adminEngineerView.adminEngineerImpl.regionsOfArea}"
+											var="regionVar" itemValue="#{regionVar}"
+											itemLabel="#{regionVar.name}" />
+
+										<p:ajax partialSubmit="true" event="blur" />
+										<p:ajax
+											listener="#{adminEngineerView.adminEngineerImpl.onDistrictChange}"
+											update="district" />
+									</p:selectOneMenu>
+									<ui:param name="idField" value="region" />
+									<ui:param name="required" value="true" />
+								</ui:decorate>
+
+
+
+								<ui:decorate template="/layout/edit.xhtml">
+									<ui:define name="label">#{msg.label_common_district}</ui:define>
+									<p:selectOneMenu id="district" style="width:150px;"
+										value="#{adminEngineerView.adminEngineerImpl.engineer.district}">
+										<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+										<f:selectItems
+											value="#{adminEngineerView.adminEngineerImpl.districtList}"
+											var="districtVar" itemValue="#{districtVar}"
+											itemLabel="#{districtVar.name}" />
+										<f:converter converterId="entityConverter" />
+										<p:ajax partialSubmit="true" event="blur" />
+									</p:selectOneMenu>
+									<ui:param name="idField" value="district" />
+									<ui:param name="required" value="true" />
+								</ui:decorate>
+
+							</h:panelGrid>
+
+
+							<div align="right">
+								<p:commandButton value="#{msg.label_btn_back}"
+									action="#{adminEngineerView.adminEngineerImpl.previousStep}"
+									update="@form" />
+								<p:commandButton value="#{msg.label_btn_next}"
+									action="#{adminEngineerView.nextStep}" update="@form" />
+							</div>
+
+
+						</p:tab>
+
+						<p:tab title="#{msg.label_engineer_step3}"
+							disabled="#{adminEngineerView.adminEngineerImpl.activeIndex != 2}">
+							<p:pickList id="pickListSkills"
+								value="#{adminEngineerView.adminEngineerImpl.skills}"
+								var="skill" itemLabel="#{skill.name}" itemValue="#{skill}"
+								filter="true" filterMatchMode="contains">
+								<f:converter converterId="entityConverter" />
+							</p:pickList>
+							<div align="right">
+								<p:commandButton value="#{msg.label_btn_back}"
+									action="#{adminEngineerView.adminEngineerImpl.previousStep}"
+									update="@form" />
+								<p:commandButton value="#{msg.label_btn_next}"
+									action="#{adminEngineerView.nextStep}" update="@form" />
+							</div>
+
+						</p:tab>
+
+						<p:tab title="#{msg.label_engineer_step4}"
+							disabled="#{adminEngineerView.adminEngineerImpl.activeIndex != 3}">
+
+							<p:pickList id="pickListDistrictss"
+								value="#{adminEngineerView.adminEngineerImpl.districts}"
+								var="district" itemLabel="#{district.name}"
+								itemValue="#{district}" filter="true" filterMatchMode="contains">
+								<f:converter converterId="entityConverter" />
+								<p:ajax update="btnNextTab4" event="transfer" />
+							</p:pickList>
+							<div align="right">
+								<p:commandButton value="#{msg.label_btn_back}"
+									action="#{adminEngineerView.adminEngineerImpl.previousStep}"
+									update="@form" />
+								<p:commandButton value="#{msg.label_btn_next}" id="btnNextTab4"
+									action="#{adminEngineerView.nextStep}"
+									disabled="#{empty adminEngineerView.adminEngineerImpl.districts.target}"
+									update="@form" />
+							</div>
+
+						</p:tab>
+
+						<p:tab title="#{msg.label_engineer_step5}"
+							disabled="#{adminEngineerView.adminEngineerImpl.activeIndex != 4}">
+
+							<ui:decorate template="/layout/edit.xhtml">
+								<ui:define name="label">#{msg.label_engineer_provider}</ui:define>
+								<p:selectOneMenu id="provider" style="width:150px;"
+									value="#{adminEngineerView.adminEngineerImpl.engineer.provider}">
+									<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+									<f:selectItems value="#{handlerEntityValues.providers}"
+										var="providerVar" itemValue="#{providerVar}"
+										itemLabel="#{providerVar.name}" />
+									<f:converter converterId="entityConverter" />
+									<p:ajax partialSubmit="true" event="blur" />
+									<p:ajax
+										listener="#{adminEngineerView.adminEngineerImpl.onProviderChange}" />
+								</p:selectOneMenu>
+								<ui:param name="idField" value="provider" />
+								<ui:param name="required" value="true" />
+							</ui:decorate>
+
+							<ui:decorate template="/layout/edit.xhtml">
+								<ui:define name="label">#{msg.label_engineer_position}</ui:define>
+								<p:selectOneMenu id="engineerPosition" style="width:150px;"
+									value="#{adminEngineerView.adminEngineerImpl.engineer.engineerPosition}">
+									<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+									<f:selectItems value="#{handlerEntityValues.engineerPosition}"
+										var="engineerPositionVar" itemValue="#{engineerPositionVar}"
+										itemLabel="#{msg[engineerPositionVar.message]}" />
+									<f:converter converterId="entityConverter" />
+									<p:ajax update="supervisor,auxiliar" partialSubmit="true" />
+								</p:selectOneMenu>
+								<ui:param name="idField" value="engineerPosition" />
+								<ui:param name="required" value="true" />
+							</ui:decorate>
+
+							<ui:decorate template="/layout/edit.xhtml">
+								<ui:define name="label">#{msg.label_engineer_position_technician}</ui:define>
+								<p:selectOneMenu id="supervisor" style="width:150px;"
+									disabled="#{adminEngineerView.adminEngineerImpl.engineer.engineerPosition.id != 1}"
+									value="#{adminEngineerView.adminEngineerImpl.engineer.supervisor}">
+									<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+									<f:selectItems
+										value="#{adminEngineerView.adminEngineerImpl.technicianList}"
+										var="engineerVar" itemValue="#{engineerVar}"
+										itemLabel="#{engineerVar.name}" />
+									<f:converter converterId="entityConverter" />
+									<p:ajax partialSubmit="true" event="blur" />
+								</p:selectOneMenu>
+								<ui:param name="idField" value="supervisor" />
+								<ui:param name="required" value="false" />
+							</ui:decorate>
+
+							<ui:decorate template="/layout/edit.xhtml">
+								<ui:define name="label">#{msg.label_engineer_type}</ui:define>
+								<p:selectOneMenu id="engineerType" style="width:150px;"
+									value="#{adminEngineerView.adminEngineerImpl.engineer.engineerType}">
+									<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+									<f:selectItems value="#{handlerEntityValues.engineerType}"
+										var="engineerTypeVar" itemValue="#{engineerTypeVar}"
+										itemLabel="#{engineerTypeVar.name}" />
+									<f:converter converterId="entityConverter" />
+									<p:ajax partialSubmit="true" event="blur" />
+								</p:selectOneMenu>
+								<ui:param name="idField" value="engineerType" />
+								<ui:param name="required" value="true" />
+							</ui:decorate>
+
+							<ui:decorate template="/layout/edit.xhtml">
+								<ui:define name="label">#{msg.label_engineer_auxiliary}</ui:define>
+								<p:selectOneMenu id="auxiliar" style="width:150px;"
+									value="#{adminEngineerView.adminEngineerImpl.engineer.auxiliarEngineer}"
+									disabled="#{adminEngineerView.adminEngineerImpl.engineer.engineerPosition.id == 1}">
+									<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+									<f:selectItems
+										value="#{adminEngineerView.adminEngineerImpl.auxiliaryList}"
+										var="engineerAuxVar" itemValue="#{engineerAuxVar}"
+										itemLabel="#{engineerAuxVar.name}" />
+									<f:converter converterId="entityConverter" />
+									<p:ajax partialSubmit="true" event="blur" />
+								</p:selectOneMenu>
+								<ui:param name="idField" value="auxiliar" />
+								<ui:param name="required" value="false" />
+							</ui:decorate>
+
+							<ui:decorate template="/layout/edit.xhtml">
+								<ui:define name="label">#{msg.label_engineer_calendar}</ui:define>
+								<p:selectOneMenu id="calendar" style="width:150px;"
+									value="#{adminEngineerView.adminEngineerImpl.engineer.calendar}">
+									<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+									<f:selectItems value="#{handlerEntityValues.baseCalendar}"
+										var="engineerCalendar" itemValue="#{engineerCalendar}"
+										itemLabel="#{engineerCalendar.name}" />
+									<f:converter converterId="entityConverter" />
+									<p:ajax partialSubmit="true" event="blur" />
+								</p:selectOneMenu>
+								<ui:param name="idField" value="calendar" />
+								<ui:param name="required" value="true" />
+							</ui:decorate>
+
+
+
+							<ui:decorate template="/layout/edit.xhtml">
+								<ui:define name="label">#{msg.label_engineer_reference_code}</ui:define>
+								<p:inputText id="referenceCode"
+									value="#{adminEngineerView.adminEngineerImpl.engineer.referenceCode}" />
+								<ui:param name="idField" value="referenceCode" />
+								<ui:param name="required" value="false" />
+							</ui:decorate>
+
+
+							<ui:decorate template="/layout/edit.xhtml">
+								<ui:define name="label">#{msg.label_engineer_code}</ui:define>
+								<p:inputText id="engineerCode" maxlength="64"
+									readonly="#{not empty adminEngineerView.adminEngineerImpl.engineer.id}"
+									value="#{adminEngineerView.adminEngineerImpl.engineer.technicalCode}"
+									onkeyup="acceptAlphanumericCharacters(this, event)" />
+								<ui:param name="idField" value="engineerCode" />
+								<ui:param name="required" value="true" />
+							</ui:decorate>
+
+							<div align="right">
+								<p:commandButton value="#{msg.label_btn_back}"
+									action="#{adminEngineerView.adminEngineerImpl.previousStep}"
+									update="@form" />
+								<p:commandButton value="#{msg.label_btn_next}"
+									action="#{adminEngineerView.nextStep}" update="@form" />
+							</div>
+
+						</p:tab>
+						<p:tab title="#{msg.label_engineer_step6}"
+							disabled="#{adminEngineerView.adminEngineerImpl.activeIndex != 5}">
+
+							<ui:decorate template="/layout/edit.xhtml">
+								<ui:define name="label">#{msg.label_engineer_vehicle_brand}</ui:define>
+								<p:inputText id="brand"
+									value="#{adminEngineerView.adminEngineerImpl.engineer.brandOfVehicle}"
+									onkeyup="acceptAlphanumericCharacters(this, event)" />
+								<ui:param name="idField" value="brand" />
+								<ui:param name="required" value="false" />
+							</ui:decorate>
+
+							<ui:decorate template="/layout/edit.xhtml">
+								<ui:define name="label">#{msg.label_engineer_vehicle_year}</ui:define>
+								<p:inputText id="year"
+									value="#{adminEngineerView.adminEngineerImpl.engineer.yearOfVehicle}"
+									onkeyup="acceptAlphanumericCharacters(this, event)" />
+								<ui:param name="idField" value="year" />
+								<ui:param name="required" value="false" />
+							</ui:decorate>
+
+							<ui:decorate template="/layout/edit.xhtml">
+								<ui:define name="label">#{msg.label_engineer_vehicle_color}</ui:define>
+								<p:inputText id="color"
+									value="#{adminEngineerView.adminEngineerImpl.engineer.color}"
+									onkeyup="acceptAlphanumericCharacters(this, event)" />
+								<ui:param name="idField" value="color" />
+								<ui:param name="required" value="false" />
+							</ui:decorate>
+
+							<ui:decorate template="/layout/edit.xhtml">
+								<ui:define name="label">#{msg.label_engineer_vehicle_registration}</ui:define>
+								<p:inputText id="vehicleRegistration"
+									value="#{adminEngineerView.adminEngineerImpl.engineer.vehicleRegistration}"
+									onkeyup="acceptAlphanumericCharacters(this, event)" />
+								<ui:param name="idField" value="vehicleRegistration" />
+								<ui:param name="required" value="false" />
+							</ui:decorate>
+
+							<div align="right">
+								<p:commandButton value="#{msg.label_btn_back}"
+									action="#{adminEngineerView.adminEngineerImpl.previousStep}"
+									update="@form" />
+								<p:commandButton value="#{msg.label_btn_next}"
+									action="#{adminEngineerView.nextStep}" update="@form" />
+							</div>
+
+						</p:tab>
+						<p:tab title="#{msg.label_engineer_step7}"
+							disabled="#{adminEngineerView.adminEngineerImpl.activeIndex != 6}" id="engineerHistoryForm">
+							<h:panelGrid columns="4">
+								<ui:decorate template="/layout/edit.xhtml">
+									<ui:define name="label">#{msg.label_engineer_history_assignment_date}</ui:define>
+									<p:calendar id="entryHistoryDate" yearRange="c-20:c"
+										value="#{adminEngineerView.adminEngineerImpl.engineerHistory.assigmentDate}"
+										navigator="true" popupIconOnly="true" pattern="yyyy-MM-dd"
+										maxdate="#{adminEngineerView.adminEngineerImpl.today}"
+										mask="true" showOn="button" locale="de" readonlyInput="true" />
+									<ui:param name="idField" value="entryHistoryDate" />
+									<ui:param name="required" value="false" />
+								</ui:decorate>
+
+								<ui:decorate template="/layout/edit.xhtml">
+									<ui:define name="label">#{msg.label_engineer_history_clasification}</ui:define>
+									<p:selectOneMenu id="clasification" style="width:125px;"
+										value="#{adminEngineerView.adminEngineerImpl.engineerHistory.engineerHCId}">
+										<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+										<f:selectItems
+											value="#{adminEngineerView.adminEngineerImpl.categories}"
+											var="engineerCat" itemValue="#{engineerCat}"
+											itemLabel="#{engineerCat.name}" />
+										<f:converter converterId="entityConverter" />
+										<p:ajax partialSubmit="true" event="blur" />
+									</p:selectOneMenu>
+									<ui:param name="idField" value="clasification" />
+									<ui:param name="required" value="false" />
+								</ui:decorate>
+								<ui:decorate template="/layout/edit.xhtml">
+									<ui:define name="label">#{msg.label_engineer_history_description}</ui:define>
+									<p:inputTextarea id="engineerHistoryDescription"
+										value="#{adminEngineerView.adminEngineerImpl.engineerHistory.description}" maxlength="200" >
+									</p:inputTextarea>
+									<ui:param name="idField" value="engineerHistoryDescription" />
+									<ui:param name="required" value="false" />
+								</ui:decorate>
+
+							</h:panelGrid>
+							<p:commandButton value="#{msg.label_btn_add}"
+								id="engineerHistorySave"
+								actionListener="#{adminEngineerView.saveEngineerHistory}"
+								update="formEngineerActions:engineerTab:engineerHistory,@form"
+								/>
+							<p:commandButton value="#{msg.label_btn_back}"
+								action="#{adminEngineerView.adminEngineerImpl.previousStep}"
+								update="@form" />
+							<p:panelGrid>
+								<h:commandLink style="float:right;">
+									<p:graphicImage url="/img/excel-icon.png" />
+									<p:dataExporter type="xls" target="engineerHistory"
+										fileName="engineerHistory" />
+								</h:commandLink>
+
+							</p:panelGrid>
+
+							<p:dataTable id="engineerHistory" var="history"
+								value="#{adminEngineerView.adminEngineerImpl.engineerHistoryList}" paginator="true" paginatorPosition="bottom"
+								paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+								rows="10" rowsPerPageTemplate="10,50,100">
+								<p:column headerText="#{msg.label_engineer_history_registry_date}" sortBy="#{history.registryDate}"
+									rendered="true" >
+									<h:outputText value="#{history.registryDate}" />
+								</p:column>
+								<p:column headerText="#{msg.label_engineer_history_assignment_date}" sortBy="#{history.assigmentDate}">
+									<h:outputText value="#{history.assigmentDate}" />
+								</p:column>
+								<p:column headerText="#{msg.label_engineer_history_clasification}" sortBy="#{history.engineerHCId.name}">
+									<h:outputText value="#{history.engineerHCId.name}" />
+								</p:column>
+								<p:column headerText="#{msg.label_engineer_history_description}">
+									<h:outputText value="#{history.description}" />
+								</p:column>
+								<p:column headerText="#{msg.label_engineer_history_login}" sortBy="#{history.registryCreator.username}">
+									<h:outputText value="#{history.registryCreator.username}" />
+								</p:column>
+								<p:column headerText="#{msg.label_engineer_history_actions}" exportable="false">
+									<p:commandButton title="#{msg.label_common_edit}" id="engineerHistoryEdit" icon="ui-icon-pencil"
+										oncomplete="PF('dialogEditEngineerHistory').show();"
+										update="formEngineerActions:dialogEditEngineerHistoryPanel">
+										<f:setPropertyActionListener value="#{history}"
+											target="#{adminEngineerView.adminEngineerImpl.selectedEngineerHistory}" />
+									</p:commandButton>
+
+									<p:commandButton title="#{msg.label_engineer_history_delete}" id="engineerHistoryDelete"
+										action="#{adminEngineerView.adminEngineerImpl.deleteEngineerHistory}"
+										update="formEngineerActions:engineerTab:engineerHistory" icon="ui-icon-trash">
+										<p:confirm header="#{msg.header_dialog_delete}" message="#{msg.label_engineer_history_delete_message}"
+											icon="ui-icon-alert" />
+										<f:setPropertyActionListener value="#{history}"
+											target="#{adminEngineerView.adminEngineerImpl.selectedEngineerHistory}" />
+									</p:commandButton>
+									<p:confirmDialog global="true" showEffect="fade" hideEffect="fade">
+										<p:commandButton value="#{msg.label_common_yes}" type="button" styleClass="ui-confirmdialog-yes"
+											icon="ui-icon-check" />
+										<p:commandButton value="#{msg.label_common_no}" type="button" styleClass="ui-confirmdialog-no"
+											icon="ui-icon-close" />
+									</p:confirmDialog>
+								</p:column>
+							</p:dataTable>
+						</p:tab>
+
+					</p:tabView>
+
+					<p:dialog draggable="false" widgetVar="dialogEditEngineerHistory"
+						resizable="false" header="#{msg.label_engineer_history_edit}"
+						modal="true" style="text-align:center;">
+						<p:outputPanel id="dialogEditEngineerHistoryPanel">
+							<h:panelGrid columns="4">
+								<ui:decorate template="/layout/edit.xhtml">
+									<ui:define name="label">#{msg.label_engineer_history_assignment_date}</ui:define>
+									<p:calendar id="entryHistoryDate" yearRange="c-20:c"
+										value="#{adminEngineerView.adminEngineerImpl.selectedEngineerHistory.assigmentDate}"
+										navigator="true" popupIconOnly="true" pattern="yyyy-MM-dd"
+										maxdate="#{adminEngineerView.adminEngineerImpl.today}"
+										mask="true" showOn="button" readonlyInput="true" />
+									<ui:param name="idField" value="entryHistoryDate" />
+									<ui:param name="required" value="false" />
+								</ui:decorate>
+
+								<ui:decorate template="/layout/edit.xhtml">
+									<ui:define name="label">#{msg.label_engineer_history_clasification}</ui:define>
+									<p:selectOneMenu id="clasificationEdit" style="width:125px;"
+										value="#{adminEngineerView.adminEngineerImpl.selectedEngineerHistory.engineerHCId}">
+										<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+										<f:selectItems
+											value="#{adminEngineerView.adminEngineerImpl.categories}"
+											var="engineerCat" itemValue="#{engineerCat}"
+											itemLabel="#{engineerCat.name}" />
+										<f:converter converterId="entityConverter" />
+										<p:ajax partialSubmit="true" event="blur" />
+									</p:selectOneMenu>
+									<ui:param name="idField" value="clasificationEdit" />
+									<ui:param name="required" value="false" />
+								</ui:decorate>
+								<ui:decorate template="/layout/edit.xhtml">
+									<ui:define name="label">#{msg.label_engineer_history_description}</ui:define>
+									<p:inputTextarea id="engineerHistoryDescriptionEdit"
+										value="#{adminEngineerView.adminEngineerImpl.selectedEngineerHistory.description}" maxlength="200">
+									</p:inputTextarea>
+									<ui:param name="idField" value="engineerHistoryDescriptionEdit" />
+								</ui:decorate>
+							</h:panelGrid>
+							<p:commandButton
+								action="#{adminEngineerView.adminEngineerImpl.editEngineerHistory}"
+								value="#{msg.label_btn_add}"
+								oncomplete="PF('dialogEditEngineerHistory').hide()"
+								update="formEngineerActions:engineerTab:engineerHistory">
+							</p:commandButton>
+						</p:outputPanel>
+					</p:dialog>
+				</rm:sectionForm>
+
+				<rm:sectionActions render="formEngineerActions"
+					idForm="formEngineerActions" managedBean="adminEngineerView"
+					showButtonCreate="false" showButtonEdit="false"
+					idBlock="sectionEngineerForm" showButtonClear="false"
+					showButtonDelete="false" showButtonSearch="false"
+					disabledSave="#{adminEngineerView.adminEngineerImpl.disabledSaveButton}" />
+			</ui:define>
+
+		</rm:form>
+	</ui:define>
+</ui:composition>

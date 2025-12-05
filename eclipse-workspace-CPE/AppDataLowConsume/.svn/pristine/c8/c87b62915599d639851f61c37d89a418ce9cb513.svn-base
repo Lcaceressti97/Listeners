@@ -1,0 +1,21 @@
+{
+	"name": "ocep",
+	"executionBlockCount": 2000,
+	"corePoolSize": 100,
+	"maximumPoolSize": 200,
+	"keepAliveTime": 200,
+	"threadSleep": 1000,
+	"connectionsPerHostLocalMin": 4,
+	"connectionsPerHostLocalMax": 4,
+	"connectionsPerHostRemoteMin": 2,
+	"connectionsPerHostRemoteMax": 4,
+	"maxRequestsPerConnectionLocal": 32768,
+	"maxRequestsPerConnectionRemote": 2000,
+	"hostnames": [ "localhost"],
+	"username": "",
+	"password": "",
+	"port": 9042,
+	"keyspaces": ["ocep"],
+	"policyLocalDc": "dc1",
+	"policyUsedHostsPerRemoteDc": 2
+}

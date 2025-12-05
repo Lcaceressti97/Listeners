@@ -1,0 +1,72 @@
+package hn.com.tigo.josm.orchestrator.adapter.constants;
+/**
+ * The Class ZeroBalancePlatformAdapterConstantsAdapter.
+ * @author Leonardo Vijil
+ * @version 1.0
+ * @since 28/06/2016
+ */
+public final class ZeroBalancePlatformAdapterConstantsAdapter {
+	/** The Constant MSISDN. */
+	public static final String ATTRIBUTE_MSISDN = "MSISDN";
+	/** The Constant ATTRIBUTE_MSISDN_OLD. */
+	public static final String ATTRIBUTE_MSISDN_OLD = "MSISDN_OLD";
+	/** The Constant ATTRIBUTE_MSISDN_NEW. */
+	public static final String ATTRIBUTE_MSISDN_NEW = "MSISDN_NEW";
+	/** The Constant PRODUCT. */
+	public static final String ATTRIBUTE_PRODUCT = "PRODUCT";
+	/** The Constant AMOUNT. */
+	public static final String ATTRIBUTE_AMOUNT = "AMOUNT";	
+	/** The Constant COMMISSION. */
+	public static final String ATTRIBUTE_COMMISSION = "COMMISSION";	
+	/** The Constant FAMILY. */
+	public static final String ATTRIBUTE_FAMILY = "FAMILY";	
+	/** The Constant ID_PRESTAMO. */
+	public static final String ATTRIBUTE_ID_PRESTAMO = "ID_PRESTAMO";	
+	/** The Constant ID_RECOVERY. */
+	public static final String ATTRIBUTE_ID_RECOVERY = "ID_RECOVERY";	
+	/** The Constant DEBT. */
+	public static final String ATTRIBUTE_DEBT = "DEBT";
+	/** The Constant CHARTYPE. */
+	public static final String ATTRIBUTE_CHARTYPE = "CHARTYPE";	
+	/** The Constant CHARGE_AMOUNT. */
+	public static final String ATTRIBUTE_CHARGE_AMOUNT = "CHARGE_AMOUNT";	
+	/** The Constant REASON. */
+	public static final String ATTRIBUTE_REASON = "REASON";
+	/** The Constant ID. */
+	public static final String ATTRIBUTE_ID = "ID";
+	/** The Constant CHANNELID. */
+	public static final String ATTRIBUTE_CHANNELID = "CHANNELID";
+	/** The Constant TOKEN. */
+	public static final String ATTRIBUTE_TOKEN = "TOKEN";
+	/** The Constant SHORTCODE. */
+	public static final String ATTRIBUTE_SHORTCODE= "SHORTCODE";
+	/** The Constant IP. */
+	public static final String ATTRIBUTE_IP= "IP";
+	/** The Constant DELEGATE. */
+	public static final String ATTRIBUTE_DELEGATE= "DELEGATE";
+	/** The Constant IPSHORT. */
+	public static final String ATTRIBUTE_IPSHORT= "IPSHORT";
+	/** The Constant ID_TRANSACTION. */
+	public static final String ATTRIBUTE_ID_TRANSACTION= "ID_TRANSACTION";
+	/** The Constant ATTRIBUTE_SCORING_TYPE. */
+	public static final String ATTRIBUTE_SCORING_TYPE= "SCORING_TYPE";
+	/** Attribute that determine a constant of max_throughput. */
+	public static final int MAX_THROUGHPUT = 100;
+	/** Attribute that determine a constant of driver pool size. */
+	public static final int DRIVER_POOL_SIZE = 100;
+	/** Attribute that determine a constant of request timeout value. */
+	public static final Integer REQUEST_TIMEOUT_VALUE = 1000000;
+	/** Attribute that determine a constant of connect timeout value. */
+	public static final Integer CONNECT_TIMEOUT_VALUE = 1000000;
+	/** Attribute that determine a constant of config timeout value. */
+	public static final Long CONFIG_TIMEOUT_VALUE = 30 * 60000L;
+	/** The Constant NO_LOANS_MESSAGE. */
+	public static final String NO_LOANS_MESSAGE= "The subscriber has no outstanding loans";
+	
+	/** The Constant CODE_EXITO. */
+	public static final int CODE_EXITO = 0;
+	
+	/** The Constant RESPONSE. */
+	public static final String RESPONSE = "Operation successfully.";
+		
+}

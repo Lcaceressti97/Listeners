@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Copy element &apos;ObjectFactoryCache.java&apos; to &apos;TigoSports-Agent/src/main/java/hn.com.tigo.ne.bean&apos;&#x0D;&#x0A;- Original project: &apos;Common&apos;&#x0D;&#x0A;- Destination element: &apos;TigoSports-Agent/src/main/java/hn.com.tigo.ne.bean&apos;&#x0D;&#x0A;- Original element: &apos;hn.com.tigo.josm.common.cache.ObjectFactoryCache.java&apos;" description="Copy compilation unit" destination="=TigoSports-Agent/src\/main\/java&lt;hn.com.tigo.ne.bean" element1="/src&lt;hn.com.tigo.josm.common.cache{ObjectFactoryCache.java" files="0" flags="589830" folders="0" id="org.eclipse.jdt.ui.copy" policy="org.eclipse.jdt.ui.copyResources" stamp="1552491669957" units="1" version="1.0"/>
+</session>

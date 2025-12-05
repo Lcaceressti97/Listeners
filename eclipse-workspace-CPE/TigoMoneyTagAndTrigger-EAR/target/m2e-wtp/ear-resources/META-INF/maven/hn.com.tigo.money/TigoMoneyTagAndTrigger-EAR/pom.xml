@@ -1,0 +1,153 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<groupId>hn.com.tigo.money</groupId>
+	<artifactId>TigoMoneyTagAndTrigger-EAR</artifactId>
+	<version>1.0.5</version>
+	<packaging>ear</packaging>
+	
+	
+	
+	<properties>
+		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+		<weblogic.version>12.1</weblogic.version>
+		<weblogic.version.minor>${weblogic.version}.3-0-0</weblogic.version.minor>
+		<weblogic.adminurl>t3://localhost:7001</weblogic.adminurl>
+		<weblogic.user>weblogic</weblogic.user>
+		<weblogic.password>weblogic1</weblogic.password>
+		<weblogic.remote>true</weblogic.remote>
+		<weblogic.targets>AdminServer</weblogic.targets>
+		<!--weblogic.home.middleware>/u01/app/oracle/mdw/oracle_common</weblogic.home.middleware-->
+		<weblogic.home.middleware>/opt/wls12.1.3.0/oracle_common</weblogic.home.middleware>
+	</properties>
+	 
+	
+<!-- 		<properties>
+		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+		<sonar.skip>true</sonar.skip>
+		<weblogic.version>12.1</weblogic.version>
+		<weblogic.version.minor>${weblogic.version}.3-0-0</weblogic.version.minor>
+		<weblogic.adminurl>t3://192.168.159.13:7002</weblogic.adminurl>
+		<weblogic.user>ahisamar</weblogic.user>
+		<weblogic.password>aTig02018!</weblogic.password>
+		<weblogic.remote>true</weblogic.remote>
+		<weblogic.targets>wls_server1</weblogic.targets>
+	</properties> -->
+<!--
+	 <properties>
+		<weblogic.version>12.1</weblogic.version>
+		<weblogic.version.minor>${weblogic.version}.3-0-0</weblogic.version.minor>
+		<weblogic.adminurl>t3://localhost:7001</weblogic.adminurl>
+		<weblogic.user>weblogic</weblogic.user>
+		<weblogic.password>welcome1</weblogic.password>
+		<weblogic.remote>true</weblogic.remote>
+		<weblogic.targets>AdminServer</weblogic.targets>
+	</properties>
+	
+	
+	 <properties>
+		<weblogic.version>12.1</weblogic.version>
+		<weblogic.version.minor>${weblogic.version}.3-0-0</weblogic.version.minor>
+		<weblogic.adminurl>t3://192.168.159.17:7001</weblogic.adminurl>
+		<weblogic.user>weblogic</weblogic.user>
+		<weblogic.password>Tigo2015#</weblogic.password>
+		<weblogic.remote>true</weblogic.remote>
+		<weblogic.targets>wl_server_1</weblogic.targets>
+	</properties> 
+	
+	
+<properties>
+  <weblogic.version>12.1</weblogic.version>
+  <weblogic.version.minor>${weblogic.version}.3-0-0</weblogic.version.minor>
+  <weblogic.adminurl>t3://192.168.159.191:7001</weblogic.adminurl>
+  <weblogic.user>hsabillon</weblogic.user>
+  <weblogic.password>hsabillon1</weblogic.password>
+  <weblogic.remote>true</weblogic.remote>
+  <weblogic.targets>cpe_cluster_01</weblogic.targets>  
+ </properties>
+ 
+	
+    -->
+	
+    <!--   <properties>
+            <weblogic.version>12.1</weblogic.version>
+            <weblogic.version.minor>${weblogic.version}.3-0-0</weblogic.version.minor>
+            <weblogic.adminurl>t3://localhost:7001</weblogic.adminurl>
+            <weblogic.user>weblogic</weblogic.user>
+            <weblogic.password>welcome1</weblogic.password>
+            <weblogic.remote>true</weblogic.remote>
+            <weblogic.targets>AdminServer</weblogic.targets>
+    </properties> -->
+
+
+<!--     <properties>
+            <weblogic.version>12.1</weblogic.version>
+            <weblogic.version.minor>${weblogic.version}.3-0-0</weblogic.version.minor>
+            <weblogic.adminurl>t3://192.168.159.15:7001</weblogic.adminurl>
+            <weblogic.user>weblogic</weblogic.user>
+            <weblogic.password>Tigo2014</weblogic.password>
+            <weblogic.remote>true</weblogic.remote>
+            <weblogic.targets>DynamicCluster</weblogic.targets>		
+    </properties> -->
+	
+	
+    <build>
+        <plugins>
+            <plugin>
+                <artifactId>maven-ear-plugin</artifactId>
+                <version>2.8</version>
+                <configuration>
+                    <earSourceDirectory>EarContent</earSourceDirectory>
+                    <version>6</version>
+                    <defaultLibBundleDir>lib</defaultLibBundleDir>
+                </configuration>
+            </plugin>
+			<plugin>
+				<groupId>com.oracle.weblogic</groupId>
+				<artifactId>weblogic-maven-plugin</artifactId>
+				<version>${weblogic.version.minor}</version>
+				<configuration>
+					<middlewareHome>${weblogic.home.middleware}</middlewareHome>
+				</configuration>
+				<executions>
+					<execution>
+						<configuration>
+							<source>${project.build.directory}/${project.name}.${project.packaging}</source>
+						</configuration>
+					</execution>
+					<execution>
+						<id>wls-deploy</id>
+						<phase>install</phase>
+						<goals>
+							<goal>deploy</goal>
+						</goals>
+						<configuration>
+							<adminurl>${weblogic.adminurl}</adminurl>
+							<user>${weblogic.user}</user>
+							<password>${weblogic.password}</password>
+							<upload>${weblogic.remote}</upload>
+							<source>${project.build.directory}/${project.build.finalName}.${project.packaging}</source>
+							<targets>${weblogic.targets}</targets>
+							<verbose>true</verbose>
+							<name>${project.build.finalName}</name>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
+        </plugins>
+    </build>
+	
+    <dependencies>
+        <dependency>
+            <groupId>hn.com.tigo.money</groupId>
+            <artifactId>TigoMoneyTagAndTrigger</artifactId>
+            <version>1.0.0</version>
+            <type>ejb</type>
+        </dependency>
+        <dependency>
+			<groupId>org.slf4j</groupId>
+			<artifactId>slf4j-api</artifactId>
+			<version>1.7.30</version>
+		</dependency>
+    </dependencies>
+</project>

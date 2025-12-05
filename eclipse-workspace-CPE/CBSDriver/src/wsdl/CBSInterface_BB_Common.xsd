@@ -1,0 +1,53 @@
+
+<xs:schema xmlns:bbcommon="http://www.huawei.com/bme/cbsinterface/bbcommon" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:header="http://www.huawei.com/bme/cbsinterface/header" targetNamespace="http://www.huawei.com/bme/cbsinterface/bbcommon" elementFormDefault="qualified" attributeFormDefault="unqualified">
+	<xs:complexType name="SimpleProperty">
+		<xs:sequence>
+			<xs:element name="Code" type="xs:string">
+				<xs:annotation>
+					<xs:documentation/>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="Value" type="xs:string"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="Tax">
+		<xs:sequence>
+			<xs:element name="TaxCode" type="xs:string"/>
+			<xs:element name="TaxAmount" type="xs:long"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="CustAccessCode">
+		<xs:choice>
+			<xs:element name="PrimaryIdentity" type="xs:string">
+				<xs:annotation>
+					<xs:documentation>Identify the Customer which the Primary Identity belongs to.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="CustomerKey" type="xs:string"/>
+			<xs:element name="CustomerCode" type="xs:string"/>
+		</xs:choice>
+	</xs:complexType>
+	<xs:complexType name="AcctAccessCode">
+		<xs:choice>
+			<xs:element name="PrimaryIdentity" type="xs:string">
+				<xs:annotation>
+					<xs:documentation>Identify the default Account which the Primary Identity Use.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="AccountKey" type="xs:string"/>
+			<xs:element name="AccountCode" type="xs:string"/>
+		</xs:choice>
+	</xs:complexType>
+	<xs:complexType name="SubAccessCode">
+		<xs:choice>
+			<xs:element name="PrimaryIdentity" type="xs:string"/>
+			<xs:element name="SubscriberKey" type="xs:string"/>
+		</xs:choice>
+	</xs:complexType>
+	<xs:complexType name="SubGroupAccessCode">
+		<xs:choice>
+			<xs:element name="SubGroupKey" type="xs:string"/>
+			<xs:element name="SubGroupCode" type="xs:string"/>
+		</xs:choice>
+	</xs:complexType>
+</xs:schema>

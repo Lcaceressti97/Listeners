@@ -1,0 +1,97 @@
+{
+  "status": "OK",
+  "response": {
+    "ClientType": {
+      "documenNumber": "0801198904861",
+      "documentType": "CEDULA DE IDENTIDAD PERSONAL",
+      "name": "96810000",
+      "firstLastName": "",
+      "phoneNumber": "",
+      "email": "",
+      "fax": "6613412",
+      "businessName": "96810000",
+      "scoring": ""
+    },
+    "contracts": {
+      "ContractType": {
+        "state": "Activo",
+        "contractNumber": "22109630",
+        "accounts": {
+          "AssetType": {
+            "msisdn": "96810000",
+            "imsi": "",
+            "imei": "",
+            "nominative": false,
+            "plans": {
+              "PlanType": {
+                "planName": "PLAN PRE-PAGO",
+                "planType": "PRE",
+                "planCode": "53",
+                "planDescription": "PLAN PRE-PAGO",
+                "dataPlanOnly": false
+              }
+            },
+            "services": {
+              "AssetServiceType": {
+                "service": "",
+                "state": ""
+              }
+            }
+          }
+        },
+        "profiles": {
+          "ContractProfileType": {
+            "billingCycle": "C",
+            "billingAddress": "",
+            "city": "",
+            "department": ""
+          }
+        }
+      }
+    },
+    "additionalResults": {
+      "parameterType": [
+        {
+          "parameterName": "PREPAGO ACTIVO",
+          "parameterType": "STATE",
+          "parameterValue": "Y"
+        },
+        {
+          "parameterName": "ORIGINPLANTYPE",
+          "parameterType": "ORIGINPLANTYPE",
+          "parameterValue": "PRE"
+        },
+        {
+          "parameterName": "CLIENTTYPE",
+          "parameterType": "CLIENTTYPE",
+          "parameterValue": ""
+        },
+        {
+          "parameterName": "EXPIRATIONDATE",
+          "parameterType": "EXPIRATIONDATE",
+          "parameterValue": "2015-07-24"
+        },
+        {
+          "parameterName": "BIRTHDATE",
+          "parameterType": "BIRTHDATE",
+          "parameterValue": "25/02/1989"
+        },
+        {
+          "parameterName": "FIRSTNAME",
+          "parameterType": "FIRSTNAME",
+          "parameterValue": "DOUGLAS ERIK"
+        },
+        {
+          "parameterName": "LASTNAME",
+          "parameterType": "LASTNAME",
+          "parameterValue": "FIGUEROA PONCE"
+        },
+        {
+          "parameterName": "DOCUMENTID",
+          "parameterType": "DOCUMENTID",
+          "parameterValue": "0801198904861"
+        }
+      ]
+    }
+  }
+}

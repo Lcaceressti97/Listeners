@@ -1,0 +1,7 @@
+
+^squid:S2065$"0Remove the "transient" modifier from this field.(×…çšHÈÙRMINORZ
+CODE_SMELL
+bsquid:S2864®"4Iterate over the "entrySet" instead of the "keySet".(°²şOHÉÙRMAJORZ
+CODE_SMELL
+squid:S2293Ã"YReplace the type specification in this constructor call with the diamond operator ("<>").(Á³ëùÿÿÿÿHÊÙRMINORZ
+CODE_SMELL

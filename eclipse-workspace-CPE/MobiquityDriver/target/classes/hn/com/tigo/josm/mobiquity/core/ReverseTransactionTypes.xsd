@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://www.example.org/ReverseTransactionTypes/" targetNamespace="http://www.example.org/ReverseTransactionTypes/">
+    <complexType name="RequestCommandType">
+    	<sequence>
+    		<element name="COMMAND" type="tns:CommandRequestType"></element>
+    	</sequence>
+    </complexType>
+    
+    <complexType name="ResponseCommandType">
+    	<sequence>
+    		<element name="COMMAND" type="tns:CommandResponseType"></element>
+    	</sequence>
+    </complexType>
+    
+    <complexType name="CommandRequestType">
+    	<sequence>
+    		<element name="TYPE" type="string"></element>
+    		<element name="MSISDN" type="string"></element>
+    		<element name="TXNID" type="string"></element>
+    		<element name="LANGUAGE1" type="string"></element>
+    		<element name="REQUESTID" type="string"></element>
+    		<element name="PIN" type="string"></element>
+    	</sequence>
+    </complexType>
+
+    <complexType name="CommandResponseType">
+    	<sequence>
+    		<element name="TYPE" type="string"></element>
+    		<element name="TXNSTATUS" type="string"></element>
+    		<element name="TXNID" type="string"></element>
+    		<element name="MESSAGE" type="string"></element>
+    		<element name="REQUESTID" type="string"></element>
+    	</sequence>
+    </complexType>
+
+    <complexType name="CashInRequestType">
+    	<sequence>
+    		<element name="TYPE" type="string"></element>
+    		<element name="MSISDN" type="string"></element>
+    		<element name="MSISDN2" type="string"></element>
+    		<element name="MSISDN3" type="string"></element>
+    		<element name="REQUESTORID" type="string"></element>
+    		<element name="AMOUNT" type="string"></element>
+    		<element name="PIN" type="string"></element>
+    	</sequence>
+    </complexType>
+
+
+
+    <complexType name="CashInResponseType">
+    	<sequence>
+    		<element name="TYPE" type="string"></element>
+    		<element name="TXNSTATUS" type="string"></element>
+    		<element name="TXNID" type="string"></element>
+    		<element name="MESSAGE" type="string"></element>
+    	</sequence>
+    </complexType>
+</schema>

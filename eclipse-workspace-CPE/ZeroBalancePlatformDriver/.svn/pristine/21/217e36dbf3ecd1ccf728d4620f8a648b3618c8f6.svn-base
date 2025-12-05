@@ -1,0 +1,6 @@
+package hn.com.tigo.josm.orchestrator.driver.constants;
+
+public class GetFamiliesRequest {
+//No input values needed.
+	
+}

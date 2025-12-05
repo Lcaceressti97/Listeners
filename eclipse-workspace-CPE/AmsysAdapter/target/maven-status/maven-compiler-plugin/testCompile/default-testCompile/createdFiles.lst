@@ -1,0 +1,9 @@
+hn\com\tigo\josm\orchestrator\adapter\test\EjbContainerContext.class
+hn\com\tigo\josm\orchestrator\adapter\test\AmsysNotificationTaskTest.class
+hn\com\tigo\josm\orchestrator\adapter\test\AllTest.class
+hn\com\tigo\josm\orchestrator\adapter\test\AbstractTest.class
+hn\com\tigo\josm\orchestrator\adapter\test\AmsysGetContractsTaskTest.class
+hn\com\tigo\josm\orchestrator\adapter\test\AmsysGetInactiveNumberByMSISDNTaskTest.class
+hn\com\tigo\josm\orchestrator\adapter\test\AmsysLogRecargaTaskTest.class
+hn\com\tigo\josm\orchestrator\adapter\test\AmsysLowProcessTaskTest.class
+hn\com\tigo\josm\orchestrator\adapter\test\AmsysGetTagTaskTest.class

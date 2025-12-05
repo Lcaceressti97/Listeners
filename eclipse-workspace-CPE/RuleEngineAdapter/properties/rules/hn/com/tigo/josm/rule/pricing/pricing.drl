@@ -1,0 +1,68 @@
+
+package hn.com.tigo.josm.rule.pricing
+dialect "mvel"
+
+import hn.com.tigo.josm.rule.dto.FactRequest
+import hn.com.tigo.josm.rule.dto.FactResponse
+import hn.com.tigo.josm.rule.dto.FactStatus
+
+global FactResponse response;
+
+rule "PRODUCT1"
+   
+when 
+	f: FactRequest(input["PRODUCT"] == "1")
+
+then
+		f.removeEntry("PRODUCT")
+		modify(f){
+			setEntry("POSTPAGO_RULE", "OK")
+		}
+	
+end
+
+
+rule "PRODUCT2"
+   
+when 
+	f: FactRequest(input["PRODUCT"] == "2")
+
+then
+		f.removeEntry("PRODUCT")
+		modify(f){
+			setEntry("PREPAGO_RULE", "OK")
+		}
+	
+end
+	
+rule "POST_1"
+when 
+	f: FactRequest(input["POSTPAGO_RULE"] == "OK", input["CHANNEL"] == "1")
+then
+		response.setEntry("PRICE", "30")
+	
+end
+
+rule "POST_2"
+when 
+	f: FactRequest(input["POSTPAGO_RULE"] == "OK", input["CHANNEL"] == "2")
+then
+		response.setEntry("PRICE", "35")	
+end
+
+
+
+rule "PRE_1"
+when 
+	f: FactRequest(input["PREPAGO_RULE"] == "OK", input["CHANNEL"] == "1")
+then
+		response.setEntry("PRICE", "10")	
+	
+end
+
+rule "PRE_2"
+when 
+	f: FactRequest(input["PREPAGO_RULE"] == "OK", input["CHANNEL"] == "2")
+then
+		response.setEntry("PRICE", "15")
+end

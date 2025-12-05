@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Delete resource &apos;QueueTransferFilesDM/ejbModule/hn/com/tigo/queue/as400/RP_20240605_092706_54792.txt&apos;" deleteContents="false" description="Delete resource &apos;QueueTransferFilesDM/ejbModule/hn/com/tigo/queue/as400/RP_20240605_092706_54792.txt&apos;" element1="/QueueTransferFilesDM/ejbModule/hn/com/tigo/queue/as400/RP_20240605_092706_54792.txt" flags="7" id="org.eclipse.ltk.core.refactoring.delete.resources" resources="1" stamp="1731962353584"/>
+</session>

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 编辑使用 XMLSpy v2006 U (http://www.altova.com) 由 any (any) -->
+<!-- 编辑使用 XMLSpy v2006 U (http://www.altova.com) 由 any (any) -->
+<!-- 编辑使用 XMLSpy v2006 U (http://www.altova.com) 由 any (any) -->
+<!-- 编辑使用 XMLSpy v2006 U (http://www.altova.com) 由 any (any) -->
+<!-- 编辑使用 XMLSpy v2006 U (http://www.altova.com) 由 any (any) -->
+<!-- 编辑使用 XMLSpy v2006 U (http://www.altova.com) 由 any (any) -->
+<!-- 编辑使用 XMLSpy v2006 U (http://www.altova.com) 由 any (any) -->
+<!-- 编辑使用 XMLSpy v2006 U (http://www.altova.com) 由 any (any) -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:bbcommon="http://www.huawei.com/bme/cbsinterface/bbcommon" elementFormDefault="qualified" attributeFormDefault="unqualified">
+	<xs:import namespace="http://www.huawei.com/bme/cbsinterface/bbcommon" schemaLocation="CBSInterface_BB_Common.xsd"/>
+	<!--Adjust Free Unit-->
+	<xs:complexType name="AdjustFreeUnitRequest">
+		<xs:sequence>
+			<xs:element name="AdjustmentObj">
+				<xs:complexType>
+					<xs:choice>
+						<xs:element name="CustAccessCode" type="bbcommon:CustAccessCode"/>
+						<xs:element name="SubAccessCode" type="bbcommon:SubAccessCode"/>
+						<xs:element name="SubGroupAccessCode" type="bbcommon:SubGroupAccessCode"/>
+					</xs:choice>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="OpType" type="xs:string">
+				<xs:annotation>
+					<xs:documentation>It is used to indicate the operation is adjustment or reset</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="AdjustmentInfo" maxOccurs="unbounded">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="FreeUnitInstanceID" type="xs:long" minOccurs="0"/>
+						<xs:element name="FreeUnitType" type="xs:string"/>
+						<xs:element name="AdjustmentType" type="xs:string" minOccurs="0">
+							<xs:annotation>
+								<xs:documentation>It indicates the adjustment is up or down</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+						<xs:element name="AdjustmentAmt" type="xs:long"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="AdjustmentReasonCode" type="xs:string" minOccurs="0"/>
+			<xs:element name="AdditionalProperty" minOccurs="0" maxOccurs="unbounded">
+				<xs:annotation>
+					<xs:documentation>It is reserved for future extension</xs:documentation>
+				</xs:annotation>
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="Code" type="xs:string">
+							<xs:annotation>
+								<xs:documentation/>
+							</xs:annotation>
+						</xs:element>
+						<xs:element name="Value" type="xs:string"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="AdjustFreeUnitResult">
+		<xs:sequence>
+			<xs:element name="FreeUnitItemDetail" minOccurs="0" maxOccurs="unbounded">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="FreeUnitInstanceID" type="xs:long"/>
+						<xs:element name="FreeUnitType" type="xs:string"/>
+						<xs:element name="OldAmount" type="xs:long"/>
+						<xs:element name="NewAmount" type="xs:long"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+</xs:schema>

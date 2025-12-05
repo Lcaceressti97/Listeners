@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Copy element &apos;AdittionalParams.java&apos; to &apos;TertioDriver/src/main/java/hn.com.tigo.josm.orchestrator.adapter.tertio.driver.util&apos;&#x0D;&#x0A;- Original project: &apos;Test&apos;&#x0D;&#x0A;- Destination element: &apos;TertioDriver/src/main/java/hn.com.tigo.josm.orchestrator.adapter.tertio.driver.util&apos;&#x0D;&#x0A;- Original element: &apos;AdittionalParams.java&apos;" description="Copy compilation unit" destination="=TertioDriver/src\/main\/java&lt;hn.com.tigo.josm.orchestrator.adapter.tertio.driver.util" element1="/src&lt;{AdittionalParams.java" files="0" flags="589830" folders="0" id="org.eclipse.jdt.ui.copy" policy="org.eclipse.jdt.ui.copyResources" stamp="1559337894234" units="1" version="1.0"/>
+</session>

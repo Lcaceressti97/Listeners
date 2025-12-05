@@ -1,0 +1,15 @@
+com\millicom\rm\job\TaskStatusJob.class
+com\millicom\rm\job\AbstractJob.class
+com\millicom\rm\job\TestJob.class
+com\millicom\rm\job\UpdateTechnicianStockJob.class
+com\millicom\rm\job\TestJobException.class
+com\millicom\rm\job\RegionJob.class
+com\millicom\rm\job\InitialSyncJob.class
+com\millicom\rm\job\ContractTypeJob.class
+com\millicom\rm\job\NotifyWsErrorJob.class
+com\millicom\rm\job\AreaJob.class
+com\millicom\rm\job\EngineerTypeJob.class
+com\millicom\rm\job\DistrictJob.class
+com\millicom\rm\job\NonAvailabilityTypeJob.class
+com\millicom\rm\job\MaterialTypeUpdateCodeJob.class
+com\millicom\rm\job\ClearWsAuditHistoryJob.class

@@ -1,0 +1,239 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui">
+
+    <f:view contentType="text/html">
+        <h:head>
+            <f:facet name="first">
+                <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>        
+                <meta http-equiv="pragma" content="no-cache"/>
+                <meta http-equiv="cache-control" content="no-cache"/>
+                <meta http-equiv="expires" content="0"/>
+                <meta content='text/html; charset=UTF-8' http-equiv="Content-Type"/>
+                <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+                <title>Paso a producción</title>
+                <h:outputStylesheet name="/css/principal-style.css"/>
+                <style type="text/css" media="screen">
+                    #editor { 
+                        position: absolute;
+                        top: 0;
+                        right: 0;
+                        bottom: 0;
+                        left: 0;
+                        width: 100%;
+                        height: 100%;
+                    }
+                </style>       
+                <h:outputScript library="js" name="ace.js" />
+                <h:outputScript library="js" name="mode-json.js" /> 
+                <h:outputScript library="js" name="worker-json.js" /> 
+                <h:outputScript library="js" name="theme-eclipse.js" />
+            </f:facet>
+        </h:head>
+
+        <h:body>
+            <h:form id="_formDataTransfer">   
+                <p:growl id="_msgs" showDetail="true" life="#{txt['growl.life']}" />
+                <p:commandButton styleClass="panelButton"
+                                 update="_formDataTransfer"
+                                 actionListener="#{dataTransferBean.refresh()}" 
+                                 oncomplete="PF('_dataTransferOTFilter').selectValue('');
+                                 PF('_dataTransferTableWidget').clearFilters();"
+                                 process="@this"
+                                 id="_refreshDataTransfer" 
+                                 icon="#{txt['icons.refresh']}"  
+                                 disabled="#{not dataTransferBean.authorizations.contains(txt['authorization.clear'])}" />
+                <p:tooltip id="_refreshDataTransferTooltip" for="_refreshDataTransfer"
+                           value="#{txt['tooltip.refresh']}" trackMouse="true" />
+                <p:dataTable id="_dtProducts" 
+                             value="#{dataTransferBean.list}" 
+                             var="dt" 
+                             emptyMessage="#{txt['emptyTbl']}"
+                             widgetVar="_dataTransferTableWidget"
+                             rows="10"
+                             paginator="true"
+                             paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                             rowsPerPageTemplate="5,10,15" 
+                             paginatorPosition="bottom"
+                             filteredValue="#{dataTransferBean.listfiltered}"
+                             filterDelay="1000"
+                             styleClass="wrapTable">
+                    <f:facet name="header">
+                        <h:outputLabel value="#{txt['dataTransfer.Title']}" />
+                    </f:facet>                    
+                    <p:column headerText="#{txt['dataTransfer.Date']}" 
+                              filterBy = "#{dataTransferBean.convertGregorianToString(dt.maxValidRestoreDate)}" 
+                              filterMatchMode="startsWith" 
+                              style="width: auto; text-align: center;"
+                              sortBy="#{dataTransferBean.convertGregorianToString(dt.maxValidRestoreDate)}"
+                              resizable="false"
+                              styleClass="columnStyle">
+                        <p:outputLabel value="#{dataTransferBean.convertGregorianToString(dt.maxValidRestoreDate)}" />                    
+                    </p:column>
+                    <p:column headerText="#{txt['generic.idProduct']}"
+                              filterBy = "#{dt.idProduct}" 
+                              filterMatchMode="exact" 
+                              style="width: auto; text-align: center;"
+                              sortBy="#{dt.idProduct}" 
+                              resizable="false"
+                              styleClass="columnStyle">
+                        <p:outputLabel value="#{dt.idProduct}" />                    
+                    </p:column>
+                    <p:column headerText="#{txt['generic.orderType']}"
+                              filterBy = "#{dt.orderType}" 
+                              filterMatchMode="exact" 
+                              style="width: auto; text-align: center;"
+                              sortBy="#{dt.orderType}" 
+                              resizable="false"
+                              styleClass="columnStyle">
+                        <f:facet name="filter">
+                            <p:selectOneMenu onchange="PF('_dataTransferTableWidget').filter()" widgetVar="_dataTransferOTFilter">
+                                <f:selectItem itemLabel="#{txt['generic.EmptySelection']}" itemValue="#{null}" noSelectionOption="true" />
+                                <f:selectItems value="#{dataTransferBean.orderTypeMap}" />
+                            </p:selectOneMenu>
+                        </f:facet>
+                        <p:outputLabel value="#{dt.orderType}" />            
+                    </p:column> 
+                    <p:column headerText="#{txt['dataTransfer.Object']}" styleClass="columnStyle">                        
+                        <p:commandButton 
+                            id="_currentJSON"
+                            update=":_jsonDetail" 
+                            oncomplete="PF('jsonDialog').show()" 
+                            icon="#{txt['icons.currentJson']}"
+                            process="@this"
+                            actionListener="#{dataTransferBean.getJSONValues(dt)}">
+                            <f:setPropertyActionListener value="#{dt}" target="#{dataTransferBean.dataTransferModel}" />
+                        </p:commandButton> 
+                        <p:commandButton 
+                            id="_backupJSON"
+                            update=":_jsonBackupDetail" 
+                            oncomplete="PF('jsonBackupDialog').show()" 
+                            icon="#{txt['icons.backupJson']}" 
+                            process="@this"
+                            actionListener="#{dataTransferBean.getJSONValues(dt)}"
+                            rendered="#{dt.state.compareTo('O') != 0}">
+                            <f:setPropertyActionListener value="#{dt}" target="#{dataTransferBean.dataTransferModel}" />
+                        </p:commandButton> 
+                        <p:tooltip id="_currentJSONTooltip" for="_currentJSON" value="#{txt['tooltip.currentJSON']}" trackMouse="true" />
+                        <p:tooltip id="_backupJSONTooltip" for="_backupJSON" value="#{txt['tooltip.backupJSON']}" trackMouse="true" />
+                    </p:column>
+                    <p:column headerText="#{txt['dataTransfer.Action']}" styleClass="columnStyle">    
+                        <p:commandButton 
+                            id="_actionButton"
+                            process="@this" 
+                            actionListener="#{dataTransferBean.processAction(dt)}"
+                            icon="#{dt.icon}" 
+                            oncomplete="PF('_dataTransferOTFilter').selectValue('');
+                            PF('_dataTransferTableWidget').clearFilters();"
+                            update=":_formDataTransfer"
+                            disabled="#{not dataTransferBean.authorizations.contains(txt['authorization.execute'])}" />    
+                        <p:tooltip id="_actionButtonTooltip" 
+                                   for="_actionButton" 
+                                   value="#{txt[dt.actionButtonTooltip]}" 
+                                   trackMouse="true" />
+                    </p:column>
+                </p:dataTable>   
+                <p:confirmDialog id="_ConfirmPass" widgetVar="_ConfirmPassWidget"
+                                 global="true" showEffect="fade" hideEffect="fade" closable="false"
+                                 header="#{txt['dataTransfer.Confirmation']}" message="#{txt['dataTransfer.confirm.question']}">
+
+                    <p:commandButton value="#{txt['confirmDel.yes']}" immediate="true" 
+                                     process="@this"                 				                                 
+                                     actionListener="#{dataTransferBean.processPass}"                               
+                                     styleClass="ui-confirmdialog-yes" icon="ui-icon-check" 
+                                     oncomplete="PF('_ConfirmPassWidget').hide();
+                                     PF('_dataTransferOTFilter').selectValue('');
+                                     PF('_dataTransferTableWidget').clearFilters();" 
+                                     onsuccess="PF('_ConfirmPassWidget').hide();
+                                     PF('_dataTransferOTFilter').selectValue('');
+                                     PF('_dataTransferTableWidget').clearFilters();"
+                                     style="margin-left: 70px;"
+                                     update=":_formDataTransfer"
+                                     />
+                    <p:commandButton value="#{txt['confirmDel.no']}" 
+                                     process="@this" 
+                                     styleClass="ui-confirmdialog-no" 
+                                     icon="ui-icon-close" 
+                                     oncomplete="PF('_ConfirmPassWidget').hide()" 
+                                     onsuccess="PF('_ConfirmPassWidget').hide()"/>
+                </p:confirmDialog>  
+                <p:confirmDialog id="_ConfirmRollback" widgetVar="_ConfirmRollbackWidget"
+                                 global="true" showEffect="fade" hideEffect="fade" closable="false"
+                                 header="#{txt['dataTransfer.Confirmation']}" message="#{txt['dataTransfer.confirm.question']}">
+
+                    <p:commandButton value="#{txt['confirmDel.yes']}" immediate="true" 
+                                     process="@this"                 				                                 
+                                     actionListener="#{dataTransferBean.processRollback}"                               
+                                     styleClass="ui-confirmdialog-yes" icon="ui-icon-check" 
+                                     oncomplete="PF('_ConfirmRollbackWidget').hide();
+                                     PF('_dataTransferOTFilter').selectValue('');
+                                     PF('_dataTransferTableWidget').clearFilters();" 
+                                     onsuccess="PF('_ConfirmRollbackWidget').hide();
+                                     PF('_dataTransferOTFilter').selectValue('');
+                                     PF('_dataTransferTableWidget').clearFilters();"
+                                     style="margin-left: 70px;"
+                                     update=":_formDataTransfer"
+                                     />
+                    <p:commandButton value="#{txt['confirmDel.no']}" 
+                                     process="@this" 
+                                     styleClass="ui-confirmdialog-no" 
+                                     icon="ui-icon-close" 
+                                     oncomplete="PF('_ConfirmRollbackWidget').hide()" 
+                                     onsuccess="PF('_ConfirmRollbackWidget').hide()"/>
+                </p:confirmDialog>  
+            </h:form>    
+            <p:dialog header="Current JSON" widgetVar="jsonDialog" modal="true" showEffect="fade" hideEffect="fade" resizable="false" draggable="false">
+                <p:ajax event="close" listener="#{dataTransferBean.handleClose}"/>                
+                <p:outputPanel id="_jsonDetail" style="width:600px; height:400px;">
+                    <h:panelGrid columns="1" rendered="#{not empty dataTransferBean.dataTransferModel}" columnClasses="label,value">                                                    
+                        <div id="editor">#{dataTransferBean.dataTransferModel.jasonValue}</div>
+                        <script>
+                            var editor = ace.edit("editor");
+                            editor.$blockScrolling = Infinity;
+                            editor.getSession().setMode("ace/mode/json");
+                            editor.setTheme("ace/theme/eclipse");
+                            editor.getSession().setTabSize(2);
+                            editor.getSession().setUseWrapMode(true);
+                            editor.setReadOnly(true);
+                        </script>
+                    </h:panelGrid>                        
+                </p:outputPanel>
+            </p:dialog>  
+            <p:dialog header="Backup JSON" widgetVar="jsonBackupDialog" modal="true" showEffect="fade" hideEffect="fade" resizable="false" draggable="false">
+                <p:ajax event="close" listener="#{dataTransferBean.handleClose}"/>
+                <p:outputPanel id="_jsonBackupDetail" style="width:600px; height:400px;">
+                    <h:panelGrid columns="1" rendered="#{not empty dataTransferBean.dataTransferModel}" columnClasses="label,value">                                                    
+                        <div id="editor">#{dataTransferBean.dataTransferModel.jasonValueBackUp}</div>
+                        <script>
+                            var editor = ace.edit("editor");
+                            editor.$blockScrolling = Infinity;
+                            editor.getSession().setMode("ace/mode/json");
+                            editor.setTheme("ace/theme/eclipse");
+                            editor.getSession().setTabSize(2);
+                            editor.getSession().setUseWrapMode(true);
+                            editor.setReadOnly(true);
+                        </script>
+                    </h:panelGrid>                        
+                </p:outputPanel>
+            </p:dialog>           
+            <p:ajaxStatus 
+                onstart="PF('_statusMessageDialog').show()" 
+                onsuccess="PF('_statusMessageDialog').hide()"  
+                rendered="true"/>
+
+            <p:dialog 
+                widgetVar="_statusMessageDialog" 
+                modal="true" 
+                draggable="false" 
+                closable="false" 
+                resizable="false" 
+                showHeader="false"  
+                rendered="true">
+                <p:graphicImage name="/img/loading.gif" />
+            </p:dialog>            
+        </h:body>
+    </f:view>
+</html>

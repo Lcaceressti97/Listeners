@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tns:PluginConfigurationResponse
+	xmlns:tns="http://tigo.com.hn/PluginConfigurationResponse/V1"
+	xmlns:tns2="http://tigo.com.hn/SubscriberNumberPolicyConfig/V1"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://tigo.com.hn/PluginConfigurationResponse/V1 ../../../Common-xsd/src/hn/com/tigo/josm/plugin/configuration/xsd/PluginConfigurationResponse.xsd ">
+	<tns:Configurations>
+		<tns:SubscriberNumberPolicyType>
+			<tns2:JndiSubsriberNumberValidation>SubscriberExample$hn.com.tigo.josm.ServiceSubscriberNumber</tns2:JndiSubsriberNumberValidation>
+		</tns:SubscriberNumberPolicyType>
+	</tns:Configurations>
+</tns:PluginConfigurationResponse>

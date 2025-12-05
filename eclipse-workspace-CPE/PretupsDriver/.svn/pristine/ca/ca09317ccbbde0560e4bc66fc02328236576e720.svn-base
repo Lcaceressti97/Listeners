@@ -1,0 +1,51 @@
+package hn.com.tigo.josm.orchestrator.pretups.driver.test;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.fail;
+
+import org.junit.Test;
+
+import hn.com.tigo.josm.common.adapter.dto.TaskResponseType;
+import hn.com.tigo.josm.common.exceptions.AdapterException;
+import hn.com.tigo.josm.orchestrator.pretups.driver.operations.ApplyRechargeOperation;
+import hn.com.tigo.josm.orchestrator.pretups.driver.request.ApplyRechargeRequest;
+
+public class ApplyRechargeOperationTest extends AbstractTest {
+
+	public ApplyRechargeOperationTest() throws AdapterException {
+		super();
+	}
+
+	@Test
+	public void testSuccess() {
+		final ApplyRechargeOperation operation = new ApplyRechargeOperation(request());
+		try {
+			final TaskResponseType response = driver.executeDriver(operation);
+			assertEquals(0, response.getResponseCode());
+		} catch (AdapterException e) {
+			fail(e.getMessage());
+		}
+
+	}
+	
+	public ApplyRechargeRequest request() {
+		final ApplyRechargeRequest entity = new ApplyRechargeRequest();
+		entity.setAmount(0);
+		entity.setDate("");
+		entity.setExtCode("");
+		entity.setExtnwCode("");
+		entity.setExtRefNum("");
+		entity.setLanguage1("");
+		entity.setLanguage2("");
+		entity.setLoginId("");
+		entity.setMsisdn(0);
+		entity.setMsisdn2(0);
+		entity.setPassword("");
+		entity.setPin("");
+		entity.setSelector("");
+		entity.setType("");
+		return entity;
+	}
+
+	
+}

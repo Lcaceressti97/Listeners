@@ -1,0 +1,60 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core" xmlns:h="http://java.sun.com/jsf/html" xmlns:p="http://primefaces.org/ui"
+	xmlns:rm="http://www.millicom.com/jsf/rm" template="/layout/template.xhtml">
+
+	<ui:define name="body">
+		<h:form id="returnMaterialForm">
+			<br />
+			<p:dataTable id="returnMaterialList" var="returnMaterial" value="#{returnMaterialView.returnMaterialList}">
+				<p:column headerText="#{msg.label_return_material_id}">
+					<h:outputText value="#{returnMaterial.id}" />
+				</p:column>
+				<p:column headerText="#{msg.label_return_material_detail_provider}">
+					<h:outputText value="#{returnMaterial.provider.name}" />
+				</p:column>
+				<p:column headerText="#{msg.label_return_material_detail_comment}">
+					<p:commandButton icon="ui-icon-search" title="#{msg.label_common_detail}"
+						oncomplete="PF('returnMaterialDetail').show()" update="returnMaterialForm:selectedReturnMaterialDetails">
+						<f:setPropertyActionListener value="#{returnMaterial}" target="#{returnMaterialView.selectedReturnMaterial}" />
+					</p:commandButton>
+				</p:column>
+				<br />
+			</p:dataTable>
+
+			<p:dialog widgetVar="returnMaterialDetail" position="center center" draggable="false" resizable="false" width="700"
+				height="300">
+				<p:dataTable value="#{returnMaterialView.selectedReturnMaterial.returnMaterialDetail}" var="rmDetail"
+					selection="#{returnMaterialView.selectedReturnMaterialDetail}" id="selectedReturnMaterialDetails"
+					rowKey="#{rmDetail.id}">
+					<p:column selectionMode="multiple" style="width:16px;text-align:center" />
+					<p:column headerText="#{msg.label_material_name}">
+						<h:outputText value="#{rmDetail.warehouseMaterial.name}" />
+					</p:column>
+
+					<p:column headerText="#{msg.label_material_code}">
+						<h:outputText value="#{rmDetail.warehouseMaterial.code}" />
+					</p:column>
+
+					<p:column headerText="#{msg.label_warehouse_material_quantity}">
+						<h:outputText value="#{rmDetail.warehouseMaterial.available}" />
+					</p:column>
+
+					<p:column headerText="#{msg.label_warehouse_material_return_status}">
+						<h:outputText value="#{msg[rmDetail.warehouseMaterial.returnStatus.label]}" />
+					</p:column>
+
+				</p:dataTable>
+				<p:commandButton value="#{msg.header_comment_accept}" actionListener="#{returnMaterialView.acceptMaterials}"
+					update="returnMaterialForm:returnMaterialList, returnMaterialForm:selectedReturnMaterialDetails"
+					oncomplete="PF('returnMaterialDetail').hide()" />
+				<p:commandButton value="#{msg.header_comment_reject}" actionListener="#{returnMaterialView.rejectMaterials}"
+					update="returnMaterialForm:returnMaterialList, returnMaterialForm:selectedReturnMaterialDetails"
+					oncomplete="PF('returnMaterialDetail').hide()" />
+			</p:dialog>
+
+		</h:form>
+	</ui:define>
+</ui:composition>

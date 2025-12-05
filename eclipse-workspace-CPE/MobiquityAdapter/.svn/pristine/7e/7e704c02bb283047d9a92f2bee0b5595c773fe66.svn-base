@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tns:ResponseJOSM
+	xmlns:p="http://www.tigo.com.hn/configuration/HssAdapterConfig/V1"
+	xmlns:tns="http://www.tigo.com.hn/ResponseJOSM" xmlns:tns1="http://www.tigo.com.hn/configuration/AdapterConfig/V1"
+	xmlns:tns2="http://tigo.com.hn/gatewayConfig/V1" xmlns:tns3="http://tigo.com.hn/BrokerConfig/V1"
+	xmlns:tns4="http://tigo.com.hn/OrchestratorConfig/V1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.tigo.com.hn/ResponseJOSM ResponseJOSM.xsd ">
+	<tns:Configurations>
+		<tns:BrokerType>
+			<tns3:brokerElement>Configuration test</tns3:brokerElement>
+			<tns3:cacheBpmTimeCompile>5</tns3:cacheBpmTimeCompile>
+			<tns3:cacheParametersTime>30</tns3:cacheParametersTime>
+			<tns3:cacheTaskFactory>60</tns3:cacheTaskFactory>
+		</tns:BrokerType>
+	</tns:Configurations>
+	<tns:status>
+		<tns:status>OK</tns:status>
+		<tns:code>0000</tns:code>
+	</tns:status>
+</tns:ResponseJOSM>

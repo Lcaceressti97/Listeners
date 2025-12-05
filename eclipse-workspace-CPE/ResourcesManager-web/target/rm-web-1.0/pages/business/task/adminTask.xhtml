@@ -1,0 +1,340 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:rm="http://www.millicom.com/jsf/rm"
+	template="/layout/template.xhtml">
+
+	<ui:define name="body">
+		<rm:form id="formAdminTasks">
+			<ui:define name="contentSection">
+
+				<p:fieldset legend="#{msg.label_filter}" toggleable="true"
+					toggleSpeed="500" collapsed="true" id="generalFilter">
+
+					<p:fragment autoUpdate="true">
+
+						<p:accordionPanel multiple="true">
+
+							<p:tab title="#{msg.label_filter_general_information}">
+								<h:panelGrid columns="2">
+
+									<ui:decorate template="/layout/display.xhtml">
+										<ui:define name="label">#{msg.label_callId}</ui:define>
+										<p:inputText style="width=150px" id="taskCallId"
+											value="#{adminTaskView.adminTaskImpl.taskFilter.task.callId}" />
+										<ui:param name="idField" value="taskCallId" />
+									</ui:decorate>
+
+									<ui:decorate template="/layout/display.xhtml">
+										<ui:define name="label">#{msg.label_customer_name}</ui:define>
+										<p:inputText style="width=150px" id="taskCustomer"
+											value="#{adminTaskView.adminTaskImpl.taskFilter.task.customer}" />
+										<ui:param name="idField" value="taskCustomer" />
+									</ui:decorate>
+
+									<ui:decorate template="/layout/display.xhtml">
+										<ui:define name="label">#{msg.label_customer_code}</ui:define>
+										<p:inputText style="width=150px" id="taskCustomerCode"
+											value="#{adminTaskView.adminTaskImpl.taskFilter.task.mcCustomerCode}" />
+										<ui:param name="idField" value="taskCustomerCode" />
+									</ui:decorate>
+
+									<ui:decorate template="/layout/display.xhtml">
+										<ui:define name="label">#{msg.label_custom_Seal}</ui:define>
+										<p:inputText style="width=150px" id="taskCustomSeal"
+											value="#{adminTaskView.adminTaskImpl.taskFilter.task.customSeal}" />
+										<ui:param name="idField" value="taskCustomSeal" />
+									</ui:decorate>
+
+									<ui:decorate template="/layout/display.xhtml">
+										<ui:define name="label">#{msg.label_status}</ui:define>
+										<p:selectOneMenu id="taskStatus" style="width:150px;"
+											value="#{adminTaskView.adminTaskImpl.taskFilter.task.taskStatus}">
+											<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+											<f:selectItems value="#{handlerEntityValues.taskStatus}"
+												var="taskStatus" itemValue="#{taskStatus}"
+												itemLabel="#{taskStatus.name}" />
+											<f:converter converterId="entityConverter" />
+											<p:ajax partialSubmit="true" event="blur" />
+										</p:selectOneMenu>
+
+										<ui:param name="idField" value="taskStatus" />
+									</ui:decorate>
+
+								</h:panelGrid>
+
+							</p:tab>
+							<p:tab title="#{msg.label_filter_location}">
+								<h:panelGrid columns="2">
+									<ui:decorate template="/layout/display.xhtml">
+										<ui:define name="label">#{msg.label_region}</ui:define>
+										<p:selectOneMenu id="taskRegions"
+											value="#{adminTaskView.adminTaskImpl.taskFilter.task.region}">
+											<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+											<f:selectItems
+												value="#{adminTaskView.adminTaskImpl.regionList}"
+												var="region" itemValue="#{region}"
+												itemLabel="#{region.name}" />
+											<f:converter converterId="entityConverter" />
+											<p:ajax partialSubmit="true" event="blur" />
+											<p:ajax
+												listener="#{adminTaskView.adminTaskImpl.onRegionChange}"
+												update="taskDistricts" />
+										</p:selectOneMenu>
+										<ui:param name="idField" value="taskRegions" />
+									</ui:decorate>
+
+									<ui:decorate template="/layout/display.xhtml">
+										<ui:define name="label">#{msg.label_district}</ui:define>
+										<p:selectOneMenu id="taskDistricts"
+											value="#{adminTaskView.adminTaskImpl.taskFilter.task.district}">
+											<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+											<f:selectItems
+												value="#{adminTaskView.adminTaskImpl.districtList}"
+												var="district" itemValue="#{district}"
+												itemLabel="#{district.name}" />
+											<f:converter converterId="entityConverter" />
+											<p:ajax partialSubmit="true" event="blur" />
+										</p:selectOneMenu>
+										<ui:param name="idField" value="taskDistricts" />
+									</ui:decorate>
+								</h:panelGrid>
+
+							</p:tab>
+
+							<p:tab title="#{msg.label_filter_categoty_and_type}">
+								<h:panelGrid columns="2">
+									<ui:decorate template="/layout/display.xhtml">
+										<ui:define name="label">#{msg.label_task_type_category}</ui:define>
+
+										<p:selectOneMenu id="taskTypeCategory"
+											value="#{adminTaskView.adminTaskImpl.taskFilter.task.taskTypeCategory}">
+											<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+											<f:selectItems
+												value="#{adminTaskView.adminTaskImpl.taskTypeCategoryList}"
+												var="typesCategory" itemValue="#{typesCategory}"
+												itemLabel="#{typesCategory.name}" />
+											<f:converter converterId="entityConverter" />
+											<p:ajax partialSubmit="true" event="blur" />
+											<p:ajax
+												listener="#{adminTaskView.adminTaskImpl.onCategoryChange}"
+												update="pickListTaskType" />
+										</p:selectOneMenu>
+										<ui:param name="idField" value="taskTypeCategory" />
+									</ui:decorate>
+
+
+									<ui:decorate template="/layout/display.xhtml">
+										<ui:define name="label">#{msg.label_task_type}</ui:define>
+
+										<p:pickList id="pickListTaskType" effect="none"
+											value="#{adminTaskView.adminTaskImpl.taskTypeDualList}"
+											var="taskType" itemLabel="#{taskType.name}"
+											itemValue="#{taskType}" filter="true"
+											filterMatchMode="contains" showSourceFilter="true"
+											showTargetFilter="true">
+											<f:converter converterId="entityConverter" />
+										</p:pickList>
+
+										<ui:param name="idField" value="pickListTaskType" />
+									</ui:decorate>
+								</h:panelGrid>
+
+							</p:tab>
+
+							<p:tab title="#{msg.label_filter_provider_and_engineer}">
+								<h:panelGrid columns="2">
+									<ui:decorate template="/layout/display.xhtml">
+										<ui:define name="label">#{msg.label_provider}</ui:define>
+										<p:selectOneMenu style="width:150px;" id="taskProvider"
+											value="#{adminTaskView.adminTaskImpl.provider}">
+											<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+											<f:selectItems
+												value="#{adminTaskView.adminTaskImpl.providerList}"
+												var="provider" itemValue="#{provider}"
+												itemLabel="#{provider.name}" />
+											<f:converter converterId="entityConverter" />
+											<p:ajax partialSubmit="true" event="blur" />
+											<p:ajax
+												listener="#{adminTaskView.adminTaskImpl.onProviderChange}"
+												update="pickListEngineer" />
+										</p:selectOneMenu>
+										<ui:param name="idField" value="taskProvider" />
+									</ui:decorate>
+
+									<ui:decorate template="/layout/display.xhtml">
+										<ui:define name="label">#{msg.label_engineer}</ui:define>
+										<p:pickList id="pickListEngineer"
+											value="#{adminTaskView.adminTaskImpl.engineerDualList}"
+											var="engineer" itemLabel="#{engineer.name}"
+											itemValue="#{engineer}" filter="true"
+											filterMatchMode="contains" showSourceFilter="true"
+											showTargetFilter="true">
+											<f:converter converterId="entityConverter" />
+										</p:pickList>
+
+										<ui:param name="idField" value="pickListEngineer" />
+									</ui:decorate>
+								</h:panelGrid>
+
+							</p:tab>
+
+							<p:tab title="#{msg.label_filter_date}">
+								<h:panelGrid columns="2">
+									<ui:decorate template="/layout/display.xhtml">
+										<ui:define name="label">#{msg.label_creation_date}</ui:define>
+										<p:calendar id="taskCreationDate" placeholder="dd/MM/yyyy HH24:mm:ss"
+											value="#{adminTaskView.adminTaskImpl.taskFilter.openDateStart}"
+											pattern="dd/MM/yyyy HH:mm:ss" timeZone="#{sessionScope.TIME_ZONE}">
+											<f:convertDateTime pattern="dd/MM/yyyy HH:mm:ss" />
+										</p:calendar>
+										<p:calendar placeholder="dd/MM/yyyy HH24:mm:ss"
+											value="#{adminTaskView.adminTaskImpl.taskFilter.openDateEnd}"
+											pattern="dd/MM/yyyy HH:mm:ss">
+											<f:convertDateTime pattern="dd/MM/yyyy HH:mm:ss" />
+										</p:calendar>
+										<ui:param name="idField" value="taskCreationDate" />
+									</ui:decorate>
+
+									<ui:decorate template="/layout/display.xhtml">
+										<ui:define name="label">#{msg.label_closing_date}</ui:define>
+										<p:calendar id="taskClosingDate" placeholder="dd/MM/yyyy HH24:mm:ss"
+											value="#{adminTaskView.adminTaskImpl.taskFilter.closingDateStart}"
+											pattern="dd/MM/yyyy HH:mm:ss" timeZone="#{sessionScope.TIME_ZONE}">
+											<f:convertDateTime pattern="dd/MM/yyyy HH:mm:ss" />
+										</p:calendar>
+										<p:calendar placeholder="dd/MM/yyyy HH24:mm:ss"
+											value="#{adminTaskView.adminTaskImpl.taskFilter.closingDateFinish}"
+											pattern="dd/MM/yyyy HH:mm:ss" timeZone="#{sessionScope.TIME_ZONE}">
+											<f:convertDateTime pattern="dd/MM/yyyy HH:mm:ss" />
+										</p:calendar>
+										<ui:param name="idField" value="taskClosingDate" />
+									</ui:decorate>
+
+								</h:panelGrid>
+
+							</p:tab>
+
+						</p:accordionPanel>
+
+					</p:fragment>
+
+					<br />
+
+					<p:commandButton id="buttonSearch" onstart="showBlockUI();"
+						oncomplete="hideBlockUI();" value="#{msg.label_common_search}"
+						title="#{msg.title_common_search}"
+						actionListener="#{handlerActionEvent.handleEventSearch}"
+						style="font-weight: normal; margin-right:4px;"
+						update=":formAdminTasks">
+						<f:attribute name="currentManagedBean" value="adminTaskView" />
+					</p:commandButton>
+
+					<p:commandButton id="buttonCleanFilter"
+						value="#{msg.label_clean_filter}"
+						title="#{msg.label_clean_filter}"
+						action="#{adminTaskView.adminTaskImpl.cleanFilter}"
+						style="font-weight: normal; margin-right:4px;"
+						update="formAdminTasks">
+					</p:commandButton>
+
+
+				</p:fieldset>
+
+
+
+
+				<br />
+
+				<p:fragment autoUpdate="true">
+
+					<rm:sectionFormTable idSection="sectionAdminTasks"
+						idForm="formAdminTasks" managedBean="adminTaskView"
+						header="#{msg.header_panel_adminTask}" render="tableAdminTasks"
+						table="tableAdminTasks"
+						dataModel="#{adminTaskView.adminTaskImpl.taskList}">
+
+
+						<p:dataTable rowKey="#{data.id}" rowKeyVar="rkv"
+							id="tableAdminTasks"
+							value="#{adminTaskView.adminTaskImpl.taskList.resultList}"
+							var="data" editable="true" editMode="cell" height="350px"
+							emptyMessage="#{msg.label_common_noData}"
+							rows="#{adminTaskView.adminTaskImpl.taskList.pageSize}">
+
+							<p:column headerText="#{msg.label_callId}" styleClass="dscColumn">
+								<h:outputText value="#{data.callId}" styleClass="textfield" />
+							</p:column>
+
+							<p:column headerText="#{msg.label_priority}">
+								<h:outputText value="#{msg[data.priorityLabel]}" />
+							</p:column>
+
+							<p:column headerText="#{msg.label_status}">
+								<h:outputText value="#{data.taskStatus.name}" />
+							</p:column>
+
+							<p:column headerText="#{msg.label_task_type}">
+								<h:outputText value="#{data.taskType.name}" />
+							</p:column>
+
+							<p:column headerText="#{msg.label_task_type_category}">
+								<h:outputText value="#{data.taskTypeCategory.name}" />
+							</p:column>
+
+							<p:column headerText="#{msg.label_district}">
+								<h:outputText value="#{data.district.name}" />
+							</p:column>
+
+							<p:column headerText="#{msg.label_customer_name}" styleClass="dscColumn">
+								<h:outputText value="#{data.customer}" styleClass="textfield" />
+							</p:column>
+
+							<p:column headerText="#{msg.label_customer_code}">
+								<h:outputText value="#{data.mcCustomerCode}" />
+							</p:column>
+
+							<p:column headerText="#{msg.label_engineer}">
+								<h:outputText value="#{data.engineerAssigment}" />
+							</p:column>
+
+							<p:column headerText="#{msg.label_creation_date}">
+								<h:outputText value="#{data.openDate}">
+									<f:convertDateTime pattern="dd/MM/yy HH:mm:ss"/>
+								</h:outputText>
+							</p:column>
+
+							<p:column headerText="#{msg.label_schedule_date}">
+								<h:outputText value="#{data.assignmentStart}">
+									<f:convertDateTime pattern="dd/MM/yy HH:mm:ss" />
+								</h:outputText>
+							</p:column>
+
+							<p:column style="width:32px;text-align: center">
+								<p:commandButton
+									action="#{adminTaskView.adminTaskImpl.viewDetail}"
+									icon="ui-icon-search" title="View"
+									rendered="#{!data.isLastTable}">
+									<f:setPropertyActionListener value="#{data}"
+										target="#{adminTaskView.adminTaskImpl.taskTarget}" />
+									<p:ajax event="click" partialSubmit="true" />
+
+								</p:commandButton>
+							</p:column>
+
+							<rm:columnEmpty />
+
+						</p:dataTable>
+
+					</rm:sectionFormTable>
+				</p:fragment>
+
+			</ui:define>
+		</rm:form>
+	</ui:define>
+</ui:composition>

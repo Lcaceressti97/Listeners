@@ -1,0 +1,120 @@
+package hn.com.tigo.amsys.core;
+
+import java.util.HashMap;
+import java.util.Map;
+
+import javax.xml.soap.SOAPException;
+
+import org.apache.log4j.Logger;
+
+import hn.com.tigo.amsys.manager.dto.AmsysAdapterConfigType;
+import hn.com.tigo.amsys.operations.AmsysNotificationOperation;
+import hn.com.tigo.amsys.util.AmsysConstantsDriver;
+import hn.com.tigo.josm.common.adapter.dto.TaskResponseType;
+import hn.com.tigo.josm.common.exceptions.AdapterException;
+import hn.com.tigo.josm.common.exceptions.enumerators.AdapterErrorCode;
+import hn.com.tigo.josm.persistence.core.ServiceSession;
+import hn.com.tigo.josm.persistence.core.SessionBase;
+import hn.com.tigo.josm.persistence.exception.PersistenceException;
+
+/**
+ * The Class AmsysDriver is a Driver Project which contains objects based on
+ * Webservices objects and is used to create an object to invoke
+ * http://192.168.164.142:8011/enterprise/amsysLowProcess/lowProcessService/v1?wsdl
+ * service. The principal tasks used are AmsysLowProcessTask
+ * 
+ * @author Leonardo Vijil
+ * @version 1.0.0
+ * @since 12/16/2016
+ */
+public class AmsysDriver {
+
+	/** Attribute that determine the Constant LOGGER. */
+	private static final transient Logger LOGGER = Logger.getLogger(AmsysDriver.class);
+
+	/** Attribute that determine httpActive. */
+	private final HttpAmsys amsysLowProcess;
+
+	/** Attribute that determine httpInactive. */
+	private final HttpAmsys activationsServices;
+
+	/** Attribute that determine serviceSession. */
+	private final ServiceSession serviceSession;
+
+	/** Attribute that determine configuration. */
+	private final AmsysAdapterConfigType configuration;
+
+	/**
+	 * Instantiates a new amsys driver.
+	 *
+	 * @param configuration
+	 *            the configuration
+	 * @param serviceSession
+	 *            the service session
+	 * @throws AdapterException
+	 *             the adapter exception
+	 */
+	public AmsysDriver(final AmsysAdapterConfigType configuration, final ServiceSession serviceSession)
+			throws AdapterException {
+
+		final Map<String, String> httpProperties = new HashMap<String, String>();
+		httpProperties.put("Connection", "Keep-Alive");
+
+		this.serviceSession = serviceSession;
+		this.configuration = configuration;
+		try {
+			this.amsysLowProcess = new HttpAmsys(configuration.getDriverConfig().getEndPoint(), httpProperties);
+			this.activationsServices = new HttpAmsys(configuration.getInactiveEndpoint(), httpProperties);
+		} catch (SOAPException e) {
+			LOGGER.error(e.getMessage(), e);
+			throw new AdapterException(AdapterErrorCode.PLATFORM_ERROR, e.getMessage(), e);
+		}
+
+	}
+
+	/**
+	 * Execute.
+	 *
+	 * @param operation
+	 *            the operation
+	 * @return the task response type
+	 * @throws AdapterException
+	 *             the adapter exception
+	 */
+	public TaskResponseType execute(final AbstractDBDriver operation) throws AdapterException {
+		SessionBase sessionBase;
+		try {
+			if (operation instanceof AmsysNotificationOperation) {
+				sessionBase = this.serviceSession.getSessionBase(AmsysConstantsDriver.NOTIFICATION_DATASOURCE);
+			} else {
+				sessionBase = this.serviceSession.getSessionBase(AmsysConstantsDriver.AMSYS_DATASOURCE);
+			}
+
+			operation.setSessionBase(sessionBase);
+			operation.setWithSchema(this.configuration.isWithSchema());
+		} catch (PersistenceException e) {
+			LOGGER.error(e.getMessage(), e);
+			throw new AdapterException(AdapterErrorCode.SESSION_ERROR, e.getMessage());
+		}
+
+		return operation.execute();
+	}
+
+	/**
+	 * Execute.
+	 *
+	 * @param operation
+	 *            the operation
+	 * @return the task response type
+	 * @throws AdapterException
+	 *             the adapter exception
+	 */
+	public TaskResponseType execute(final AbstractHttpDriver<?> operation) throws AdapterException {
+		operation.setActivationsServices(this.activationsServices);
+		operation.setAmsysLowProcess(this.amsysLowProcess);
+		operation.setPass(this.configuration.getDriverConfig().getPassword());
+		operation.setUser(this.configuration.getDriverConfig().getUserName());
+		return operation.execute();
+	}
+
+}

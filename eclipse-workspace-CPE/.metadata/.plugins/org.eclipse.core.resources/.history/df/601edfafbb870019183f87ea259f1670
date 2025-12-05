@@ -1,0 +1,8 @@
+package hn.com.tigo.cpe.siebel.driver.operation.test;
+
+import hn.com.tigo.cpe.siebel.driver.core.SiebelDriver;
+
+public class GetScoringTest implements ParameterTest{
+
+	private static SiebelDriver driver;
+}

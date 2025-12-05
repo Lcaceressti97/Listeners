@@ -1,0 +1,13 @@
+
+„squid:S00116"URename this field "ServiceTag" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(Õ¹ÇàH«ûRMINORZ
+CODE_SMELL
+‡squid:S00116"QRename this field "Delete" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ëşã¹8İóôÚ¯-HÊûRMINORZ
+CODE_SMELL
+…squid:S00117%"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÜğÀµûÿÿÿÿH©ûRMINORZ
+CODE_SMELL
+·squid:S1186"€Add a nested comment explaining why this method is empty, throw an UnsupportedOperationException or complete the implementation.(ƒÑêŞûÿÿÿÿHªûRCRITICALZ
+CODE_SMELL
+squid:S00116"ZRename this field "Personalisation" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(œß“şÿÿÿÿH­ûRMINORZ
+CODE_SMELL
+‡squid:S00116"XRename this field "ParameterDesc" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ß“éÔH¬ûRMINORZ
+CODE_SMELL

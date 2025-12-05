@@ -1,0 +1,7 @@
+
+–squid:S1488q"cImmediately return this expression instead of assigning it to the temporary variable "sessionBase".(ÙœºùÿÿÿÿHòÇRMINORZ
+CODE_SMELL
+·squid:S1186/"€Add a nested comment explaining why this method is empty, throw an UnsupportedOperationException or complete the implementation.(’Ï™¾ûÿÿÿÿHóÇRCRITICALZ
+CODE_SMELL
+–squid:S1488_"cImmediately return this expression instead of assigning it to the temporary variable "sessionBase".(ÙœºùÿÿÿÿHôÇRMINORZ
+CODE_SMELL

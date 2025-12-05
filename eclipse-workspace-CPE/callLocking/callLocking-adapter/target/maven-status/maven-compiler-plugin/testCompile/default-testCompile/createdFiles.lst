@@ -1,0 +1,7 @@
+hn\com\tigo\josm\orchestrator\adapter\calllocking\test\EjbContainerContext.class
+hn\com\tigo\josm\orchestrator\adapter\calllocking\test\AllTest.class
+hn\com\tigo\josm\orchestrator\adapter\calllocking\test\LockNumberListTaskTest.class
+hn\com\tigo\josm\orchestrator\adapter\calllocking\test\AbstractTest.class
+hn\com\tigo\josm\orchestrator\adapter\calllocking\test\GetNumberListTaskTest.class
+hn\com\tigo\josm\orchestrator\adapter\calllocking\test\UnlockNumberTaskTest.class
+hn\com\tigo\josm\orchestrator\adapter\calllocking\test\GetListByNumberTaskTest.class

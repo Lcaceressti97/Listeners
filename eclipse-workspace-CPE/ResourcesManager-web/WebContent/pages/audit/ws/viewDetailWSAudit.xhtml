@@ -1,0 +1,100 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:rm="http://www.millicom.com/jsf/rm">
+
+	<p:dialog id="dialogViewDetail" resizable="false" position="300,100"
+		header="#{msg.header_panel_viewDetail} - #{adminWSAuditView.adminWSAuditImpl.wsAudit.webService}" widgetVar="viewDetail"
+		modal="true" height="500" width="750">
+
+		<h:form id="formViewDetail">
+			<p:panel style="margin-bottom:10px;">
+				
+				<h:panelGrid columns="2">				
+					<ui:decorate template="/layout/display.xhtml">
+						<ui:define name="label">#{msg.label_common_webservice}</ui:define>
+						<p:inputText id="webservice"
+							value="#{adminWSAuditView.adminWSAuditImpl.wsAudit.webService}"
+							readonly="true">
+						</p:inputText>	
+						<ui:param name="idField" value="webservice" />
+					</ui:decorate>
+					
+					<ui:decorate template="/layout/display.xhtml">
+						<ui:define name="label">#{msg.label_audit_responseType}</ui:define>
+						<p:inputText id="responseType"
+							value="#{adminWSAuditView.adminWSAuditImpl.wsAudit.responseType}"
+							readonly="true">
+						</p:inputText>	
+						<ui:param name="idField" value="responseType" />
+					</ui:decorate>
+					
+					<ui:decorate template="/layout/display.xhtml">
+						<ui:define name="label">#{msg.label_audit_requestDate}</ui:define>
+						<p:inputText id="requestDate"
+							value="#{adminWSAuditView.adminWSAuditImpl.wsAudit.requestDate}"
+							readonly="true">
+						</p:inputText>	
+						<ui:param name="idField" value="requestDate" />
+					</ui:decorate>
+					
+				</h:panelGrid>
+			</p:panel>	
+			
+			<p:panel>
+			
+				<h:panelGrid columns="1">						
+					<ui:decorate template="/layout/display.xhtml">
+						<ui:define name="label">#{msg.label_common_request}</ui:define>
+						<p:inputTextarea id="request" rows="7" cols="70" 
+							style="height: 100px; overflow:auto;" autoResize="false"
+							value="#{adminWSAuditView.adminWSAuditImpl.wsAudit.request}"
+							readonly="true">
+						</p:inputTextarea>	
+						<ui:param name="idField" value="request" />
+					</ui:decorate>			
+										
+					<ui:decorate template="/layout/display.xhtml">
+						<ui:define name="label">#{msg.label_common_response}</ui:define>
+						<p:inputTextarea id="response" rows="7" cols="70" 
+							style="height: 100px; overflow:auto;" autoResize="false"
+							value="#{adminWSAuditView.adminWSAuditImpl.wsAudit.response}"
+							readonly="true">
+						</p:inputTextarea>	
+						<ui:param name="idField" value="response" />
+					</ui:decorate>	
+				</h:panelGrid>	
+				
+				<h:panelGrid columns="2">						
+					
+					<ui:decorate template="/layout/display.xhtml">
+						<ui:define name="label">#{msg.label_common_summaryError}</ui:define>
+						<p:inputTextarea id="summaryError" rows="7" cols="24" 
+							style="height: 100px; overflow:auto;" autoResize="false"
+							value="#{adminWSAuditView.adminWSAuditImpl.wsAudit.summaryError}"
+							readonly="true">
+						</p:inputTextarea>	
+						<ui:param name="idField" value="summaryError" />
+					</ui:decorate>	
+					
+					<ui:decorate template="/layout/display.xhtml">
+						<ui:define name="label">#{msg.label_common_observations}</ui:define>
+						<p:inputTextarea id="observations" rows="7" cols="24" 
+							style="height: 100px; overflow:auto;" autoResize="false"
+							value="#{adminWSAuditView.adminWSAuditImpl.wsAudit.observations}"
+							readonly="true">
+						</p:inputTextarea>	
+						<ui:param name="idField" value="observations" />
+					</ui:decorate>		
+																							
+				</h:panelGrid>
+			</p:panel>			
+				
+		</h:form>
+	</p:dialog>
+</ui:composition>

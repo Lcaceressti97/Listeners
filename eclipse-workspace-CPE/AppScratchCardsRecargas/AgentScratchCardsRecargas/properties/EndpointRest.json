@@ -1,0 +1,7 @@
+{
+    "endpoints": [{
+	                 "name": "AgentScratchCardsRecargas",
+					 "url": "http://192.168.159.14:7004/TagAndTrigger/TagAndTriggerService"
+				  }
+			]	
+}

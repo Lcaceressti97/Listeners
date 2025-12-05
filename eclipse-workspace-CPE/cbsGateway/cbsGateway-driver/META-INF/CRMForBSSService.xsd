@@ -1,0 +1,238 @@
+<xs:schema targetNamespace="http://oss.huawei.com/webservice/bss/services" elementFormDefault="qualified" attributeFormDefault="unqualified" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:crm="http://oss.huawei.com/webservice/bss/services" xmlns:bt="http://crm.huawei.com/bss/basetype/" xmlns:ns1="http://oss.huawei.com/webservice/bss/services">
+	<xs:import namespace="http://crm.huawei.com/bss/basetype/" schemaLocation="CRMForBSSBaseType.xsd"/>
+	<xs:complexType name="ChangeSubscriberStatusIn">
+		<xs:sequence>
+			<xs:element name="SubscriberID" type="xs:string" minOccurs="0"/>
+			<xs:element name="Msisdn" type="xs:string" minOccurs="0"/>
+			<xs:element name="ChangeReason" type="xs:string"/>
+			<xs:element name="OldState" type="xs:string"/>
+			<xs:element name="CurrentState" type="xs:string"/>
+			<xs:element name="ExtParamList" type="bt:Param" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="ActiveSubscriberIn">
+		<xs:sequence>
+			<xs:element name="SubscriberID" type="xs:string" minOccurs="0"/>
+			<xs:element name="Msisdn" type="xs:string" minOccurs="0"/>
+			<xs:element name="ActiveTime" type="xs:string"/>
+			<xs:element name="ExprieTime" type="xs:string" minOccurs="0"/>
+			<xs:element name="TrialStartTime" type="xs:string" minOccurs="0"/>
+			<xs:element name="TrialEndTime" type="xs:string" minOccurs="0"/>
+			<xs:element name="ActOfferInfo" type="bt:OfferingInfo" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="ExtParamList" type="bt:Param" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="ChangeOfferingStatusIn">
+		<xs:sequence>
+			<xs:element name="ObjectID" type="xs:string" minOccurs="0"/>
+			<xs:element name="ObjectType" type="xs:string" minOccurs="0"/>
+			<xs:element name="Msisdn" type="xs:string" minOccurs="0"/>
+			<xs:element name="ChangeType" type="xs:string"/>
+			<xs:element name="ChangeReason" type="xs:string"/>
+			<xs:element name="OfferInfo" type="bt:OfferingInfo" maxOccurs="unbounded"/>
+			<xs:element name="ExtParamList" type="bt:Param" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="BulkLoadResultIn">
+		<xs:sequence>
+			<xs:element name="ResultCode" type="xs:string">
+				<xs:annotation>
+					<xs:documentation>0：SUCCESS
+其它为失败</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="SuccessFileName" type="xs:string" minOccurs="0"/>
+			<xs:element name="FailFileName" type="xs:string" minOccurs="0"/>
+			<xs:element name="TotalSuccessfulAmt" type="xs:integer" minOccurs="0"/>
+			<xs:element name="TotalFailedAmt" type="xs:integer" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="ConsumptionLimitNotify">
+		<xs:sequence>
+			<xs:element name="SubscriberID" type="xs:string" minOccurs="0"/>
+			<xs:element name="Msisdn" type="xs:string" minOccurs="0"/>
+			<xs:element name="ConsumptionLimitType" type="xs:string" minOccurs="0"/>
+			<xs:element name="OpType" type="xs:string" minOccurs="0"/>
+			<xs:element name="TimeStamp" type="xs:string" minOccurs="0"/>
+			<xs:element name="ExtParamList" type="bt:Param" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="CreditLimitNotify">
+		<xs:sequence>
+			<xs:element name="Accountkey" type="xs:string" minOccurs="0"/>
+			<xs:element name="AccountCode" type="xs:string" minOccurs="0"/>
+			<xs:element name="OpType" type="xs:string" minOccurs="0"/>
+			<xs:element name="TimeStamp" type="xs:string" minOccurs="0"/>
+			<xs:element name="ExtParamList" type="bt:Param" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="CreditLimitSubscriberNotify">
+		<xs:sequence>
+			<xs:element name="SubscriberID" type="xs:string" minOccurs="0"/>
+			<xs:element name="Msisdn" type="xs:string" minOccurs="0"/>
+			<xs:element name="ServiceType" type="xs:string" minOccurs="0"/>
+			<xs:element name="OpType" type="xs:string" minOccurs="0"/>
+			<xs:element name="TimeStamp" type="xs:string" minOccurs="0"/>
+			<xs:element name="ExtParamList" type="bt:Param" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:element name="ChangeOfferingStatusRequest">
+		<xs:annotation>
+			<xs:documentation>Request of payment result to crm</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="RequestHeader" type="bt:RequestHeader"/>
+				<xs:element name="ChangeOfferingStatus" type="crm:ChangeOfferingStatusIn"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="ChangeOfferingStatusResult">
+		<xs:annotation>
+			<xs:documentation>Result of payment result to crm</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="ResponseHeader" type="bt:ResponseHeader"/>
+				<xs:element name="OfferInfo" type="bt:OfferingInfo" minOccurs="0"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="ChangeSubscriberStatusRequest">
+		<xs:annotation>
+			<xs:documentation>Request of payment result to crm</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="RequestHeader" type="bt:RequestHeader"/>
+				<xs:element name="ChangeSubscriberStatus" type="crm:ChangeSubscriberStatusIn" maxOccurs="unbounded"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="ChangeSubscriberStatusResult">
+		<xs:annotation>
+			<xs:documentation>Result of payment result to crm</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:all>
+				<xs:element name="ResponseHeader" type="bt:ResponseHeader"/>
+			</xs:all>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="ActiveSubscriberRequest">
+		<xs:annotation>
+			<xs:documentation>Request of payment result to crm</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="RequestHeader" type="bt:RequestHeader"/>
+				<xs:element name="ActiveSubscriber" type="crm:ActiveSubscriberIn"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="ActiveSubscriberResult">
+		<xs:annotation>
+			<xs:documentation>Result of payment result to crm</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="ResponseHeader" type="bt:ResponseHeader"/>
+				<xs:element name="ActiveInfo" minOccurs="0">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="SubscriberID" type="xs:string" minOccurs="0"/>
+							<xs:element name="Msisdn" type="xs:string" minOccurs="0"/>
+							<xs:element name="ActiveTime" type="xs:string" minOccurs="0"/>
+							<xs:element name="ExprieTime" type="xs:string" minOccurs="0"/>
+							<xs:element name="TrialStartTime" minOccurs="0"/>
+							<xs:element name="TrialEndTime" minOccurs="0"/>
+							<xs:element name="ActOfferInfo" type="bt:OfferingInfo" minOccurs="0" maxOccurs="unbounded"/>
+							<xs:element name="ExtParamList" type="bt:Param" minOccurs="0" maxOccurs="unbounded"/>
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="NotifyBulkLoadRequest">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="RequestHeader" type="bt:RequestHeader"/>
+				<xs:element name="BulkLoadResult" type="crm:BulkLoadResultIn"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="NotifyBulkLoadResult">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="ResponseHeader" type="bt:ResponseHeader"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="ConsumptionLimitNotifyRequest">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="RequestHeader" type="bt:RequestHeader"/>
+				<xs:element name="ConsumptionLimitNotify" type="crm:ConsumptionLimitNotify"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="CreditLimitNotifyRequest">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="RequestHeader" type="bt:RequestHeader"/>
+				<xs:element name="CreditLimitNotify" type="crm:CreditLimitNotify"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="CreditLimitSubscriberNotifyRequest">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="RequestHeader" type="bt:RequestHeader"/>
+				<xs:element name="CreditLimitSubscriberNotify" type="crm:CreditLimitSubscriberNotify"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="ConsumptionLimitNotifyResult">
+		<xs:complexType>
+			<xs:all>
+				<xs:element name="ResponseHeader" type="bt:ResponseHeader"/>
+			</xs:all>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="CreditLimitSubscriberNotifyResult">
+		<xs:complexType>
+			<xs:all>
+				<xs:element name="ResponseHeader" type="bt:ResponseHeader"/>
+			</xs:all>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="CreditLimitNotifyResult">
+		<xs:complexType>
+			<xs:all>
+				<xs:element name="ResponseHeader" type="bt:ResponseHeader"/>
+			</xs:all>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="TagTriggerRequest">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="RequestHeader" type="bt:RequestHeader"/>
+				<xs:element name="TagTrigger">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="Content" type="xs:string"/>
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="TagTriggerResult">
+		<xs:complexType>
+			<xs:all>
+				<xs:element name="ResponseHeader" type="bt:ResponseHeader"/>
+			</xs:all>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

@@ -1,0 +1,29 @@
+{
+    "config": {
+        "CSD Arquitecto": {
+            "partition": "JOSM"
+        },
+        "Comercial": {
+            "partition": "JOSM_EXT"
+        },
+        "PenDigital": {
+            "partition": "JOSM_EXT_2"
+        },
+		"CPE Developer": {
+            "partition": "JOSM"
+        },
+		"CPE QA": {
+            "partition": "JOSM_EXT"
+        },
+		"CPE Staging": {
+            "partition": "JOSM_EXT_2"
+        },		
+		"CPE Nursery": {
+            "partition": "JOSM_EXT_3"
+        },
+		"CPE Production": {
+            "partition": "JOSM_EXT_4"
+        }
+    }
+}
+

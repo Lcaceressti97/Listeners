@@ -1,0 +1,96 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:rm="http://www.millicom.com/jsf/rm">
+
+	<p:dialog id="dialogViewDetail" resizable="false" position="300,100"
+		header="#{msg.header_panel_viewDetail} - #{adminTaskErrorView.adminTaskErrorImpl.taskError.taskNumber}" widgetVar="viewDetail"
+		modal="true" height="450" width="750">
+
+		<h:form id="formViewDetail">
+			<p:panel style="margin-bottom:10px;">
+				
+				<h:panelGrid columns="2">				
+					<ui:decorate template="/layout/display.xhtml">
+						<ui:define name="label">#{msg.label_common_taskNumber}</ui:define>
+						<p:inputText id="taskNumber"
+							value="#{adminTaskErrorView.adminTaskErrorImpl.taskError.taskNumber}"
+							readonly="true">
+						</p:inputText>	
+						<ui:param name="idField" value="taskNumber" />
+					</ui:decorate>
+					
+					<ui:decorate template="/layout/display.xhtml">
+						<ui:define name="label">#{msg.label_common_statusError}</ui:define>
+						<p:inputText id="statusError"
+							value="#{adminTaskErrorView.adminTaskErrorImpl.taskError.statusError}"
+							readonly="true">
+						</p:inputText>	
+						<ui:param name="idField" value="statusError" />
+					</ui:decorate>
+					
+					<ui:decorate template="/layout/display.xhtml">
+						<ui:define name="label">#{msg.label_common_errorDate}</ui:define>
+						<p:inputText id="requestDate"
+							value="#{adminTaskErrorView.adminTaskErrorImpl.taskError.errorDate}"
+							readonly="true">
+						</p:inputText>	
+						<ui:param name="idField" value="requestDate" />
+					</ui:decorate>
+					
+					<ui:decorate template="/layout/display.xhtml">
+						<ui:define name="label">#{msg.label_common_callId}</ui:define>
+						<p:inputText id="callId"
+							value="#{adminTaskErrorView.adminTaskErrorImpl.taskError.callId}"
+							readonly="true">
+						</p:inputText>	
+						<ui:param name="idField" value="callId" />
+					</ui:decorate>
+					
+				</h:panelGrid>
+			</p:panel>	
+			
+			<p:panel>
+				<h:panelGrid columns="2">
+						
+					<ui:decorate template="/layout/display.xhtml">
+						<ui:define name="label">#{msg.label_common_request}</ui:define>
+						<p:inputTextarea id="request" rows="7" cols="33" 
+							style="height: 100px; overflow:auto;" autoResize="false"
+							value="#{adminTaskErrorView.adminTaskErrorImpl.taskError.request}"
+							readonly="true">
+						</p:inputTextarea>	
+						<ui:param name="idField" value="request" />
+					</ui:decorate>			
+					
+					<ui:decorate template="/layout/display.xhtml">
+						<ui:define name="label">#{msg.label_common_detailError}</ui:define>
+						<p:inputTextarea id="summaryError" rows="7" cols="20" 
+							style="height: 100px; overflow:auto;" autoResize="false"
+							value="#{adminTaskErrorView.adminTaskErrorImpl.taskError.detailError}"
+							readonly="true">
+						</p:inputTextarea>	
+						<ui:param name="idField" value="summaryError" />
+					</ui:decorate>	
+					
+					<ui:decorate template="/layout/display.xhtml">
+						<ui:define name="label">#{msg.label_common_response}</ui:define>
+						<p:inputTextarea id="response" rows="7" cols="33" 
+							style="height: 100px; overflow:auto;" autoResize="false"
+							value="#{adminTaskErrorView.adminTaskErrorImpl.taskError.response}"
+							readonly="true">
+						</p:inputTextarea>	
+						<ui:param name="idField" value="response" />
+					</ui:decorate>		
+																							
+				</h:panelGrid>
+			</p:panel>			
+				
+		</h:form>
+	</p:dialog>
+</ui:composition>

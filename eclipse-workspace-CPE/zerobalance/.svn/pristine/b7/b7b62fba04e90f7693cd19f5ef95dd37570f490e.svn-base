@@ -1,0 +1,22 @@
+package hn.com.tigo.josm.orchestrator.adapter.zerobalance.driver.test;
+
+import javax.xml.soap.SOAPException;
+
+import org.apache.log4j.Logger;
+import org.junit.BeforeClass;
+
+import hn.com.tigo.josm.orchestrator.adapter.zerobalance.driver.core.ZeroBalanceDriver;
+
+public class AbstractTest {
+
+	protected static ZeroBalanceDriver driver;
+
+	protected static final transient Logger LOGGER = Logger.getLogger(AbstractTest.class);
+
+	@BeforeClass
+	public static void config() throws SOAPException {
+		EjbContainerContext.INSTANCE.getContainer();
+		driver = new ZeroBalanceDriver("http://{{ip}}:7003/ZBPGateway/zbpgw/api/v1/{{action}}/{{method}}{{parameters}}");
+	}
+
+}

@@ -1,0 +1,14 @@
+package hn.com.tigo.josm.orchestrator.adapter.zerobalance.driver.constants;
+
+public class CheckLoansAvailableRequest {
+
+	private String MSISDN;
+	
+	public String getMSISDN() {
+		return MSISDN;
+	}
+	public void setMSISDN(String mSISDN) {
+		MSISDN = mSISDN;
+	}
+
+}

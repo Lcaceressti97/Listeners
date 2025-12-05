@@ -1,0 +1,530 @@
+{
+	"retries": 1,
+	"events": [{
+			"name": "CREATE_CUSTOMER",
+			"defaultProduct": "741",
+			"defaultOrder": "ACTIVATE",
+			"endpoint": "http://192.168.159.192:7010/ExecuteComplexOrder/ExecuteComplexOrderService",
+			"subevents": []
+		},
+		{
+			"name": "ALLIANCES",
+			"defaultProduct": "742",
+			"defaultOrder": "ACTIVATE",
+			"endpoint": "http://192.168.159.192:7010/ExecuteComplexOrder/ExecuteComplexOrderService",
+			"subevents": []
+		},
+		{
+			"name": "CREATE_CUSTOMER_AMSYS",
+			"defaultProduct": "743",
+			"defaultOrder": "ACTIVATE",
+			"endpoint": "http://192.168.159.192:7010/ExecuteComplexOrder/ExecuteComplexOrderService",
+			"subevents": []
+		},
+		{
+			"name": "CHANGE_OFFERING",
+			"defaultProduct": "1400",
+			"defaultOrder": "TRANSFER",
+			"endpoint": "http://192.168.159.192:7010/ExecuteComplexOrder/ExecuteComplexOrderService",
+			"subevents": []
+		},
+		{
+			"name": "CHANGE_OFFERING_AMSYS",
+			"defaultProduct": "1401",
+			"defaultOrder": "ACTIVATE",
+			"endpoint": "http://192.168.159.192:7010/ExecuteComplexOrder/ExecuteComplexOrderService",
+			"subevents": []
+		},
+		{
+			"name": "CHANGE_SIMCARD",
+			"defaultProduct": "737",
+			"defaultOrder": "ACTIVATE",
+			"endpoint": "http://192.168.159.192:7010/ExecuteComplexOrder/ExecuteComplexOrderService",
+			"subevents": []
+		},
+		{
+			"name": "PROMOTIONS_PH1",
+			"defaultProduct": "735",
+			"defaultOrder": "ACTIVATE",
+			"endpoint": "http://192.168.159.192:7010/ExecuteComplexOrder/ExecuteComplexOrderService",
+			"subevents": [{
+					"name": "ACTIVATE",
+					"product": "735",
+					"order": "ACTIVATE"
+				},
+				{
+					"name": "DEACTIVATE",
+					"product": "735",
+					"order": "DEACTIVATE"
+				},
+				{
+					"name": "MODIFY",
+					"product": "735",
+					"order": "TRANSFER"
+				}
+			]
+		},
+		{
+			"name": "PROVISIONING",
+			"defaultProduct": "738",
+			"defaultOrder": "ACTIVATE",
+			"endpoint": "http://192.168.159.192:7010/ExecuteComplexOrder/ExecuteComplexOrderService",
+			"subevents": [{
+					"name": "ADD_FN_SS",
+					"product": "738",
+					"order": "PURCHASE"
+				},
+				{
+					"name": "MOD_FN_SS",
+					"product": "738",
+					"order": "PURCHASE"
+				},
+				{
+					"name": "DEL_FN_SS",
+					"product": "738",
+					"order": "DEACTIVATE"
+				},
+				{
+					"name": "ADD_FN_PROPERTY",
+					"product": "738",
+					"order": "ACTIVATE"
+				},
+				{
+					"name": "MOD_FN_PROPERTY",
+					"product": "738",
+					"order": "ACTIVATE"
+				},
+				{
+					"name": "DEL_FN_PROPERTY",
+					"product": "738",
+					"order": "ACTIVATE"
+				},
+				{
+					"name": "ADD_SS",
+					"product": "739",
+					"order": "PURCHASE"
+				},
+				{
+					"name": "MOD_SS",
+					"product": "739",
+					"order": "PURCHASE"
+				},
+				{
+					"name": "DEL_SS",
+					"product": "739",
+					"order": "DEACTIVATE"
+				}
+			]
+		},
+		{
+			"name": "PROVISIONING_TEST",
+			"defaultProduct": "738",
+			"defaultOrder": "ACTIVATE",
+			"endpoint": "http://192.168.159.192:7010/ExecuteComplexOrder/ExecuteComplexOrderService",
+			"subevents": [{
+					"name": "ADD_FN_SS",
+					"product": "738",
+					"order": "PURCHASE"
+				},
+				{
+					"name": "MOD_FN_SS",
+					"product": "738",
+					"order": "PURCHASE"
+				},
+				{
+					"name": "DEL_FN_SS",
+					"product": "738",
+					"order": "DEACTIVATE"
+				},
+				{
+					"name": "ADD_FN_PROPERTY",
+					"product": "738",
+					"order": "ACTIVATE"
+				},
+				{
+					"name": "MOD_FN_PROPERTY",
+					"product": "738",
+					"order": "ACTIVATE"
+				},
+				{
+					"name": "DEL_FN_PROPERTY",
+					"product": "738",
+					"order": "ACTIVATE"
+				},
+				{
+					"name": "ADD_SS",
+					"product": "739",
+					"order": "PURCHASE"
+				},
+				{
+					"name": "MOD_SS",
+					"product": "739",
+					"order": "PURCHASE"
+				},
+				{
+					"name": "DEL_SS",
+					"product": "739",
+					"order": "DEACTIVATE"
+				}
+			]
+		},
+		{
+			"name": "BLOCK",
+			"defaultProduct": "",
+			"defaultOrder": "",
+			"endpoint": "http://192.168.159.192:7010/ExecuteComplexOrder/ExecuteComplexOrderService",
+			"subevents": [{
+					"name": "AMSYS_FP",
+					"product": "740",
+					"order": "DEACTIVATE"
+				},
+				{
+					"name": "CLOSE_AMSYS_FP",
+					"product": "816",
+					"order": "DEACTIVATE"
+				}
+			]
+		},
+		{
+			"name": "CREATION_SUBSCRIBER",
+			"defaultProduct": "797",
+			"defaultOrder": "ACTIVATE",
+			"endpoint": "http://192.168.159.192:7010/ExecuteComplexOrder/ExecuteComplexOrderService",
+			"subevents": []
+		},
+		{
+			"name": "CHANGE_CYCLE",
+			"defaultProduct": "1323",
+			"defaultOrder": "TRANSFER",
+			"endpoint": "http://192.168.159.192:7010/ExecuteComplexOrder/ExecuteComplexOrderService",
+			"subevents": []
+		},
+		{
+			"name": "CHANGE_STATE",
+			"defaultProduct": "1324",
+			"defaultOrder": "TRANSFER",
+			"endpoint": "http://192.168.159.192:7010/ExecuteComplexOrder/ExecuteComplexOrderService",
+			"subevents": [{
+				"name": "CHANGE_SERVICE_SERVICE",
+				"product": "745",
+				"order": "TRANSFER"
+			},
+			{
+				"name": "BLOCK",
+				"product": "1324",
+				"order": "TRANSFER"
+			},
+			{
+				"name": "UNBLOCK",
+				"product": "1324",
+				"order": "TRANSFER"
+			}]
+		},
+		{
+			"name": "UPDATE_CUSTUMER_PH1",
+			"defaultProduct": "743",
+			"defaultOrder": "ACTIVATE",
+			"endpoint": "http://192.168.159.192:7010/ExecuteComplexOrder/ExecuteComplexOrderService",
+			"subevents": []
+		},
+		{
+			"name": "CHANGE_PH1",
+			"defaultProduct": "748",
+			"defaultOrder": "ACTIVATE",
+			"endpoint": "http://192.168.159.192:7010/ExecuteComplexOrder/ExecuteComplexOrderService",
+			"subevents": []
+		},
+		{
+			"name": "RIGHTS_TRANSFER",
+			"defaultProduct": "747",
+			"defaultOrder": "ACTIVATE",
+			"endpoint": "http://192.168.159.192:7010/ExecuteComplexOrder/ExecuteComplexOrderService",
+			"subevents": []
+		},
+		{
+			"name": "SERVICE_ACTIVATE_PH1",
+			"defaultProduct": "746",
+			"defaultOrder": "ACTIVATE",
+			"endpoint": "http://192.168.159.192:7010/ExecuteComplexOrder/ExecuteComplexOrderService",
+			"subevents": []
+		},
+		{
+			"name": "PLAN_VAS",
+			"defaultProduct": "",
+			"defaultOrder": "",
+			"endpoint": "http://192.168.159.192:7010/ExecuteComplexOrder/ExecuteComplexOrderService",
+			"subevents": [{
+					"name": "CREATESUBS",
+					"product": "520",
+					"order": "PURCHASE"
+				},
+				{
+					"name": "MODIFYSUBS",
+					"product": "520",
+					"order": "ACTIVATE"
+				},
+				{
+					"name": "DELETESUBS",
+					"product": "520",
+					"order": "DEACTIVATE"
+				}
+			]
+		},
+		{
+			"name": "ADDITIONAL_CHARGES_PH1",
+			"defaultProduct": "3345",
+			"defaultOrder": "TRANSFER",
+			"endpoint": "http://192.168.159.192:7010/ExecuteComplexOrder/ExecuteComplexOrderService",
+			"subevents": []
+		},
+		{
+			"name": "UNREGISTER",
+			"defaultProduct": "1600",
+			"defaultOrder": "DEACTIVATE",
+			"endpoint": "http://192.168.159.192:7010/ExecuteComplexOrder/ExecuteComplexOrderService",
+			"subevents": []
+		},
+		{
+			"name": "HOME_FIRST_BILL_CHARGE_PH1",
+			"defaultProduct": "1602",
+			"defaultOrder": "ACTIVATE",
+			"endpoint": "http://192.168.159.192:7010/ExecuteComplexOrder/ExecuteComplexOrderService",
+			"subevents": []
+		},
+		{
+			"name": "HOME_PREPAYMENT_PH1",
+			"defaultProduct": "1601",
+			"defaultOrder": "ACTIVATE",
+			"endpoint": "http://192.168.159.192:7010/ExecuteComplexOrder/ExecuteComplexOrderService",
+			"subevents": []
+		},
+		{
+			"name": "CHANGE_NUMBER",
+			"defaultProduct": "9001086",
+			"defaultOrder": "ACTIVATE",
+			"endpoint": "http://192.168.159.192:7010/ExecuteComplexOrder/ExecuteComplexOrderService",
+			"subevents": []
+		},
+		{
+			"name": "CHANGE_NUMBER_TEST",
+			"defaultProduct": "9001086",
+			"defaultOrder": "ACTIVATE",
+			"endpoint": "http://192.168.159.192:7010/ExecuteComplexOrder/ExecuteComplexOrderService",
+			"subevents": []
+		},
+		{
+			"name": "REWRITE_SUBSCRIBER",
+			"defaultProduct": "",
+			"defaultOrder": "",
+			"endpoint": "http://192.168.159.192:7010/ExecuteComplexOrder/ExecuteComplexOrderService",
+			"subevents": [{
+					"name": "DEACTIVATE",
+					"product": "1600",
+					"order": "DEACTIVATE"
+				},
+				{
+					"name": "ACTIVATE",
+					"product": "797",
+					"order": "ACTIVATE"
+				}
+			]
+		},
+		{
+			"name": "DISCONNECTIONS_ON_DEMAND_PH1",
+			"defaultProduct": "9001087",
+			"defaultOrder": "DEACTIVATE",
+			"endpoint": "http://192.168.159.192:7010/ExecuteComplexOrder/ExecuteComplexOrderService",
+			"subevents": []
+		},
+		{
+			"name": "ANNEX_ACTIVATION",
+			"defaultProduct": "744",
+			"defaultOrder": "ACTIVATE",
+			"endpoint": "http://192.168.159.192:7010/ExecuteComplexOrder/ExecuteComplexOrderService",
+			"subevents": []
+		},
+		{
+			"name": "SUPPL_SERVICES",
+			"defaultProduct": "745",
+			"defaultOrder": "ACTIVATE",
+			"endpoint": "http://192.168.159.192:7010/ExecuteComplexOrder/ExecuteComplexOrderService",
+			"subevents": []
+		},
+		{
+			"name": "SERVICE_DEACTIVATION",
+			"defaultProduct": "746",
+			"defaultOrder": "DEACTIVATE",
+			"endpoint": "http://192.168.159.192:7010/ExecuteComplexOrder/ExecuteComplexOrderService",
+			"subevents": []
+		},
+		{
+			"name": "DESCONEXION",
+			"defaultProduct": "2080",
+			"defaultOrder": "DEACTIVATE",
+			"endpoint": "http://192.168.159.192:7010/ExecuteComplexOrder/ExecuteComplexOrderService",
+			"subevents": []
+		},
+		{
+			"name": "Product_config_existente",
+			"defaultProduct": "8110",
+			"defaultOrder": "ACTIVATE",
+			"endpoint": "http://192.168.159.192:7010/ExecuteComplexOrder/ExecuteComplexOrderService",
+			"subevents": []
+		},
+		{
+			"name": "CONFIGURATION",
+			"defaultProduct": "",
+			"defaultOrder": "",
+			"endpoint": "http://192.168.159.192:7010/ExecuteComplexOrder/ExecuteComplexOrderService",
+			"subevents": [{
+					"name": "SERVICES",
+					"product": "671",
+					"order": "ACTIVATE"
+				},
+				{
+					"name": "PACKAGE_HEAD",
+					"product": "670",
+					"order": "PURCHASE"
+				},
+				{
+					"name": "PACKAGE_DETAIL",
+					"product": "670",
+					"order": "PURCHASE"
+				},
+				{
+					"name": "PROMOTION_HEAD",
+					"product": "672",
+					"order": "DEACTIVATE"
+				},
+				{
+					"name": "PROMOTION_DETAIL",
+					"product": "672",
+					"order": "DEACTIVATE"
+				},
+				{
+					"name": "NEW_PRICE",
+					"product": "674",
+					"order": "SELL"
+				}
+			]
+		},
+		{
+			"name": "DO_FORMS",
+			"defaultProduct": "",
+			"defaultOrder": "",
+			"endpoint": "http://192.168.159.192:7010/ExecuteComplexOrder/ExecuteComplexOrderService",
+			"subevents": [{
+					"name": "ACTIVATION",
+					"product": "750",
+					"order": "ACTIVATE"
+				},
+				{
+					"name": "CHANGE",
+					"product": "750",
+					"order": "ACTIVATE"
+				},
+				{
+					"name": "DEACTIVATION",
+					"product": "750",
+					"order": "DEACTIVATE"
+				}
+			]
+		},
+		{
+			"name": "GOOGLE_APP_TELENAME",
+			"defaultProduct": "",
+			"defaultOrder": "",
+			"endpoint": "http://192.168.159.192:7010/ExecuteComplexOrder/ExecuteComplexOrderService",
+			"subevents": [{
+					"name": "ACTIVATION",
+					"product": "749",
+					"order": "ACTIVATE"
+				},
+				{
+					"name": "CHANGE",
+					"product": "749",
+					"order": "ACTIVATE"
+				},
+				{
+					"name": "DEACTIVATION",
+					"product": "749",
+					"order": "DEACTIVATE"
+				}
+			]
+		},
+		{
+			"name": "REVERTED_PAYMENT",
+			"defaultProduct": "",
+			"defaultOrder": "",
+			"endpoint": "http://192.168.159.192:7010/ExecuteComplexOrder/ExecuteComplexOrderService",
+			"subevents": [{
+					"name": "ACTIVATE",
+					"product": "1333",
+					"order": "ACTIVATE"
+				},
+				{
+					"name": "DEACTIVATE",
+					"product": "1333",
+					"order": "DEACTIVATE"
+				},
+				{
+					"name": "CHANGE",
+					"product": "1333",
+					"order": "TRANSFER"
+				}
+			]
+		},
+		{
+			"name": "EQUIPMENT_INSURANCE",
+			"defaultProduct": "1334",
+			"defaultOrder": "ACTIVATE",
+			"endpoint": "http://192.168.159.192:7010/ExecuteComplexOrder/ExecuteComplexOrderService",
+			"subevents": []
+		},
+		{
+			"name": "CORPORATE_SMS",
+			"defaultProduct": "",
+			"defaultOrder": "",
+			"endpoint": "http://192.168.159.192:7010/ExecuteComplexOrder/ExecuteComplexOrderService",
+			"subevents": [{
+					"name": "NEW",
+					"product": "752",
+					"order": "ACTIVATE"
+				},
+				{
+					"name": "DELETE",
+					"product": "752",
+					"order": "DEACTIVATE"
+				},
+				{
+					"name": "UPDATE",
+					"product": "752",
+					"order": "TRANSFER"
+				}
+			]
+		},
+		{
+			"name": "FIXED_MONTH_FEE",
+			"defaultProduct": "",
+			"defaultOrder": "",
+			"endpoint": "http://192.168.159.192:7010/ExecuteComplexOrder/ExecuteComplexOrderService",
+			"subevents": [{
+					"name": "NEW",
+					"product": "751",
+					"order": "ACTIVATE"
+				},
+				{
+					"name": "DELETE",
+					"product": "751",
+					"order": "DEACTIVATE"
+				},
+				{
+					"name": "UPDATE",
+					"product": "751",
+					"order": "TRANSFER"
+				}
+			]
+		}
+
+	]
+}

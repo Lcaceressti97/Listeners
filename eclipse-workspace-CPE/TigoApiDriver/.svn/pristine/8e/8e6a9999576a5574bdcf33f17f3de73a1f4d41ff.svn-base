@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../.resources/report.css" type="text/css"/><link rel="shortcut icon" href="../.resources/report.gif" type="image/gif"/><title>GenericSession.java</title><link rel="stylesheet" href="../.resources/prettify.css" type="text/css"/><script type="text/javascript" src="../.resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../.sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">TigoApiDriver</a> &gt; <a href="index.source.html" class="el_package">hn.com.tigo.josm.tigoapi.session</a> &gt; <span class="el_source">GenericSession.java</span></div><h1>GenericSession.java</h1><pre class="source lang-java linenums">package hn.com.tigo.josm.tigoapi.session;
+
+
+import java.util.List;
+import javax.sql.DataSource;
+import org.apache.log4j.Logger;
+import hn.com.tigo.josm.persistence.core.SessionBase;
+import hn.com.tigo.josm.persistence.exception.PersistenceException;
+import hn.com.tigo.josm.tigoapi.dto.DataRow;
+import hn.com.tigo.josm.tigoapi.entities.GenericEntity;
+import hn.com.tigo.josm.tigoapi.entities.NamedParameterStatement;
+
+/**
+ * The class GenericSession contains  the Entity Generic for TigoApiDriver project.
+ *
+ * @author Peter Galdamez, Hsabillon &lt;mailto:hsabillon@stefaninicolombia.com/&gt;
+ * @version 1.0.0
+ * @since 27/04/2016
+ */
+public class GenericSession extends SessionBase {
+
+	/** The Constant LOGGER. */
+<span class="nc" id="L23">	private static final Logger LOGGER = Logger.getLogger(GenericSession.class);</span>
+	
+	/**
+	 * Instantiates a new generic session.
+	 *
+	 * @param dataSource the data source
+	 * @throws PersistenceException the persistence exception
+	 */
+	public GenericSession(final DataSource dataSource) throws PersistenceException {
+<span class="nc" id="L32">		super(dataSource);</span>
+			
+<span class="nc" id="L34">	}</span>
+	
+	/**
+	 * Overloaded method with 2 parameters responsible for selecting records and return them in a list of DataRow
+	 *
+	 * @param timeout the timeout
+	 * @param statement the statement
+	 * @return the list
+	 * @throws PersistenceException the persistence exception
+	 */
+	public List&lt;DataRow&gt; selectRecords(int timeout, NamedParameterStatement statement) throws PersistenceException{
+<span class="nc" id="L45">		GenericEntity entity = new GenericEntity(this);</span>
+<span class="nc" id="L46">		return entity.selectRecords(timeout, statement.getQuery(), statement.getSortedList().toArray());</span>
+	}
+	
+	/**
+	 * Overloaded method with a parameter responsible for selecting records and return them in a list of DataRow
+	 *
+	 * @param statement the statement
+	 * @return the list
+	 * @throws PersistenceException the persistence exception
+	 */
+	public List&lt;DataRow&gt; selectRecords(NamedParameterStatement statement) throws PersistenceException {
+<span class="nc" id="L57">        GenericEntity entity = new GenericEntity(this);</span>
+<span class="nc" id="L58">        return entity.selectRecords(statement.getQuery(), statement.getSortedList().toArray());</span>
+    }
+	
+	/**
+	 *  Overloaded method with 3 parameters responsible for selecting records and return them in a list of DataRow
+	 *
+	 * @param statement the statement
+	 * @param rownum the rownum
+	 * @param maxrownum the maxrownum
+	 * @return the list
+	 * @throws PersistenceException the persistence exception
+	 */
+	public List&lt;DataRow&gt; selectRecords(NamedParameterStatement statement, long rownum, long maxrownum) throws PersistenceException {
+<span class="nc" id="L71">        GenericEntity entity = new GenericEntity(this);</span>
+<span class="nc" id="L72">        return entity.selectRecords(statement.getQuery(), rownum, maxrownum, statement.getSortedList().toArray());</span>
+    }
+	
+	 /**
+ 	 * Method responsible to execute the query
+ 	 * with parameters in an array and return an object GenericEntity.
+ 	 *
+ 	 * @param statement the statement
+ 	 * @return the int
+ 	 * @throws PersistenceException the persistence exception
+ 	 */
+ 	public int execute(NamedParameterStatement statement) throws PersistenceException {
+<span class="nc" id="L84">	        GenericEntity entity = new GenericEntity(this);</span>
+<span class="nc" id="L85">	        return entity.execute(statement.getQuery(), statement.getSortedList().toArray());</span>
+	    }
+	 
+	 /** Method responsible to close all connections Class.
+ 	 * @see hn.com.tigo.josm.persistence.core.SessionBase#finalize()
+ 	 */
+ 	@Override
+	    protected void finalize() throws Throwable {
+<span class="nc" id="L93">	        this.close();</span>
+<span class="nc" id="L94">	        super.finalize();</span>
+<span class="nc" id="L95">	    }</span>
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.eclemma.org/jacoco">JaCoCo</a> 0.7.1.201405082137</span></div></body></html>

@@ -1,0 +1,28 @@
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:mock="http://mock.siebel.adapter.orchestrator.josm.tigo.com.hn/" xmlns:v1="http://adapter.josm.tigo.com.hn/RequestType/V1">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <mock:executeTask>
+         <arg0>
+            <v1:transactionId>?</v1:transactionId>
+            <v1:parameters>
+               <parameter>
+                  <name>SUBSCRIBER</name>
+                  <value>9999999</value>
+               </parameter>
+               <parameter>
+                  <name>CURRENT_STATUS</name>
+                  <value>R</value>
+               </parameter>
+               <parameter>
+                  <name>PREVIOUS_STATUS</name>
+                  <value>R</value>
+               </parameter>
+               <parameter>
+                  <name>ANNEX</name>
+                  <value>24402096</value>
+               </parameter>
+            </v1:parameters>
+         </arg0>
+      </mock:executeTask>
+   </soapenv:Body>
+</soapenv:Envelope>

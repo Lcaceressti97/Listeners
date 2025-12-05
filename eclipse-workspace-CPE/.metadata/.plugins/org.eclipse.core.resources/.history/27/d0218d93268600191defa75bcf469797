@@ -1,0 +1,23 @@
+package hn.com.tigo.cpe.siebel.driver.operation;
+
+import org.apache.log4j.Logger;
+
+import hn.com.tigo.cpe.siebel.driver.core.AbstractDriver;
+import hn.com.tigo.josm.common.adapter.dto.TaskResponseType;
+import hn.com.tigo.josm.common.exceptions.AdapterException;
+
+public class GetSimcardInfo extends AbstractDriver<Object>{
+
+	private static final Logger LOGGER = Logger.getLogger(GetSimcardInfo.class);
+	
+	public GetSimcardInfo() throws AdapterException {
+	}
+
+
+
+	@Override
+	public TaskResponseType execute() throws AdapterException {
+		// TODO Auto-generated method stub
+		return null;
+	}
+}

@@ -1,0 +1,122 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:rm="http://www.millicom.com/jsf/rm"
+	template="/layout/template.xhtml">
+
+	<ui:define name="body">
+		<rm:form id="formLocationAction">
+			<ui:define name="contentSection">
+				<rm:sectionForm idSection="sectionLocationForm"
+					idForm="formLocationAction" managedBean="adminLocationView"
+					header="#{msg[adminLocationView.actionForward.label]} #{msg.header_panel_location}">
+
+					<ui:decorate template="/layout/edit.xhtml">
+						<ui:define name="label">#{msg.label_common_name}</ui:define>
+						<p:inputText id="name"
+							value="#{adminLocationView.adminLocationImpl.location.name}"
+							onkeyup="acceptAlphanumericCharacters(this, event)" />
+						<ui:param name="idField" value="name" />
+						<ui:param name="required" value="true" />
+					</ui:decorate>
+					
+					<ui:decorate template="/layout/edit.xhtml">
+						<ui:define name="label">#{msg.label_area}</ui:define>
+						<h:selectOneMenu id="area"
+							value="#{adminLocationView.adminLocationImpl.location.area}">
+							<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+							<f:selectItems value="#{handlerEntityValues.area}"
+								var="area" itemValue="#{area}" itemLabel="#{area.name}"
+								/>
+							<f:converter converterId="entityConverter" />
+							<p:ajax partialSubmit="true" event="blur" />
+							<p:ajax	listener="#{adminLocationView.adminLocationImpl.onRegionChange}"
+										update="region" />
+						</h:selectOneMenu>
+						<ui:param name="idField" value="area" />
+						<ui:param name="required" value="true" />
+					</ui:decorate>
+					
+					<ui:decorate template="/layout/edit.xhtml">
+						<ui:define name="label">#{msg.label_region}</ui:define>
+						<h:selectOneMenu id="region"
+							value="#{adminLocationView.adminLocationImpl.location.region}">
+							<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+							<f:selectItems value="#{adminLocationView.adminLocationImpl.regionList}"
+								var="region" itemValue="#{region}" itemLabel="#{region.name}"
+								/>
+							<f:converter converterId="entityConverter" />
+							<p:ajax partialSubmit="true" event="blur" />
+							<p:ajax	listener="#{adminLocationView.adminLocationImpl.onDistrictChange}"
+										update="district" />
+						</h:selectOneMenu>
+						<ui:param name="idField" value="region" />
+						<ui:param name="required" value="true" />
+					</ui:decorate>
+					
+					<ui:decorate template="/layout/edit.xhtml">
+						<ui:define name="label">#{msg.label_common_district}</ui:define>
+						<h:selectOneMenu id="district"
+							value="#{adminLocationView.adminLocationImpl.location.district}">
+							<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+							<f:selectItems value="#{adminLocationView.adminLocationImpl.districtList}"
+								var="district" itemValue="#{district}" itemLabel="#{district.name}"
+								/>
+							<f:converter converterId="entityConverter" />
+							<p:ajax partialSubmit="true" event="blur" />
+						</h:selectOneMenu>
+						<ui:param name="idField" value="district" />
+						<ui:param name="required" value="true" />
+					</ui:decorate>
+					
+					<ui:decorate template="/layout/edit.xhtml">
+						<ui:define name="label">#{msg.label_city}</ui:define>
+						<p:inputText id="city"
+							value="#{adminLocationView.adminLocationImpl.location.city}"
+							onkeyup="acceptAlphanumericCharacters(this, event)" />
+						<ui:param name="idField" value="city" />
+						<ui:param name="required" value="true" />
+					</ui:decorate>
+					
+					<ui:decorate template="/layout/edit.xhtml">
+						<ui:define name="label">#{msg.label_street}</ui:define>
+						<p:inputText id="street"
+							value="#{adminLocationView.adminLocationImpl.location.street}"
+							onkeyup="acceptAlphanumericCharacters(this, event)" />
+						<ui:param name="idField" value="street" />
+						<ui:param name="required" value="true" />
+					</ui:decorate>
+					
+					<ui:decorate template="/layout/edit.xhtml">
+						<ui:define name="label">#{msg.label_node}</ui:define>
+						<h:selectOneMenu id="node"
+							value="#{adminLocationView.adminLocationImpl.location.node}">
+							<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+							<f:selectItems value="#{handlerEntityValues.node}"
+								var="node" itemValue="#{node}" itemLabel="#{node.name}"
+								/>
+							<f:converter converterId="entityConverter" />
+							<p:ajax partialSubmit="true" event="blur" />
+						</h:selectOneMenu>
+						<ui:param name="idField" value="node" />
+						<ui:param name="required" value="true" />
+					</ui:decorate>			
+					
+
+				</rm:sectionForm>
+
+				<rm:sectionActions render="formLocationAction"
+					idForm="formLocationAction" managedBean="adminLocationView"
+					showButtonCreate="false" showButtonEdit="false"
+					showButtonClear="false" showButtonDelete="false"
+					showButtonSearch="false" idBlock="sectionLocationForm"/>
+
+			</ui:define>
+		</rm:form>
+	</ui:define>
+</ui:composition>

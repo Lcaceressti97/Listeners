@@ -1,0 +1,254 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:rm="http://www.millicom.com/jsf/rm"
+	template="/layout/template.xhtml">
+
+	<ui:define name="body">
+
+		<rm:form id="formAdminNodes">
+
+			<ui:define name="contentSection">
+
+				<rm:sectionFormTable idSection="sectionAdminNodes"
+					idForm="formAdminNodes" managedBean="adminNodeView"
+					table="tableAdminNodes" header="#{msg.header_panel_admin_node}"
+					render="tableAdminNodes"
+					dataModel="#{adminNodeView.adminNodeImpl.nodeList}">
+
+					<p:dataTable rowKey="#{data.id}" rowKeyVar="rkv"
+						id="tableAdminNodes"
+						value="#{adminNodeView.adminNodeImpl.nodeList.resultList}"
+						var="data" editable="true" editMode="cell" height="350px"
+						rows="#{adminNodeView.adminNodeImpl.nodeList.pageSize + 1}">
+
+						<p:column style="width:16px;text-align:center">
+							<h:selectBooleanCheckbox value="#{data.selected}"
+								rendered="#{!data.isLastTable}">
+								<p:ajax event="change" update=":formAdminNodes:buttonDelete,:formAdminNodes:buttonEdit"
+									ajax="true" />
+							</h:selectBooleanCheckbox>
+						</p:column>
+
+						<p:column headerText="#{msg.label_common_name}">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputName" value="#{data.name}" />
+									<p:message id="msgName" for="outputName" />
+								</f:facet>
+								<f:facet name="input">
+									<p:inputText id="inputName" value="#{data.name}"
+										style="width:50%">
+										<p:ajax partialSubmit="true" event="blur" />
+									</p:inputText>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+						
+						<p:column headerText="#{msg.label_area}">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputArea" value="#{data.areaName}" />
+									<p:message id="msgArea" for="outputArea" />
+								</f:facet>
+								<f:facet name="input">
+									<p:inputText id="inputArea" value="#{data.areaName}"
+										style="width:50%">
+										<p:ajax partialSubmit="true" event="blur" />
+									</p:inputText>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+						
+						<p:column headerText="#{msg.label_region}">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputRegion" value="#{data.regionName}" />
+									<p:message id="msgRegion" for="outputRegion" />
+								</f:facet>
+								<f:facet name="input">
+									<p:inputText id="inputRegion" value="#{data.regionName}"
+										style="width:50%">
+										<p:ajax partialSubmit="true" event="blur" />
+									</p:inputText>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+						
+						<p:column headerText="#{msg.label_common_district}">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputDistrict" value="#{data.districtName}" />
+									<p:message id="msgDistrict" for="outputDistrict" />
+								</f:facet>
+								<f:facet name="input">
+									<p:inputText id="inputDistrict" value="#{data.districtName}"
+										style="width:50%">
+										<p:ajax partialSubmit="true" event="blur" />
+									</p:inputText>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+						
+						<p:column headerText="#{msg.label_city}">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputCity" value="#{data.city}" />
+									<p:message id="msgCity" for="outputCity" />
+								</f:facet>
+								<f:facet name="input">
+									<p:inputText id="inputCity" value="#{data.city}"
+										style="width:50%">
+										<p:ajax partialSubmit="true" event="blur" />
+									</p:inputText>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+						
+						<p:column headerText="#{msg.label_street}">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputStreet" value="#{data.street}" />
+									<p:message id="msgStreet" for="outputStreet" />
+								</f:facet>
+								<f:facet name="input">
+									<p:inputText id="inputStreet" value="#{data.street}"
+										style="width:50%">
+										<p:ajax partialSubmit="true" event="blur" />
+									</p:inputText>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+						
+						<p:column headerText="#{msg.label_latitude}">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputLatitude" value="#{data.latitude}" />
+									<p:message id="msgLatitude" for="outputLatitude" />
+								</f:facet>
+								<f:facet name="input">
+									<p:inputText id="inputLatitude" value="#{data.latitude}"
+										style="width:50%">
+										<p:ajax partialSubmit="true" event="blur" />
+									</p:inputText>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+						
+						<p:column headerText="#{msg.label_longitude}">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputLongitude" value="#{data.longitude}" />
+									<p:message id="msgLongitude" for="outputLongitude" />
+								</f:facet>
+								<f:facet name="input">
+									<p:inputText id="inputLongitude" value="#{data.longitude}"
+										style="width:50%">
+										<p:ajax partialSubmit="true" event="blur" />
+									</p:inputText>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+
+						<p:column headerText="#{msg.label_common_status}">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputStatus"
+										value="#{msg[data.status.label]}" />
+									<p:message id="msgStatus" for="outputStatus" />
+								</f:facet>
+								<f:facet name="input">
+									<h:outputText id="inputStatus"
+										value="#{msg[data.status.label]}" 
+										rendered="#{!data.isLastTable or adminNodeView.adminNodeImpl.nodeList.exclusiveInsertionActivaded}"/>
+									<h:selectOneMenu id="status" value="#{data.status}"
+										rendered="#{data.isLastTable and adminNodeView.adminNodeImpl.nodeList.exclusiveInsertionActivaded}">
+										<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+										<f:selectItems value="#{handlerEnumValues.status}"
+											var="status" itemValue="#{status}"
+											itemLabel="#{msg[status.label]}" />
+										<p:ajax partialSubmit="true" event="blur" />
+									</h:selectOneMenu>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+						
+						<p:column headerText="#{msg.label_historical}" styleClass="historicalColumn">
+							<p:commandButton id="buttonGetHistorical" icon="ui-icon-search" title="#{msg.title_common_view_historical}"
+										onstart="showBlockUI();"
+										 action="#{adminNodeView.adminNodeImpl.initEventHistoryList}"
+								         update="tableViewInventoryPopUpHitorical"
+								     oncomplete="hideBlockUI(); PF('dialogHistorical').show();">
+								<f:setPropertyActionListener value="#{data}" target="#{adminNodeView.adminNodeImpl.nodeSelected}" />
+							</p:commandButton>
+						</p:column>
+
+					</p:dataTable>
+				</rm:sectionFormTable>
+
+				<rm:sectionActions
+					render="formAdminNodes,tableAdminNodes"
+					dataModel="#{adminNodeView.adminNodeImpl.nodeList}"
+					idForm="formAdminNodes" managedBean="adminNodeView"					
+					idBlock="sectionAdminNodes"
+					showButtonSave="false" showButtonBack="false"
+					showButtonImport="true"/>
+
+			</ui:define>
+
+		</rm:form>
+		
+		
+		<p:dialog id="dialogHistorical" modal="true" appendTo="@(body)" widgetVar="dialogHistorical" header="#{msg.title_historical}" draggable="false" resizable="false" position="center center" style="text-align:justify;">
+			<p:dataTable id="tableViewInventoryPopUpHitorical" widgetVar="tableViewInventoryPopUpHitorical"
+				        var="dataList" value="#{adminNodeView.adminNodeImpl.eventHistoryList}" resizableColumns="true" liveResize="true" sortOrder="descending" sortBy="#{dataList.eventDate}"
+				        paginator="true" paginatorPosition="bottom"
+						paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+						rows="10" rowsPerPageTemplate="5,10,15">
+			
+				<p:column headerText="#{msg.label_operative_state}">
+			        <h:outputText value="#{dataList.operativeState.name}" />
+			    </p:column>
+			    
+				<p:column headerText="#{msg.label_cause}">
+			        <h:outputText value="#{dataList.cause.name}" />
+			    </p:column>
+			    
+				<p:column headerText="#{msg.label_resolution_time}">
+			        <h:outputText value="#{dataList.resolutionTime}" />
+			    </p:column>
+			    
+				<p:column headerText="#{msg.label_date}">
+			        <h:outputText value="#{dataList.eventDate}">
+			        	<f:convertDateTime dateStyle="full" pattern="yyyy.MM.dd 'at' HH:mm:ss z"/>
+			        </h:outputText>
+			    </p:column>
+			    
+				<p:column headerText="#{msg.label_operation_responsible}">
+			        <h:outputText value="#{dataList.eventResponsible}" />
+			    </p:column>
+			    
+			</p:dataTable>
+		
+		</p:dialog>
+
+		
+		
+		<p:blockUI id="tableBlockUI2" widgetVar="tableBlockUI2"
+				    block="tableViewInventoryPopUpHitorical" trigger="tableViewInventoryPopUpHitorical">
+			<h:panelGroup>
+				<h:graphicImage value="img/ajax-loader.gif" style="vertical-align: middle;" />
+			</h:panelGroup>
+		</p:blockUI>
+		
+
+	</ui:define>
+
+
+</ui:composition>

@@ -1,0 +1,112 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:rm="http://www.millicom.com/jsf/rm"
+	template="/layout/template.xhtml">
+
+	<ui:define name="body">
+		<rm:form id="formWSAudit">
+			<ui:define name="contentSection">
+
+				<p:fieldset legend="#{msg.label_filter}" toggleable="true"
+					toggleSpeed="500" collapsed="true">
+
+					<h:panelGrid columns="2">
+
+						<ui:decorate template="/layout/display.xhtml">
+							<ui:define name="label">#{msg.label_common_webservice}</ui:define>
+							<p:inputText id="webservice"
+								value="#{adminWSAuditView.adminWSAuditImpl.wsAuditFilter.webService}">
+							</p:inputText>
+							<ui:param name="idField" value="webservice" />
+						</ui:decorate>
+
+						<ui:decorate template="/layout/display.xhtml">
+							<ui:define name="label">#{msg.label_audit_requestDate}</ui:define>
+							<p:calendar id="requestDate"
+								value="#{adminWSAuditView.adminWSAuditImpl.wsAuditFilter.requestDateStart}"
+								pattern="MM/dd/yyyy HH:mm:ss" />
+							<p:calendar
+								value="#{adminWSAuditView.adminWSAuditImpl.wsAuditFilter.requestDateEnd}"
+								pattern="MM/dd/yyyy HH:mm:ss" />
+							<ui:param name="idField" value="requestDate" />
+						</ui:decorate>
+
+						<ui:decorate template="/layout/display.xhtml">
+							<ui:define name="label">#{msg.label_audit_responseType}</ui:define>
+							<p:inputText id="responseType"
+								value="#{adminWSAuditView.adminWSAuditImpl.wsAuditFilter.responseType}">
+							</p:inputText>
+							<ui:param name="idField" value="responseType" />
+						</ui:decorate>
+
+					</h:panelGrid>
+
+					<p:commandButton id="buttonSearch"
+						value="#{msg.label_common_search}"
+						title="#{msg.title_common_search}"
+						actionListener="#{handlerActionEvent.handleEventSearch}"
+						style="font-weight: normal; margin-right:4px;"
+						update="formWSAudit, tableWSAudit">
+						<f:attribute name="currentManagedBean" value="adminWSAuditView" />
+					</p:commandButton>
+
+				</p:fieldset>
+
+				<br />
+
+				<rm:sectionFormTable idSection="sectionWSAudit" idForm="formWSAudit"
+					managedBean="adminWSAuditView"
+					header="#{msg.header_panel_adminWSAudit}" render="tableWSAudit"
+					dataModel="#{adminWSAuditView.adminWSAuditImpl.wsAuditList}"
+					table="tableWSAudit">
+
+					<p:dataTable rowKey="#{data.id}" rowKeyVar="rkv" id="tableWSAudit"
+						value="#{adminWSAuditView.adminWSAuditImpl.wsAuditList.resultList}"
+						rows="#{adminWSAuditView.adminWSAuditImpl.wsAuditList.pageSize}"
+						var="data" height="350px">
+
+						<p:column headerText="#{msg.label_common_webservice}">
+							<h:outputText value="#{data.webService}" />
+						</p:column>
+
+						<p:column headerText="#{msg.label_audit_requestDate}">
+							<h:outputText value="#{data.requestDate}" />
+						</p:column>
+
+						<p:column headerText="#{msg.label_audit_responseType}">
+							<h:outputText value="#{data.responseType}" />
+						</p:column>
+
+						<p:column headerText="#{msg.label_common_status}">
+							<h:outputText value="#{data.status}" />
+						</p:column>
+
+						<p:column styleClass="actions">
+							<p:commandButton id="linkViewDetail" icon="ui-icon-search"
+								oncomplete="PF('viewDetail').show();"
+								actionListener="#{adminWSAuditView.viewDetail}"
+								update=":dialogViewDetail"
+								title="#{msg.title_common_viewDetail}">
+								<f:attribute name="wsAudit" value="#{data}" />
+								<p:ajax event="click" partialSubmit="true" />
+							</p:commandButton>
+						</p:column>
+
+						<rm:columnEmpty />
+
+					</p:dataTable>
+
+				</rm:sectionFormTable>
+
+			</ui:define>
+		</rm:form>
+		<ui:include src="/pages/audit/ws/viewDetailWSAudit.xhtml">
+		</ui:include>
+	</ui:define>
+</ui:composition>

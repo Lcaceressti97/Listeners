@@ -1,0 +1,153 @@
+{
+	"configExpiration": 604800000,
+	"maxThroughput": 600,
+	"driverPoolSize": 50,
+	"driverConfig": {
+		"timeout": 50000,
+		"connections": {
+			"header":{
+				"parameters": {					
+					"version": "1",
+					"password": "xyYSFeOUi5DagegPuCQmUQ==",
+					"businessCode": "1",
+					"beid": "101",
+					"brid": "101",
+					"loginSystemCode": "102",
+					"operatorId": "101",
+					"channelId": "1",
+					"timeType": "1",
+					"timeZoneId": "1",
+					"fetchRows": "",
+					"ceros": "6"
+				}
+			},
+			"servicePathAR":{
+				"parameters": {					
+					"endpoint": "http://192.168.189.15:4384/services/ArServices"
+				}
+			},
+			"servicePathBB":{
+				"parameters": {					
+					"endpoint": "http://192.168.189.15:4384/services/BbServices"
+				}
+			},
+			"servicePathBC":{
+				"parameters": {					
+					"endpoint": "http://192.168.189.15:4384/services/BcServices"
+				}
+			}
+		}
+	},
+	"mockTaskDelay": [{
+		"taskName": "AddChangeOfferingProperMockTask",
+		"taskDelay": 200
+	}, {
+		"taskName": "AddGroupMemberMockTask",
+		"taskDelay": 200
+	}, {
+		"taskName": "AddSuplementaryOfferingMockTask",
+		"taskDelay": 200
+	}, {
+		"taskName": "BalanceAdjustmentBySubMockTask",
+		"taskDelay": 200
+	}, {
+		"taskName": "CBSCreateSubscriberMockTask",
+		"taskDelay": 200
+	}, {
+		"taskName": "ChangeBillCycleMockTask",
+		"taskDelay": 200
+	}, {
+		"taskName": "ChangeGroupOfferingMockTask",
+		"taskDelay": 200
+	}, {
+		"taskName": "ChangeSubIdentityMockTask",
+		"taskDelay": 200
+	}, {
+		"taskName": "ChangeSubInfoMockTask",
+		"taskDelay": 200
+	}, {
+		"taskName": "ChangeSubOfferingMockTask",
+		"taskDelay": 200
+	}, {
+		"taskName": "ChangeSubStatusMockTask",
+		"taskDelay": 200
+	},{
+		"taskName": "CreateAccountMockTask",
+		"taskDelay": 200
+	},{
+		"taskName": "CreateCustomerMockTask",
+		"taskDelay": 200
+	},{
+		"taskName": "CreateGroupMockTask",
+		"taskDelay": 200
+	},{
+		"taskName": "CreateSubscriberCBSMockTask",
+		"taskDelay": 200
+	},{
+		"taskName": "DelChangeOfferingProperMockTask",
+		"taskDelay": 200
+	},{
+		"taskName": "DelChangeOfferingPropertyByGroupMockTask",
+		"taskDelay": 200
+	},{
+		"taskName": "DelGroupMemberMockTask",
+		"taskDelay": 200
+	},{
+		"taskName": "DelSuplementaryOfferingMockTask",
+		"taskDelay": 200
+	},{
+		"taskName": "FeeDeductionMockTask",
+		"taskDelay": 200
+	},{
+		"taskName": "FeeDeductionRollBackMockTask",
+		"taskDelay": 200
+	},{
+		"taskName": "FreeUnitAdjustmentBySubMockTask",
+		"taskDelay": 200
+	},{
+		"taskName": "GetBalanceBySubIdentityMockTask",
+		"taskDelay": 200
+	},{
+		"taskName": "GetFreeUnitsByOfferingMockTask",
+		"taskDelay": 200
+	},{
+		"taskName": "GetOfferingAcumulatedMockTask",
+		"taskDelay": 200
+	},{
+		"taskName": "GetOfferingsBySubscriberMockTask",
+		"taskDelay": 200
+	},{
+		"taskName": "GetRechargeLogMockTask",
+		"taskDelay": 200
+	},{
+		"taskName": "ModSuplementaryOfferingMockTask",
+		"taskDelay": 200
+	},{
+		"taskName": "QueryAdjustLogMockTask",
+		"taskDelay": 200
+	},{
+		"taskName": "QueryCustomerInfoBySusbKeyMockTask",
+		"taskDelay": 200
+	},{
+		"taskName": "QueryFreeUnitMockTask",
+		"taskDelay": 200
+	},{
+		"taskName": "QueryInvoiceMockTask",
+		"taskDelay": 200
+	},{
+		"taskName": "QueryRentCycleMockTask",
+		"taskDelay": 200
+	},{
+		"taskName": "QueryUnbilledAmountMockTask",
+		"taskDelay": 200
+	},{
+		"taskName": "SubDeactivationMockTask",
+		"taskDelay": 200
+	},{
+		"taskName": "SubscriberInfoByIdentityMockTask",
+		"taskDelay": 200
+	},{
+		"taskName": "SubscriberInfoByOfferingMockTask",
+		"taskDelay": 200
+	}]	
+}

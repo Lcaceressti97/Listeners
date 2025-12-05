@@ -1,0 +1,40 @@
+package hn.com.tigo.josm.orchestrator.adapter.calllocking;
+
+import javax.ejb.Stateless;
+import javax.jws.WebService;
+
+import org.apache.log4j.Logger;
+
+import hn.com.tigo.josm.calllocking.driver.core.CallLockingDriver;
+import hn.com.tigo.josm.common.adapter.config.MockTaskConfig;
+import hn.com.tigo.josm.common.adapter.dto.ParameterArray;
+import hn.com.tigo.josm.common.adapter.dto.ParameterType;
+import hn.com.tigo.josm.common.adapter.dto.TaskResponseType;
+import hn.com.tigo.josm.common.adapter.task.Task;
+import hn.com.tigo.josm.common.configuration.dto.TaskMockDelayType;
+import hn.com.tigo.josm.common.exceptions.AdapterException;
+import hn.com.tigo.josm.common.exceptions.enumerators.AdapterErrorCode;
+import hn.com.tigo.josm.orchestrator.adapter.calllocking.utils.CallLockingAdapterContants;
+
+/**
+ * The class UnlockNumberListMockTask contains objects that mimic the behavior
+ * of the UnlockNumberListTask operation in a controlled manner by displaying a
+ * successful response when unlocking a subscriber in the TGU and SPS domains.
+ *
+ * @author HectorFernando <mailto:hsabillon@stefaninicolombia.com/>
+ * @version 1.0.0
+ * @since 01-sep-2017
+ */
+@WebService
+@Stateless(mappedName = "UnlockNumberListMocktTask")
+public class UnlockNumberListMockTask extends UnlockNumberListTask implements Task {
+	
+	public UnlockNumberListMockTask() {
+		super();
+	}
+
+	protected TaskResponseType executeDriverTask(final CallLockingDriver driver) throws AdapterException {
+		final MockTaskConfig mockConfig = findMockTaskConfig(UnlockNumberListMockTask.class.getSimpleName());
+		return ResponseMock.responseMock(mockConfig);
+	}
+}

@@ -1,0 +1,3908 @@
+{
+	"driverConfig": {
+		"endPoint": "AS400_DS",
+		"userName": "",
+		"password": "",
+		"requestTimeOut": 30000,
+		"connectTimeOut": 30000
+	},
+	"configExpiration": 240000,
+	"maxThroughput": 600,
+	"driverPoolSize": 50,
+	"mockTaskDelayList": [
+		{
+			"taskName": "AS400ExecuteProgramMockTask",
+			"taskDelay": 100
+		},
+		{
+			"taskName": "AS400GetDepositMockTask",
+			"taskDelay": 100
+		},
+		{
+			"taskName": "AS400GetSubscriberBasicInfoMockTask",
+			"taskDelay": 100
+		},
+		{
+			"taskName": "AS400QueueMockTask",
+			"taskDelay": 100
+		},
+		{
+			"taskName": "AS400IndexedQueueMockTask",
+			"taskDelay": 100
+		}
+	],
+	"as400DriverConfig": [
+		{
+			"endPoint": "192.168.0.100",
+			"user": "USRCPE",
+			"password": "SRCP2015",
+			"requestTimeOut": 3000,
+			"conectTimeOut": 3000,
+			"queueName": "NAVENVIA",
+			"queueSplit": ";",
+			"queueDefinition": "codigoCliente;valorPago;Banco;autorizacion;tipoTransaccion;operador;moneda;tasaCambio;codigoServicio",
+			"queueLibName": "V4STCP",
+			"queueInputType": "string"
+		},
+		{
+			"endPoint": "192.168.0.7",
+			"user": "USRCPE",
+			"password": "SRCP2015",
+			"requestTimeOut": 3000,
+			"conectTimeOut": 3000,
+			"queueName": "MOTSUSQ01",
+			"queueSplit": ";",
+			"queueDefinition": "trama",
+			"queueLibName": "V4STCD",
+			"queueInputType": "string"
+		},
+		{
+			"endPoint": "192.168.0.7",
+			"user": "USRCPE",
+			"password": "SRCP2015",
+			"requestTimeOut": 3000,
+			"conectTimeOut": 3000,
+			"queueName": "MGTEL003I",
+			"queueSplit": "0000000001",
+			"queueDefinition": "trama",
+			"queueLibName": "V4STCD",
+			"queueInputType": "string"
+		},
+		{
+			"endPoint": "192.168.0.7",
+			"user": "middleware",
+			"password": "auto2011",
+			"requestTimeOut": 3000,
+			"conectTimeOut": 3000,
+			"queueName": "MGTEL003O",
+			"queueSplit": "0000000001",
+			"queueDefinition": "trama",
+			"queueLibName": "V4STCD",
+			"queueInputType": "string"
+		}
+	],
+	"as400ProgramConfig": [
+		{
+			"endPoint": "192.168.0.7",
+			"user": "USRCPE",
+			"password": "SRCP2015",
+			"requestTimeOut": 3000,
+			"conectTimeOut": 3000,
+			"as400ProgramName": "HLROAS41",
+			"as400ProgramLib": "V4STCP",
+			"as400ParameterConfig": [
+				{
+					"name": "TRAMA",
+					"size": 100,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "PARAMETRO",
+					"size": 1,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				}
+			]
+		},
+		{
+			"endPoint": "192.168.0.7",
+			"user": "USRCPE",
+			"password": "SRCP2015",
+			"requestTimeOut": 3000,
+			"conectTimeOut": 3000,
+			"as400ProgramName": "BCOPG069",
+			"as400ProgramLib": "V4STCP",
+			"as400ParameterConfig": [
+				{
+					"name": "ESTRUE",
+					"size": 148,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "ESTRUS",
+					"size": 151,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				}
+			]
+		},
+		{
+			"endPoint": "192.168.0.7",
+			"user": "USRCPE",
+			"password": "SRCP2015",
+			"requestTimeOut": 3000,
+			"conectTimeOut": 3000,
+			"as400ProgramName": "C1SALACT",
+			"as400ProgramLib": "V4STCP",
+			"as400ParameterConfig": [
+				{
+					"name": "ANEXO",
+					"size": 10,
+					"output": false,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 0
+				},
+				{
+					"name": "SALDO",
+					"size": 13,
+					"output": true,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 0
+				}
+			]
+		},
+		{
+			"endPoint": "192.168.0.7",
+			"user": "USRCPE",
+			"password": "SRCP2015",
+			"requestTimeOut": 3000,
+			"conectTimeOut": 3000,
+			"as400ProgramName": "V1ACD671",
+			"as400ProgramLib": "V4STCP",
+			"as400ParameterConfig": [
+				{
+					"name": "TRAMA",
+					"size": 100,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "PARAMETRO",
+					"size": 1,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				}
+			]
+		},
+		{
+			"endPoint": "192.168.0.7",
+			"user": "USRCPE",
+			"password": "SRCP2015",
+			"requestTimeOut": 3000,
+			"conectTimeOut": 3000,
+			"as400ProgramName": "ARACD015",
+			"as400ProgramLib": "V4STCP",
+			"as400ParameterConfig": [
+				{
+					"name": "IDORDEN",
+					"size": 15,
+					"output": false,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 0
+				},
+				{
+					"name": "ESTADO",
+					"size": 2,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "DESC_ESTADO",
+					"size": 200,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "IDSAR",
+					"size": 25,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				}
+			]
+		},
+		{
+			"endPoint": "192.168.0.7",
+			"user": "USRCPE",
+			"password": "SRCP2015",
+			"requestTimeOut": 3000,
+			"conectTimeOut": 3000,
+			"as400ProgramName": "ARACD017",
+			"as400ProgramLib": "V4STCP",
+			"as400ParameterConfig": [
+				{
+					"name": "IDORDEN",
+					"size": 15,
+					"output": false,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 0
+				},
+				{
+					"name": "CORRELATIVO",
+					"size": 4,
+					"output": false,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 0
+				},
+				{
+					"name": "DESCRIPCION",
+					"size": 50,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "CANTIDAD",
+					"size": 4,
+					"output": false,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 2
+				},
+				{
+					"name": "PRECIO",
+					"size": 10,
+					"output": false,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 4
+				},
+				{
+					"name": "MONTO",
+					"size": 13,
+					"output": false,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 4
+				},
+				{
+					"name": "IMPUESTO",
+					"size": 13,
+					"output": false,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 4
+				},
+				{
+					"name": "TOTAL",
+					"size": 13,
+					"output": false,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 4
+				},
+				{
+					"name": "FIN_ITEM",
+					"size": 2,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "ESTADO",
+					"size": 2,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				}
+			]
+		},
+		{
+			"endPoint": "192.168.0.7",
+			"user": "USRCPE",
+			"password": "SRCP2015",
+			"requestTimeOut": 3000,
+			"conectTimeOut": 3000,
+			"as400ProgramName": "ARACD016",
+			"as400ProgramLib": "V4STCP",
+			"as400ParameterConfig": [
+				{
+					"name": "IDORDEN",
+					"size": 15,
+					"output": false,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 0
+				},
+				{
+					"name": "ESTADO_ORDEN",
+					"size": 2,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "EMPRESA",
+					"size": 4,
+					"output": false,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 0
+				},
+				{
+					"name": "NUM_SAR",
+					"size": 25,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "TIPO_FAC",
+					"size": 3,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "LETRA_FAC",
+					"size": 1,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "NUM_FAC",
+					"size": 8,
+					"output": false,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 0
+				},
+				{
+					"name": "TIPO_APLICACION",
+					"size": 1,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "TIPO_DOC",
+					"size": 3,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "MODO_AJUSTE",
+					"size": 1,
+					"output": false,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 0
+				},
+				{
+					"name": "VALOR_APLICAR",
+					"size": 13,
+					"output": false,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 4
+				},
+				{
+					"name": "MOTIVO_APLICAR",
+					"size": 3,
+					"output": false,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 0
+				},
+				{
+					"name": "CATEGORIA",
+					"size": 4,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "CONCEPTO",
+					"size": 3,
+					"output": false,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 0
+				},
+				{
+					"name": "USUARIO_RED",
+					"size": 25,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "OBSERVACIONES",
+					"size": 640,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				}
+			]
+		},
+		{
+			"endPoint": "192.168.0.7",
+			"user": "USRCPE",
+			"password": "SRCP2015",
+			"requestTimeOut": 3000,
+			"conectTimeOut": 3000,
+			"as400ProgramName": "V1CLS234",
+			"as400ProgramLib": "V4STCP",
+			"as400ParameterConfig": [
+				{
+					"name": "LOCATION",
+					"size": 2,
+					"output": false,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 0
+				},
+				{
+					"name": "SUBLOCATION",
+					"size": 2,
+					"output": false,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 0
+				},
+				{
+					"name": "YEAR",
+					"size": 4,
+					"output": false,
+					"complement": true,
+					"type": "DECIMAL",
+					"decimals": 0
+				},
+				{
+					"name": "MONTH",
+					"size": 2,
+					"output": false,
+					"complement": true,
+					"type": "DECIMAL",
+					"decimals": 0
+				},
+				{
+					"name": "DAY",
+					"size": 2,
+					"output": false,
+					"complement": true,
+					"type": "DECIMAL",
+					"decimals": 0
+				}
+			]
+		},
+		{
+			"endPoint": "192.168.0.7",
+			"user": "USRCPE",
+			"password": "SRCP2015",
+			"requestTimeOut": 3000,
+			"conectTimeOut": 3000,
+			"as400ProgramName": "V1CONSUM",
+			"as400ProgramLib": "V4STCP",
+			"as400ParameterConfig": [
+				{
+					"name": "ANEXO",
+					"size": 10,
+					"output": false,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 0
+				},
+				{
+					"name": "CONSUM",
+					"size": 9,
+					"output": true,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 2
+				},
+				{
+					"name": "MINTOT",
+					"size": 7,
+					"output": false,
+					"complement": true,
+					"type": "DECIMAL",
+					"decimals": 0
+				},
+				{
+					"name": "FACT",
+					"size": 3,
+					"output": false,
+					"complement": true,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "FACL",
+					"size": 1,
+					"output": false,
+					"complement": true,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "FACN",
+					"size": 7,
+					"output": false,
+					"complement": true,
+					"type": "DECIMAL",
+					"decimals": 0
+				},
+				{
+					"name": "FACVEN",
+					"size": 8,
+					"output": false,
+					"complement": true,
+					"type": "DECIMAL",
+					"decimals": 0
+				},
+				{
+					"name": "FACVAL",
+					"size": 13,
+					"output": false,
+					"complement": true,
+					"type": "DECIMAL",
+					"decimals": 0
+				}
+			]
+		},
+		{
+			"endPoint": "192.168.0.7",
+			"user": "USRCPE",
+			"password": "SRCP2015",
+			"requestTimeOut": 3000,
+			"conectTimeOut": 3000,
+			"as400ProgramName": "C1ACD150",
+			"as400ProgramLib": "V4STCP",
+			"as400ParameterConfig": [
+				{
+					"name": "ANEXO",
+					"size": 10,
+					"output": false,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 0
+				},
+				{
+					"name": "VALOR",
+					"size": 13,
+					"output": false,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 2
+				},
+				{
+					"name": "TIPDOC",
+					"size": 3,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "MOTIVO",
+					"size": 3,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "FECDOC",
+					"size": 8,
+					"output": false,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 0
+				},
+				{
+					"name": "FECVEN",
+					"size": 8,
+					"output": false,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 0
+				},
+				{
+					"name": "NUMDOC",
+					"size": 8,
+					"output": false,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 0
+				},
+				{
+					"name": "RECIBO",
+					"size": 7,
+					"output": false,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 0
+				},
+				{
+					"name": "LETDO8",
+					"size": 1,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "USERTRS",
+					"size": 25,
+					"output": false,
+					"complement": true,
+					"type": "STRING",
+					"decimals": 0
+				}
+			]
+		},
+		{
+			"endPoint": "192.168.0.7",
+			"user": "USRCPE",
+			"password": "SRCP2015",
+			"requestTimeOut": 3000,
+			"conectTimeOut": 3000,
+			"as400ProgramName": "I4ACD156",
+			"as400ProgramLib": "LIBTRASINV",
+			"as400ParameterConfig": [
+				{
+					"name": "IDTRXM",
+					"size": 15,
+					"output": false,
+					"complement": true,
+					"type": "DECIMAL",
+					"decimals": 0
+				},
+				{
+					"name": "IDCORR",
+					"size": 15,
+					"output": false,
+					"complement": true,
+					"type": "DECIMAL",
+					"decimals": 0
+				},
+				{
+					"name": "LOCALI",
+					"size": 2,
+					"output": false,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 0
+				},
+				{
+					"name": "SUBLOC",
+					"size": 2,
+					"output": false,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 0
+				},
+				{
+					"name": "BODORI",
+					"size": 3,
+					"output": false,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 0
+				},
+				{
+					"name": "BODDES",
+					"size": 3,
+					"output": false,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 0
+				},
+				{
+					"name": "MODELO",
+					"size": 6,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "CANTID",
+					"size": 5,
+					"output": false,
+					"complement": true,
+					"type": "DECIMAL",
+					"decimals": 0
+				},
+				{
+					"name": "CODDIS",
+					"size": 10,
+					"output": false,
+					"complement": true,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "ESN",
+					"size": 25,
+					"output": false,
+					"complement": true,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "CODERR",
+					"size": 3,
+					"output": true,
+					"complement": true,
+					"type": "DECIMAL",
+					"decimals": 0
+				},
+				{
+					"name": "DESERR",
+					"size": 80,
+					"output": true,
+					"complement": true,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "NUMLOT",
+					"size": 8,
+					"output": true,
+					"complement": true,
+					"type": "DECIMAL",
+					"decimals": 0
+				},
+				{
+					"name": "TIPOINVENTARIO",
+					"size": 1,
+					"output": false,
+					"complement": true,
+					"type": "STRING",
+					"decimals": 0
+				}
+			]
+		},
+		{
+			"endPoint": "192.168.0.7",
+			"user": "USRCPE",
+			"password": "SRCP2015",
+			"requestTimeOut": 3000,
+			"conectTimeOut": 3000,
+			"as400ProgramName": "V2ACD033",
+			"as400ProgramLib": "V4STCP",
+			"as400ParameterConfig": [
+				{
+					"name": "CELULAR",
+					"size": 8,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "ESTADO",
+					"size": 0,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "RESULTADO",
+					"size": 2,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				}
+			]
+		},
+		{
+			"endPoint": "192.168.0.7",
+			"user": "USRROAMING",
+			"password": "SRRMNG2015",
+			"requestTimeOut": 3000,
+			"conectTimeOut": 3000,
+			"as400ProgramName": "V2ACD081",
+			"as400ProgramLib": "V4STCP",
+			"as400ParameterConfig": [
+				{
+					"name": "TELEFONO",
+					"size": 12,
+					"output": false,
+					"complement": true,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "CODIGOPA",
+					"size": 20,
+					"output": false,
+					"complement": true,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "IDREVE",
+					"size": 20,
+					"output": false,
+					"complement": true,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "IDTRANSA",
+					"size": 20,
+					"output": true,
+					"complement": true,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "CODERR",
+					"size": 2,
+					"output": true,
+					"complement": true,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "DESERR",
+					"size": 50,
+					"output": true,
+					"complement": true,
+					"type": "STRING",
+					"decimals": 0
+				}
+			]
+		},
+		{
+			"endPoint": "192.168.0.7",
+			"user": "USRCPE",
+			"password": "SRCP2015",
+			"requestTimeOut": 3000,
+			"conectTimeOut": 3000,
+			"as400ProgramName": "R4STSEXI",
+			"as400ProgramLib": "LIBCPEF1",
+			"as400ParameterConfig": [
+				{
+					"name": "ID_TRANSACCION",
+					"size": 64,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "USUARIO",
+					"size": 10,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "BODEGA",
+					"size": 3,
+					"output": false,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 0
+				},
+				{
+					"name": "ESTADO",
+					"size": 1,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "LLAVE_CPE",
+					"size": 9,
+					"output": false,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 0
+				},
+				{
+					"name": "VECTOR",
+					"size": 1286961,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "CODIGO_RESPUESTA",
+					"size": 4,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "DESCRIPCION_RESPUESTA",
+					"size": 80,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "LLAVE_CPE",
+					"size": 9,
+					"output": true,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 0
+				}
+			]
+		},
+		{
+			"endPoint": "192.168.0.7",
+			"user": "USRCPE",
+			"password": "SRCP2015",
+			"requestTimeOut": 3000,
+			"conectTimeOut": 3000,
+			"as400ProgramName": "R4SALMAN",
+			"as400ProgramLib": "LIBCPEF1",
+			"as400ParameterConfig": [
+				{
+					"name": "ID_TRANSACCION",
+					"size": 64,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "USUARIO",
+					"size": 10,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "TIPO_SALIDA",
+					"size": 1,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "TRANSACCION_INVENTARIO",
+					"size": 3,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "TIPO_FACTURA",
+					"size": 3,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "LETRA_FACTURA",
+					"size": 1,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "NUMERO_FACTURA",
+					"size": 8,
+					"output": false,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 0
+				},
+				{
+					"name": "BODEGA",
+					"size": 3,
+					"output": false,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 0
+				},
+				{
+					"name": "VECTOR",
+					"size": 1275261,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "CODIGO_RESPUESTA",
+					"size": 4,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "DESCRIPCION_RESPUESTA",
+					"size": 80,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "TIPO_TRANSACCION",
+					"size": 3,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "LETRA_TRANSACCION",
+					"size": 1,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "NUMERO_TRANSACCION",
+					"size": 8,
+					"output": true,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 0
+				}
+			]
+		},
+		{
+			"endPoint": "192.168.0.7",
+			"user": "USRCPE",
+			"password": "SRCP2015",
+			"requestTimeOut": 300000,
+			"conectTimeOut": 300000,
+			"as400ProgramName": "R4CNSEXI",
+			"as400ProgramLib": "LIBCPEF1",
+			"as400ParameterConfig": [
+				{
+					"name": "ID_TRANSACCION",
+					"size": 64,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "USUARIO",
+					"size": 10,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "LOCALIDAD",
+					"size": 2,
+					"output": false,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 0
+				},
+				{
+					"name": "SUBLOCALIDAD",
+					"size": 2,
+					"output": false,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 0
+				},
+				{
+					"name": "BODEGA",
+					"size": 3,
+					"output": false,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 0
+				},
+				{
+					"name": "TIPO_INVENTARIO",
+					"size": 1,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "MODELO",
+					"size": 6,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "ACCION",
+					"size": 1,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "CANTIDAD_SERIES",
+					"size": 7,
+					"output": false,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 0
+				},
+				{
+					"name": "CODIGO_RESPUESTA",
+					"size": 4,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "DESCRIPCION_RESPUESTA",
+					"size": 80,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "CANTIDAD_EXISTENCIA",
+					"size": 7,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "PRECIO",
+					"size": 13,
+					"output": true,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 2
+				},
+				{
+					"name": "DESCRIPCION",
+					"size": 50,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "LINEA",
+					"size": 3,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "SERIES",
+					"size": 857974,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				}
+			]
+		},
+		{
+			"endPoint": "192.168.0.7",
+			"user": "USRCPE",
+			"password": "SRCP2015",
+			"requestTimeOut": 15000,
+			"conectTimeOut": 15000,
+			"as400ProgramName": "R4ACD010",
+			"as400ProgramLib": "LIBCPEF1",
+			"as400ParameterConfig": [
+				{
+					"name": "ID_TRANSACCION",
+					"size": 64,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "USUARIO",
+					"size": 10,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "TIPO_INGRESO",
+					"size": 1,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "LOCALIDAD",
+					"size": 2,
+					"output": false,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 0
+				},
+				{
+					"name": "SUBLOCALIDAD",
+					"size": 2,
+					"output": false,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 0
+				},
+				{
+					"name": "TRANSACCION_INVENTARIO",
+					"size": 3,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "PROVEEDOR",
+					"size": 3,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "BODEGA",
+					"size": 3,
+					"output": false,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 0
+				},
+				{
+					"name": "ORDEN_COMPRA",
+					"size": 8,
+					"output": false,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 0
+				},
+				{
+					"name": "ACTA",
+					"size": 20,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "VECTOR",
+					"size": 2387027,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "CODIGO_RESPUESTA",
+					"size": 4,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "DESCRIPCION_RESPUESTA",
+					"size": 80,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "TIPO_TRANSACCION",
+					"size": 3,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "LETRA_TRANSACCION",
+					"size": 1,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "NUMERO_TRANSACCION",
+					"size": 8,
+					"output": true,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 0
+				}
+			]
+		},
+		{
+			"endPoint": "192.168.0.7",
+			"user": "USRCPE",
+			"password": "SRCP2015",
+			"requestTimeOut": 3000,
+			"conectTimeOut": 3000,
+			"as400ProgramName": "R4SELBOD",
+			"as400ProgramLib": "LIBCPEF1",
+			"as400ParameterConfig": [
+				{
+					"name": "ID_TRANSACCION",
+					"size": 64,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "USUARIO",
+					"size": 10,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "LOCALIDAD",
+					"size": 2,
+					"output": false,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 0
+				},
+				{
+					"name": "SUBLOCALIDAD",
+					"size": 2,
+					"output": false,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 0
+				},
+				{
+					"name": "CODIGO_RESPUESTA",
+					"size": 4,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "DESCRIPCION_RESPUESTA",
+					"size": 80,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "VECTOR",
+					"size": 65535,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				}
+			]
+		},
+		{
+			"endPoint": "192.168.0.7",
+			"user": "USRCPE",
+			"password": "SRCP2015",
+			"requestTimeOut": 3000,
+			"conectTimeOut": 3000,
+			"as400ProgramName": "R4SELTIN",
+			"as400ProgramLib": "LIBCPEF1",
+			"as400ParameterConfig": [
+				{
+					"name": "ID_TRANSACCION",
+					"size": 64,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "USUARIO",
+					"size": 10,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "CODIGO_RESPUESTA",
+					"size": 4,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "DESCRIPCION_RESPUESTA",
+					"size": 80,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "VECTOR",
+					"size": 65535,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				}
+			]
+		},
+		{
+			"endPoint": "192.168.0.7",
+			"user": "USRCPE",
+			"password": "SRCP2015",
+			"requestTimeOut": 3000,
+			"conectTimeOut": 3000,
+			"as400ProgramName": "R4SELMOD",
+			"as400ProgramLib": "LIBCPEF1",
+			"as400ParameterConfig": [
+				{
+					"name": "ID_TRANSACCION",
+					"size": 64,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "USUARIO",
+					"size": 10,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "CODIGO_RESPUESTA",
+					"size": 4,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "DESCRIPCION_RESPUESTA",
+					"size": 80,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "VECTOR",
+					"size": 171000,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				}
+			]
+		},
+		{
+			"endPoint": "192.168.0.7",
+			"user": "USRCPE",
+			"password": "SRCP2015",
+			"requestTimeOut": 3000,
+			"conectTimeOut": 3000,
+			"as400ProgramName": "R4SELTR4",
+			"as400ProgramLib": "LIBCPEF1",
+			"as400ParameterConfig": [
+				{
+					"name": "ID_TRANSACCION",
+					"size": 64,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "USUARIO",
+					"size": 10,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "TIPO_MOVIMIENTO",
+					"size": 1,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "INGRESO_PEDIDO",
+					"size": 1,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "CODIGO_RESPUESTA",
+					"size": 4,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "DESCRIPCION_RESPUESTA",
+					"size": 80,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "VECTOR",
+					"size": 65535,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				}
+			]
+		},
+		{
+			"endPoint": "192.168.0.7",
+			"user": "USRCPE",
+			"password": "SRCP2015",
+			"requestTimeOut": 3000,
+			"conectTimeOut": 3000,
+			"as400ProgramName": "R4SELLOC",
+			"as400ProgramLib": "LIBCPEF1",
+			"as400ParameterConfig": [
+				{
+					"name": "ID_TRANSACCION",
+					"size": 64,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "USUARIO",
+					"size": 10,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "CODIGO_RESPUESTA",
+					"size": 4,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "DESCRIPCION_RESPUESTA",
+					"size": 80,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "VECTOR",
+					"size": 65535,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				}
+			]
+		},
+		{
+			"endPoint": "192.168.0.7",
+			"user": "USRCPE",
+			"password": "SRCP2015",
+			"requestTimeOut": 3000,
+			"conectTimeOut": 3000,
+			"as400ProgramName": "R4SELSUL",
+			"as400ProgramLib": "LIBCPEF1",
+			"as400ParameterConfig": [
+				{
+					"name": "ID_TRANSACCION",
+					"size": 64,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "USUARIO",
+					"size": 10,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "LOCALIDAD",
+					"size": 2,
+					"output": false,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 0
+				},
+				{
+					"name": "CODIGO_RESPUESTA",
+					"size": 4,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "DESCRIPCION_RESPUESTA",
+					"size": 80,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "VECTOR",
+					"size": 65535,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				}
+			]
+		},
+		{
+			"endPoint": "192.168.0.7",
+			"user": "USRCPE",
+			"password": "SRCP2015",
+			"requestTimeOut": 3000,
+			"conectTimeOut": 3000,
+			"as400ProgramName": "R4SELBUS",
+			"as400ProgramLib": "LIBCPEF1",
+			"as400ParameterConfig": [
+				{
+					"name": "ID_TRANSACCION",
+					"size": 64,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "USUARIO",
+					"size": 10,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "LOCALIDAD",
+					"size": 2,
+					"output": false,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 0
+				},
+				{
+					"name": "SUBLOCALIDAD",
+					"size": 2,
+					"output": false,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 0
+				},
+				{
+					"name": "CODIGO_RESPUESTA",
+					"size": 4,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "DESCRIPCION_RESPUESTA",
+					"size": 80,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "VECTOR",
+					"size": 65535,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				}
+			]
+		},
+		{
+			"endPoint": "192.168.0.7",
+			"user": "USRCPE",
+			"password": "SRCP2015",
+			"requestTimeOut": 3000,
+			"conectTimeOut": 3000,
+			"as400ProgramName": "R4ACD150",
+			"as400ProgramLib": "V4STCP",
+			"as400ParameterConfig": [
+				{
+					"name": "ID_TRANSACCION",
+					"size": 64,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "USUARIO",
+					"size": 10,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "TELEFONO",
+					"size": 12,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "VALOR",
+					"size": 13,
+					"output": false,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 2
+				},
+				{
+					"name": "TIPO_DOCUMENTO",
+					"size": 3,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "FECHA_EMISION",
+					"size": 8,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "FECHA_VENCIMIENTO",
+					"size": 8,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "MOTIVO",
+					"size": 3,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "CODIGO_RESPUESTA",
+					"size": 4,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "DESCRIPCION_RESPUESTA",
+					"size": 80,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "TIPO",
+					"size": 3,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "LETRA",
+					"size": 1,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "NUMERO",
+					"size": 8,
+					"output": true,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 0
+				}
+			]
+		},
+		{
+			"endPoint": "192.168.0.7",
+			"user": "USRCPE",
+			"password": "SRCP2015",
+			"requestTimeOut": 3000,
+			"conectTimeOut": 3000,
+			"as400ProgramName": "R4ACD360",
+			"as400ProgramLib": "LIBCPEF1",
+			"as400ParameterConfig": [
+				{
+					"name": "ID_TRANSACCION",
+					"size": 64,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "USUARIO",
+					"size": 10,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "TELEFONO",
+					"size": 12,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "TIPO_DOCUMENTO_ABONO",
+					"size": 3,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "LETRA_DOCUMENTO_ABONO",
+					"size": 1,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "NUMERO_DOCUMENTO_ABONO",
+					"size": 8,
+					"output": false,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 0
+				},
+				{
+					"name": "TIPO_DOCUMENTO_CARGO",
+					"size": 3,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "LETRA_DOCUMENTO_CARGO",
+					"size": 1,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "NUMERO_DOCUMENTO_CARGO",
+					"size": 8,
+					"output": false,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 0
+				},
+				{
+					"name": "VALOR_AFECTAR",
+					"size": 13,
+					"output": false,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 0
+				},
+				{
+					"name": "CODIGO_RESPUESTA",
+					"size": 4,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "DESCRIPCION_RESPUESTA",
+					"size": 80,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				}
+			]
+		},
+		{
+			"endPoint": "192.168.0.7",
+			"user": "USRCPE",
+			"password": "SRCP2015",
+			"requestTimeOut": 3000,
+			"conectTimeOut": 3000,
+			"as400ProgramName": "R4ACD026",
+			"as400ProgramLib": "LIBCPEF1",
+			"as400ParameterConfig": [
+				{
+					"name": "ID_TRANSACCION",
+					"size": 64,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "USUARIO",
+					"size": 10,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "TELEFONO",
+					"size": 12,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "TIPO_DOCUMENTO_ABONO",
+					"size": 3,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "LETRA_DOCUMENTO_ABONO",
+					"size": 1,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "NUMERO_DOCUMENTO_ABONO",
+					"size": 8,
+					"output": false,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 0
+				},
+				{
+					"name": "TIPO_DOCUMENTO_CARGO",
+					"size": 3,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "LETRA_DOCUMENTO_CARGO",
+					"size": 1,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "NUMERO_DOCUMENTO_CARGO",
+					"size": 8,
+					"output": false,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 0
+				},
+				{
+					"name": "CODIGO_RESPUESTA",
+					"size": 4,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "DESCRIPCION_RESPUESTA",
+					"size": 80,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				}
+			]
+		},
+		{
+			"endPoint": "192.168.0.7",
+			"user": "USRCPE",
+			"password": "SRCP2015",
+			"requestTimeOut": 3000,
+			"conectTimeOut": 3000,
+			"as400ProgramName": "R4SALACT",
+			"as400ProgramLib": "LIBCPEF1",
+			"as400ParameterConfig": [
+				{
+					"name": "ID_TRANSACCION",
+					"size": 64,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "USUARIO",
+					"size": 10,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "TELEFONO",
+					"size": 12,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "ACCION",
+					"size": 1,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "TIPO",
+					"size": 3,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "LETRA",
+					"size": 1,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "NUMERO",
+					"size": 8,
+					"output": false,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 0
+				},
+				{
+					"name": "CODIGO_RESPUESTA",
+					"size": 4,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "DESCRIPCION_RESPUESTA",
+					"size": 80,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "SALDO",
+					"size": 13,
+					"output": true,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 2
+				},
+				{
+					"name": "VECTOR",
+					"size": 5699826,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				}
+			]
+		},
+		{
+			"endPoint": "192.168.0.7",
+			"user": "USRCPE",
+			"password": "SRCP2015",
+			"requestTimeOut": 3000,
+			"conectTimeOut": 3000,
+			"as400ProgramName": "R4CNS003",
+			"as400ProgramLib": "LIBCPEF1",
+			"as400ParameterConfig": [
+				{
+					"name": "ID_TRANSACCION",
+					"size": 64,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "USUARIO",
+					"size": 10,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "FECHA",
+					"size": 8,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "CODIGO_RESPUESTA",
+					"size": 4,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "DESCRIPCION_RESPUESTA",
+					"size": 80,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "VECTOR",
+					"size": 65535,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				}
+			]
+		},
+		{
+			"endPoint": "192.168.0.7",
+			"user": "USRCPE",
+			"password": "SRCP2015",
+			"requestTimeOut": 3000,
+			"conectTimeOut": 3000,
+			"as400ProgramName": "R4SELTD2",
+			"as400ProgramLib": "LIBCPEF1",
+			"as400ParameterConfig": [
+				{
+					"name": "ID_TRANSACCION",
+					"size": 64,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "USUARIO",
+					"size": 10,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "TIPO_MOVIMIENTO",
+					"size": 1,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "INGRESA_POR_CAJA",
+					"size": 1,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "CODIGO_RESPUESTA",
+					"size": 4,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "DESCRIPCION_RESPUESTA",
+					"size": 80,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "VECTOR",
+					"size": 65535,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				}
+			]
+		},
+		{
+			"endPoint": "192.168.0.7",
+			"user": "USRCPE",
+			"password": "SRCP2015",
+			"requestTimeOut": 3000,
+			"conectTimeOut": 3000,
+			"as400ProgramName": "R4GENFAC",
+			"as400ProgramLib": "LIBCPEF1",
+			"as400ParameterConfig": [
+				{
+					"name": "ID_TRANSACCION",
+					"size": 64,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "USUARIO",
+					"size": 10,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "TELEFONO",
+					"size": 12,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "TIPO_DOCUMENTO",
+					"size": 3,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "NOMBRE_FACTURA",
+					"size": 200,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "VENDEDOR",
+					"size": 10,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "BODEGA",
+					"size": 3,
+					"output": false,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 0
+				},
+				{
+					"name": "FECHA_EMISION",
+					"size": 8,
+					"output": false,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 0
+				},
+				{
+					"name": "PORCENTAJE",
+					"size": 6,
+					"output": false,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 4
+				},
+				{
+					"name": "LLAVE_CPE",
+					"size": 9,
+					"output": false,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 0
+				},
+				{
+					"name": "VECTOR",
+					"size": 1994639,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "CODIGO_RESPUESTA",
+					"size": 4,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "DESCRIPCION_RESPUESTA",
+					"size": 80,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "TIPO_FACTURA",
+					"size": 3,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "LETRA_FACTURA",
+					"size": 1,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "NUMERO_FACTURA",
+					"size": 8,
+					"output": true,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 0
+				}
+			]
+		},
+		{
+			"endPoint": "192.168.0.7",
+			"user": "USRCPE",
+			"password": "SRCP2015",
+			"requestTimeOut": 3000,
+			"conectTimeOut": 3000,
+			"as400ProgramName": "R4STSFAC",
+			"as400ProgramLib": "LIBCPEF1",
+			"as400ParameterConfig": [
+				{
+					"name": "ID_TRANSACCION",
+					"size": 64,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "USUARIO",
+					"size": 10,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "LOCALIDAD",
+					"size": 2,
+					"output": false,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 0
+				},
+				{
+					"name": "SUBLOCALIDAD",
+					"size": 2,
+					"output": false,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 0
+				},
+				{
+					"name": "TIPO_FACTURA",
+					"size": 3,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "LETRA_FACTURA",
+					"size": 1,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "NUMERO_FACTURA",
+					"size": 8,
+					"output": false,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 0
+				},
+				{
+					"name": "ESTADO",
+					"size": 3,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "PROCESO",
+					"size": 10,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "CODIGO_RESPUESTA",
+					"size": 4,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "DESCRIPCION_RESPUESTA",
+					"size": 80,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				}
+			]
+		},
+		{
+			"endPoint": "192.168.0.7",
+			"user": "USRCPE",
+			"password": "SRCP2015",
+			"requestTimeOut": 3000,
+			"conectTimeOut": 3000,
+			"as400ProgramName": "R4CNS111",
+			"as400ProgramLib": "LIBCPEF1",
+			"as400ParameterConfig": [
+				{
+					"name": "ID_TRANSACCION",
+					"size": 64,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "USUARIO",
+					"size": 10,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "TELEFONO",
+					"size": 12,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "TIPO_FACTURA",
+					"size": 3,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "LETRA_FACTURA",
+					"size": 1,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "NUMERO_FACTURA",
+					"size": 8,
+					"output": false,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 0
+				},
+				{
+					"name": "FECHA_EMISION",
+					"size": 15,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "ESTADO",
+					"size": 3,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "ACCION",
+					"size": 1,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "CODIGO_RESPUESTA",
+					"size": 4,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "DESCRIPCION_RESPUESTA",
+					"size": 80,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "TIPO_FACTURA",
+					"size": 3,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "LETRA_FACTURA",
+					"size": 1,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "NUMERO_FACTURA",
+					"size": 8,
+					"output": true,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 0
+				},
+				{
+					"name": "FECHA_EMISION",
+					"size": 15,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "ANEXO",
+					"size": 10,
+					"output": true,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 0
+				},
+				{
+					"name": "VENDEDOR",
+					"size": 10,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "BODEGA",
+					"size": 3,
+					"output": true,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 0
+				},
+				{
+					"name": "TELEFONO",
+					"size": 12,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "NUMERO_FACTURA_IMPRESA",
+					"size": 8,
+					"output": true,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 0
+				},
+				{
+					"name": "DEI",
+					"size": 25,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "ESTADO",
+					"size": 3,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "SUBTOTAL",
+					"size": 13,
+					"output": true,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 2
+				},
+				{
+					"name": "DESCUENTO",
+					"size": 13,
+					"output": true,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 2
+				},
+				{
+					"name": "IMPUESTO",
+					"size": 13,
+					"output": true,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 2
+				},
+				{
+					"name": "TOTAL",
+					"size": 13,
+					"output": true,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 2
+				},
+				{
+					"name": "VECTOR",
+					"size": 5699826,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				}
+			]
+		},
+		{
+			"endPoint": "192.168.0.7",
+			"user": "USRCPE",
+			"password": "SRCP2015",
+			"requestTimeOut": 30000,
+			"conectTimeOut": 30000,
+			"as400ProgramName": "R4PRG007",
+			"as400ProgramLib": "LIBCPEF1",
+			"as400ParameterConfig": [
+				{
+					"name": "ID_TRANSACCION",
+					"size": 64,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "USUARIO",
+					"size": 10,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "ACCION",
+					"size": 1,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "TELEFONO",
+					"size": 12,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "TIPO_FACTURA",
+					"size": 3,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "LETRA_FACTURA",
+					"size": 1,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "NUMERO_FACTURA",
+					"size": 8,
+					"output": false,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 0
+				},
+				{
+					"name": "TIPO_REGISTRO",
+					"size": 2,
+					"output": false,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 0
+				},
+				{
+					"name": "CODIGO_CIA",
+					"size": 4,
+					"output": false,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 0
+				},
+				{
+					"name": "CODIGO_SYSTEM",
+					"size": 4,
+					"output": false,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 0
+				},
+				{
+					"name": "PERIODO_FISCAL",
+					"size": 6,
+					"output": false,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 0
+				},
+				{
+					"name": "ID_VOUCHER",
+					"size": 15,
+					"output": false,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 0
+				},
+				{
+					"name": "ID_TRX",
+					"size": 7,
+					"output": false,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 0
+				},
+				{
+					"name": "ID_POINT",
+					"size": 7,
+					"output": false,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 0
+				},
+				{
+					"name": "NUMERO_DEI",
+					"size": 25,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "ID_AS400",
+					"size": 15,
+					"output": false,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 0
+				},
+				{
+					"name": "CODIGO_RESPUESTA",
+					"size": 4,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "DESCRIPCION_RESPUESTA",
+					"size": 80,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "NUMERO_DEI",
+					"size": 25,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				}
+			]
+		},
+		{
+			"endPoint": "192.168.0.7",
+			"user": "USRCPE",
+			"password": "SRCP2015",
+			"requestTimeOut": 3000,
+			"conectTimeOut": 3000,
+			"as400ProgramName": "R4SEL005",
+			"as400ProgramLib": "LIBCPEF1",
+			"as400ParameterConfig": [
+				{
+					"name": "ID_TRANSACCION",
+					"size": 64,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "USUARIO",
+					"size": 10,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "CODIGO_RESPUESTA",
+					"size": 4,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "DESCRIPCION_RESPUESTA",
+					"size": 80,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "VECTOR",
+					"size": 100000,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				}
+			]
+		},
+		{
+			"endPoint": "192.168.0.7",
+			"user": "USRCPE",
+			"password": "SRCP2015",
+			"requestTimeOut": 3000,
+			"conectTimeOut": 3000,
+			"as400ProgramName": "R4SEL002",
+			"as400ProgramLib": "LIBCPEF1",
+			"as400ParameterConfig": [
+				{
+					"name": "ID_TRANSACCION",
+					"size": 64,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "USUARIO",
+					"size": 10,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "CODIGO_RESPUESTA",
+					"size": 4,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "DESCRIPCION_RESPUESTA",
+					"size": 80,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "VECTOR",
+					"size": 100000,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				}
+			]
+		},
+		{
+			"endPoint": "192.168.0.7",
+			"user": "USRCPE",
+			"password": "SRCP2015",
+			"requestTimeOut": 3000,
+			"conectTimeOut": 3000,
+			"as400ProgramName": "R4SELPRE",
+			"as400ProgramLib": "LIBCPEF1",
+			"as400ParameterConfig": [
+				{
+					"name": "ID_TRANSACCION",
+					"size": 64,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "USUARIO",
+					"size": 10,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "TIPO_INVENTARIO",
+					"size": 1,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "MODELO",
+					"size": 6,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "CODIGO_RESPUESTA",
+					"size": 4,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "DESCRIPCION_RESPUESTA",
+					"size": 80,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "PRECIO",
+					"size": 13,
+					"output": true,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 2
+				}
+			]
+		},
+		{
+			"endPoint": "192.168.0.7",
+			"user": "USRCPE",
+			"password": "SRCP2015",
+			"requestTimeOut": 3000,
+			"conectTimeOut": 3000,
+			"as400ProgramName": "R4SEL017",
+			"as400ProgramLib": "LIBCPEF1",
+			"as400ParameterConfig": [
+				{
+					"name": "ID_TRANSACCION",
+					"size": 64,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "USUARIO",
+					"size": 10,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "CODIGO_RESPUESTA",
+					"size": 4,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "DESCRIPCION_RESPUESTA",
+					"size": 80,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "VECTOR",
+					"size": 100000,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				}
+			]
+		},
+		{
+			"endPoint": "192.168.0.7",
+			"user": "USRCPE",
+			"password": "SRCP2015",
+			"requestTimeOut": 3000,
+			"conectTimeOut": 3000,
+			"as400ProgramName": "R4LIMCRE",
+			"as400ProgramLib": "LIBCPEF1",
+			"as400ParameterConfig": [
+				{
+					"name": "ID_TRANSACCION",
+					"size": 64,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "USUARIO",
+					"size": 10,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "TELEFONO",
+					"size": 12,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "MODELO",
+					"size": 6,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "CODIGO_RESPUESTA",
+					"size": 4,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "DESCRIPCION_RESPUESTA",
+					"size": 80,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "ANEXO",
+					"size": 10,
+					"output": true,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 0
+				},
+				{
+					"name": "CODIGO_CLIENTE",
+					"size": 6,
+					"output": true,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 0
+				},
+				{
+					"name": "NOMBRE",
+					"size": 60,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "TIPO",
+					"size": 3,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "NUMERO",
+					"size": 20,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "LIMITE_CREDITO",
+					"size": 9,
+					"output": true,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 2
+				},
+				{
+					"name": "TELEFONO_EPIN",
+					"size": 12,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "ANEXO_EPIN",
+					"size": 10,
+					"output": true,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 0
+				},
+				{
+					"name": "COMISION ",
+					"size": 14,
+					"output": true,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 2
+				},
+				{
+					"name": "DESCUENTO",
+					"size": 13,
+					"output": true,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 4
+				}
+			]
+		},
+		{
+			"endPoint": "192.168.0.7",
+			"user": "USRCPE",
+			"password": "SRCP2015",
+			"requestTimeOut": 3000,
+			"conectTimeOut": 3000,
+			"as400ProgramName": "R5VENDMS",
+			"as400ProgramLib": "LIBCPEF1",
+			"as400ParameterConfig": [
+				{
+					"name": "ID_TRANSACCION",
+					"size": 64,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "USUARIO",
+					"size": 10,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "ID_DISTRIBUIDOR",
+					"size": 10,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "NUMERO_FIC_POS",
+					"size": 12,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "NUMERO_ANEXO_POS",
+					"size": 10,
+					"output": true,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 0
+				},
+				{
+					"name": "NUMERO_FIC_PRE",
+					"size": 12,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "NUMERO_ANEXO_PRE",
+					"size": 10,
+					"output": true,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 0
+				},
+				{
+					"name": "CODIGO_RESPUESTA",
+					"size": 4,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "DESCRIPCION_RESPUESTA",
+					"size": 80,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "VECTOR",
+					"size": 6539800,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				}
+			]
+		},
+		{
+			"endPoint": "192.168.0.7",
+			"user": "USRCPE",
+			"password": "SRCP2015",
+			"requestTimeOut": 30000,
+			"conectTimeOut": 30000,
+			"as400ProgramName": "R4PRG006",
+			"as400ProgramLib": "LIBCPEF1",
+			"as400ParameterConfig": [
+				{
+					"name": "ID_TRANSACCION",
+					"size": 64,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "USUARIO",
+					"size": 10,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "ID_AS400",
+					"size": 15,
+					"output": true,
+					"complement": false,
+					"type": "DECIMAL",
+					"decimals": 0
+				},
+				{
+					"name": "CODIGO_RESPUESTA",
+					"size": 4,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "DESCRIPCION_RESPUESTA",
+					"size": 80,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				}
+			]
+		},
+		{
+			"endPoint": "192.168.0.100",
+			"user": "USRCPE",
+			"password": "SRCP2015",
+			"requestTimeOut": 3000,
+			"conectTimeOut": 3000,
+			"as400ProgramName": "V2ACD395",
+			"as400ProgramLib": "LIBACTP",
+			"as400ParameterConfig": [
+				{
+					"name": "KEYIN",
+					"size": 64,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "USUARI",
+					"size": 10,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "TRAMA",
+					"size": 250,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "ERROR",
+					"size": 7,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "DESERR",
+					"size": 150,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "TELEFONO",
+					"size": 12,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				}
+			]
+		},
+		{
+			"endPoint": "192.168.0.7",
+			"user": "USRCPE",
+			"password": "SRCP2015",
+			"requestTimeOut": 3000,
+			"conectTimeOut": 3000,
+			"as400ProgramName": "V2ACD495",
+			"as400ProgramLib": "LIBPREP",
+			"as400ParameterConfig": [
+				{
+					"name": "KEY",
+					"size": 64,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "USUARIO",
+					"size": 10,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "TRAMA",
+					"size": 250,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "ERROR",
+					"size": 7,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "DESCRIPCION",
+					"size": 120,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "TELEFONO",
+					"size": 12,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				}
+			]
+		},
+		{
+			"endPoint": "192.168.0.7",
+			"user": "USRCPE",
+			"password": "SRCP2015",
+			"requestTimeOut": 3000,
+			"conectTimeOut": 3000,
+			"as400ProgramName": "QSNDDTAQ",
+			"as400ProgramLib": "QSYS",
+			"as400ParameterConfig": [
+				{
+					"name": "DTAQ",
+					"size": 10,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "LIBL",
+					"size": 10,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "LEN",
+					"size": 5,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "DATA",
+					"size": 4000,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "LONKEY",
+					"size": 3,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "DTAKEY",
+					"size": 10,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				}
+			]
+		},
+		{
+			"endPoint": "192.168.0.7",
+			"user": "USRCPE",
+			"password": "SRCP2015",
+			"requestTimeOut": 3000,
+			"conectTimeOut": 3000,
+			"as400ProgramName": "H1ACD038",
+			"as400ProgramLib": "LIBHOM",
+			"as400ParameterConfig": [
+				{
+					"name": "ID_TRANSACCION",
+					"size": 64,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "USUARIO",
+					"size": 10,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "VECTOR",
+					"size": 1286961,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "VECTOR_RESPUESTA",
+					"size": 1286961,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				}
+			]
+		},
+		{
+			"endPoint": "192.168.0.7",
+			"user": "USRCPE",
+			"password": "SRCP2015",
+			"requestTimeOut": 3000,
+			"conectTimeOut": 3000,
+			"as400ProgramName": "H1ACD032",
+			"as400ProgramLib": "LIBHOM",
+			"as400ParameterConfig": [
+				{
+					"name": "KEY",
+					"size": 64,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "USUARIO",
+					"size": 10,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "TRAMA",
+					"size": 65535,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "VECTOR",
+					"size": 65535,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				}
+			]
+		},
+		{
+			"endPoint": "192.168.0.7",
+			"user": "USRCPE",
+			"password": "SRCP2015",
+			"requestTimeOut": 3000,
+			"conectTimeOut": 3000,
+			"as400ProgramName": "H1ACD031",
+			"as400ProgramLib": "LIBHOM",
+			"as400ParameterConfig": [
+				{
+					"name": "KEY",
+					"size": 64,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "USUARIO",
+					"size": 10,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "TRAMA",
+					"size": 65535,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "VECTOR",
+					"size": 65535,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				}
+			]
+		},
+		{
+			"endPoint": "192.168.0.7",
+			"user": "USRCPE",
+			"password": "SRCP2015",
+			"requestTimeOut": 3000,
+			"conectTimeOut": 3000,
+			"as400ProgramName": "H1ACD037",
+			"as400ProgramLib": "LIBHOM",
+			"as400ParameterConfig": [
+				{
+					"name": "ID_TRANSACCION",
+					"size": 64,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "USUARIO",
+					"size": 10,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "VECTOR",
+					"size": 1286961,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "VECTOR_RESPUESTA",
+					"size": 1286961,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				}
+			]
+		},
+		{
+			"endPoint": "192.168.0.7",
+			"user": "USRCPE",
+			"password": "SRCP2015",
+			"requestTimeOut": 3000,
+			"conectTimeOut": 3000,
+			"as400ProgramName": "H1ACD030",
+			"as400ProgramLib": "LIBHOM",
+			"as400ParameterConfig": [
+				{
+					"name": "ID_TRANSACCION",
+					"size": 64,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "USUARIO",
+					"size": 10,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "VECTOR",
+					"size": 1286961,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "VECTOR_RESPUESTA",
+					"size": 1286961,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				}
+			]
+		},
+		{
+			"endPoint": "192.168.0.7",
+			"user": "USRCPE",
+			"password": "SRCP2015",
+			"requestTimeOut": 3000,
+			"conectTimeOut": 3000,
+			"as400ProgramName": "H1ACD033",
+			"as400ProgramLib": "LIBHOM",
+			"as400ParameterConfig": [
+				{
+					"name": "ID_TRANSACCION",
+					"size": 64,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "USUARIO",
+					"size": 10,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "VECTOR",
+					"size": 1286961,
+					"output": false,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				},
+				{
+					"name": "VECTOR_RESPUESTA",
+					"size": 1286961,
+					"output": true,
+					"complement": false,
+					"type": "STRING",
+					"decimals": 0
+				}
+			]
+		}
+	]
+}

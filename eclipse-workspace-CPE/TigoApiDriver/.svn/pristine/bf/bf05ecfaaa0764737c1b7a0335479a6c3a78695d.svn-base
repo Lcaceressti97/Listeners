@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../.resources/report.css" type="text/css"/><link rel="shortcut icon" href="../.resources/report.gif" type="image/gif"/><title>NamedParameterStatement.java</title><link rel="stylesheet" href="../.resources/prettify.css" type="text/css"/><script type="text/javascript" src="../.resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../.sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">TigoApiDriver</a> &gt; <a href="index.source.html" class="el_package">hn.com.tigo.josm.tigoapi.entities</a> &gt; <span class="el_source">NamedParameterStatement.java</span></div><h1>NamedParameterStatement.java</h1><pre class="source lang-java linenums">package hn.com.tigo.josm.tigoapi.entities;
+
+
+import java.util.Iterator;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
+
+/**
+ * The class NamedParameterStatement contains the NamedParameterStatement in order to
+ *  get the values of parameters to execute queries for TigoApiDriver project.
+ *
+ * @author Peter Galdamez, Hsabillon &lt;mailto:hsabillon@stefaninicolombia.com/&gt;
+ * @version 1.0.0
+ * @since 27/04/2016
+ */
+public class NamedParameterStatement {
+
+    /**
+     * Maps parameter names to arrays of ints which are the parameter indices.
+     */
+    private final Map indexMap;
+    
+    /** The query. */
+    private final String query;
+    
+    /** The values. */
+    private final Map&lt;String, String&gt; values;
+    
+    /** The miss values. */
+    private final List&lt;String&gt; missValues;
+    
+    /** The sorted list. */
+    private final List sortedList;
+
+    /**
+     * Creates a NamedParameterStatement.
+     *
+     * @param query the parameterized query
+     * @param values the parameter values
+     */
+<span class="fc" id="L43">    public NamedParameterStatement(String query, Map&lt;String, String&gt; values) {</span>
+<span class="fc" id="L44">        this.indexMap =  new TreeMap(String.CASE_INSENSITIVE_ORDER);</span>
+<span class="fc" id="L45">        this.missValues = new LinkedList&lt;&gt;();</span>
+<span class="fc" id="L46">        this.query = parse(query, indexMap);</span>
+<span class="fc" id="L47">        this.values = new TreeMap(String.CASE_INSENSITIVE_ORDER);</span>
+<span class="fc" id="L48">        this.values.putAll(values);</span>
+<span class="fc" id="L49">        this.sortedList = this.getSortedValues();</span>
+<span class="fc" id="L50">    }</span>
+
+    /**
+     * Gets the query.
+     *
+     * @return the query
+     */
+    public String getQuery() {
+<span class="fc" id="L58">        return query;</span>
+    }
+
+    /**
+     * Gets the sorted list.
+     *
+     * @return the sorted list
+     */
+    public List getSortedList() {
+<span class="fc" id="L67">        return sortedList;</span>
+    }
+    
+    /**
+     * Gets the error log array list.
+     *
+     * @return the error log array list
+     */
+    public String[] getErrorLogArrayList(){
+<span class="nc" id="L76">        List&lt;String&gt; list = new LinkedList&lt;&gt;();</span>
+<span class="nc bnc" id="L77" title="All 2 branches missed.">        for (String s : missValues){</span>
+<span class="nc" id="L78">            list.add(s);</span>
+<span class="nc" id="L79">            list.add(s + &quot; not bounded.&quot;);</span>
+        }
+        
+<span class="nc" id="L82">        return list.toArray(new String[list.size()]);</span>
+    }
+
+    /**
+     * Checks if is valid.
+     *
+     * @return true, if is valid
+     */
+    public boolean isValid() {
+<span class="fc" id="L91">        return this.missValues.isEmpty();</span>
+    }
+
+    /**
+     * Parses a query with named parameters. The parameter-index mappings are
+     * put into the map, and the parsed query is returned.
+     *
+     * @param query query to parse
+     * @param paramMap map to hold parameter-index mappings
+     * @return the parsed query
+     */
+    private static String parse(String query, Map paramMap) {
+ 
+<span class="fc" id="L104">        int length = query.length();</span>
+<span class="fc" id="L105">        StringBuilder parsedQuery = new StringBuilder(length);</span>
+
+<span class="fc" id="L107">        boolean inSingleQuote = false;</span>
+<span class="fc" id="L108">        boolean inDoubleQuote = false;</span>
+<span class="fc" id="L109">        int index = 1;</span>
+
+<span class="fc bfc" id="L111" title="All 2 branches covered.">        for (int i = 0; i &lt; length; i++) {</span>
+<span class="fc" id="L112">            char c = query.charAt(i);</span>
+<span class="fc bfc" id="L113" title="All 2 branches covered.">            if (inSingleQuote) {</span>
+<span class="fc bfc" id="L114" title="All 2 branches covered.">                if (c == '\'') {</span>
+<span class="fc" id="L115">                    inSingleQuote = false;</span>
+                }
+<span class="pc bpc" id="L117" title="1 of 2 branches missed.">            } else if (inDoubleQuote) {</span>
+<span class="nc bnc" id="L118" title="All 2 branches missed.">                if (c == '&quot;') {</span>
+<span class="nc" id="L119">                    inDoubleQuote = false;</span>
+                }
+<span class="nc" id="L121">            } else {</span>
+<span class="fc bfc" id="L122" title="All 2 branches covered.">                if (c == '\'') {</span>
+<span class="fc" id="L123">                    inSingleQuote = true;</span>
+<span class="pc bpc" id="L124" title="1 of 2 branches missed.">                } else if (c == '&quot;') {</span>
+<span class="nc" id="L125">                    inDoubleQuote = true;</span>
+<span class="pc bpc" id="L126" title="1 of 4 branches missed.">                } else if (c == ':' &amp;&amp; i + 1 &lt; length</span>
+<span class="pc bpc" id="L127" title="1 of 2 branches missed.">                        &amp;&amp; Character.isJavaIdentifierStart(query.charAt(i + 1))) {</span>
+<span class="fc" id="L128">                    int j = i + 2;</span>
+<span class="pc bpc" id="L129" title="1 of 4 branches missed.">                    while (j &lt; length &amp;&amp; Character.isJavaIdentifierPart(query.charAt(j))) {</span>
+<span class="fc" id="L130">                        j++;</span>
+                    }
+<span class="fc" id="L132">                    String name = query.substring(i + 1, j);</span>
+<span class="fc" id="L133">                    c = '?'; </span>
+<span class="fc" id="L134">                    i += name.length(); </span>
+
+<span class="fc" id="L136">                    List indexList = (List) paramMap.get(name.toLowerCase());</span>
+<span class="pc bpc" id="L137" title="1 of 2 branches missed.">                    if (indexList == null) {</span>
+<span class="fc" id="L138">                        indexList = new LinkedList();</span>
+<span class="fc" id="L139">                        paramMap.put(name.toLowerCase(), indexList);</span>
+                    }
+<span class="fc" id="L141">                    indexList.add(index);</span>
+
+<span class="fc" id="L143">                    index++;</span>
+                }
+            }
+<span class="fc" id="L146">            parsedQuery.append(c);</span>
+        }
+      
+<span class="fc bfc" id="L149" title="All 2 branches covered.">        for (Iterator itr = paramMap.entrySet().iterator(); itr.hasNext();) {</span>
+<span class="fc" id="L150">            Map.Entry entry = (Map.Entry) itr.next();</span>
+<span class="fc" id="L151">            List list = (List) entry.getValue();</span>
+<span class="fc" id="L152">            int[] indexes = new int[list.size()];</span>
+<span class="fc" id="L153">            int i = 0;</span>
+<span class="fc bfc" id="L154" title="All 2 branches covered.">            for (Iterator itr2 = list.iterator(); itr2.hasNext();) {</span>
+<span class="fc" id="L155">                Integer x = (Integer) itr2.next();</span>
+<span class="fc" id="L156">                indexes[i++] = x;</span>
+            }
+<span class="fc" id="L158">            entry.setValue(indexes);</span>
+        }
+
+<span class="fc" id="L161">        return parsedQuery.toString();</span>
+    }
+
+    /**
+     * Returns the indexes for a parameter.
+     *
+     * @param name parameter name
+     * @return parameter indexes
+     */
+    private int[] getIndexes(String name) {
+<span class="fc" id="L171">        int[] indexes = (int[]) indexMap.get(name.toLowerCase());</span>
+<span class="pc bpc" id="L172" title="1 of 2 branches missed.">        if (indexes == null) {</span>
+<span class="nc" id="L173">            throw new IllegalArgumentException(&quot;Parameter not found: &quot; + name);</span>
+        }
+<span class="fc" id="L175">        return indexes;</span>
+    }
+
+    /**
+     * gets sorted values.
+     *
+     * @return the sorted values
+     */
+    private List getSortedValues() {
+<span class="fc" id="L184">        List&lt;Object&gt; result = new LinkedList&lt;&gt;();</span>
+<span class="fc" id="L185">        Map&lt;Integer, Object&gt; map = new TreeMap&lt;&gt;();</span>
+<span class="fc bfc" id="L186" title="All 2 branches covered.">        for (Object name : indexMap.keySet()) {</span>
+<span class="fc" id="L187">            int[] indexes = getIndexes(name.toString());</span>
+<span class="fc bfc" id="L188" title="All 2 branches covered.">            for (int i = 0; i &lt; indexes.length; i++) {</span>
+<span class="pc bpc" id="L189" title="1 of 2 branches missed.">                if (values.containsKey(name.toString())) {</span>
+<span class="fc" id="L190">                    Object value = values.get(name.toString());</span>
+<span class="fc" id="L191">                    map.put(indexes[i], value);</span>
+<span class="fc" id="L192">                } else {</span>
+<span class="nc bnc" id="L193" title="All 2 branches missed.">                    if (!missValues.contains(name.toString())){</span>
+<span class="nc" id="L194">                        missValues.add(name.toString());</span>
+                    }
+                }
+            }
+        }
+
+<span class="fc bfc" id="L200" title="All 2 branches covered.">        for (Map.Entry&lt;Integer, Object&gt; entry : map.entrySet()) {</span>
+<span class="fc" id="L201">            result.add(entry.getValue());</span>
+        }
+
+<span class="fc" id="L204">        return result;</span>
+    }
+
+	/**
+	 * Gets the index map.
+	 *
+	 * @return the index map
+	 */
+	public Map getIndexMap() {
+<span class="fc" id="L213">		return indexMap;</span>
+	}     
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.eclemma.org/jacoco">JaCoCo</a> 0.7.1.201405082137</span></div></body></html>

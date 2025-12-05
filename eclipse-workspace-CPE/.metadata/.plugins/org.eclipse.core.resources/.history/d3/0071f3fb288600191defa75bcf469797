@@ -1,0 +1,37 @@
+package hn.com.tigo.cpe.siebel.driver.operation;
+
+import org.apache.log4j.Logger;
+
+import hn.com.tigo.cpe.siebel.driver.core.AbstractDriver;
+import hn.com.tigo.josm.common.adapter.dto.TaskResponseType;
+import hn.com.tigo.josm.common.exceptions.AdapterException;
+
+public class GetSimcardInfo extends AbstractDriver<Object>{
+
+	private static final Logger LOGGER = Logger.getLogger(GetSimcardInfo.class);
+	
+	private String externalApplicationID;
+	private String externalTransactionID;
+	private String simCard;
+	
+	
+	public GetSimcardInfo(final String externalApplicationID, final String externalTransactionID, final String simCard ) throws AdapterException {
+	
+		this.externalApplicationID = externalApplicationID;
+		this.externalTransactionID = externalTransactionID;
+		this.simCard = simCard;
+	}
+
+
+
+	@Override
+	public TaskResponseType execute() throws AdapterException {
+		// TODO Auto-generated method stub
+		return null;
+	}
+	
+	private String generateRequest() {
+		final StringBuilder request = new StringBuilder(); 
+		return request;
+	}
+}

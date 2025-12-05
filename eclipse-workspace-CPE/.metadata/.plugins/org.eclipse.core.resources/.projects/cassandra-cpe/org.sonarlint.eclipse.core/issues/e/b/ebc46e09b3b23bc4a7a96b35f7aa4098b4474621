@@ -1,0 +1,21 @@
+
+`squid:S3010A"-Remove this assignment of "configurationMap".(î¦…åøÿÿÿÿH†€RMAJORZ
+CODE_SMELL
+Zsquid:S3010B"'Remove this assignment of "clusterMap".(¥Óò™øÿÿÿÿH‡€RMAJORZ
+CODE_SMELL
+dsquid:S3010C"1Remove this assignment of "connectionManagerMap".(üÊû¢ıÿÿÿÿHˆ€RMAJORZ
+CODE_SMELL
+…squid:S3457¥"Q%n should be used in place of \n to produce the platform-specific line separator.(¦à»»ùÿÿÿÿH‰€RMAJORZ
+CODE_SMELL
+…squid:S3457§"Q%n should be used in place of \n to produce the platform-specific line separator.(¼å›ùÿÿÿÿHŠ€RMAJORZ
+CODE_SMELL
+~squid:S1858Ö"J"keyName" is already a string, there's no need to call "toString()" on it.(ğáÿ©ûÿÿÿÿH‹€RMINORZ
+CODE_SMELL
+~squid:S1858×"J"keyName" is already a string, there's no need to call "toString()" on it.(ÃÖ÷şÿÿÿÿHŒ€RMINORZ
+CODE_SMELL
+ysquid:S1858Ú"J"keyName" is already a string, there's no need to call "toString()" on it.(ûœÏüH€RMINORZ
+CODE_SMELL
+ysquid:S1858ß"J"keyName" is already a string, there's no need to call "toString()" on it.(†ÏäõH€RMINORZ
+CODE_SMELL
+{"squid:ObjectFinalizeOverridenCheckŒ"-Do not override the Object.finalize() method.(ÖÒ˜ÙùÿÿÿÿH€RCRITICALZ
+CODE_SMELL

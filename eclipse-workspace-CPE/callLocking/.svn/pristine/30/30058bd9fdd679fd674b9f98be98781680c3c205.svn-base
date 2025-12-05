@@ -1,0 +1,639 @@
+package hn.com.tigo.josm.calllocking.driver.core;
+
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.io.PrintStream;
+
+import org.apache.commons.net.telnet.TelnetClient;
+import org.apache.log4j.Logger;
+
+import hn.com.tigo.josm.calllocking.constants.CallLockingConstants;
+import hn.com.tigo.josm.common.adapter.dto.ParameterType;
+import hn.com.tigo.josm.common.adapter.dto.TaskResponseType;
+import hn.com.tigo.josm.common.exceptions.AdapterException;
+import hn.com.tigo.josm.common.exceptions.enumerators.AdapterErrorCode;
+
+/**
+ * AbstractDriver.
+ *
+ * @author Gary Gonzalez Zepeda <mailto:ggzepeda@stefanini.com />
+ * @version
+ * @see
+ * @since 27/08/2018 09:21:01 AM 2018
+ */
+public abstract class AbstractDriver {
+
+	/** Attribute that determine a Constant of LOGGER. */
+	protected static final transient Logger LOGGER = Logger.getLogger(AbstractDriver.class);
+
+	/** Attribute it contains The telnet client. */
+	protected TelnetClient telnetClient;
+
+	/** Attribute it contains The in. */
+	protected InputStream in;
+
+	/** Attribute it containsThe out. */
+	protected PrintStream out;
+
+	/** Attribute it contains The host. */
+	protected String host;
+
+	/** Attribute it containsThe port. */
+	protected int port;
+
+	/** Attribute it contains The username. */
+	protected String username;
+
+	/** Attribute it containsThe password. */
+	protected String password;
+
+	/** Attribute that determine number. */
+	protected final String number;
+
+	/** Attribute that determine dsp. */
+	protected final String dsp;
+
+	/** Attribute that determine operation. */
+	protected final String operation;
+
+	/**
+	 * Instantiates a new abstract driver.
+	 *
+	 * @param number
+	 *            the number
+	 * @param dsp
+	 *            the dsp
+	 * @param operation
+	 *            the operation
+	 * @throws AdapterException
+	 *             the adapter exception
+	 */
+	public AbstractDriver(final String number, final String dsp, final String operation) throws AdapterException {
+		this.number = number;
+		this.dsp = dsp;
+		this.operation = operation;
+		this.telnetClient = new TelnetClient();
+
+	}
+
+	/**
+	 * Execute.
+	 *
+	 * @return the task response type
+	 * @throws AdapterException
+	 *             the adapter exception
+	 */
+	public abstract TaskResponseType execute() throws AdapterException;
+
+	/**
+	 * Method in charge of making a connection through telnet through a user and
+	 * password.
+	 *
+	 * @throws AdapterException
+	 *             the adapter exception
+	 */
+	protected void login() throws AdapterException {
+
+		try {
+			this.telnetClient.connect(this.host, this.port);
+			this.in = this.telnetClient.getInputStream();
+			this.out = new PrintStream(this.telnetClient.getOutputStream());
+			write(this.username);
+
+			final String connect = readUntilInit(CallLockingConstants.PATTERN_PASSWORD,
+					CallLockingConstants.LOG_AUTENTICATION);
+
+			verifyResult(connect, String.format(CallLockingConstants.COMMUNICATION_ERROR, host));
+
+			write(password);
+
+			final String login = readUntilInit(CallLockingConstants.CONNECTED_SUCCESFULL,
+					CallLockingConstants.LOGIN_INCORRECT);
+
+			verifyResult(login, CallLockingConstants.CREDENTIAL_NO_VALID);
+
+			connectIGW();
+		} catch (IOException e) {
+			LOGGER.error(e.getMessage(), e);
+			throw new AdapterException(AdapterErrorCode.PLATFORM_ERROR, e.getMessage(), null, null);
+		}
+
+	}
+
+	/**
+	 * Method in charge perform a second telnet command with a port 31114 to connect
+	 * to the platform IGW. Verify that the login connection succeeds.
+	 *
+	 * @throws IOException
+	 *             Signals that an I/O exception has occurred.
+	 * @throws AdapterException
+	 *             the adapter exception
+	 */
+	protected void connectIGW() throws IOException, AdapterException {
+
+		final StringBuilder connectionTelnet = new StringBuilder();
+		connectionTelnet.append(CallLockingConstants.TELNET);
+		connectionTelnet.append(CallLockingConstants.SPACE);
+		connectionTelnet.append(host);
+		connectionTelnet.append(CallLockingConstants.SPACE);
+		connectionTelnet.append(port);
+
+		String response = sendCommand2(connectionTelnet.toString(),
+				String.format(CallLockingConstants.TELNET_CONNECTION_RESPONSE, host),
+				CallLockingConstants.FAIL_CONNECT_PORTM2000);
+		verifyResult(response, String.format(CallLockingConstants.FAIL_COMMUNICATION_M2000, host, port));
+		if (response != null) {
+			final StringBuilder credentialM2000 = new StringBuilder();
+			credentialM2000.append(String.format(CallLockingConstants.LOGIN_OPERATOR, this.username));
+			credentialM2000.append(", ");
+			credentialM2000.append(String.format(CallLockingConstants.PASSWORD_OPERATOR, this.password));
+			response = sendCommand2(credentialM2000.toString(), CallLockingConstants.END_PROCESS_TELNET,
+					CallLockingConstants.FAIL_RES_CREDENTIAL_M2000);
+			verifyResult(response, CallLockingConstants.FAIL_CREDENTIAL_M2000);
+
+		}
+
+	}
+
+	/**
+	 * Method in charge of obtaining a response parameter, through the result
+	 * obtained by telnet.
+	 *
+	 * @param city
+	 *            the city
+	 * @param result
+	 *            the result
+	 * @return the parameter
+	 */
+	protected ParameterType getParameter(final String city, final String result) {
+		ParameterType param = null;
+
+		String[] arrayResult = result.split("\n");
+
+		for (String row : arrayResult) {
+			if (row.trim().equals(CallLockingConstants.NOT_RESULT_LIST)) {
+				param = setParameter(city, CallLockingConstants.NOT_RESULT_LIST);
+				return param;
+			}
+		}
+
+		param = setParameter(city, result);
+
+		return param;
+	}
+
+	/**
+	 * Method responsible to generate a parameterType, key-value of the parameters
+	 * received in the method.
+	 *
+	 * @param name
+	 *            the name
+	 * @param value
+	 *            the value
+	 * @return the parameter type
+	 */
+	protected ParameterType setParameter(final String name, final String value) {
+		final ParameterType param = new ParameterType();
+		param.setName(name);
+		param.setValue(value);
+		return param;
+	}
+
+	/**
+	 * Method to register TGU / SPS cities to send telnet commands to said cities.
+	 *
+	 * @param city
+	 *            the city
+	 * @throws IOException
+	 *             Signals that an I/O exception has occurred.
+	 * @throws AdapterException
+	 *             the adapter exception
+	 */
+	protected void registerCity(final String city) throws IOException, AdapterException {
+		if (city.equals(CallLockingConstants.TGU_CITY)) {
+			this.registerTGU();
+		} else if (city.equals(CallLockingConstants.SPS_CITY)) {
+			this.registerSPS();
+		}
+	}
+
+	/**
+	 * Method to Unregister TGU / SPS cities to send telnet commands to said cities.
+	 *
+	 * @param city
+	 *            the city
+	 * @throws IOException
+	 *             Signals that an I/O exception has occurred.
+	 * @throws AdapterException
+	 *             the adapter exception
+	 */
+	protected void unRegisterCity(final String city) throws IOException, AdapterException {
+		if (city.equals(CallLockingConstants.TGU_CITY)) {
+			this.unregisterTGU();
+		} else if (city.equals(CallLockingConstants.SPS_CITY)) {
+			this.unregisterSPS();
+		}
+	}
+
+	/**
+	 * Method in charge of sending commands to register in city TGU.
+	 *
+	 * @throws IOException
+	 *             Signals that an I/O exception has occurred.
+	 * @throws AdapterException
+	 *             the adapter exception
+	 */
+	protected void registerTGU() throws IOException, AdapterException {
+		final String result = sendCommand(
+				String.format(CallLockingConstants.REGISTER_IGW, CallLockingConstants.IGW_TGU),
+				CallLockingConstants.END_PROCESS_TELNET);
+		verifyResult(result, "Fail register to HNTGUIMSC1");
+
+	}
+
+	/**
+	 * Method in charge of sending commands to register in city SPS.
+	 *
+	 * @throws IOException
+	 *             Signals that an I/O exception has occurred.
+	 * @throws AdapterException
+	 *             the adapter exception
+	 */
+	protected void registerSPS() throws IOException, AdapterException {
+		String result = sendCommand(String.format(CallLockingConstants.REGISTER_IGW, CallLockingConstants.IGW_SPS),
+				CallLockingConstants.END_PROCESS_TELNET);
+		verifyResult(result, "Fail register to HNSPSIMSC1");
+
+	}
+
+	/**
+	 * Method in charge of performing a telnet disconnection.
+	 */
+	protected void logout() {
+		try {
+			sendCommand(String.format(CallLockingConstants.LOGOUT_OPERATOR, this.username),
+					CallLockingConstants.END_PROCESS_TELNET);
+
+			out.close();
+			in.close();
+			telnetClient.disconnect();
+
+		} catch (IOException e) {
+			LOGGER.error(e.getMessage());
+		}
+	}
+
+	/**
+	 * Method in charge of sending commands to unregister in city TGU.
+	 *
+	 * @throws IOException
+	 *             Signals that an I/O exception has occurred.
+	 * @throws AdapterException
+	 *             the adapter exception
+	 */
+	protected void unregisterTGU() throws IOException, AdapterException {
+		final String result = sendCommand(
+				String.format(CallLockingConstants.UNREGISTER_IGW, CallLockingConstants.IGW_TGU),
+				CallLockingConstants.END_PROCESS_TELNET);
+		verifyResult(result, "fail to unregister TGU");
+	}
+
+	/**
+	 * Method in charge of sending commands to unregister in city SPS.
+	 *
+	 * @throws IOException
+	 *             Signals that an I/O exception has occurred.
+	 * @throws AdapterException
+	 *             the adapter exception
+	 */
+	protected void unregisterSPS() throws IOException, AdapterException {
+		final String result = sendCommand(
+				String.format(CallLockingConstants.UNREGISTER_IGW, CallLockingConstants.IGW_SPS),
+				CallLockingConstants.END_PROCESS_TELNET);
+		verifyResult(result, "fail to unregister SPS");
+
+	}
+
+	/**
+	 * Verify list 2.
+	 *
+	 * @param response
+	 *            the response
+	 * @throws AdapterException
+	 *             the adapter exception
+	 */
+	protected void verifyList2(String response) throws AdapterException {
+
+		if (response.indexOf("RETCODE = 0") == -1) {
+			response = response.substring(response.indexOf(CallLockingConstants.RETCODE),
+					response.indexOf(CallLockingConstants.END_PROCESS_TELNET));
+			throw new AdapterException(AdapterErrorCode.PLATFORM_ERROR, response);
+		}
+	}
+
+	/**
+	 * Method in charge of verifying if the telnet response is not null.
+	 *
+	 * @param response
+	 *            the response
+	 * @param msg
+	 *            the msg
+	 * @throws AdapterException
+	 *             the adapter exception
+	 */
+	protected void verifyResult(final String response, final String msg) throws AdapterException {
+
+		if (response == null) {
+			throw new AdapterException(AdapterErrorCode.PLATFORM_ERROR, msg);
+		}
+	}
+
+	/**
+	 * Method in charge of obtaining a command and to process it by means of the
+	 * method readUntil ().
+	 *
+	 * @param command
+	 *            the command
+	 * @param patternReadUntil
+	 *            the pattern read until
+	 * @return the string
+	 * @throws IOException
+	 *             Signals that an I/O exception has occurred.
+	 */
+	protected String sendCommand(final String command, String patternReadUntil) throws IOException {
+
+		String result = "";
+		write(command);
+		result = readUntil(patternReadUntil);
+		return result;
+	}
+
+	/**
+	 * Method in charge of verifying, the server, port, credentials when initiating
+	 * communication with IGW through telnet.
+	 *
+	 * @param command
+	 *            the command
+	 * @param patternReadUntil
+	 *            the pattern read until
+	 * @param fail
+	 *            the fail
+	 * @return the string
+	 * @throws IOException
+	 *             Signals that an I/O exception has occurred.
+	 */
+	protected String sendCommand2(final String command, String patternReadUntil, String fail) throws IOException {
+
+		String result = "";
+		write(command);
+		result = readUntilInit(patternReadUntil, fail);
+		return result;
+	}
+
+	/**
+	 * Send command 3.
+	 *
+	 * @param command
+	 *            the command
+	 * @param patternReadUntil
+	 *            the pattern read until
+	 * @return the string
+	 * @throws IOException
+	 *             Signals that an I/O exception has occurred.
+	 */
+	protected String sendCommand3(final String command, String patternReadUntil) throws IOException {
+
+		String result = "";
+		write(command);
+		result = readUntilList(patternReadUntil);
+		return result;
+	}
+
+	/**
+	 * Method in charge of writing commands to telnet.
+	 *
+	 * @param value
+	 *            the value
+	 */
+	protected void write(final String value) {
+		try {
+			out.println(value);
+			out.flush();
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+	}
+
+	/**
+	 * Method responsible for reading character by character the string returned by
+	 * TELNET and returning that answer.
+	 *
+	 * @param pattern
+	 *            the pattern
+	 * @return the string
+	 * @throws IOException
+	 *             Signals that an I/O exception has occurred.
+	 */
+	protected String readUntil(final String pattern) throws IOException {
+
+		final StringBuffer sb = new StringBuffer();
+		try {
+			char lastChar = pattern.charAt(pattern.length() - 1);
+
+			char ch = (char) in.read();
+			while (ch != 0) {
+				sb.append(ch);
+				if (ch == lastChar) {
+					if (sb.toString().endsWith(pattern)) {
+						return sb.toString();
+					}
+				}
+				ch = (char) in.read();
+			}
+
+		} catch (IOException e) {
+			e.printStackTrace();
+			return null;
+		}
+		return null;
+
+	}
+
+	/**
+	 * Read until list.
+	 *
+	 * @param pattern
+	 *            the pattern
+	 * @return the string
+	 * @throws IOException
+	 *             Signals that an I/O exception has occurred.
+	 */
+	protected String readUntilList(final String pattern) throws IOException {
+
+		BufferedReader inputBuffer = new BufferedReader(new InputStreamReader(in));
+
+		final StringBuffer sb = new StringBuffer(4096);
+
+		String response = null;
+
+		try {
+			while (true) {
+				String str = inputBuffer.readLine();
+
+				if (str.indexOf("RETCODE") != -1) {
+					final String[] arrRetCode = str.split(" ");
+					if (!arrRetCode[2].equals("0")) {
+						response = str;
+						throw new AdapterException(AdapterErrorCode.PLATFORM_ERROR, response);
+					}
+				}
+
+				if (str.indexOf("Number of results") != -1) {
+					response = sb.toString().substring(0, sb.toString().length() - 1);
+					break;
+				}
+
+				if (str.indexOf("Caller number") != -1) {
+					if (!(str.contains("change name"))) {
+						String[] arrayIn = str.split("=");
+						sb.append(arrayIn[1].trim()).append(",");
+					}
+				}
+
+				if (str.indexOf(CallLockingConstants.NO_MATCHING_RESULT) != -1) {
+					response = str;
+					break;
+				}
+
+			}
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+
+		return response;
+
+	}
+
+	/**
+	 * Method that performs a verification if, the connection to telnet has been
+	 * successful and if the values of the credentials are correct.
+	 *
+	 * @param pattern
+	 *            the pattern
+	 * @param fail
+	 *            the fail
+	 * @return the string
+	 * @throws IOException
+	 *             Signals that an I/O exception has occurred.
+	 */
+	protected String readUntilInit(final String pattern, final String fail) throws IOException {
+
+		final StringBuffer sb = new StringBuffer();
+		try {
+			char lastChar = pattern.charAt(pattern.length() - 1);
+
+			char lastCharfail = fail.charAt(fail.length() - 1);
+
+			char ch = (char) in.read();
+
+			while (ch != 0) {
+				sb.append(ch);
+				if (ch == lastChar) {
+					if (sb.toString().endsWith(pattern)) {
+						return sb.toString();
+					}
+				}
+				if (ch == lastCharfail) {
+					if (sb.toString().indexOf(fail) != -1) {
+						return null;
+					}
+				}
+				ch = (char) in.read();
+			}
+
+		} catch (IOException e) {
+			LOGGER.error(e.getMessage());
+		}
+		return null;
+
+	}
+
+	/**
+	 * Gets the host.
+	 *
+	 * @return the host
+	 */
+	public String getHost() {
+		return host;
+	}
+
+	/**
+	 * Sets the host.
+	 *
+	 * @param host
+	 *            the new host
+	 */
+	public void setHost(String host) {
+		this.host = host;
+	}
+
+	/**
+	 * Gets the port.
+	 *
+	 * @return the port
+	 */
+	public int getPort() {
+		return port;
+	}
+
+	/**
+	 * Sets the port.
+	 *
+	 * @param port
+	 *            the new port
+	 */
+	public void setPort(int port) {
+		this.port = port;
+	}
+
+	/**
+	 * Gets the username.
+	 *
+	 * @return the username
+	 */
+	public String getUsername() {
+		return username;
+	}
+
+	/**
+	 * Sets the username.
+	 *
+	 * @param username
+	 *            the new username
+	 */
+	public void setUsername(String username) {
+		this.username = username;
+	}
+
+	/**
+	 * Gets the password.
+	 *
+	 * @return the password
+	 */
+	public String getPassword() {
+		return password;
+	}
+
+	/**
+	 * Sets the password.
+	 *
+	 * @param password
+	 *            the new password
+	 */
+	public void setPassword(String password) {
+		this.password = password;
+	}
+
+}

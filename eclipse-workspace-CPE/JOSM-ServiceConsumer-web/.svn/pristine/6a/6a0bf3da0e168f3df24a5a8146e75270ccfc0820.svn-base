@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui">
+
+    <h:inputHidden id="_fromParent"
+                   value="#{paramBean.setFromParent(fromParent)}" />
+
+    <h:panelGroup id="_dataParamPanelGroup">
+        <h:panelGrid id="_dataParam" styleClass="panelGrid" columns="2">
+
+			<h:inputHidden />
+            <h:inputHidden id="_idParamValue" value="#{paramBean.idParam}" />
+           
+            <h:outputText id="_nameParamTxt" value="#{txt['param.name']}"
+                          style="float: left;" />
+            <p:inputText id="_nameParamValue" value="#{paramBean.nameParam}" label = "#{txt['param.name']}"
+                         required="true" >
+                <f:validateLength minimum="1" maximum="50" />
+            </p:inputText>
+
+            <h:outputText id="_valueParamTxt" value="#{txt['param.value']}"
+                          style="float: left;" />
+            <p:inputText id="valueParamVal" value="#{paramBean.valueParam}" 
+                         label = "#{txt['param.value']}">
+                <f:validateLength minimum="0" maximum="1000" />
+            </p:inputText>
+
+            <h:outputText id="_dataSourceTxt" value="#{txt['param.datasource']}"
+                          style="float: left;" />
+            <p:selectOneMenu id="_dataSourceValue"
+                             value="#{paramBean.datasource}"
+                             label = "#{txt['param.datasource']}">
+                <f:selectItem itemLabel="#{txt['param.datasourceList']}" itemValue="#{null}"
+                              noSelectionOption="true" />
+                <f:selectItem itemLabel="#{txt['param.PC']}" itemValue="PC" />
+                <f:selectItem itemLabel="#{txt['param.C']}" itemValue="C" />
+            </p:selectOneMenu>
+
+            <p:commandButton styleClass="panelButton"
+                             actionListener="#{paramBean.saveParam()}"
+                             process="@this,
+                             _idParamValue,
+                             _nameParamValue,
+                             valueParamVal,
+                             _dataSourceValue"
+                             id="_saveParam" icon="#{txt['icons.save']}"
+                             update="	#{parentForm}:_idParamValue
+                             #{parentForm}:_nameParamValue
+                             #{parentForm}:valueParamVal
+                             #{parentForm}:_dataSourceValue
+                             #{parentForm}:_paramTable
+                             formJosm:_growlJOSM"
+                             oncomplete="PF('_paramDataSourceFilter').select($('.ui-radiobutton-box').first());
+                             PF('_paramTableWidget').clearFilters();"
+                             disabled="#{not paramBean.authorizations.contains(txt['authorization.create'])}" />
+            <p:commandButton styleClass="panelButton"
+                             actionListener="#{paramBean.refreshParamBean()}" process="@this" id="_refresh"
+                             icon="#{txt['icons.refresh']}"
+                             update="#{parentForm}:_paramTable
+                             #{parentForm}:_idParamValue
+                             #{parentForm}:_nameParamValue
+                             #{parentForm}:valueParamVal
+                             #{parentForm}:_dataSourceValue
+                             formJosm:_growlJOSM"
+                             oncomplete="PF('_paramDataSourceFilter').select($('.ui-radiobutton-box').first());
+                             PF('_paramTableWidget').clearFilters();"
+                             disabled="#{not paramBean.authorizations.contains(txt['authorization.clear'])}"  >
+                <p:resetInput target="#{parentForm}:_dataParam" />
+            </p:commandButton>
+            <p:tooltip id="_saveParamTooltip" for="_saveParam"
+                       value="#{txt['tooltip.save']}" trackMouse="true" />
+            <p:tooltip id="_refreshParamTooltip" for="_refresh"
+                       value="#{txt['tooltip.refresh']}" trackMouse="true" />
+
+        </h:panelGrid>
+    </h:panelGroup>
+
+    <p:dataTable id="_paramTable" var="paramVar"
+                 value="#{paramBean.params}" styleClass="wrapTable" paginator="true"
+                 rows="5" filteredValue="#{paramBean.paramsFiltered}"
+                 widgetVar="_paramTableWidget"
+                 paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                 rowsPerPageTemplate="5,10,15" paginatorPosition="bottom"
+                 emptyMessage="#{txt['emptyTbl']}" filterDelay="1000">
+        <f:facet name="header"><h:outputLabel value="#{txt['param.Title']}" /></f:facet>
+        <p:column filterBy="#{paramVar.idParam}" filterMatchMode="exact"
+                  headerText="#{txt['param.Id']}" styleClass="columnStyle"
+                  sortBy="#{paramVar.idParam}">
+            <h:outputText value="#{paramVar.idParam}" />
+        </p:column>
+
+        <p:column filterBy="#{paramVar.nameParam}"
+                  filterMatchMode="contains" headerText="#{txt['param.name']}"
+                  styleClass="columnStyle" sortBy="#{paramVar.nameParam}">
+            <h:outputText value="#{paramVar.nameParam}" />
+        </p:column>
+
+        <p:column headerText="#{txt['param.value']}"
+                  filterBy="#{paramVar.value}" filterMatchMode="contains"
+                  styleClass="columnStyle" sortBy="#{paramVar.value}">
+            <h:outputText value="#{paramVar.value}" />
+        </p:column>
+
+        <p:column headerText="#{txt['param.datasource']}"
+                  filterBy="#{paramVar.dataSource}" filterMatchMode="exact"
+                  styleClass="columnStyle" sortBy="#{paramVar.dataSource}">
+            <f:facet name="filter">
+                <p:selectOneButton onchange="PF('_paramTableWidget').filter()" widgetVar="_paramDataSourceFilter">
+                    <f:selectItem itemLabel="All" itemValue="" />
+                    <f:selectItem itemLabel="PC" itemValue="PC" />
+                    <f:selectItem itemLabel="C" itemValue="C" />
+                </p:selectOneButton>
+            </f:facet>
+            <h:outputText value="#{paramVar.dataSource}" />
+        </p:column>
+
+        <p:column styleClass="columnStyle">
+            <p:commandButton icon="#{txt['icons.pencil']}"
+                             actionListener="#{paramBean.updateParamDetail(paramVar)}"
+                             process="@this" id="_editParams"
+                             update="#{parentForm}:_dataParam
+                             formJosm:_growlJOSM"
+                             disabled="#{not paramBean.authorizations.contains(txt['authorization.edit'])}" >
+                <p:resetInput target="#{parentForm}:_dataParam" />
+            </p:commandButton>
+            <p:commandButton icon="#{txt['icons.close']}" immediate="true"
+                             process="@this" onclick="PF('_ConfirmDeleteParamWidget').show()"
+                             id="_delete"
+                             disabled="#{not paramBean.authorizations.contains(txt['authorization.delete'])}">
+                <f:setPropertyActionListener value="#{paramVar.idParam}"
+                                             target="#{paramBean.idParamDelete}" />
+                <p:resetInput target="#{parentForm}:_dataParam" />
+            </p:commandButton>
+
+            <p:tooltip id="_deleteParamTooltip" for="_delete"
+                       value="#{txt['tooltip.delete']}" trackMouse="true" />
+            <p:tooltip id="_editParamTooltip" for="_editParams"
+                       value="#{txt['tooltip.edit']}" trackMouse="true" />
+        </p:column>
+
+    </p:dataTable>
+
+    <p:confirmDialog id="_ConfirmDeleteParam"
+                     widgetVar="_ConfirmDeleteParamWidget" global="true"
+                     showEffect="fade" hideEffect="fade" closable="false"
+                     header="#{txt['confirmDel.header']}"
+                     message="#{txt['confirmDel.message']}">
+
+        <p:commandButton value="#{txt['confirmDel.yes']}" immediate="true"
+                         process="@this" actionListener="#{paramBean.deleteParam()}"
+                         styleClass="ui-confirmdialog-yes" icon="#{txt['icons.check']}"
+                         oncomplete="PF('_paramDataSourceFilter').select($('.ui-radiobutton-box').first());PF('_paramTableWidget').clearFilters();
+                         PF('_ConfirmDeleteParamWidget').hide();"
+                         onsuccess="PF('_paramDataSourceFilter').select($('.ui-radiobutton-box').first());PF('_paramTableWidget').clearFilters();
+                         PF('_ConfirmDeleteParamWidget').hide();"
+                         style="margin-left: 70px;"
+                         update="#{parentForm}:_paramTable
+                         formJosm:_growlJOSM" />
+        <p:commandButton value="#{txt['confirmDel.no']}" process="@this"
+                         styleClass="ui-confirmdialog-no" icon="#{txt['icons.close']}"
+                         oncomplete="PF('_ConfirmDeleteParamWidget').hide()"
+                         onsuccess="PF('_ConfirmDeleteParamWidget').hide();
+                         " />
+    </p:confirmDialog>
+
+</html>

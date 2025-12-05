@@ -1,0 +1,8 @@
+hn\com\tigo\home\supermarket\run\Deamon.class
+hn\com\tigo\home\supermarket\exceptions\GeneralException.class
+hn\com\tigo\home\supermarket\component\ThreadRun.class
+hn\com\tigo\home\supermarket\repository\ServerManager.class
+hn\com\tigo\home\supermarket\run\Manager.class
+hn\com\tigo\home\supermarket\exceptions\GetOfferException.class
+hn\com\tigo\home\supermarket\repository\DataAccess.class
+hn\com\tigo\home\supermarket\configapp\ConfigApp.class

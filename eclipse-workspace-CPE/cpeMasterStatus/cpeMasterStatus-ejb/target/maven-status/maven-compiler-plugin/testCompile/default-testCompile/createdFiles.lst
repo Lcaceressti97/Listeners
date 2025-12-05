@@ -1,0 +1,13 @@
+hn\com\tigo\josm\orchestrator\adapter\ms\test\AllTests.class
+hn\com\tigo\josm\orchestrator\adapter\ms\test\GetAttributesValuesTaskTest.class
+hn\com\tigo\josm\orchestrator\adapter\ms\test\GetSubscriberMsTaskTest.class
+hn\com\tigo\josm\orchestrator\adapter\ms\test\ChangeStateMsTaskTest.class
+hn\com\tigo\josm\orchestrator\adapter\ms\test\EjbContainerContext.class
+hn\com\tigo\josm\orchestrator\adapter\ms\test\CreateSubscriberProfileMsTakTest.class
+hn\com\tigo\josm\orchestrator\adapter\ms\test\AbstractTest.class
+hn\com\tigo\josm\orchestrator\adapter\ms\test\CreateSubscriberMsTaskTest.class
+hn\com\tigo\josm\orchestrator\adapter\ms\test\GetSubscriberProfilesMsTaskTest.class
+hn\com\tigo\josm\orchestrator\adapter\ms\test\ChangeNumberMsTaskTest.class
+hn\com\tigo\josm\orchestrator\adapter\ms\test\AdapterTest.class
+hn\com\tigo\josm\orchestrator\adapter\ms\test\GetAtributesByProfileTaskTest.class
+hn\com\tigo\josm\orchestrator\adapter\ms\test\GetAttributeTaskTest.class

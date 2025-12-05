@@ -1,0 +1,1392 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workingSetManager>
+<workingSet editPageId="org.eclipse.ui.resourceWorkingSetPage" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1525962981065_2" label="monitoring" name="monitoring">
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/IMonitoringManager" type="4"/>
+</workingSet>
+<workingSet editPageId="org.eclipse.ui.resourceWorkingSetPage" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1525963041918_4" label="commons" name="commons">
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/Common" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/Common-Configuration" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/ICommon-Configuration" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/Common-xsd" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/Common-ConfigurationEAR" type="4"/>
+</workingSet>
+<workingSet editPageId="org.eclipse.ui.resourceWorkingSetPage" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1525963095072_7" label="persistence" name="persistence">
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/Persistence" type="4"/>
+</workingSet>
+<workingSet editPageId="org.eclipse.ui.resourceWorkingSetPage" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1526072626223_21" label="amsysAdapter" name="amsysAdapter">
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/Common" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/AmsysAdapterEAR" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/AmsysAdapter" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/AmsysDriver" type="4"/>
+</workingSet>
+<workingSet editPageId="org.eclipse.ui.resourceWorkingSetPage" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1526493614492_11" label="OCEP" name="OCEP">
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/jmxNotifier" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/App_EIR_Agent" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/ScratchCards_SR-Gateway" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/cassandra-cpe" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/provisioningController" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/NE_AS400_Gateway" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/cbsGateway-driver" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/AppTigoSports" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/SuperRecargaCPE-Gateway" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/AppAS400" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/AppSuperRecargaCPE" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/AppScratchCards_SR" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/App_EIR_Forwarder" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/cbsGateway" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/NE_AS400_Consumer" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/CommonOcep" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/SuperRecargaCPE-Agent" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/NE_Provisioning_Consumer" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/App_EIR_Gateway" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/ScratchCards_SR-Agent" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/AppEIR" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/NE_AS400" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/Forwarder_AS400" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/cpeController" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/TigoSports-Agent" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/TigoSports-Gateway" type="4"/>
+</workingSet>
+<workingSet editPageId="org.eclipse.ui.resourceWorkingSetPage" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1527553884353_10" label="ckg" name="ckg">
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/ckg-driver" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/ckg" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/ckg-ejb" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/ckg-ear" type="4"/>
+</workingSet>
+<workingSet editPageId="org.eclipse.ui.resourceWorkingSetPage" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1527777368149_25" label="Notify Adapter" name="Notify Adapter">
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/INotifyAdapter" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/NotifyAdapterEAR" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/NotifyAdapter" type="4"/>
+</workingSet>
+<workingSet editPageId="org.eclipse.ui.resourceWorkingSetPage" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1527882609784_22" label="CBSAdapter" name="CBSAdapter">
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/CBSAdapter" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/CBSAdapter_Doc" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/CBSDriver" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/CBSAdapterEAR" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/ICBSAdapter" type="4"/>
+</workingSet>
+<workingSet editPageId="org.eclipse.ui.resourceWorkingSetPage" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1528921915315_26" label="ZeroBalanceAdapter" name="ZeroBalanceAdapter">
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/IZeroBalancePlatformAdapter" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/ZeroBalancePlatformAdapter" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/ZeroBalancePlatformDriver" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/ZeroBalancePlatformAdapter-EAR" type="4"/>
+</workingSet>
+<workingSet editPageId="org.eclipse.ui.resourceWorkingSetPage" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1529074069136_35" label="cpeMasterStatus" name="cpeMasterStatus">
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/cpeMasterStatus-ejb" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/cpeMasterStatus-ear" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/cpeMasterStatus-driver" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/cpeMasterStatus" type="4"/>
+</workingSet>
+<workingSet editPageId="org.eclipse.ui.resourceWorkingSetPage" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1529537934888_32" label="JOSMServiceConsumer" name="JOSMServiceConsumer"/>
+<workingSet editPageId="org.eclipse.ui.resourceWorkingSetPage" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1531179470682_44" label="Gateways" name="Gateways">
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/cbsGateway" type="4"/>
+</workingSet>
+<workingSet editPageId="org.eclipse.ui.resourceWorkingSetPage" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1531231784130_56" label="GatewaysOCEP" name="GatewaysOCEP">
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/neGatewayCPE" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/Gateways" type="4"/>
+</workingSet>
+<workingSet editPageId="org.eclipse.ui.resourceWorkingSetPage" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1531406223028_59" label="ZeroBalance2.0" name="ZeroBalance2.0">
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/zerobalance" type="4"/>
+</workingSet>
+<workingSet editPageId="org.eclipse.ui.resourceWorkingSetPage" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1532443134059_65" label="Practica" name="Practica"/>
+<workingSet editPageId="org.eclipse.ui.resourceWorkingSetPage" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1533665411891_77" label="Pretus" name="Pretus">
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/IPretupsAdapter" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/PretupsAdapterEAR" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/PretupsAdapter" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/PretupsDriver" type="4"/>
+</workingSet>
+<workingSet editPageId="org.eclipse.ui.resourceWorkingSetPage" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1534270214529_99" label="SiebelAdapter" name="SiebelAdapter"/>
+<workingSet editPageId="org.eclipse.ui.resourceWorkingSetPage" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1535055831474_134" label="TestingJava" name="TestingJava">
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/CallCenter" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/jpa" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/Test" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/MicroServices" type="4"/>
+</workingSet>
+<workingSet editPageId="org.eclipse.ui.resourceWorkingSetPage" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1535146020601_144" label="CallLockingAdapter" name="CallLockingAdapter">
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/callLocking-adapter" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/callLocking" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/callLocking-driver" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/callLocking-ear" type="4"/>
+</workingSet>
+<workingSet editPageId="org.eclipse.ui.resourceWorkingSetPage" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1535403264571_112" label="Redis" name="Redis">
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/ExampleRedis" type="4"/>
+</workingSet>
+<workingSet editPageId="org.eclipse.ui.resourceWorkingSetPage" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1535579684014_121" label="Core" name="Core">
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/Common" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/Orchestrator" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/DataServices" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/Broker" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/Gateway-web" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/IJOSM" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/JOSM" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/Gateway" type="4"/>
+</workingSet>
+<workingSet editPageId="org.eclipse.ui.resourceWorkingSetPage" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1535586482272_127" label="Calendar" name="Calendar">
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/CalendarPolicy" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/CalendarPolicy-plugin" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/ICalendarPolicy" type="4"/>
+</workingSet>
+<workingSet editPageId="org.eclipse.ui.resourceWorkingSetPage" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1535586689279_131" label="PluginConfiguration" name="PluginConfiguration">
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/IPlugin" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/PluginConfiguration-ear" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/PluginConfiguration" type="4"/>
+</workingSet>
+<workingSet editPageId="org.eclipse.ui.resourceWorkingSetPage" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1535650241285_123" label="KannelAdapter" name="KannelAdapter">
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/IKannelAdapter" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/KannelAdapterEAR" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/KannelAdapter" type="4"/>
+</workingSet>
+<workingSet editPageId="org.eclipse.ui.resourceWorkingSetPage" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1539385503003_156" label="ResourceManager" name="ResourceManager">
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/ResourcesManager-sync" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/ResourcesManager-ejb" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/ResourcesManager-api" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/ResourcesManager-files" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/ResourcesManager-job" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/ResourcesManager-entity" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/ResourcesManager-interface" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/ResourcesManager-web" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/ResourcesManager" type="4"/>
+</workingSet>
+<workingSet editPageId="org.eclipse.ui.resourceWorkingSetPage" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1542638570015_166" label="AS400Adapter" name="AS400Adapter">
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/IAS400Adapter" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/AS400Adapter" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/AS400AdapterEAR" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/AS400Driver" type="4"/>
+</workingSet>
+<workingSet editPageId="org.eclipse.ui.resourceWorkingSetPage" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1548778581098_192" label="RuleEngineAdapter" name="RuleEngineAdapter">
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/IRuleEngineAdapter" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/RuleEngineAdapterEAR" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/RuleEngineAdapter" type="4"/>
+</workingSet>
+<workingSet editPageId="org.eclipse.ui.resourceWorkingSetPage" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1548781898484_194" label="RuleEngine" name="RuleEngine">
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/IRuleEngine" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/RuleEngine" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/RuleEngineEAR" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/RuleEngine-jpa" type="4"/>
+</workingSet>
+<workingSet editPageId="org.eclipse.ui.resourceWorkingSetPage" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1550160345538_196" label="RNPAdapter" name="RNPAdapter">
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/RNPAdapter" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/IRNPAdapter" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/RNPDriver" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/RNPAdapterEAR" type="4"/>
+</workingSet>
+<workingSet editPageId="org.eclipse.ui.resourceWorkingSetPage" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1553285283660_216" label="AppScratchCards_SR" name="AppScratchCards_SR">
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/AppScratchCards_SR" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/ScratchCards_SR-Agent" type="4"/>
+</workingSet>
+<workingSet editPageId="org.eclipse.ui.resourceWorkingSetPage" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1554999621633_220" label="AppSuperRecargaCPE" name="AppSuperRecargaCPE">
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/SuperRecargaCPE-Agent" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/AppSuperRecargaCPE" type="4"/>
+</workingSet>
+<workingSet editPageId="org.eclipse.ui.resourceWorkingSetPage" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1557853184152_217" label="cbsGateway" name="cbsGateway">
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/cbsGateway-driver" type="4"/>
+</workingSet>
+<workingSet editPageId="org.eclipse.ui.resourceWorkingSetPage" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1559844079075_217" label="siebel" name="siebel"/>
+<workingSet editPageId="org.eclipse.ui.resourceWorkingSetPage" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1573850865802_218" label="Upsell" name="Upsell">
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/tigo-commons-util" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/upsell-category-api-web" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/tigo-hn-util" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/tigo-jersey2-util" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/upsell-authentication-api" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/upsell-portal-api" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/PIA_WS" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/tigo-jpa-util" type="4"/>
+</workingSet>
+<workingSet editPageId="org.eclipse.ui.resourceWorkingSetPage" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1583528749593_219" label="ITigoMoneyTagAndTrigger" name="ITigoMoneyTagAndTrigger"/>
+<workingSet editPageId="org.eclipse.ui.resourceWorkingSetPage" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1583792623305_220" label="app-core" name="app-core">
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/event" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/core" type="4"/>
+</workingSet>
+<workingSet editPageId="org.eclipse.ui.resourceWorkingSetPage" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1589915697574_221" label="AppStatusChange" name="AppStatusChange">
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/AgentStatusChange" type="4"/>
+<item factoryID="org.eclipse.ui.internal.model.ResourceFactory" path="/AppStatusChange" type="4"/>
+</workingSet>
+<workingSet editPageId="org.eclipse.jdt.internal.ui.DynamicSourcesWorkingSet" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1670862870074_224" label="Java Main Sources" name="Java Main Sources"/>
+<workingSet editPageId="org.eclipse.jdt.internal.ui.DynamicSourcesWorkingSet" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1670862870351_225" label="Java Test Sources" name="Java Test Sources"/>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1525876367256_0" label="Window Working Set" name="Aggregate for window 1525876367255"/>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1525963058066_6" label="Multiple Working Sets" name="Aggregate:commons:monitoring:">
+<workingSet IMemento.internal.id="commons"/>
+<workingSet IMemento.internal.id="monitoring"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1526048202356_17" label="Multiple Working Sets" name="Aggregate:commons:monitoring:persistence:">
+<workingSet IMemento.internal.id="commons"/>
+<workingSet IMemento.internal.id="monitoring"/>
+<workingSet IMemento.internal.id="persistence"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1526072634190_22" label="Multiple Working Sets" name="Aggregate:amsysAdapter:commons:monitoring:persistence:">
+<workingSet IMemento.internal.id="amsysAdapter"/>
+<workingSet IMemento.internal.id="commons"/>
+<workingSet IMemento.internal.id="monitoring"/>
+<workingSet IMemento.internal.id="persistence"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1527355798648_11" label="Multiple Working Sets" name="Aggregate:commons:persistence:">
+<workingSet IMemento.internal.id="commons"/>
+<workingSet IMemento.internal.id="persistence"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1527634235147_21" label="Multiple Working Sets" name="Aggregate:ckg:commons:">
+<workingSet IMemento.internal.id="ckg"/>
+<workingSet IMemento.internal.id="commons"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1527698111922_23" label="Multiple Working Sets" name="Aggregate:amsysAdapter:commons:">
+<workingSet IMemento.internal.id="amsysAdapter"/>
+<workingSet IMemento.internal.id="commons"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1527788922150_30" label="Multiple Working Sets" name="Aggregate:Notify Adapter:persistence:">
+<workingSet IMemento.internal.id="Notify Adapter"/>
+<workingSet IMemento.internal.id="persistence"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1527865602003_18" label="Multiple Working Sets" name="Aggregate:commons:Notify Adapter:">
+<workingSet IMemento.internal.id="commons"/>
+<workingSet IMemento.internal.id="Notify Adapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1527865782655_19" label="Multiple Working Sets" name="Aggregate:commons:Notify Adapter:persistence:">
+<workingSet IMemento.internal.id="commons"/>
+<workingSet IMemento.internal.id="Notify Adapter"/>
+<workingSet IMemento.internal.id="persistence"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1527887597454_26" label="Multiple Working Sets" name="Aggregate:CBSAdapter:commons:persistence:">
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="commons"/>
+<workingSet IMemento.internal.id="persistence"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1528231001201_38" label="Multiple Working Sets" name="Aggregate:CBSAdapter:commons:">
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="commons"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1528237735172_39" label="Multiple Working Sets" name="Aggregate:CBSAdapter:commons:Notify Adapter:">
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="commons"/>
+<workingSet IMemento.internal.id="Notify Adapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1528238665293_40" label="Multiple Working Sets" name="Aggregate:CBSAdapter:commons:Notify Adapter:persistence:">
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="commons"/>
+<workingSet IMemento.internal.id="Notify Adapter"/>
+<workingSet IMemento.internal.id="persistence"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1528921687009_24" label="Multiple Working Sets" name="Aggregate:CBSAdapter:Notify Adapter:">
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="Notify Adapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1529075503457_44" label="Multiple Working Sets" name="Aggregate:cpeMasterStatus:monitoring:">
+<workingSet IMemento.internal.id="cpeMasterStatus"/>
+<workingSet IMemento.internal.id="monitoring"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1529075513650_45" label="Multiple Working Sets" name="Aggregate:commons:cpeMasterStatus:monitoring:">
+<workingSet IMemento.internal.id="commons"/>
+<workingSet IMemento.internal.id="cpeMasterStatus"/>
+<workingSet IMemento.internal.id="monitoring"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1529085518576_29" label="Multiple Working Sets" name="Aggregate:commons:cpeMasterStatus:OCEP:">
+<workingSet IMemento.internal.id="commons"/>
+<workingSet IMemento.internal.id="cpeMasterStatus"/>
+<workingSet IMemento.internal.id="OCEP"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1529538474105_35" label="Multiple Working Sets" name="Aggregate:cpeMasterStatus:JOSMServiceConsumer:">
+<workingSet IMemento.internal.id="cpeMasterStatus"/>
+<workingSet IMemento.internal.id="JOSMServiceConsumer"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1529591277983_33" label="Multiple Working Sets" name="Aggregate:commons:JOSMServiceConsumer:persistence:">
+<workingSet IMemento.internal.id="commons"/>
+<workingSet IMemento.internal.id="JOSMServiceConsumer"/>
+<workingSet IMemento.internal.id="persistence"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1529591396979_34" label="Multiple Working Sets" name="Aggregate:commons:cpeMasterStatus:JOSMServiceConsumer:persistence:">
+<workingSet IMemento.internal.id="commons"/>
+<workingSet IMemento.internal.id="cpeMasterStatus"/>
+<workingSet IMemento.internal.id="JOSMServiceConsumer"/>
+<workingSet IMemento.internal.id="persistence"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1529591414334_35" label="Multiple Working Sets" name="Aggregate:commons:cpeMasterStatus:JOSMServiceConsumer:">
+<workingSet IMemento.internal.id="commons"/>
+<workingSet IMemento.internal.id="cpeMasterStatus"/>
+<workingSet IMemento.internal.id="JOSMServiceConsumer"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1530045631644_37" label="Multiple Working Sets" name="Aggregate:CBSAdapter:cpeMasterStatus:persistence:">
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="cpeMasterStatus"/>
+<workingSet IMemento.internal.id="persistence"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1530045666943_38" label="Multiple Working Sets" name="Aggregate:CBSAdapter:commons:cpeMasterStatus:persistence:">
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="commons"/>
+<workingSet IMemento.internal.id="cpeMasterStatus"/>
+<workingSet IMemento.internal.id="persistence"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1530045948886_40" label="Multiple Working Sets" name="Aggregate:CBSAdapter:commons:cpeMasterStatus:JOSMServiceConsumer:persistence:">
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="commons"/>
+<workingSet IMemento.internal.id="cpeMasterStatus"/>
+<workingSet IMemento.internal.id="JOSMServiceConsumer"/>
+<workingSet IMemento.internal.id="persistence"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1530056721653_42" label="Multiple Working Sets" name="Aggregate:cpeMasterStatus:persistence:">
+<workingSet IMemento.internal.id="cpeMasterStatus"/>
+<workingSet IMemento.internal.id="persistence"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1530132224269_43" label="Multiple Working Sets" name="Aggregate:commons:cpeMasterStatus:persistence:">
+<workingSet IMemento.internal.id="commons"/>
+<workingSet IMemento.internal.id="cpeMasterStatus"/>
+<workingSet IMemento.internal.id="persistence"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1530574269597_40" label="Multiple Working Sets" name="Aggregate:commons:cpeMasterStatus:Notify Adapter:">
+<workingSet IMemento.internal.id="commons"/>
+<workingSet IMemento.internal.id="cpeMasterStatus"/>
+<workingSet IMemento.internal.id="Notify Adapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1530574304158_41" label="Multiple Working Sets" name="Aggregate:commons:cpeMasterStatus:">
+<workingSet IMemento.internal.id="commons"/>
+<workingSet IMemento.internal.id="cpeMasterStatus"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1531230441989_46" label="Multiple Working Sets" name="Aggregate:cpeMasterStatus:Gateways:">
+<workingSet IMemento.internal.id="cpeMasterStatus"/>
+<workingSet IMemento.internal.id="Gateways"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1531231221492_47" label="Multiple Working Sets" name="Aggregate:cpeMasterStatus:Gateways:OCEP:">
+<workingSet IMemento.internal.id="cpeMasterStatus"/>
+<workingSet IMemento.internal.id="Gateways"/>
+<workingSet IMemento.internal.id="OCEP"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1531231789134_57" label="Multiple Working Sets" name="Aggregate:Gateways:GatewaysOCEP:">
+<workingSet IMemento.internal.id="Gateways"/>
+<workingSet IMemento.internal.id="GatewaysOCEP"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1531255545907_51" label="Multiple Working Sets" name="Aggregate:Gateways:OCEP:">
+<workingSet IMemento.internal.id="Gateways"/>
+<workingSet IMemento.internal.id="OCEP"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1531260277463_52" label="Multiple Working Sets" name="Aggregate:Gateways:GatewaysOCEP:OCEP:">
+<workingSet IMemento.internal.id="Gateways"/>
+<workingSet IMemento.internal.id="GatewaysOCEP"/>
+<workingSet IMemento.internal.id="OCEP"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1531266893499_53" label="Multiple Working Sets" name="Aggregate:cpeMasterStatus:Gateways:GatewaysOCEP:OCEP:">
+<workingSet IMemento.internal.id="cpeMasterStatus"/>
+<workingSet IMemento.internal.id="Gateways"/>
+<workingSet IMemento.internal.id="GatewaysOCEP"/>
+<workingSet IMemento.internal.id="OCEP"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1531316825066_54" label="Multiple Working Sets" name="Aggregate:commons:cpeMasterStatus:Gateways:GatewaysOCEP:OCEP:">
+<workingSet IMemento.internal.id="commons"/>
+<workingSet IMemento.internal.id="cpeMasterStatus"/>
+<workingSet IMemento.internal.id="Gateways"/>
+<workingSet IMemento.internal.id="GatewaysOCEP"/>
+<workingSet IMemento.internal.id="OCEP"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1531342072845_57" label="Multiple Working Sets" name="Aggregate:CBSAdapter:commons:ZeroBalanceAdapter:">
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="commons"/>
+<workingSet IMemento.internal.id="ZeroBalanceAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1531431828643_56" label="Multiple Working Sets" name="Aggregate:CBSAdapter:commons:cpeMasterStatus:JOSMServiceConsumer:persistence:ZeroBalance2.0:ZeroBalanceAdapter:">
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="commons"/>
+<workingSet IMemento.internal.id="cpeMasterStatus"/>
+<workingSet IMemento.internal.id="JOSMServiceConsumer"/>
+<workingSet IMemento.internal.id="persistence"/>
+<workingSet IMemento.internal.id="ZeroBalance2.0"/>
+<workingSet IMemento.internal.id="ZeroBalanceAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1531520186887_57" label="Multiple Working Sets" name="Aggregate:CBSAdapter:ZeroBalance2.0:">
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="ZeroBalance2.0"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1531751422735_59" label="Multiple Working Sets" name="Aggregate:CBSAdapter:cpeMasterStatus:ZeroBalance2.0:">
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="cpeMasterStatus"/>
+<workingSet IMemento.internal.id="ZeroBalance2.0"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1531755814324_60" label="Multiple Working Sets" name="Aggregate:CBSAdapter:commons:cpeMasterStatus:ZeroBalance2.0:">
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="commons"/>
+<workingSet IMemento.internal.id="cpeMasterStatus"/>
+<workingSet IMemento.internal.id="ZeroBalance2.0"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1531944705165_62" label="Multiple Working Sets" name="Aggregate:amsysAdapter:CBSAdapter:commons:cpeMasterStatus:ZeroBalance2.0:ZeroBalanceAdapter:">
+<workingSet IMemento.internal.id="amsysAdapter"/>
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="commons"/>
+<workingSet IMemento.internal.id="cpeMasterStatus"/>
+<workingSet IMemento.internal.id="ZeroBalance2.0"/>
+<workingSet IMemento.internal.id="ZeroBalanceAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1531957152089_63" label="Multiple Working Sets" name="Aggregate:amsysAdapter:CBSAdapter:commons:cpeMasterStatus:persistence:ZeroBalance2.0:ZeroBalanceAdapter:">
+<workingSet IMemento.internal.id="amsysAdapter"/>
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="commons"/>
+<workingSet IMemento.internal.id="cpeMasterStatus"/>
+<workingSet IMemento.internal.id="persistence"/>
+<workingSet IMemento.internal.id="ZeroBalance2.0"/>
+<workingSet IMemento.internal.id="ZeroBalanceAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1532389394444_62" label="Multiple Working Sets" name="Aggregate:amsysAdapter:CBSAdapter:commons:cpeMasterStatus:Notify Adapter:persistence:ZeroBalance2.0:ZeroBalanceAdapter:">
+<workingSet IMemento.internal.id="amsysAdapter"/>
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="commons"/>
+<workingSet IMemento.internal.id="cpeMasterStatus"/>
+<workingSet IMemento.internal.id="Notify Adapter"/>
+<workingSet IMemento.internal.id="persistence"/>
+<workingSet IMemento.internal.id="ZeroBalance2.0"/>
+<workingSet IMemento.internal.id="ZeroBalanceAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1532389442711_63" label="Multiple Working Sets" name="Aggregate:amsysAdapter:CBSAdapter:commons:cpeMasterStatus:monitoring:Notify Adapter:persistence:ZeroBalance2.0:ZeroBalanceAdapter:">
+<workingSet IMemento.internal.id="amsysAdapter"/>
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="commons"/>
+<workingSet IMemento.internal.id="cpeMasterStatus"/>
+<workingSet IMemento.internal.id="monitoring"/>
+<workingSet IMemento.internal.id="Notify Adapter"/>
+<workingSet IMemento.internal.id="persistence"/>
+<workingSet IMemento.internal.id="ZeroBalance2.0"/>
+<workingSet IMemento.internal.id="ZeroBalanceAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1532389485606_64" label="Multiple Working Sets" name="Aggregate:amsysAdapter:commons:cpeMasterStatus:persistence:ZeroBalance2.0:">
+<workingSet IMemento.internal.id="amsysAdapter"/>
+<workingSet IMemento.internal.id="commons"/>
+<workingSet IMemento.internal.id="cpeMasterStatus"/>
+<workingSet IMemento.internal.id="persistence"/>
+<workingSet IMemento.internal.id="ZeroBalance2.0"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1532443147690_66" label="Multiple Working Sets" name="Aggregate:cpeMasterStatus:Practica:ZeroBalance2.0:">
+<workingSet IMemento.internal.id="cpeMasterStatus"/>
+<workingSet IMemento.internal.id="Practica"/>
+<workingSet IMemento.internal.id="ZeroBalance2.0"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1532447748541_67" label="Multiple Working Sets" name="Aggregate:commons:cpeMasterStatus:Practica:ZeroBalance2.0:">
+<workingSet IMemento.internal.id="commons"/>
+<workingSet IMemento.internal.id="cpeMasterStatus"/>
+<workingSet IMemento.internal.id="Practica"/>
+<workingSet IMemento.internal.id="ZeroBalance2.0"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1532460475434_68" label="Multiple Working Sets" name="Aggregate:commons:cpeMasterStatus:Practica:ZeroBalance2.0:ZeroBalanceAdapter:">
+<workingSet IMemento.internal.id="commons"/>
+<workingSet IMemento.internal.id="cpeMasterStatus"/>
+<workingSet IMemento.internal.id="Practica"/>
+<workingSet IMemento.internal.id="ZeroBalance2.0"/>
+<workingSet IMemento.internal.id="ZeroBalanceAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1532553634223_69" label="Multiple Working Sets" name="Aggregate:commons:cpeMasterStatus:persistence:Practica:ZeroBalance2.0:ZeroBalanceAdapter:">
+<workingSet IMemento.internal.id="commons"/>
+<workingSet IMemento.internal.id="cpeMasterStatus"/>
+<workingSet IMemento.internal.id="persistence"/>
+<workingSet IMemento.internal.id="Practica"/>
+<workingSet IMemento.internal.id="ZeroBalance2.0"/>
+<workingSet IMemento.internal.id="ZeroBalanceAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1532968171427_70" label="Multiple Working Sets" name="Aggregate:CBSAdapter:commons:cpeMasterStatus:persistence:Practica:ZeroBalance2.0:ZeroBalanceAdapter:">
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="commons"/>
+<workingSet IMemento.internal.id="cpeMasterStatus"/>
+<workingSet IMemento.internal.id="persistence"/>
+<workingSet IMemento.internal.id="Practica"/>
+<workingSet IMemento.internal.id="ZeroBalance2.0"/>
+<workingSet IMemento.internal.id="ZeroBalanceAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1533167968524_74" label="Multiple Working Sets" name="Aggregate:cpeMasterStatus:Practica:">
+<workingSet IMemento.internal.id="cpeMasterStatus"/>
+<workingSet IMemento.internal.id="Practica"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1533201029490_77" label="Multiple Working Sets" name="Aggregate:cpeMasterStatus:Practica:ZeroBalanceAdapter:">
+<workingSet IMemento.internal.id="cpeMasterStatus"/>
+<workingSet IMemento.internal.id="Practica"/>
+<workingSet IMemento.internal.id="ZeroBalanceAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1533305543711_78" label="Multiple Working Sets" name="Aggregate:cpeMasterStatus:ZeroBalanceAdapter:">
+<workingSet IMemento.internal.id="cpeMasterStatus"/>
+<workingSet IMemento.internal.id="ZeroBalanceAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1533306325640_79" label="Multiple Working Sets" name="Aggregate:cpeMasterStatus:ZeroBalance2.0:ZeroBalanceAdapter:">
+<workingSet IMemento.internal.id="cpeMasterStatus"/>
+<workingSet IMemento.internal.id="ZeroBalance2.0"/>
+<workingSet IMemento.internal.id="ZeroBalanceAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1533308977499_80" label="Multiple Working Sets" name="Aggregate:CBSAdapter:cpeMasterStatus:ZeroBalance2.0:ZeroBalanceAdapter:">
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="cpeMasterStatus"/>
+<workingSet IMemento.internal.id="ZeroBalance2.0"/>
+<workingSet IMemento.internal.id="ZeroBalanceAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1533337238434_81" label="Multiple Working Sets" name="Aggregate:CBSAdapter:commons:cpeMasterStatus:ZeroBalance2.0:ZeroBalanceAdapter:">
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="commons"/>
+<workingSet IMemento.internal.id="cpeMasterStatus"/>
+<workingSet IMemento.internal.id="ZeroBalance2.0"/>
+<workingSet IMemento.internal.id="ZeroBalanceAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1533567034588_76" label="Multiple Working Sets" name="Aggregate:CBSAdapter:commons:cpeMasterStatus:persistence:ZeroBalance2.0:ZeroBalanceAdapter:">
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="commons"/>
+<workingSet IMemento.internal.id="cpeMasterStatus"/>
+<workingSet IMemento.internal.id="persistence"/>
+<workingSet IMemento.internal.id="ZeroBalance2.0"/>
+<workingSet IMemento.internal.id="ZeroBalanceAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1533665413481_78" label="Multiple Working Sets" name="Aggregate:CBSAdapter:commons:cpeMasterStatus:OCEP:persistence:ZeroBalance2.0:ZeroBalanceAdapter:">
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="commons"/>
+<workingSet IMemento.internal.id="cpeMasterStatus"/>
+<workingSet IMemento.internal.id="OCEP"/>
+<workingSet IMemento.internal.id="persistence"/>
+<workingSet IMemento.internal.id="ZeroBalance2.0"/>
+<workingSet IMemento.internal.id="ZeroBalanceAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1533665423780_79" label="Multiple Working Sets" name="Aggregate:CBSAdapter:commons:cpeMasterStatus:OCEP:persistence:Pretus:ZeroBalance2.0:ZeroBalanceAdapter:">
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="commons"/>
+<workingSet IMemento.internal.id="cpeMasterStatus"/>
+<workingSet IMemento.internal.id="OCEP"/>
+<workingSet IMemento.internal.id="persistence"/>
+<workingSet IMemento.internal.id="Pretus"/>
+<workingSet IMemento.internal.id="ZeroBalance2.0"/>
+<workingSet IMemento.internal.id="ZeroBalanceAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1533680127073_80" label="Multiple Working Sets" name="Aggregate:CBSAdapter:commons:cpeMasterStatus:Notify Adapter:OCEP:persistence:Pretus:ZeroBalance2.0:ZeroBalanceAdapter:">
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="commons"/>
+<workingSet IMemento.internal.id="cpeMasterStatus"/>
+<workingSet IMemento.internal.id="Notify Adapter"/>
+<workingSet IMemento.internal.id="OCEP"/>
+<workingSet IMemento.internal.id="persistence"/>
+<workingSet IMemento.internal.id="Pretus"/>
+<workingSet IMemento.internal.id="ZeroBalance2.0"/>
+<workingSet IMemento.internal.id="ZeroBalanceAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1533681204728_81" label="Multiple Working Sets" name="Aggregate:CBSAdapter:ckg:commons:cpeMasterStatus:Notify Adapter:OCEP:persistence:Pretus:ZeroBalance2.0:ZeroBalanceAdapter:">
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="ckg"/>
+<workingSet IMemento.internal.id="commons"/>
+<workingSet IMemento.internal.id="cpeMasterStatus"/>
+<workingSet IMemento.internal.id="Notify Adapter"/>
+<workingSet IMemento.internal.id="OCEP"/>
+<workingSet IMemento.internal.id="persistence"/>
+<workingSet IMemento.internal.id="Pretus"/>
+<workingSet IMemento.internal.id="ZeroBalance2.0"/>
+<workingSet IMemento.internal.id="ZeroBalanceAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1533763111165_85" label="Multiple Working Sets" name="Aggregate:CBSAdapter:commons:monitoring:Pretus:ZeroBalanceAdapter:">
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="commons"/>
+<workingSet IMemento.internal.id="monitoring"/>
+<workingSet IMemento.internal.id="Pretus"/>
+<workingSet IMemento.internal.id="ZeroBalanceAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1533767011233_84" label="Multiple Working Sets" name="Aggregate:amsysAdapter:CBSAdapter:commons:monitoring:Pretus:ZeroBalanceAdapter:">
+<workingSet IMemento.internal.id="amsysAdapter"/>
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="commons"/>
+<workingSet IMemento.internal.id="monitoring"/>
+<workingSet IMemento.internal.id="Pretus"/>
+<workingSet IMemento.internal.id="ZeroBalanceAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1533827833509_88" label="Multiple Working Sets" name="Aggregate:amsysAdapter:CBSAdapter:commons:cpeMasterStatus:Pretus:ZeroBalanceAdapter:">
+<workingSet IMemento.internal.id="amsysAdapter"/>
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="commons"/>
+<workingSet IMemento.internal.id="cpeMasterStatus"/>
+<workingSet IMemento.internal.id="Pretus"/>
+<workingSet IMemento.internal.id="ZeroBalanceAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1533828071828_89" label="Multiple Working Sets" name="Aggregate:amsysAdapter:CBSAdapter:commons:cpeMasterStatus:Notify Adapter:Pretus:ZeroBalanceAdapter:">
+<workingSet IMemento.internal.id="amsysAdapter"/>
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="commons"/>
+<workingSet IMemento.internal.id="cpeMasterStatus"/>
+<workingSet IMemento.internal.id="Notify Adapter"/>
+<workingSet IMemento.internal.id="Pretus"/>
+<workingSet IMemento.internal.id="ZeroBalanceAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1533828193748_90" label="Multiple Working Sets" name="Aggregate:amsysAdapter:CBSAdapter:ckg:commons:cpeMasterStatus:Notify Adapter:Pretus:ZeroBalanceAdapter:">
+<workingSet IMemento.internal.id="amsysAdapter"/>
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="ckg"/>
+<workingSet IMemento.internal.id="commons"/>
+<workingSet IMemento.internal.id="cpeMasterStatus"/>
+<workingSet IMemento.internal.id="Notify Adapter"/>
+<workingSet IMemento.internal.id="Pretus"/>
+<workingSet IMemento.internal.id="ZeroBalanceAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1533855767383_92" label="Multiple Working Sets" name="Aggregate:CBSAdapter:commons:cpeMasterStatus:Pretus:ZeroBalanceAdapter:">
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="commons"/>
+<workingSet IMemento.internal.id="cpeMasterStatus"/>
+<workingSet IMemento.internal.id="Pretus"/>
+<workingSet IMemento.internal.id="ZeroBalanceAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1533855841134_93" label="Multiple Working Sets" name="Aggregate:CBSAdapter:commons:cpeMasterStatus:persistence:Pretus:ZeroBalanceAdapter:">
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="commons"/>
+<workingSet IMemento.internal.id="cpeMasterStatus"/>
+<workingSet IMemento.internal.id="persistence"/>
+<workingSet IMemento.internal.id="Pretus"/>
+<workingSet IMemento.internal.id="ZeroBalanceAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1533855866865_94" label="Multiple Working Sets" name="Aggregate:CBSAdapter:cpeMasterStatus:Pretus:ZeroBalanceAdapter:">
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="cpeMasterStatus"/>
+<workingSet IMemento.internal.id="Pretus"/>
+<workingSet IMemento.internal.id="ZeroBalanceAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1534270216238_100" label="Multiple Working Sets" name="Aggregate:CBSAdapter:commons:cpeMasterStatus:ZeroBalanceAdapter:">
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="commons"/>
+<workingSet IMemento.internal.id="cpeMasterStatus"/>
+<workingSet IMemento.internal.id="ZeroBalanceAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1534270227145_101" label="Multiple Working Sets" name="Aggregate:CBSAdapter:commons:cpeMasterStatus:SiebelAdapter:ZeroBalanceAdapter:">
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="commons"/>
+<workingSet IMemento.internal.id="cpeMasterStatus"/>
+<workingSet IMemento.internal.id="SiebelAdapter"/>
+<workingSet IMemento.internal.id="ZeroBalanceAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1534276124805_93" label="Multiple Working Sets" name="Aggregate:CBSAdapter:commons:cpeMasterStatus:persistence:SiebelAdapter:ZeroBalanceAdapter:">
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="commons"/>
+<workingSet IMemento.internal.id="cpeMasterStatus"/>
+<workingSet IMemento.internal.id="persistence"/>
+<workingSet IMemento.internal.id="SiebelAdapter"/>
+<workingSet IMemento.internal.id="ZeroBalanceAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1534276335564_94" label="Multiple Working Sets" name="Aggregate:CBSAdapter:commons:cpeMasterStatus:persistence:Pretus:SiebelAdapter:ZeroBalanceAdapter:">
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="commons"/>
+<workingSet IMemento.internal.id="cpeMasterStatus"/>
+<workingSet IMemento.internal.id="persistence"/>
+<workingSet IMemento.internal.id="Pretus"/>
+<workingSet IMemento.internal.id="SiebelAdapter"/>
+<workingSet IMemento.internal.id="ZeroBalanceAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1534278161033_95" label="Multiple Working Sets" name="Aggregate:cpeMasterStatus:SiebelAdapter:">
+<workingSet IMemento.internal.id="cpeMasterStatus"/>
+<workingSet IMemento.internal.id="SiebelAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1534284953364_96" label="Multiple Working Sets" name="Aggregate:cpeMasterStatus:Pretus:SiebelAdapter:">
+<workingSet IMemento.internal.id="cpeMasterStatus"/>
+<workingSet IMemento.internal.id="Pretus"/>
+<workingSet IMemento.internal.id="SiebelAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1534341943634_97" label="Multiple Working Sets" name="Aggregate:cpeMasterStatus:Pretus:SiebelAdapter:ZeroBalanceAdapter:">
+<workingSet IMemento.internal.id="cpeMasterStatus"/>
+<workingSet IMemento.internal.id="Pretus"/>
+<workingSet IMemento.internal.id="SiebelAdapter"/>
+<workingSet IMemento.internal.id="ZeroBalanceAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1534354221066_98" label="Multiple Working Sets" name="Aggregate:cpeMasterStatus:persistence:Pretus:SiebelAdapter:ZeroBalanceAdapter:">
+<workingSet IMemento.internal.id="cpeMasterStatus"/>
+<workingSet IMemento.internal.id="persistence"/>
+<workingSet IMemento.internal.id="Pretus"/>
+<workingSet IMemento.internal.id="SiebelAdapter"/>
+<workingSet IMemento.internal.id="ZeroBalanceAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1534459080425_101" label="Multiple Working Sets" name="Aggregate:amsysAdapter:OCEP:ZeroBalanceAdapter:">
+<workingSet IMemento.internal.id="amsysAdapter"/>
+<workingSet IMemento.internal.id="OCEP"/>
+<workingSet IMemento.internal.id="ZeroBalanceAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1534462161947_102" label="Multiple Working Sets" name="Aggregate:amsysAdapter:ckg:OCEP:ZeroBalanceAdapter:">
+<workingSet IMemento.internal.id="amsysAdapter"/>
+<workingSet IMemento.internal.id="ckg"/>
+<workingSet IMemento.internal.id="OCEP"/>
+<workingSet IMemento.internal.id="ZeroBalanceAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1534804503376_117" label="Multiple Working Sets" name="Aggregate:OCEP:SiebelAdapter:">
+<workingSet IMemento.internal.id="OCEP"/>
+<workingSet IMemento.internal.id="SiebelAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1534862616535_118" label="Multiple Working Sets" name="Aggregate:ckg:OCEP:SiebelAdapter:">
+<workingSet IMemento.internal.id="ckg"/>
+<workingSet IMemento.internal.id="OCEP"/>
+<workingSet IMemento.internal.id="SiebelAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1534890899976_119" label="Multiple Working Sets" name="Aggregate:ckg:OCEP:SiebelAdapter:ZeroBalanceAdapter:">
+<workingSet IMemento.internal.id="ckg"/>
+<workingSet IMemento.internal.id="OCEP"/>
+<workingSet IMemento.internal.id="SiebelAdapter"/>
+<workingSet IMemento.internal.id="ZeroBalanceAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1534947239829_120" label="Multiple Working Sets" name="Aggregate:CBSAdapter:ckg:OCEP:SiebelAdapter:ZeroBalanceAdapter:">
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="ckg"/>
+<workingSet IMemento.internal.id="OCEP"/>
+<workingSet IMemento.internal.id="SiebelAdapter"/>
+<workingSet IMemento.internal.id="ZeroBalanceAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1535057051675_139" label="Multiple Working Sets" name="Aggregate:OCEP:Provisioning:">
+<workingSet IMemento.internal.id="OCEP"/>
+<workingSet IMemento.internal.id="TestingJava"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1535058136693_140" label="Multiple Working Sets" name="Aggregate:OCEP:Provisioning:ZeroBalanceAdapter:">
+<workingSet IMemento.internal.id="OCEP"/>
+<workingSet IMemento.internal.id="TestingJava"/>
+<workingSet IMemento.internal.id="ZeroBalanceAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1535124467227_143" label="Multiple Working Sets" name="Aggregate:CBSAdapter:OCEP:Provisioning:ZeroBalanceAdapter:">
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="OCEP"/>
+<workingSet IMemento.internal.id="TestingJava"/>
+<workingSet IMemento.internal.id="ZeroBalanceAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1535146030944_146" label="Multiple Working Sets" name="Aggregate:CallLockingAdapter:CBSAdapter:OCEP:Provisioning:ZeroBalanceAdapter:">
+<workingSet IMemento.internal.id="CallLockingAdapter"/>
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="OCEP"/>
+<workingSet IMemento.internal.id="TestingJava"/>
+<workingSet IMemento.internal.id="ZeroBalanceAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1535146047248_147" label="Multiple Working Sets" name="Aggregate:CallLockingAdapter:ckg:OCEP:Pretus:Provisioning:SiebelAdapter:ZeroBalanceAdapter:">
+<workingSet IMemento.internal.id="CallLockingAdapter"/>
+<workingSet IMemento.internal.id="ckg"/>
+<workingSet IMemento.internal.id="OCEP"/>
+<workingSet IMemento.internal.id="Pretus"/>
+<workingSet IMemento.internal.id="TestingJava"/>
+<workingSet IMemento.internal.id="SiebelAdapter"/>
+<workingSet IMemento.internal.id="ZeroBalanceAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1535409491391_118" label="Multiple Working Sets" name="Aggregate:CallLockingAdapter:ckg:OCEP:Pretus:Provisioning:Redis:SiebelAdapter:ZeroBalanceAdapter:">
+<workingSet IMemento.internal.id="CallLockingAdapter"/>
+<workingSet IMemento.internal.id="ckg"/>
+<workingSet IMemento.internal.id="OCEP"/>
+<workingSet IMemento.internal.id="Pretus"/>
+<workingSet IMemento.internal.id="TestingJava"/>
+<workingSet IMemento.internal.id="Redis"/>
+<workingSet IMemento.internal.id="SiebelAdapter"/>
+<workingSet IMemento.internal.id="ZeroBalanceAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1535553275855_119" label="Multiple Working Sets" name="Aggregate:CallLockingAdapter:CBSAdapter:ckg:OCEP:Pretus:Provisioning:Redis:SiebelAdapter:ZeroBalanceAdapter:">
+<workingSet IMemento.internal.id="CallLockingAdapter"/>
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="ckg"/>
+<workingSet IMemento.internal.id="OCEP"/>
+<workingSet IMemento.internal.id="Pretus"/>
+<workingSet IMemento.internal.id="TestingJava"/>
+<workingSet IMemento.internal.id="Redis"/>
+<workingSet IMemento.internal.id="SiebelAdapter"/>
+<workingSet IMemento.internal.id="ZeroBalanceAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1535558528465_120" label="Multiple Working Sets" name="Aggregate:amsysAdapter:CallLockingAdapter:CBSAdapter:ckg:OCEP:Pretus:Provisioning:Redis:SiebelAdapter:ZeroBalanceAdapter:">
+<workingSet IMemento.internal.id="amsysAdapter"/>
+<workingSet IMemento.internal.id="CallLockingAdapter"/>
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="ckg"/>
+<workingSet IMemento.internal.id="OCEP"/>
+<workingSet IMemento.internal.id="Pretus"/>
+<workingSet IMemento.internal.id="TestingJava"/>
+<workingSet IMemento.internal.id="Redis"/>
+<workingSet IMemento.internal.id="SiebelAdapter"/>
+<workingSet IMemento.internal.id="ZeroBalanceAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1535583815839_126" label="Multiple Working Sets" name="Aggregate:amsysAdapter:CallLockingAdapter:CBSAdapter:ckg:Core:OCEP:Pretus:Provisioning:Redis:SiebelAdapter:ZeroBalanceAdapter:">
+<workingSet IMemento.internal.id="amsysAdapter"/>
+<workingSet IMemento.internal.id="CallLockingAdapter"/>
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="ckg"/>
+<workingSet IMemento.internal.id="Core"/>
+<workingSet IMemento.internal.id="OCEP"/>
+<workingSet IMemento.internal.id="Pretus"/>
+<workingSet IMemento.internal.id="TestingJava"/>
+<workingSet IMemento.internal.id="Redis"/>
+<workingSet IMemento.internal.id="SiebelAdapter"/>
+<workingSet IMemento.internal.id="ZeroBalanceAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1535586531223_130" label="Multiple Working Sets" name="Aggregate:Calendar:CallLockingAdapter:CBSAdapter:Core:">
+<workingSet IMemento.internal.id="Calendar"/>
+<workingSet IMemento.internal.id="CallLockingAdapter"/>
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="Core"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1535586815247_134" label="Multiple Working Sets" name="Aggregate:Calendar:CallLockingAdapter:CBSAdapter:Core:PluginConfiguration:">
+<workingSet IMemento.internal.id="Calendar"/>
+<workingSet IMemento.internal.id="CallLockingAdapter"/>
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="Core"/>
+<workingSet IMemento.internal.id="PluginConfiguration"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1535643397008_122" label="Multiple Working Sets" name="Aggregate:Calendar:CallLockingAdapter:CBSAdapter:Core:OCEP:PluginConfiguration:">
+<workingSet IMemento.internal.id="Calendar"/>
+<workingSet IMemento.internal.id="CallLockingAdapter"/>
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="Core"/>
+<workingSet IMemento.internal.id="OCEP"/>
+<workingSet IMemento.internal.id="PluginConfiguration"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1535650247405_124" label="Multiple Working Sets" name="Aggregate:Calendar:CallLockingAdapter:CBSAdapter:Core:KannelAdapter:OCEP:PluginConfiguration:">
+<workingSet IMemento.internal.id="Calendar"/>
+<workingSet IMemento.internal.id="CallLockingAdapter"/>
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="Core"/>
+<workingSet IMemento.internal.id="KannelAdapter"/>
+<workingSet IMemento.internal.id="OCEP"/>
+<workingSet IMemento.internal.id="PluginConfiguration"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1535656901537_125" label="Multiple Working Sets" name="Aggregate:Calendar:CallLockingAdapter:CBSAdapter:Core:KannelAdapter:OCEP:PluginConfiguration:Pretus:">
+<workingSet IMemento.internal.id="Calendar"/>
+<workingSet IMemento.internal.id="CallLockingAdapter"/>
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="Core"/>
+<workingSet IMemento.internal.id="KannelAdapter"/>
+<workingSet IMemento.internal.id="OCEP"/>
+<workingSet IMemento.internal.id="PluginConfiguration"/>
+<workingSet IMemento.internal.id="Pretus"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1535656968369_126" label="Multiple Working Sets" name="Aggregate:Calendar:CallLockingAdapter:CBSAdapter:ckg:Core:cpeMasterStatus:KannelAdapter:OCEP:PluginConfiguration:Pretus:SiebelAdapter:ZeroBalanceAdapter:">
+<workingSet IMemento.internal.id="Calendar"/>
+<workingSet IMemento.internal.id="CallLockingAdapter"/>
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="ckg"/>
+<workingSet IMemento.internal.id="Core"/>
+<workingSet IMemento.internal.id="cpeMasterStatus"/>
+<workingSet IMemento.internal.id="KannelAdapter"/>
+<workingSet IMemento.internal.id="OCEP"/>
+<workingSet IMemento.internal.id="PluginConfiguration"/>
+<workingSet IMemento.internal.id="Pretus"/>
+<workingSet IMemento.internal.id="SiebelAdapter"/>
+<workingSet IMemento.internal.id="ZeroBalanceAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1535657064649_127" label="Multiple Working Sets" name="Aggregate:amsysAdapter:Calendar:CallLockingAdapter:CBSAdapter:ckg:Core:cpeMasterStatus:KannelAdapter:OCEP:PluginConfiguration:Pretus:SiebelAdapter:ZeroBalanceAdapter:">
+<workingSet IMemento.internal.id="amsysAdapter"/>
+<workingSet IMemento.internal.id="Calendar"/>
+<workingSet IMemento.internal.id="CallLockingAdapter"/>
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="ckg"/>
+<workingSet IMemento.internal.id="Core"/>
+<workingSet IMemento.internal.id="cpeMasterStatus"/>
+<workingSet IMemento.internal.id="KannelAdapter"/>
+<workingSet IMemento.internal.id="OCEP"/>
+<workingSet IMemento.internal.id="PluginConfiguration"/>
+<workingSet IMemento.internal.id="Pretus"/>
+<workingSet IMemento.internal.id="SiebelAdapter"/>
+<workingSet IMemento.internal.id="ZeroBalanceAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1535657597985_129" label="Multiple Working Sets" name="Aggregate:amsysAdapter:Calendar:CallLockingAdapter:Core:OCEP:">
+<workingSet IMemento.internal.id="amsysAdapter"/>
+<workingSet IMemento.internal.id="Calendar"/>
+<workingSet IMemento.internal.id="CallLockingAdapter"/>
+<workingSet IMemento.internal.id="Core"/>
+<workingSet IMemento.internal.id="OCEP"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1535657892400_130" label="Multiple Working Sets" name="Aggregate:amsysAdapter:Calendar:CallLockingAdapter:Core:Notify Adapter:OCEP:">
+<workingSet IMemento.internal.id="amsysAdapter"/>
+<workingSet IMemento.internal.id="Calendar"/>
+<workingSet IMemento.internal.id="CallLockingAdapter"/>
+<workingSet IMemento.internal.id="Core"/>
+<workingSet IMemento.internal.id="Notify Adapter"/>
+<workingSet IMemento.internal.id="OCEP"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1535657943329_131" label="Multiple Working Sets" name="Aggregate:Calendar:CallLockingAdapter:Core:OCEP:">
+<workingSet IMemento.internal.id="Calendar"/>
+<workingSet IMemento.internal.id="CallLockingAdapter"/>
+<workingSet IMemento.internal.id="Core"/>
+<workingSet IMemento.internal.id="OCEP"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1535661010533_135" label="Multiple Working Sets" name="Aggregate:Calendar:CallLockingAdapter:OCEP:">
+<workingSet IMemento.internal.id="Calendar"/>
+<workingSet IMemento.internal.id="CallLockingAdapter"/>
+<workingSet IMemento.internal.id="OCEP"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1535673772809_136" label="Multiple Working Sets" name="Aggregate:Calendar:CallLockingAdapter:OCEP:ZeroBalanceAdapter:">
+<workingSet IMemento.internal.id="Calendar"/>
+<workingSet IMemento.internal.id="CallLockingAdapter"/>
+<workingSet IMemento.internal.id="OCEP"/>
+<workingSet IMemento.internal.id="ZeroBalanceAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1535674103128_137" label="Multiple Working Sets" name="Aggregate:Calendar:CallLockingAdapter:commons:OCEP:ZeroBalanceAdapter:">
+<workingSet IMemento.internal.id="Calendar"/>
+<workingSet IMemento.internal.id="CallLockingAdapter"/>
+<workingSet IMemento.internal.id="commons"/>
+<workingSet IMemento.internal.id="OCEP"/>
+<workingSet IMemento.internal.id="ZeroBalanceAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1535754513053_138" label="Multiple Working Sets" name="Aggregate:Calendar:CallLockingAdapter:CBSAdapter:commons:OCEP:ZeroBalanceAdapter:">
+<workingSet IMemento.internal.id="Calendar"/>
+<workingSet IMemento.internal.id="CallLockingAdapter"/>
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="commons"/>
+<workingSet IMemento.internal.id="OCEP"/>
+<workingSet IMemento.internal.id="ZeroBalanceAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1536004441879_135" label="Multiple Working Sets" name="Aggregate:Calendar:CallLockingAdapter:CBSAdapter:commons:OCEP:Redis:ZeroBalanceAdapter:">
+<workingSet IMemento.internal.id="Calendar"/>
+<workingSet IMemento.internal.id="CallLockingAdapter"/>
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="commons"/>
+<workingSet IMemento.internal.id="OCEP"/>
+<workingSet IMemento.internal.id="Redis"/>
+<workingSet IMemento.internal.id="ZeroBalanceAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1536009703788_136" label="Multiple Working Sets" name="Aggregate:Calendar:CallLockingAdapter:CBSAdapter:commons:cpeMasterStatus:OCEP:Redis:ZeroBalanceAdapter:">
+<workingSet IMemento.internal.id="Calendar"/>
+<workingSet IMemento.internal.id="CallLockingAdapter"/>
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="commons"/>
+<workingSet IMemento.internal.id="cpeMasterStatus"/>
+<workingSet IMemento.internal.id="OCEP"/>
+<workingSet IMemento.internal.id="Redis"/>
+<workingSet IMemento.internal.id="ZeroBalanceAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1536169925280_137" label="Multiple Working Sets" name="Aggregate:Calendar:CallLockingAdapter:CBSAdapter:ckg:commons:cpeMasterStatus:OCEP:Redis:ZeroBalanceAdapter:">
+<workingSet IMemento.internal.id="Calendar"/>
+<workingSet IMemento.internal.id="CallLockingAdapter"/>
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="ckg"/>
+<workingSet IMemento.internal.id="commons"/>
+<workingSet IMemento.internal.id="cpeMasterStatus"/>
+<workingSet IMemento.internal.id="OCEP"/>
+<workingSet IMemento.internal.id="Redis"/>
+<workingSet IMemento.internal.id="ZeroBalanceAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1536244853847_138" label="Multiple Working Sets" name="Aggregate:Calendar:CallLockingAdapter:CBSAdapter:ckg:commons:cpeMasterStatus:OCEP:Redis:SiebelAdapter:ZeroBalanceAdapter:">
+<workingSet IMemento.internal.id="Calendar"/>
+<workingSet IMemento.internal.id="CallLockingAdapter"/>
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="ckg"/>
+<workingSet IMemento.internal.id="commons"/>
+<workingSet IMemento.internal.id="cpeMasterStatus"/>
+<workingSet IMemento.internal.id="OCEP"/>
+<workingSet IMemento.internal.id="Redis"/>
+<workingSet IMemento.internal.id="SiebelAdapter"/>
+<workingSet IMemento.internal.id="ZeroBalanceAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1537378566964_142" label="Multiple Working Sets" name="Aggregate:CBSAdapter:OCEP:Redis:ZeroBalanceAdapter:">
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="OCEP"/>
+<workingSet IMemento.internal.id="Redis"/>
+<workingSet IMemento.internal.id="ZeroBalanceAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1537388001012_140" label="Multiple Working Sets" name="Aggregate:CBSAdapter:commons:OCEP:Redis:ZeroBalanceAdapter:">
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="commons"/>
+<workingSet IMemento.internal.id="OCEP"/>
+<workingSet IMemento.internal.id="Redis"/>
+<workingSet IMemento.internal.id="ZeroBalanceAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1537543214919_147" label="Multiple Working Sets" name="Aggregate:CallLockingAdapter:CBSAdapter:commons:OCEP:Redis:ZeroBalanceAdapter:">
+<workingSet IMemento.internal.id="CallLockingAdapter"/>
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="commons"/>
+<workingSet IMemento.internal.id="OCEP"/>
+<workingSet IMemento.internal.id="Redis"/>
+<workingSet IMemento.internal.id="ZeroBalanceAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1537807638139_142" label="Multiple Working Sets" name="Aggregate:CallLockingAdapter:CBSAdapter:commons:cpeMasterStatus:OCEP:Redis:ZeroBalanceAdapter:">
+<workingSet IMemento.internal.id="CallLockingAdapter"/>
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="commons"/>
+<workingSet IMemento.internal.id="cpeMasterStatus"/>
+<workingSet IMemento.internal.id="OCEP"/>
+<workingSet IMemento.internal.id="Redis"/>
+<workingSet IMemento.internal.id="ZeroBalanceAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1537810390844_143" label="Window Working Set" name="Aggregate for window 1537810390844"/>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1537810424721_145" label="Multiple Working Sets" name="Aggregate:amsysAdapter:CBSAdapter:cpeMasterStatus:OCEP:ZeroBalanceAdapter:">
+<workingSet IMemento.internal.id="amsysAdapter"/>
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="cpeMasterStatus"/>
+<workingSet IMemento.internal.id="OCEP"/>
+<workingSet IMemento.internal.id="ZeroBalanceAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1537810486915_148" label="Multiple Working Sets" name="Aggregate:CBSAdapter:cpeMasterStatus:OCEP:ZeroBalanceAdapter:">
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="cpeMasterStatus"/>
+<workingSet IMemento.internal.id="OCEP"/>
+<workingSet IMemento.internal.id="ZeroBalanceAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1537825072718_149" label="Multiple Working Sets" name="Aggregate:CBSAdapter:cpeMasterStatus:OCEP:Redis:ZeroBalanceAdapter:">
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="cpeMasterStatus"/>
+<workingSet IMemento.internal.id="OCEP"/>
+<workingSet IMemento.internal.id="Redis"/>
+<workingSet IMemento.internal.id="ZeroBalanceAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1537894632175_150" label="Multiple Working Sets" name="Aggregate:CallLockingAdapter:CBSAdapter:cpeMasterStatus:OCEP:Redis:ZeroBalanceAdapter:">
+<workingSet IMemento.internal.id="CallLockingAdapter"/>
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="cpeMasterStatus"/>
+<workingSet IMemento.internal.id="OCEP"/>
+<workingSet IMemento.internal.id="Redis"/>
+<workingSet IMemento.internal.id="ZeroBalanceAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1538503176041_150" label="Multiple Working Sets" name="Aggregate:OCEP:ZeroBalanceAdapter:">
+<workingSet IMemento.internal.id="OCEP"/>
+<workingSet IMemento.internal.id="ZeroBalanceAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1538514313478_152" label="Multiple Working Sets" name="Aggregate:CBSAdapter:OCEP:SiebelAdapter:">
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="OCEP"/>
+<workingSet IMemento.internal.id="SiebelAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1538514527574_153" label="Multiple Working Sets" name="Aggregate:CBSAdapter:KannelAdapter:OCEP:">
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="KannelAdapter"/>
+<workingSet IMemento.internal.id="OCEP"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1538514641135_154" label="Multiple Working Sets" name="Aggregate:amsysAdapter:OCEP:">
+<workingSet IMemento.internal.id="amsysAdapter"/>
+<workingSet IMemento.internal.id="OCEP"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1539033535712_155" label="Multiple Working Sets" name="Aggregate:CBSAdapter:OCEP:ZeroBalanceAdapter:">
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="OCEP"/>
+<workingSet IMemento.internal.id="ZeroBalanceAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1539200162470_153" label="Window Working Set" name="Aggregate for window 1539200162470"/>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1539385447678_155" label="Window Working Set" name="Aggregate for window 1539385447678"/>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1539386901887_159" label="Multiple Working Sets" name="Aggregate:OCEP:ResourceManager:">
+<workingSet IMemento.internal.id="OCEP"/>
+<workingSet IMemento.internal.id="ResourceManager"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1539455897300_157" label="Window Working Set" name="Aggregate for window 1539455897300"/>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1539642416981_158" label="Multiple Working Sets" name="Aggregate:OCEP:Redis:ResourceManager:">
+<workingSet IMemento.internal.id="OCEP"/>
+<workingSet IMemento.internal.id="Redis"/>
+<workingSet IMemento.internal.id="ResourceManager"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1540305569865_160" label="Multiple Working Sets" name="Aggregate:CBSAdapter:ZeroBalanceAdapter:">
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="ZeroBalanceAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1540305630467_161" label="Multiple Working Sets" name="Aggregate:CBSAdapter:ckg:ZeroBalanceAdapter:">
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="ckg"/>
+<workingSet IMemento.internal.id="ZeroBalanceAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1540308576528_163" label="Multiple Working Sets" name="Aggregate:CBSAdapter:ckg:OCEP:ZeroBalanceAdapter:">
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="ckg"/>
+<workingSet IMemento.internal.id="OCEP"/>
+<workingSet IMemento.internal.id="ZeroBalanceAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1540311402389_161" label="Window Working Set" name="Aggregate for window 1540311402389"/>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1541433793164_162" label="Multiple Working Sets" name="Aggregate:CallLockingAdapter:CBSAdapter:OCEP:ZeroBalanceAdapter:">
+<workingSet IMemento.internal.id="CallLockingAdapter"/>
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="OCEP"/>
+<workingSet IMemento.internal.id="ZeroBalanceAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1541433885747_163" label="Multiple Working Sets" name="Aggregate:CallLockingAdapter:CBSAdapter:ckg:OCEP:ZeroBalanceAdapter:">
+<workingSet IMemento.internal.id="CallLockingAdapter"/>
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="ckg"/>
+<workingSet IMemento.internal.id="OCEP"/>
+<workingSet IMemento.internal.id="ZeroBalanceAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1541449391684_164" label="Multiple Working Sets" name="Aggregate:CBSAdapter:Core:OCEP:">
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="Core"/>
+<workingSet IMemento.internal.id="OCEP"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1542141150246_170" label="Multiple Working Sets" name="Aggregate:CBSAdapter:OCEP:">
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="OCEP"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1542228372059_171" label="Multiple Working Sets" name="Aggregate:CBSAdapter:monitoring:OCEP:">
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="monitoring"/>
+<workingSet IMemento.internal.id="OCEP"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1542665576633_168" label="Multiple Working Sets" name="Aggregate:AS400Adapter:CBSAdapter:monitoring:OCEP:Redis:">
+<workingSet IMemento.internal.id="AS400Adapter"/>
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="monitoring"/>
+<workingSet IMemento.internal.id="OCEP"/>
+<workingSet IMemento.internal.id="Redis"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1542665644376_169" label="Multiple Working Sets" name="Aggregate:AS400Adapter:CBSAdapter:monitoring:OCEP:Provisioning:Redis:">
+<workingSet IMemento.internal.id="AS400Adapter"/>
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="monitoring"/>
+<workingSet IMemento.internal.id="OCEP"/>
+<workingSet IMemento.internal.id="TestingJava"/>
+<workingSet IMemento.internal.id="Redis"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1542665657590_170" label="Multiple Working Sets" name="Aggregate:AS400Adapter:CBSAdapter:monitoring:OCEP:">
+<workingSet IMemento.internal.id="AS400Adapter"/>
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="monitoring"/>
+<workingSet IMemento.internal.id="OCEP"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1542930212031_174" label="Multiple Working Sets" name="Aggregate:Calendar:OCEP:TestingJava:">
+<workingSet IMemento.internal.id="Calendar"/>
+<workingSet IMemento.internal.id="OCEP"/>
+<workingSet IMemento.internal.id="TestingJava"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1544711675269_172" label="Multiple Working Sets" name="Aggregate:Calendar:CBSAdapter:OCEP:TestingJava:">
+<workingSet IMemento.internal.id="Calendar"/>
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="OCEP"/>
+<workingSet IMemento.internal.id="TestingJava"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1544715715445_173" label="Multiple Working Sets" name="Aggregate:Calendar:CBSAdapter:monitoring:OCEP:TestingJava:">
+<workingSet IMemento.internal.id="Calendar"/>
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="monitoring"/>
+<workingSet IMemento.internal.id="OCEP"/>
+<workingSet IMemento.internal.id="TestingJava"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1544731735182_174" label="Multiple Working Sets" name="Aggregate:Calendar:CBSAdapter:monitoring:OCEP:TestingJava:ZeroBalanceAdapter:">
+<workingSet IMemento.internal.id="Calendar"/>
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="monitoring"/>
+<workingSet IMemento.internal.id="OCEP"/>
+<workingSet IMemento.internal.id="TestingJava"/>
+<workingSet IMemento.internal.id="ZeroBalanceAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1545082252402_178" label="Multiple Working Sets" name="Aggregate:OCEP:TestingJava:">
+<workingSet IMemento.internal.id="OCEP"/>
+<workingSet IMemento.internal.id="TestingJava"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1545425511920_176" label="Multiple Working Sets" name="Aggregate:CBSAdapter:Pretus:">
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="Pretus"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1545670150685_178" label="Multiple Working Sets" name="Aggregate:CBSAdapter:Pretus:TestingJava:">
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="Pretus"/>
+<workingSet IMemento.internal.id="TestingJava"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1546617693405_178" label="Multiple Working Sets" name="Aggregate:CBSAdapter:commons:OCEP:Pretus:TestingJava:">
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="commons"/>
+<workingSet IMemento.internal.id="OCEP"/>
+<workingSet IMemento.internal.id="Pretus"/>
+<workingSet IMemento.internal.id="TestingJava"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1547044687768_179" label="Multiple Working Sets" name="Aggregate:CBSAdapter:commons:OCEP:Pretus:TestingJava:ZeroBalanceAdapter:">
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="commons"/>
+<workingSet IMemento.internal.id="OCEP"/>
+<workingSet IMemento.internal.id="Pretus"/>
+<workingSet IMemento.internal.id="TestingJava"/>
+<workingSet IMemento.internal.id="ZeroBalanceAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1547044703225_180" label="Multiple Working Sets" name="Aggregate:CBSAdapter:Pretus:ZeroBalanceAdapter:">
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="Pretus"/>
+<workingSet IMemento.internal.id="ZeroBalanceAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1547045052659_181" label="Multiple Working Sets" name="Aggregate:CBSAdapter:commons:Pretus:ZeroBalanceAdapter:">
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="commons"/>
+<workingSet IMemento.internal.id="Pretus"/>
+<workingSet IMemento.internal.id="ZeroBalanceAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1547048317653_182" label="Multiple Working Sets" name="Aggregate:CBSAdapter:ckg:commons:Pretus:SiebelAdapter:ZeroBalanceAdapter:">
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="ckg"/>
+<workingSet IMemento.internal.id="commons"/>
+<workingSet IMemento.internal.id="Pretus"/>
+<workingSet IMemento.internal.id="SiebelAdapter"/>
+<workingSet IMemento.internal.id="ZeroBalanceAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1547069252810_183" label="Multiple Working Sets" name="Aggregate:CBSAdapter:ckg:commons:persistence:Pretus:SiebelAdapter:ZeroBalanceAdapter:">
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="ckg"/>
+<workingSet IMemento.internal.id="commons"/>
+<workingSet IMemento.internal.id="persistence"/>
+<workingSet IMemento.internal.id="Pretus"/>
+<workingSet IMemento.internal.id="SiebelAdapter"/>
+<workingSet IMemento.internal.id="ZeroBalanceAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1547070161298_184" label="Multiple Working Sets" name="Aggregate:CBSAdapter:ckg:commons:monitoring:persistence:Pretus:SiebelAdapter:ZeroBalanceAdapter:">
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="ckg"/>
+<workingSet IMemento.internal.id="commons"/>
+<workingSet IMemento.internal.id="monitoring"/>
+<workingSet IMemento.internal.id="persistence"/>
+<workingSet IMemento.internal.id="Pretus"/>
+<workingSet IMemento.internal.id="SiebelAdapter"/>
+<workingSet IMemento.internal.id="ZeroBalanceAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1547078629973_183" label="Multiple Working Sets" name="Aggregate:persistence:Pretus:">
+<workingSet IMemento.internal.id="persistence"/>
+<workingSet IMemento.internal.id="Pretus"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1547148129091_185" label="Multiple Working Sets" name="Aggregate:monitoring:persistence:Pretus:">
+<workingSet IMemento.internal.id="monitoring"/>
+<workingSet IMemento.internal.id="persistence"/>
+<workingSet IMemento.internal.id="Pretus"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1547153414337_185" label="Multiple Working Sets" name="Aggregate:monitoring:persistence:Pretus:ZeroBalanceAdapter:">
+<workingSet IMemento.internal.id="monitoring"/>
+<workingSet IMemento.internal.id="persistence"/>
+<workingSet IMemento.internal.id="Pretus"/>
+<workingSet IMemento.internal.id="ZeroBalanceAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1547482011448_187" label="Multiple Working Sets" name="Aggregate:amsysAdapter:ckg:commons:monitoring:persistence:Pretus:SiebelAdapter:ZeroBalanceAdapter:">
+<workingSet IMemento.internal.id="amsysAdapter"/>
+<workingSet IMemento.internal.id="ckg"/>
+<workingSet IMemento.internal.id="commons"/>
+<workingSet IMemento.internal.id="monitoring"/>
+<workingSet IMemento.internal.id="persistence"/>
+<workingSet IMemento.internal.id="Pretus"/>
+<workingSet IMemento.internal.id="SiebelAdapter"/>
+<workingSet IMemento.internal.id="ZeroBalanceAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1547482237008_188" label="Multiple Working Sets" name="Aggregate:commons:monitoring:persistence:Pretus:">
+<workingSet IMemento.internal.id="commons"/>
+<workingSet IMemento.internal.id="monitoring"/>
+<workingSet IMemento.internal.id="persistence"/>
+<workingSet IMemento.internal.id="Pretus"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1547494811017_189" label="Multiple Working Sets" name="Aggregate:commons:monitoring:persistence:Pretus:ZeroBalanceAdapter:">
+<workingSet IMemento.internal.id="commons"/>
+<workingSet IMemento.internal.id="monitoring"/>
+<workingSet IMemento.internal.id="persistence"/>
+<workingSet IMemento.internal.id="Pretus"/>
+<workingSet IMemento.internal.id="ZeroBalanceAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1547661053858_189" label="Multiple Working Sets" name="Aggregate:CBSAdapter:commons:monitoring:persistence:Pretus:ZeroBalanceAdapter:">
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="commons"/>
+<workingSet IMemento.internal.id="monitoring"/>
+<workingSet IMemento.internal.id="persistence"/>
+<workingSet IMemento.internal.id="Pretus"/>
+<workingSet IMemento.internal.id="ZeroBalanceAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1548196684566_190" label="Multiple Working Sets" name="Aggregate:CBSAdapter:commons:cpeMasterStatus:monitoring:persistence:Pretus:ZeroBalanceAdapter:">
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="commons"/>
+<workingSet IMemento.internal.id="cpeMasterStatus"/>
+<workingSet IMemento.internal.id="monitoring"/>
+<workingSet IMemento.internal.id="persistence"/>
+<workingSet IMemento.internal.id="Pretus"/>
+<workingSet IMemento.internal.id="ZeroBalanceAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1548278016896_191" label="Multiple Working Sets" name="Aggregate:CBSAdapter:commons:cpeMasterStatus:monitoring:OCEP:persistence:Pretus:ZeroBalanceAdapter:">
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="commons"/>
+<workingSet IMemento.internal.id="cpeMasterStatus"/>
+<workingSet IMemento.internal.id="monitoring"/>
+<workingSet IMemento.internal.id="OCEP"/>
+<workingSet IMemento.internal.id="persistence"/>
+<workingSet IMemento.internal.id="Pretus"/>
+<workingSet IMemento.internal.id="ZeroBalanceAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1548778586002_193" label="Multiple Working Sets" name="Aggregate:CBSAdapter:commons:cpeMasterStatus:monitoring:OCEP:persistence:Pretus:RuleEngineAdapter:ZeroBalanceAdapter:">
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="commons"/>
+<workingSet IMemento.internal.id="cpeMasterStatus"/>
+<workingSet IMemento.internal.id="monitoring"/>
+<workingSet IMemento.internal.id="OCEP"/>
+<workingSet IMemento.internal.id="persistence"/>
+<workingSet IMemento.internal.id="Pretus"/>
+<workingSet IMemento.internal.id="RuleEngineAdapter"/>
+<workingSet IMemento.internal.id="ZeroBalanceAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1548781903939_195" label="Multiple Working Sets" name="Aggregate:CBSAdapter:commons:cpeMasterStatus:monitoring:OCEP:persistence:Pretus:RuleEngine:RuleEngineAdapter:ZeroBalanceAdapter:">
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="commons"/>
+<workingSet IMemento.internal.id="cpeMasterStatus"/>
+<workingSet IMemento.internal.id="monitoring"/>
+<workingSet IMemento.internal.id="OCEP"/>
+<workingSet IMemento.internal.id="persistence"/>
+<workingSet IMemento.internal.id="Pretus"/>
+<workingSet IMemento.internal.id="RuleEngine"/>
+<workingSet IMemento.internal.id="RuleEngineAdapter"/>
+<workingSet IMemento.internal.id="ZeroBalanceAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1550163783969_202" label="Multiple Working Sets" name="Aggregate:Pretus:RNPAdapter:">
+<workingSet IMemento.internal.id="Pretus"/>
+<workingSet IMemento.internal.id="RNPAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1550164067992_203" label="Multiple Working Sets" name="Aggregate:CBSAdapter:Pretus:RNPAdapter:">
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="Pretus"/>
+<workingSet IMemento.internal.id="RNPAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1550164735631_204" label="Multiple Working Sets" name="Aggregate:CBSAdapter:Pretus:RNPAdapter:ZeroBalanceAdapter:">
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="Pretus"/>
+<workingSet IMemento.internal.id="RNPAdapter"/>
+<workingSet IMemento.internal.id="ZeroBalanceAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1551285333560_200" label="Multiple Working Sets" name="Aggregate:CBSAdapter:Notify Adapter:Pretus:RNPAdapter:ZeroBalanceAdapter:">
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="Notify Adapter"/>
+<workingSet IMemento.internal.id="Pretus"/>
+<workingSet IMemento.internal.id="RNPAdapter"/>
+<workingSet IMemento.internal.id="ZeroBalanceAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1551734691428_201" label="Multiple Working Sets" name="Aggregate:CBSAdapter:Notify Adapter:OCEP:Pretus:RNPAdapter:ZeroBalanceAdapter:">
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="Notify Adapter"/>
+<workingSet IMemento.internal.id="OCEP"/>
+<workingSet IMemento.internal.id="Pretus"/>
+<workingSet IMemento.internal.id="RNPAdapter"/>
+<workingSet IMemento.internal.id="ZeroBalanceAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1552322555088_204" label="Multiple Working Sets" name="Aggregate:CBSAdapter:Notify Adapter:OCEP:">
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="Notify Adapter"/>
+<workingSet IMemento.internal.id="OCEP"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1552498842732_205" label="Multiple Working Sets" name="Aggregate:CBSAdapter:commons:Notify Adapter:OCEP:ZeroBalanceAdapter:">
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="commons"/>
+<workingSet IMemento.internal.id="Notify Adapter"/>
+<workingSet IMemento.internal.id="OCEP"/>
+<workingSet IMemento.internal.id="ZeroBalanceAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1552498867066_206" label="Multiple Working Sets" name="Aggregate:CBSAdapter:commons:Notify Adapter:OCEP:">
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="commons"/>
+<workingSet IMemento.internal.id="Notify Adapter"/>
+<workingSet IMemento.internal.id="OCEP"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1552513355321_215" label="Multiple Working Sets" name="Aggregate:CBSAdapter:commons:Notify Adapter:OCEP:Pretus:">
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="commons"/>
+<workingSet IMemento.internal.id="Notify Adapter"/>
+<workingSet IMemento.internal.id="OCEP"/>
+<workingSet IMemento.internal.id="Pretus"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1552949494763_209" label="Multiple Working Sets" name="Aggregate:Notify Adapter:OCEP:RNPAdapter:">
+<workingSet IMemento.internal.id="Notify Adapter"/>
+<workingSet IMemento.internal.id="OCEP"/>
+<workingSet IMemento.internal.id="RNPAdapter"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1553035408322_208" label="Multiple Working Sets" name="Aggregate:Notify Adapter:OCEP:">
+<workingSet IMemento.internal.id="Notify Adapter"/>
+<workingSet IMemento.internal.id="OCEP"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1553207819784_210" label="Multiple Working Sets" name="Aggregate:Notify Adapter:OCEP:Pretus:">
+<workingSet IMemento.internal.id="Notify Adapter"/>
+<workingSet IMemento.internal.id="OCEP"/>
+<workingSet IMemento.internal.id="Pretus"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1553267688852_209" label="Multiple Working Sets" name="Aggregate:CBSAdapter:Notify Adapter:OCEP:Pretus:">
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="Notify Adapter"/>
+<workingSet IMemento.internal.id="OCEP"/>
+<workingSet IMemento.internal.id="Pretus"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1553267717524_210" label="Multiple Working Sets" name="Aggregate:ckg:Notify Adapter:OCEP:Pretus:">
+<workingSet IMemento.internal.id="ckg"/>
+<workingSet IMemento.internal.id="Notify Adapter"/>
+<workingSet IMemento.internal.id="OCEP"/>
+<workingSet IMemento.internal.id="Pretus"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1553272134827_212" label="Multiple Working Sets" name="Aggregate:OCEP:Pretus:">
+<workingSet IMemento.internal.id="OCEP"/>
+<workingSet IMemento.internal.id="Pretus"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1553285401914_220" label="Multiple Working Sets" name="Aggregate:CBSAdapter:OCEP:Pretus:">
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="OCEP"/>
+<workingSet IMemento.internal.id="Pretus"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1554310614055_214" label="Multiple Working Sets" name="Aggregate:CBSAdapter:OCEP:Pretus:TestingJava:">
+<workingSet IMemento.internal.id="CBSAdapter"/>
+<workingSet IMemento.internal.id="OCEP"/>
+<workingSet IMemento.internal.id="Pretus"/>
+<workingSet IMemento.internal.id="TestingJava"/>
+</workingSet>
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1555309833771_217" label="Multiple Working Sets" name="Aggregate:cpeMasterStatus:OCEP:">
+<workingSet IMemento.internal.id="cpeMasterStatus"/>
+<workingSet IMemento.internal.id="OCEP"/>
+</workingSet>
+<mruList name="OCEP"/>
+<mruList name="Upsell"/>
+<mruList name="TestingJava"/>
+<mruList name="RNPAdapter"/>
+<mruList name="CBSAdapter"/>
+</workingSetManager>

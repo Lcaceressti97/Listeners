@@ -1,0 +1,23 @@
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:v1="http://tigo.com/josm/gateway/services/order/ComplexOrderRequest/V1">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <v1:complexOrderRequestInstance>
+         <channelId>1</channelId>
+         <externalTransacionId>test</externalTransacionId>
+         <comment>test</comment>
+         <allOrNothing>true</allOrNothing>
+         <orderRequestDetail>
+            <subscriberId>96000096</subscriberId>
+            <productId>80000</productId>
+            <quantity>1</quantity>
+            <orderType>SELL</orderType>
+            <additionalParameters>
+               <parameter>
+                  <key>DESTINATARY</key>
+                  <value>96000096</value>
+               </parameter>
+            </additionalParameters>
+         </orderRequestDetail>
+      </v1:complexOrderRequestInstance>
+   </soapenv:Body>
+</soapenv:Envelope>

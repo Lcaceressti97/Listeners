@@ -1,0 +1,83 @@
+/**
+ * TertioDriver.java
+ * TertioDriver
+ * Copyright (c) Tigo Honduras.
+ */
+package hn.com.tigo.josm.orchestrator.adapter.tertio.driver;
+
+import java.util.UUID;
+
+import hn.com.tigo.josm.orchestrator.adapter.tertio.service.ServiceRequestAcknowledgement;
+import hn.com.tigo.josm.orchestrator.adapter.tertio.service.ServiceRequestAsync;
+import hn.com.tigo.josm.orchestrator.adapter.tertio.service.ServiceRequestFault_Exception;
+import hn.com.tigo.josm.orchestrator.adapter.tertio.service.ServiceRequestPort;
+import hn.com.tigo.josm.orchestrator.adapter.tertio.service.ServiceRequest_Service;
+
+/**
+ * TertioDriver.
+ * 
+ * Class that determines the driver of Tertio adapter. 
+ *
+ * @author Harold Castillo
+ * @version 1.0
+ * @since 30/07/2015 16:20:03
+ */
+public class TertioDriver {
+
+	/** Attribute that determine the service of the tertio wsdl connection. */
+	private ServiceRequest_Service serviceRequestService;
+
+	/** Attribute that determine the port of the tertio wsdl connection. */
+	private ServiceRequestPort serviceRequestPort;
+	
+	/** Attribute that determine the driver id. */
+	private String id;
+
+	/**
+	 * Instantiates a new tertio driver.
+	 */
+	public TertioDriver() {
+		setId(UUID.randomUUID().toString());
+		serviceRequestService = new ServiceRequest_Service();
+		serviceRequestPort = serviceRequestService.getServiceRequestPort();
+	}
+
+	/**
+	 * Method that allows send a service request async for tertio component.
+	 *
+	 * @param serviceRequestAsync
+	 *            the service request async
+	 * @return the service request acknowledgement
+	 */
+	public ServiceRequestAcknowledgement serviceRequest(final ServiceRequestAsync serviceRequestAsync) {
+
+		ServiceRequestAcknowledgement serviceRequestAcknowledgement = null;
+
+		try {
+			serviceRequestAcknowledgement = serviceRequestPort.serviceRequest(serviceRequestAsync);
+		} catch (ServiceRequestFault_Exception e) {
+
+		}
+
+		return serviceRequestAcknowledgement;
+	}
+
+	/**
+	 * Gets the id.
+	 *
+	 * @return the id
+	 */
+	public String getId() {
+		return id;
+	}
+
+	/**
+	 * Sets the id.
+	 *
+	 * @param id the new id
+	 */
+	public void setId(final String id) {
+		this.id = id;
+	}
+
+}

@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../.resources/report.css" type="text/css"/><link rel="shortcut icon" href="../.resources/report.gif" type="image/gif"/><title>GeneralActionProduct.java</title><link rel="stylesheet" href="../.resources/prettify.css" type="text/css"/><script type="text/javascript" src="../.resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../.sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">cpe-api-gateway</a> &gt; <a href="index.source.html" class="el_package">hn.com.tigo.josm.gateway.services.rest</a> &gt; <span class="el_source">GeneralActionProduct.java</span></div><h1>GeneralActionProduct.java</h1><pre class="source lang-java linenums">/**
+ * GeneralActionProduct.java
+ * Gateway-web
+ * Copyright (c) Tigo Honduras.
+ */
+package hn.com.tigo.josm.gateway.services.rest;
+
+import javax.servlet.http.HttpServletRequest;
+
+import org.apache.log4j.Logger;
+
+import hn.com.tigo.josm.common.dto.MetaOrderRequest;
+import hn.com.tigo.josm.common.exceptions.GatewayException;
+import hn.com.tigo.josm.common.order.ComplexOrderRequest;
+import hn.com.tigo.josm.common.order.EnumOrderType;
+import hn.com.tigo.josm.common.order.OrderRequestDetail;
+import hn.com.tigo.josm.common.order.OrderResponse;
+import hn.com.tigo.josm.common.order.SimpleOrderRequest;
+import hn.com.tigo.josm.gateway.services.rest.util.GatewayConstant;
+import hn.com.tigo.josm.gateway.services.rest.util.Json;
+import hn.com.tigo.josm.gateway.services.rest.util.JsonValidatorUtils;
+
+/**
+ * GeneralActionProduct. This class is commonly used by
+ * LoanProductRequest,PurchaseProductRequest,SellProductRequest and
+ * TransferProductRequest allows to execute a complex order using
+ * executeGeneralAction method.
+ * 
+ * @author Juan Pablo Gomez&lt;mailto:jgomezg@stefaninicolombia.com /&gt;
+ * @version 1.0.0
+ * @since 24/11/2014 11:01:09 AM 2014
+ */
+public class GeneralActionProduct extends  AbstractComplexOrderRest {
+
+	/** Attribute that determine a Constant of LOGGER. */
+<span class="fc" id="L36">	private static final Logger LOGGER = Logger.getLogger(GeneralActionProduct.class);</span>
+
+	/**
+	 * Instantiates a new general action product.
+	 */
+	public GeneralActionProduct() {
+<span class="fc" id="L42">		super();</span>
+<span class="fc" id="L43">	}</span>
+
+	/**
+	 * Execute general action. Common method that executes a complex order
+	 * calling gateway's executeOrder method.
+	 * 
+	 * @param gSonProduct
+	 *            JSON string with product information
+	 * @param messageProduct
+	 *            User for logging purposes
+	 * @param request
+	 *            Http Servlet of request
+	 * @param enumAction
+	 *            Control variable used to specify the order to be executed
+	 * @return the string Return from the services
+	 */
+	public String executeGeneralAction(final String gSonProduct, final String messageProduct,
+			final HttpServletRequest request, final EnumOrderType enumAction) {
+
+<span class="fc" id="L62">		LOGGER.info(new StringBuilder(messageProduct + &quot; Request Rest &quot;).append(gSonProduct));</span>
+
+<span class="fc" id="L64">		String jsonResponse = ATTRIBUTE_CODE + &quot;\&quot;:0,\&quot;&quot; + ATTRIBUTE_MESSAGE</span>
+				+ &quot;\&quot;:\&quot;Gateway has not been initialized\&quot;}&quot;;
+		try {
+<span class="nc" id="L67">			JsonValidatorUtils.validateJsonInput(gSonProduct, Boolean.FALSE);</span>
+<span class="nc" id="L68">			final MetaOrderRequest gatewayRequest = createRequest(gSonProduct, request, enumAction);</span>
+<span class="nc bnc" id="L69" title="All 2 branches missed.">			if (_gatewayRemote != null) {</span>
+<span class="nc" id="L70">				final OrderResponse orderResponse = _gatewayRemote.executeOrder(gatewayRequest);</span>
+<span class="nc" id="L71">				jsonResponse = Json.toJson(orderResponse);</span>
+			}
+<span class="fc" id="L73">		} catch (GatewayException e) {</span>
+<span class="fc" id="L74">			LOGGER.info(&quot;context&quot;, e);</span>
+<span class="fc" id="L75">			jsonResponse = ATTRIBUTE_CODE + &quot;\&quot;:&quot; + e.getErrorCode() + &quot;,\&quot;&quot; + ATTRIBUTE_MESSAGE + &quot;\&quot;:\&quot;&quot;</span>
+					+ e.getMessage() + &quot;\&quot;}&quot;;
+
+<span class="nc" id="L78">		}</span>
+
+<span class="fc" id="L80">		return jsonResponse;</span>
+	}
+
+	/**
+	 * Creates the request.
+	 * 
+	 * @param gSonProduct
+	 *            the g son product
+	 * @param request
+	 *            the request
+	 * @param enumAction
+	 *            the enum action
+	 * @return the meta order request
+	 */
+	public MetaOrderRequest createRequest(final String gSonProduct, final HttpServletRequest request,
+			final EnumOrderType enumAction) {
+<span class="nc" id="L96">		final SimpleOrderRequest simpleOrderRequest = (SimpleOrderRequest) Json.toObject(</span>
+				SimpleOrderRequest.class, gSonProduct);
+
+<span class="nc" id="L99">		final MetaOrderRequest gatewayRequest = new MetaOrderRequest();</span>
+
+<span class="nc" id="L101">		final ComplexOrderRequest complexOrderRequest = new ComplexOrderRequest();</span>
+<span class="nc" id="L102">		complexOrderRequest.setChannelId(simpleOrderRequest.getChannelId());</span>
+<span class="nc" id="L103">		complexOrderRequest.setComment(simpleOrderRequest.getComment());</span>
+<span class="nc" id="L104">		complexOrderRequest.setExternalTransacionId(simpleOrderRequest.getExternalTransacionId());</span>
+<span class="nc" id="L105">		complexOrderRequest.getOrderRequestDetail();</span>
+
+<span class="nc" id="L107">		final OrderRequestDetail simpleProductRequestOrder = new OrderRequestDetail();</span>
+<span class="nc" id="L108">		simpleProductRequestOrder.setSubscriberId(simpleOrderRequest.getSubscriberId());</span>
+<span class="nc" id="L109">		simpleProductRequestOrder.setOrderType(enumAction);</span>
+<span class="nc" id="L110">		simpleProductRequestOrder.setProductId(simpleOrderRequest.getProductId());</span>
+<span class="nc" id="L111">		simpleProductRequestOrder.setQuantity(simpleOrderRequest.getQuantity());</span>
+
+<span class="nc" id="L113">		complexOrderRequest.getOrderRequestDetail().add(simpleProductRequestOrder);</span>
+<span class="nc" id="L114">		gatewayRequest.setComplexOrderRequest(complexOrderRequest);</span>
+
+<span class="nc bnc" id="L116" title="All 2 branches missed.">		final String ipAddress = request != null ? request.getRemoteAddr() : &quot;&quot;;</span>
+
+<span class="nc" id="L118">		gatewayRequest.setUserPrincipal(GatewayConstant.ANONYMOUS);</span>
+		
+<span class="nc bnc" id="L120" title="All 4 branches missed.">		if(request != null &amp;&amp; request.getUserPrincipal() != null) {</span>
+<span class="nc" id="L121">			gatewayRequest.setUserPrincipal(request.getUserPrincipal().getName());</span>
+		}
+		
+<span class="nc" id="L124">		gatewayRequest.setIpAddress(ipAddress);</span>
+
+<span class="nc" id="L126">		return gatewayRequest;</span>
+	}
+	
+	@Override
+	public String execute(HttpServletRequest request, String gSonComplexProduct) {
+<span class="nc" id="L131">		return null;</span>
+	}
+
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.eclemma.org/jacoco">JaCoCo</a> 0.7.1.201405082137</span></div></body></html>

@@ -1,0 +1,12 @@
+hn\com\tigo\cpe\siebel\driver\operation\test\AssetManagementQueryTest.class
+hn\com\tigo\cpe\siebel\driver\operation\test\UpsertServiceRequestTest.class
+hn\com\tigo\cpe\siebel\driver\operation\test\AbstractTest.class
+hn\com\tigo\cpe\siebel\driver\operation\test\AllTest.class
+hn\com\tigo\cpe\siebel\driver\operation\test\EjbContainerContext.class
+hn\com\tigo\cpe\siebel\driver\operation\test\AssetManagementUpdateTest.class
+hn\com\tigo\cpe\siebel\driver\operation\test\GetScoringTest.class
+hn\com\tigo\cpe\siebel\driver\operation\test\GetPersonalInformationTest.class
+hn\com\tigo\cpe\siebel\driver\operation\test\CreateAssetTest.class
+hn\com\tigo\cpe\siebel\driver\operation\test\GetSimcardInfoTest.class
+hn\com\tigo\cpe\siebel\driver\operation\test\UpdateStatusNotificationTest.class
+hn\com\tigo\cpe\siebel\driver\operation\test\ParameterTest.class

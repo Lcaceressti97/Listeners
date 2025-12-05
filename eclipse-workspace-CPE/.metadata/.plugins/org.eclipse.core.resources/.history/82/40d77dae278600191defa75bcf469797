@@ -1,0 +1,56 @@
+package hn.com.tigo.josm.orchestrator.adapter.siebel.task;
+
+import javax.ejb.EJB;
+import javax.ejb.Stateless;
+import javax.jws.WebService;
+
+import hn.com.tigo.cpe.siebel.driver.core.SiebelDriver;
+import hn.com.tigo.cpe.siebel.driver.operation.GetSimcardInfo;
+import hn.com.tigo.cpe.siebel.driver.operation.UpdateStatusNotification;
+import hn.com.tigo.josm.common.adapter.AbstractAdapter;
+import hn.com.tigo.josm.common.adapter.AdapterValidationType;
+import hn.com.tigo.josm.common.adapter.dto.TaskRequestType;
+import hn.com.tigo.josm.common.adapter.dto.TaskResponseType;
+import hn.com.tigo.josm.common.adapter.task.AbstractTask;
+import hn.com.tigo.josm.common.adapter.task.Task;
+import hn.com.tigo.josm.common.exceptions.AdapterException;
+import hn.com.tigo.josm.orchestrator.adapter.siebel.SiebelAdapter;
+import hn.com.tigo.josm.orchestrator.adapter.siebel.common.SiebelAdapterConstant;
+
+@WebService
+@Stateless(mappedName = "GetSimcardInfoTask")
+public class GetSimcardInfoTask extends AbstractTask<GetSimcardInfo, SiebelDriver> implements Task {
+
+	@EJB
+	private SiebelAdapter adapter;
+	
+	@Override
+	protected GetSimcardInfo createRequest(TaskRequestType taskType) throws AdapterException {
+		final String suscriber = SiebelAdapter.getParameterValue(SiebelAdapterConstant.SUSCRIBER, taskType);
+		printParameterValue(SiebelAdapterConstant.SUSCRIBER, suscriber);
+		validateParameter(SiebelAdapterConstant.SUSCRIBER, suscriber, AdapterValidationType.NUMERIC, true);
+		
+		final String currentStatus = SiebelAdapter.getParameterValue(SiebelAdapterConstant.CURRENT_STATUS, taskType);
+		printParameterValue(SiebelAdapterConstant.CURRENT_STATUS, currentStatus);
+		validateParameter(SiebelAdapterConstant.CURRENT_STATUS, currentStatus, AdapterValidationType.ALFANUMERIC, true);
+		
+		final String previousStatus = SiebelAdapter.getParameterValue(SiebelAdapterConstant.PREVIOUS_STATUS, taskType);
+		printParameterValue(SiebelAdapterConstant.PREVIOUS_STATUS, previousStatus);
+		validateParameter(SiebelAdapterConstant.PREVIOUS_STATUS, previousStatus, AdapterValidationType.ALFANUMERIC, true);
+		
+		final UpdateStatusNotification updateStatusNotification = new UpdateStatusNotification(suscriber, currentStatus,
+				previousStatus);
+		return updateStatusNotification;
+	}
+
+	@Override
+	protected TaskResponseType executeDriverTask(final SiebelDriver driver) throws AdapterException {
+		return driver.executeDriver(request);
+	}
+
+	@Override
+	protected AbstractAdapter<SiebelDriver> getSingletonAdapter() {
+		return adapter;
+	}
+
+}

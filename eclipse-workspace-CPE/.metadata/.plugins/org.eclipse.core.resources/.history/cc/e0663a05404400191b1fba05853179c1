@@ -1,0 +1,63 @@
+package hn.com.tigo.ne.bean;
+
+import org.apache.commons.logging.Log;
+import org.apache.commons.logging.LogFactory;
+
+import com.bea.wlevs.ede.api.StreamSink;
+import com.google.gson.Gson;
+
+import hn.com.tigo.ne.as400.cassandra.CassandraServices;
+import hn.com.tigo.ne.common.nevents.TigoSportsEvent;
+import hn.com.tigo.ne.jmx.events.PerformanceEvent;
+import hn.com.tigo.ne.jmx.monitoring.NotificationManager;
+
+public class ScratchCardsBean implements StreamSink {
+
+	private static final Log LOGGER = LogFactory.getFactory().getInstance(ScratchCardsBean.class);
+
+	private static final String COMPONENT = "TigoSportsAgent";
+
+	private final PerformanceEvent performanceEvent;
+
+	private NotificationManager notificationManager;
+
+	public ScratchCardsBean() {
+		this.performanceEvent = new PerformanceEvent();
+		this.performanceEvent.setComponent(COMPONENT);
+		this.performanceEvent.setObjectName(COMPONENT);
+	}
+
+	public void onInsertEvent(Object event) {
+		if (event instanceof TigoSportsEvent) {
+			final TigoSportsEvent tigoSportsEvent = (TigoSportsEvent) event;
+			final long timeInit = System.currentTimeMillis();
+			try {
+
+				Gson gson = new Gson();
+				String JSON = gson.toJson(event);
+				LOGGER.info(JSON);
+				LOGGER.info("Read message in queue");
+				CassandraServices.updateTransaction(0, "Operation Successful", "", tigoSportsEvent.getTransactionId());
+				LOGGER.info("Update on cassandra Successful");
+				this.performanceEvent.setResult(true, System.currentTimeMillis() - timeInit);
+			} catch (Exception e) {
+				LOGGER.error(e.getMessage(), e);
+				CassandraServices.updateTransaction(-2, e.getMessage(), "", tigoSportsEvent.getTransactionId());
+			} finally {
+				this.notificationManager.receiveEvent(performanceEvent);
+				LOGGER.info("TPS " + COMPONENT + " :: " + notificationManager.getTPS(performanceEvent.getComponent(),
+						performanceEvent.getObjectName()));
+			}
+		}
+	}
+
+	public NotificationManager getNotificationManager() {
+		return notificationManager;
+	}
+
+	
+	public void setNotificationManager(NotificationManager notificationManager) {
+		this.notificationManager = notificationManager;
+	}
+
+}

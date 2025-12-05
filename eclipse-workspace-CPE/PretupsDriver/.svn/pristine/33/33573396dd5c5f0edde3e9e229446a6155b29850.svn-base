@@ -1,0 +1,29 @@
+package hn.com.tigo.josm.orchestrator.pretups.driver.core;
+
+import java.util.Map;
+
+import javax.ws.rs.core.Response;
+
+import hn.com.tigo.josm.common.exceptions.HttpClientException;
+import hn.com.tigo.josm.common.http.Buildable;
+import hn.com.tigo.josm.common.http.PoolingBuilder;
+import hn.com.tigo.josm.common.http.PostMethod;
+
+public class HttpPretups extends PostMethod<String> {
+	
+	/** Attribute that determine buildable. */
+	private static Buildable buildable = PoolingBuilder.getInstance("Pretups");
+
+	public HttpPretups(final String url, final Map<String, String> properties) {
+		super(url, buildable, properties);
+	}
+
+	@Override
+	protected String getResponse(String response, int responseCode, String responseMessage) throws HttpClientException {
+		if (responseCode == Response.Status.OK.getStatusCode()) {
+			return response;
+		}
+		throw new HttpClientException(responseMessage);
+	}
+
+}

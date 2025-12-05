@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:osgi="http://www.springframework.org/schema/osgi"
+	xmlns:wlevs="http://www.bea.com/ns/wlevs/spring" xmlns:jdbc="http://www.oracle.com/ns/ocep/jdbc"
+	xmlns:hadoop="http://www.oracle.com/ns/oep/hadoop" xmlns:nosqldb="http://www.oracle.com/ns/oep/nosqldb"
+	xsi:schemaLocation="
+  http://www.springframework.org/schema/beans
+  http://www.springframework.org/schema/beans/spring-beans.xsd
+  http://www.springframework.org/schema/osgi
+  http://www.springframework.org/schema/osgi/spring-osgi.xsd
+  http://www.bea.com/ns/wlevs/spring
+  http://www.bea.com/ns/wlevs/spring/ocep-epn.xsd
+  http://www.oracle.com/ns/ocep/jdbc
+  http://www.oracle.com/ns/ocep/jdbc/ocep-jdbc.xsd
+  http://www.oracle.com/ns/oep/hadoop
+  http://www.oracle.com/ns/oep/hadoop/oep-hadoop.xsd
+  http://www.oracle.com/ns/oep/nosqldb
+  http://www.oracle.com/ns/oep/nosqldb/oep-nosqldb.xsd">
+
+	<wlevs:event-type-repository>
+		<wlevs:event-type type-name="As400Event">
+			<wlevs:class>hn.com.tigo.ne.as400.event.As400Event</wlevs:class>
+		</wlevs:event-type>
+	</wlevs:event-type-repository>
+
+	<bean id="as400QueueWritter" class="hn.com.tigo.ne.as400.jms.JmsAs400Writter" />
+	
+	<wlevs:adapter id="as400-jms-inboundDQ" provider="jms-inbound">
+		<wlevs:instance-property name="converterBean"
+			ref="as400QueueWritter" />
+		<wlevs:listener ref="as400ForwarderInputChannel" />
+	</wlevs:adapter>
+	
+	<wlevs:adapter id="as400-jms-inboundRQ" provider="jms-inbound">
+		<wlevs:instance-property name="converterBean"
+			ref="as400QueueWritter" />
+		<wlevs:listener ref="as400ForwarderInputChannel" />
+	</wlevs:adapter>
+
+	<wlevs:channel id="as400ForwarderInputChannel"
+		event-type="As400Event">
+		<wlevs:listener ref="as400ForwarderProcessor" />
+	</wlevs:channel>
+	
+	<wlevs:processor id="as400ForwarderProcessor" />
+	
+	 <!-- MBEAN -->
+    <bean id="mbean" class="hn.com.tigo.ne.jmx.monitoring.NotificationManager" scope="singleton"/>
+
+	<!-- Billing -->
+	<wlevs:channel id="as400ForwarderOutputChannelBilling" event-type="As400Event"
+		advertise="true">
+		<wlevs:listener>
+			<bean class="hn.com.tigo.ne.bean.BillingForwarder">
+				<property name="notificationManager" ref="mbean"/>
+			</bean>
+		</wlevs:listener>
+		<wlevs:source ref="as400ForwarderProcessor" />
+	</wlevs:channel>
+	
+	<!-- DHW -->
+	<wlevs:channel id="as400ForwarderOutputChannelDHW" event-type="As400Event"
+		advertise="true">
+		<wlevs:listener>
+			<bean class="hn.com.tigo.ne.bean.DhwForwarder">
+				<property name="notificationManager" ref="mbean"/>
+			</bean>
+		</wlevs:listener>
+		<wlevs:source ref="as400ForwarderProcessor" />
+	</wlevs:channel>
+	
+	<!-- RA -->
+	<wlevs:channel id="as400ForwarderOutputChannelRA" event-type="As400Event"
+		advertise="true">
+		<wlevs:listener>
+			<bean class="hn.com.tigo.ne.bean.RAForwarder">
+				<property name="notificationManager" ref="mbean"/>
+			</bean>
+		</wlevs:listener>
+		<wlevs:source ref="as400ForwarderProcessor" />
+	</wlevs:channel>
+	
+	<!-- Altas Pospago -->
+	<wlevs:channel id="as400ForwarderOutputChannelAP" event-type="As400Event"
+		advertise="true">
+		<wlevs:listener>
+			<bean class="hn.com.tigo.ne.bean.APForwarder">
+				<property name="notificationManager" ref="mbean"/>
+			</bean>
+		</wlevs:listener>
+		<wlevs:source ref="as400ForwarderProcessor" />
+	</wlevs:channel>
+	
+	<!-- Cambio Estado Pospago -->
+	<wlevs:channel id="as400ForwarderOutputChannelCEP" event-type="As400Event"
+		advertise="true">
+		<wlevs:listener>
+			<bean class="hn.com.tigo.ne.bean.CEPForwarder">
+				<property name="notificationManager" ref="mbean"/>
+			</bean>
+		</wlevs:listener>
+		<wlevs:source ref="as400ForwarderProcessor" />
+	</wlevs:channel>
+	
+	<!-- Cambio Numero Pospago -->
+	<wlevs:channel id="as400ForwarderOutputChannelCNP" event-type="As400Event"
+		advertise="true">
+		<wlevs:listener>
+			<bean class="hn.com.tigo.ne.bean.CNPForwarder">
+				<property name="notificationManager" ref="mbean"/>
+			</bean>
+		</wlevs:listener>
+		<wlevs:source ref="as400ForwarderProcessor" />
+	</wlevs:channel>
+	
+	<!-- Cambio Plan Pospago -->
+	<wlevs:channel id="as400ForwarderOutputChannelCPP" event-type="As400Event"
+		advertise="true">
+		<wlevs:listener>
+			<bean class="hn.com.tigo.ne.bean.CPPForwarder">
+				<property name="notificationManager" ref="mbean"/>
+			</bean>
+		</wlevs:listener>
+		<wlevs:source ref="as400ForwarderProcessor" />
+	</wlevs:channel>
+	
+	<!-- Cesion Derecho Pospago -->
+	<wlevs:channel id="as400ForwarderOutputChannelCDP" event-type="As400Event"
+		advertise="true">
+		<wlevs:listener>
+			<bean class="hn.com.tigo.ne.bean.CDPForwarder">
+				<property name="notificationManager" ref="mbean"/>
+			</bean>
+		</wlevs:listener>
+		<wlevs:source ref="as400ForwarderProcessor" />
+	</wlevs:channel>
+	
+	<!-- CPE -->
+	<wlevs:channel id="as400ForwarderOutputChannelCPE" event-type="As400Event"
+		advertise="true">
+		<wlevs:listener>
+			<bean class="hn.com.tigo.ne.bean.CpeForwarder">
+				<property name="notificationManager" ref="mbean"/>
+			</bean>
+		</wlevs:listener>
+		<wlevs:source ref="as400ForwarderProcessor" />
+	</wlevs:channel>
+	
+	<!-- Cancelaciones Pospago -->
+	<wlevs:channel id="as400ForwarderOutputChannelCP" event-type="As400Event"
+		advertise="true">
+		<wlevs:listener>
+			<bean class="hn.com.tigo.ne.bean.CancelacionesForwarder">
+				<property name="notificationManager" ref="mbean"/>
+			</bean>
+		</wlevs:listener>
+		<wlevs:source ref="as400ForwarderProcessor" />
+	</wlevs:channel>
+	
+	<!-- VASDG -->
+	<wlevs:channel id="as400ForwarderOutputChannelPVASDG" event-type="As400Event"
+		advertise="true">
+		<wlevs:listener>
+			<bean class="hn.com.tigo.ne.bean.PVASDGForwarder">
+				<property name="notificationManager" ref="mbean"/>
+			</bean>
+		</wlevs:listener>
+		<wlevs:source ref="as400ForwarderProcessor" />
+	</wlevs:channel>
+	
+		<!-- PROVISIONING -->
+	<wlevs:channel id="as400ForwarderOutputChannelPROVISIONING" event-type="As400Event"
+		advertise="true">
+		<wlevs:listener>
+			<bean class="hn.com.tigo.ne.bean.ProvisioningForwarder">
+				<property name="notificationManager" ref="mbean"/>
+			</bean>
+		</wlevs:listener>
+		<wlevs:source ref="as400ForwarderProcessor" />
+	</wlevs:channel>
+
+	<osgi:service interface="com.bea.wlevs.ede.api.FaultHandler">
+		<osgi:service-properties>
+			<entry key="application.identity" value="AppAS400.Forwarder_AS400.1.0.0" />
+			<entry key="stage.identity" value="as400ForwarderProcessor" />
+		</osgi:service-properties>
+		<bean class="hn.com.tigo.ne.handler.ForwarderAs400FaultHandler" />
+	</osgi:service>
+
+</beans>

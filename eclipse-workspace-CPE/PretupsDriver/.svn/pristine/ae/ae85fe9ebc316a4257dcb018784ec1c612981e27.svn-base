@@ -1,0 +1,365 @@
+package hn.com.tigo.josm.orchestrator.pretups.driver.request;
+
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
+
+import javax.xml.parsers.DocumentBuilder;
+import javax.xml.parsers.DocumentBuilderFactory;
+import javax.xml.parsers.ParserConfigurationException;
+
+import org.w3c.dom.Document;
+import org.w3c.dom.Element;
+import org.w3c.dom.NamedNodeMap;
+import org.w3c.dom.Node;
+import org.w3c.dom.NodeList;
+import org.xml.sax.InputSource;
+import org.xml.sax.SAXException;
+
+/**
+ * The class Xml contains the XML structure for PretupsDriver project.
+ *
+ * @author Joseph Cooper <mailto:kcooper@hngsystems.com/>
+ * @version 1.0.0
+ * @since Sep 19, 2016
+ */
+public class Xml {
+
+	/** The name. */
+	private String name;
+
+	/** The content. */
+	private String content;
+
+	/** The name attributes. */
+	private Map<String,String> nameAttributes = new HashMap<String,String>();
+
+	/** The name children. */
+	private Map<String,ArrayList<Xml>> nameChildren = new HashMap<String,ArrayList<Xml>>();
+
+	/**
+	 * Instantiates a new xml.
+	 *
+	 * @param inputSource the input source
+	 * @param rootName the root name
+	 */
+	public Xml(InputSource inputSource, String rootName) {
+		this(rootElement(inputSource, rootName));
+	}
+
+	/**
+	 * Instantiates a new xml.
+	 *
+	 * @param inputStream the input stream
+	 * @param rootName the root name
+	 */
+	public Xml(InputStream inputStream, String rootName) {
+		this(rootElement(inputStream,rootName));
+	}
+
+	/**
+	 * Instantiates a new xml.
+	 *
+	 * @param filename the filename
+	 * @param rootName the root name
+	 */
+	public Xml(String filename, String rootName) {
+		this(fileInputStream(filename),rootName);
+	}
+
+	/**
+	 * Instantiates a new xml.
+	 *
+	 * @param rootName the root name
+	 */
+	public Xml(String rootName) {
+		this.name = rootName;
+	}
+
+	/**
+	 * Instantiates a new xml.
+	 *
+	 * @param element the element
+	 */
+	private Xml(Element element) {
+		this.name = element.getNodeName();
+		this.content = element.getTextContent();
+		NamedNodeMap namedNodeMap = element.getAttributes();
+		int n = namedNodeMap.getLength();
+		for(int i=0;i<n;i++) {
+			Node node = namedNodeMap.item(i);
+			String name = node.getNodeName();
+			addAttribute(name,node.getNodeValue());
+		}
+		NodeList nodes = element.getChildNodes();
+		n = nodes.getLength();
+		for(int i=0;i<n;i++) {
+			Node node = nodes.item(i);
+			int type = node.getNodeType();
+			if(type==Node.ELEMENT_NODE) {
+				Xml child = new Xml((Element)node);
+				addChild(node.getNodeName(),child);
+			}
+		}
+	}
+
+	/**
+	 * Adds the attribute.
+	 *
+	 * @param name the name
+	 * @param value the value
+	 */
+	public void addAttribute(String name, String value) {
+		nameAttributes.put(name,value);
+	}
+
+	/**
+	 * Adds the child.
+	 *
+	 * @param name the name
+	 * @param child the child
+	 */
+	private void addChild(String name, Xml child) {
+		ArrayList<Xml> children = nameChildren.get(name);
+		if(children==null) {
+			children = new ArrayList<Xml>();
+			nameChildren.put(name,children);
+		}
+		children.add(child);
+	}
+
+	/**
+	 * Name.
+	 *
+	 * @return the string
+	 */
+	public String name() {
+		return name;
+	}
+
+	/**
+	 * Sets the content.
+	 *
+	 * @param content the new content
+	 */
+	public void setContent(String content) {
+		this.content = content;
+	}
+
+	/**
+	 * Content.
+	 *
+	 * @return the string
+	 */
+	public String content() {
+		return content;
+	}
+
+	/**
+	 * Adds the child.
+	 *
+	 * @param xml the xml
+	 */
+	public void addChild(Xml xml) {
+		addChild(xml.name(),xml);
+	}
+
+	/**
+	 * Adds the children.
+	 *
+	 * @param xmls the xmls
+	 */
+	public void addChildren(Xml... xmls) {
+		for(Xml xml:xmls) addChild(xml.name(),xml);
+	}
+
+	/**
+	 * Child.
+	 *
+	 * @param name the name
+	 * @return the xml
+	 */
+	public Xml child(String name) {
+		Xml child = optChild(name);
+		if(child==null) throw new RuntimeException("Could not find child node: "+name);
+		return child;
+	}
+
+	/**
+	 * Opt child.
+	 *
+	 * @param name the name
+	 * @return the xml
+	 */
+	public Xml optChild(String name) {
+		ArrayList<Xml> children = children(name);
+		int n = children.size();
+		if(n>1) throw new RuntimeException("Could not find individual child node: "+name);
+		return n==0 ? null : children.get(0);
+	}
+
+	/**
+	 * Option.
+	 *
+	 * @param name the name
+	 * @return true, if successful
+	 */
+	public boolean option(String name) {
+		return optChild(name)!=null;
+	}
+
+	/**
+	 * Children.
+	 *
+	 * @param name the name
+	 * @return the array list
+	 */
+	public ArrayList<Xml> children(String name) {
+		ArrayList<Xml> children = nameChildren.get(name);
+		return children==null ? new ArrayList<Xml>() : children;
+	}
+
+	/**
+	 * String.
+	 *
+	 * @param name the name
+	 * @return the string
+	 */
+	public String string(String name) {
+		String value = optString(name);
+		if(value==null) {
+			throw new RuntimeException("Could not find attribute: "+name+", in node: "+this.name);
+		}
+		return value;
+	}
+
+	/**
+	 * Opt string.
+	 *
+	 * @param name the name
+	 * @return the string
+	 */
+	public String optString(String name) {
+		return nameAttributes.get(name);
+	}
+
+	/**
+	 * Integer.
+	 *
+	 * @param name the name
+	 * @return the int
+	 */
+	public int integer(String name) {
+		return Integer.parseInt(string(name)); 
+	}
+
+	/**
+	 * Opt integer.
+	 *
+	 * @param name the name
+	 * @return the integer
+	 */
+	public Integer optInteger(String name) {
+		String string = optString(name);
+		return string==null ? null : integer(name); 
+	}
+
+	/**
+	 * Double value.
+	 *
+	 * @param name the name
+	 * @return the double
+	 */
+	public double doubleValue(String name) {
+		return Double.parseDouble(optString(name));
+	}
+
+	/**
+	 * Opt double.
+	 *
+	 * @param name the name
+	 * @return the double
+	 */
+	public Double optDouble(String name) {
+		String string = optString(name);
+		return string==null ? null : doubleValue(name);
+	}
+
+	/**
+	 * Root element.
+	 *
+	 * @param inputStream the input stream
+	 * @param rootName the root name
+	 * @return the element
+	 */
+	private static Element rootElement(InputStream inputStream, String rootName) {
+		try {
+			DocumentBuilderFactory builderFactory = DocumentBuilderFactory.newInstance();
+			DocumentBuilder builder = builderFactory.newDocumentBuilder();
+			Document document = builder.parse(inputStream);
+			Element rootElement = document.getDocumentElement();
+			if(!rootElement.getNodeName().equals(rootName)) {
+				throw new RuntimeException("Could not find root node: "+rootName);
+			}
+			return rootElement;
+		}catch(IOException exception) {
+			throw new RuntimeException(exception);
+		}catch(ParserConfigurationException exception) {
+			throw new RuntimeException(exception);
+		}catch(SAXException exception) {
+			throw new RuntimeException(exception);
+		}finally {
+			if(inputStream!=null) {
+				try {
+					inputStream.close();
+				}catch(Exception exception) {
+					throw new RuntimeException(exception);
+				}
+			}
+		}
+	}
+
+	/**
+	 * Root element.
+	 *
+	 * @param inputSource the input source
+	 * @param rootName the root name
+	 * @return the element
+	 */
+	private static Element rootElement(InputSource inputSource, String rootName) {
+		try {
+			DocumentBuilderFactory builderFactory = DocumentBuilderFactory.newInstance();
+			DocumentBuilder builder = builderFactory.newDocumentBuilder();
+			Document document = builder.parse(inputSource);
+			Element rootElement = document.getDocumentElement();
+			if(!rootElement.getNodeName().equals(rootName)){
+				throw new RuntimeException("Could not find root node: "+rootName);
+			}
+			return rootElement;
+		}catch(IOException exception) {
+			throw new RuntimeException(exception);
+		}catch(ParserConfigurationException exception) {
+			throw new RuntimeException(exception);
+		}catch(SAXException exception) {
+			throw new RuntimeException(exception);
+		}
+	}
+
+	/**
+	 * File input stream.
+	 *
+	 * @param filename the filename
+	 * @return the file input stream
+	 */
+	private static FileInputStream fileInputStream(String filename) {
+		try {
+			return new FileInputStream(filename);
+		}
+		catch(IOException exception) {
+			throw new RuntimeException(exception);
+		}
+	}
+}

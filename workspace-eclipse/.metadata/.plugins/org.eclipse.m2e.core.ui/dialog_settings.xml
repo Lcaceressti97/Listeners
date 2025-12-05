@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section name="Workbench">
+	<section name="org.eclipse.m2e.core.pom.overview">
+	</section>
+	<section name="org.eclipse.m2e.core.pom.dependencies">
+	</section>
+	<section name="wizardPage">
+		<list key="groupId">
+			<item value="hn.com.tigo.ebs"/>
+			<item value="hn.com.tigo.decommissioning"/>
+			<item value="MooringsListenerEAR"/>
+			<item value="ProcessEmailNotifyDecomListenerEAR"/>
+			<item value="hn.com.tigo.bsim"/>
+			<item value="hn.com.tigo"/>
+		</list>
+		<list key="name">
+			<item value="EbsProvisioningListener"/>
+			<item value="EbsProvisioningListenerEAR"/>
+			<item value="MooringsListener"/>
+			<item value="MooringsListenerEAR"/>
+			<item value="ProcessEmailNotifyDecomListener"/>
+			<item value="ProcessEmailNotifyDecomListenerEAR"/>
+			<item value="SimcardListener"/>
+			<item value="SimcardListenerEAR"/>
+		</list>
+		<list key="artifactId">
+			<item value="EbsProvisioningListener"/>
+			<item value="EbsProvisioningListenerEAR"/>
+			<item value="MooringsListener"/>
+			<item value="MooringsListenerEAR"/>
+			<item value="ProcessEmailNotifyDecomListener"/>
+			<item value="ProcessEmailNotifyDecomListenerEAR"/>
+			<item value="SimcardListener"/>
+			<item value="SimcardListenerEAR"/>
+		</list>
+		<list key="version">
+			<item value="1.0.0"/>
+			<item value="0.0.1-SNAPSHOT"/>
+		</list>
+	</section>
+	<section name="MavenProjectImportWizardPage">
+		<list key="rootDirectory">
+			<item value="C:\Users\laure\Documents\Tigo\Backend\workspace-eclipse\workspace-eclipse"/>
+		</list>
+		<list key="projectNameTemplate">
+			<item value="[artifactId]"/>
+			<item value="[artifactId]-TRUNK"/>
+			<item value="[artifactId]-[version]"/>
+			<item value="[groupId].[artifactId]"/>
+			<item value="[groupId].[artifactId]-[version]"/>
+			<item value="[name]"/>
+		</list>
+	</section>
+</section>

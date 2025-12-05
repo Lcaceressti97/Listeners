@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:p="http://primefaces.org/ui">
+
+<h:inputHidden id="_fromPolicyInstanceParent"
+	value="#{policyInstanceBean.setFromParent(fromParent)}" />
+
+<h:panelGroup id="_dataPInstancePanelGroup">
+
+	<h:panelGrid styleClass="panelGrid" columns="1">
+		<h:panelGrid id="_dataPolicyInstance" styleClass="panelGrid"
+			columns="2">
+			<h:inputHidden />
+			<h:inputHidden id="_idPInstanceValue" value="#{policyInstanceBean.idPolicyInstance}" />
+
+			<h:outputText value="#{txt['policyInstance.Name']}"
+				style="float: left;" />
+
+			<p:inputText id="_policyInstanceNameValue"
+				label="#{txt['policyInstance.Name']}" required="true"
+				value="#{policyInstanceBean.name}">
+				<f:validateLength minimum="1" maximum="50" />
+			</p:inputText>
+
+			<h:outputText value="#{txt['policyInstance.policyName']}"
+				style="float: left;" />
+			<h:panelGrid columns="2">
+				<p:selectOneMenu id="_idPolicyItem"
+					label="#{txt['policyInstance.policyName']}"
+					value="#{policyInstanceBean.policyInstanceDetailObject}"
+					converter="policyInstanceUConverter" var="pp" filter="true"
+					filterMatchMode="contains">
+					<f:selectItems value="#{policyInstanceBean.policyMap}"
+						var="policySelected" itemValue="#{policySelected}"
+						itemLabel="#{policySelected.namePolicy}" />
+					<p:column>
+						<h:outputText value="#{pp.idPolicy}" />
+					</p:column>
+					<p:column>
+						<h:outputText value="#{pp.namePolicy}" />
+					</p:column>
+				</p:selectOneMenu>
+				<p:commandButton id="_newPolicy" icon="#{txt['icons.plus']}"
+					onclick="PF('_policyAddWidget').show()"
+					styleClass="botones-catalogos" type="button"
+					disabled="#{not policyInstanceBean.authorizations.contains('policy')}" />
+				<p:tooltip id="_addPolicyToolTip" for="_newPolicy"
+					value="#{txt['tooltip.addPolicy']}" trackMouse="true" />
+			</h:panelGrid>
+
+		</h:panelGrid>
+
+		<h:panelGrid styleClass="panelGrid" columns="2">
+			<p:commandButton styleClass="panelButton"
+				actionListener="#{policyInstanceBean.insertPolicyInstance()}"
+				process="@this,_idPInstanceValue,_policyInstanceNameValue,_idPolicyItem,policyInstanceTable"
+				oncomplete="PF('_policyInstanceTableWidget').clearFilters();"
+				update="
+                formJosm:_growlJOSM,
+                #{parentForm}:_idPInstanceValue,
+                #{parentForm}:_policyInstanceNameValue,
+                #{parentForm}:_idPolicyItem,
+                #{parentForm}:policyInstanceTable"
+				id="_savePolicyInstances" icon="#{txt['icons.save']}"
+				disabled="#{not policyInstanceBean.authorizations.contains(txt['authorization.create'])}" />
+			<p:commandButton styleClass="panelButton"
+				actionListener="#{policyInstanceBean.refreshPolicyInstanceBean()}"
+				process="@this" id="_refreshPolicyInstances"
+				icon="#{txt['icons.refresh']}"
+				oncomplete="PF('_policyInstanceTableWidget').clearFilters();"
+				update="#{parentForm}:policyInstanceTable
+                #{parentForm}:_idPInstanceValue
+                #{parentForm}:_policyInstanceNameValue
+                #{parentForm}:_idPolicyItem"
+				disabled="#{not policyInstanceBean.authorizations.contains(txt['authorization.clear'])}">
+				<p:resetInput target="#{parentForm}:_dataPolicyInstance" />
+			</p:commandButton>
+			<p:tooltip id="_toolTipTrackSavePolicyInstances"
+				for="_savePolicyInstances" value="#{txt['tooltip.save']}"
+				trackMouse="true" />
+			<p:tooltip id="_toolTipTrackRefreshPolicyInstances"
+				for="_refreshPolicyInstances" value="#{txt['tooltip.refresh']}"
+				trackMouse="true" />
+		</h:panelGrid>
+	</h:panelGrid>
+
+</h:panelGroup>
+
+<p:dataTable id="policyInstanceTable" var="policyInstance"
+	value="#{policyInstanceBean.policyInstanceDetail}"
+	styleClass="wrapTable" paginator="true" rows="5"
+	filteredValue="#{policyInstanceBean.policyInstanceDetailFilter}"
+	paginatorTemplate="{FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}"
+	paginatorPosition="bottom" emptyMessage="#{txt['emptyTbl']}"
+	filterDelay="1000" widgetVar="_policyInstanceTableWidget">
+	<f:facet name="header">
+		<h:outputLabel value="#{txt['policyInstance.Title']}" />
+	</f:facet>
+	<p:column filterBy="#{policyInstance.idPolicyInstance}"
+		filterMatchMode="exact" headerText="#{txt['policyInstance.Id']}"
+		sortBy="#{policyInstance.idPolicyInstance}" resizable="false"
+		styleClass="columnStyle">
+		<h:outputText value="#{policyInstance.idPolicyInstance}" />
+	</p:column>
+
+	<p:column filterBy="#{policyInstance.namePolicyInstance}"
+		filterMatchMode="contains"
+		sortBy="#{policyInstance.namePolicyInstance}" resizable="false"
+		styleClass="columnStyle" headerText="#{txt['policyInstance.Name']}">
+		<h:outputText value="#{policyInstance.namePolicyInstance}" />
+	</p:column>
+
+	<p:column filterBy="#{policyInstance.idPolicy}" filterMatchMode="exact"
+		sortBy="#{policyInstance.idPolicy}" resizable="false"
+		styleClass="columnStyle" headerText="#{txt['policyInstance.Id']}">
+		<h:outputText value="#{policyInstance.idPolicy}" />
+	</p:column>
+
+	<p:column filterBy="#{policyInstance.namePolicy}"
+		filterMatchMode="contains" sortBy="#{policyInstance.namePolicy}"
+		resizable="false" styleClass="columnStyle"
+		headerText="#{txt['policyInstance.policyName']}">
+		<h:outputText value="#{policyInstance.namePolicy}" />
+	</p:column>
+
+	<p:column styleClass="columnStyle">
+		<p:commandButton
+			disabled="#{not policyInstanceBean.authorizations.contains(txt['authorization.edit'])}"
+			icon="#{txt['icons.pencil']}"
+			actionListener="#{policyInstanceBean.updatePolicyInstance(policyInstance)}"
+			process="@this"
+			update=" #{parentForm}:_idPInstanceValue,
+                #{parentForm}:_policyInstanceNameValue,
+                #{parentForm}:_idPolicyItem"
+			id="_editPolicyInstances">
+			<p:resetInput target="#{parentForm}:_dataPolicyInstance" />
+		</p:commandButton>
+		<p:tooltip id="_toolTipTrack_editPolicyInstances"
+			for="_editPolicyInstances" value="#{txt['tooltip.edit']}"
+			trackMouse="true" />
+		<p:commandButton
+			disabled="#{not policyInstanceBean.authorizations.contains(txt['authorization.delete'])}"
+			icon="#{txt['icons.close']}" process="@this"
+			onclick="PF('_ConfirmDeleteMessagePolicyInstanceWidget').show()"
+			id="_deletePolicyInstances">
+			<p:resetInput target="#{parentForm}:_dataPolicyInstance" />
+			<f:setPropertyActionListener
+				value="#{policyInstance.idPolicyInstance}"
+				target="#{policyInstanceBean.idPolicyInstanceDelete}" />
+		</p:commandButton>
+		<p:tooltip id="_toolTipTrackDeletePolicyInstances"
+			for="_deletePolicyInstances" value="#{txt['tooltip.delete']}"
+			trackMouse="true" />
+
+	</p:column>
+
+</p:dataTable>
+
+
+<p:confirmDialog id="_ConfirmDeleteMessagePolicyInstance"
+	widgetVar="_ConfirmDeleteMessagePolicyInstanceWidget" global="true"
+	showEffect="fade" hideEffect="fade" closable="false"
+	header="#{txt['confirmDel.header']}"
+	message="#{txt['confirmDel.message']}">
+
+	<p:commandButton value="#{txt['confirmDel.yes']}" immediate="true"
+		process="@this"
+		actionListener="#{policyInstanceBean.deletePolicyInstance()}"
+		styleClass="ui-confirmdialog-yes" icon="#{txt['icons.check']}"
+		oncomplete="PF('_policyInstanceTableWidget').clearFilters();PF('_ConfirmDeleteMessagePolicyInstanceWidget').hide();"
+		onsuccess="PF('_policyInstanceTableWidget').clearFilters();PF('_ConfirmDeleteMessagePolicyInstanceWidget').hide();"
+		update="#{parentForm}:_dataPolicyInstance
+                         formJosm:_growlJOSM
+                         #{parentForm}:policyInstanceTable"
+		style="margin-left: 70px;" />
+
+	<p:commandButton value="#{txt['confirmDel.no']}" process="@this"
+		styleClass="ui-confirmdialog-no" icon="#{txt['icons.close']}"
+		oncomplete="PF('_ConfirmDeleteMessagePolicyInstanceWidget').hide()"
+		onsuccess="PF('_ConfirmDeleteMessagePolicyInstanceWidget').hide()" />
+</p:confirmDialog>
+
+<p:dialog id="_addMessageIncludePolicyInstance" width="80%" height="500"
+	widgetVar="_policyAddWidget" draggable="false" resizable="true"
+	closable="true" modal="true" appendTo="@form"
+	header="#{txt['policy.Title']}">
+
+	<p:ajax event="close" update="#{parentForm}:_idPolicyItem"
+		listener="#{policyInstanceBean.buildMap()}" />
+
+	<ui:include src="/Body/policyBody.xhtml">
+		<ui:param name="fromParent" value="true" />
+		<ui:param name="parentForm" value="#{parentForm}" />
+		<ui:param name="u" value="u" />
+		<ui:param name="sid" value="sid" />
+	</ui:include>
+
+</p:dialog>
+
+</html>

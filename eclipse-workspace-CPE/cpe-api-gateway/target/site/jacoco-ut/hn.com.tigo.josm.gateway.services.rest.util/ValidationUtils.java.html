@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../.resources/report.css" type="text/css"/><link rel="shortcut icon" href="../.resources/report.gif" type="image/gif"/><title>ValidationUtils.java</title><link rel="stylesheet" href="../.resources/prettify.css" type="text/css"/><script type="text/javascript" src="../.resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../.sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">cpe-api-gateway</a> &gt; <a href="index.source.html" class="el_package">hn.com.tigo.josm.gateway.services.rest.util</a> &gt; <span class="el_source">ValidationUtils.java</span></div><h1>ValidationUtils.java</h1><pre class="source lang-java linenums">package hn.com.tigo.josm.gateway.services.rest.util;
+
+import java.io.File;
+import java.io.IOException;
+import java.net.URL;
+
+import org.apache.log4j.Logger;
+
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.node.ObjectNode;
+import com.github.fge.jackson.JsonLoader;
+import com.github.fge.jsonschema.core.exceptions.ProcessingException;
+import com.github.fge.jsonschema.core.report.LogLevel;
+import com.github.fge.jsonschema.core.report.ProcessingMessage;
+import com.github.fge.jsonschema.core.report.ProcessingReport;
+import com.github.fge.jsonschema.main.JsonSchema;
+import com.github.fge.jsonschema.main.JsonSchemaFactory;
+
+/**
+ * The ValidationUtils is a class that contains functions for management Json nodes and Json schemas.
+ * 
+ * @author Andres Felipe Hinestroza &lt;mailto:afhinestroza@stefanini.com /&gt;
+ * @version 1.0
+ * @since 2/06/2019
+ */
+public class ValidationUtils {
+
+	private static final String JSON_V4_SCHEMA_IDENTIFIER = &quot;http://json-schema.org/draft-04/schema#&quot;;
+	private static final String JSON_SCHEMA_IDENTIFIER_ELEMENT = &quot;$schema&quot;;
+<span class="fc" id="L30">	private static final Logger LOGGER = Logger.getLogger(ValidationUtils.class);</span>
+	
+	/**
+	 * Construct method responsible to create the ValidationUtils.java object.
+	 *
+	 */
+<span class="nc" id="L36">	private ValidationUtils() {</span>
+<span class="nc" id="L37">		LOGGER.info(&quot;Init ValidationUtils instance&quot;);</span>
+<span class="nc" id="L38">	}</span>
+	
+	
+	/**
+	 * Method responsible to gets JsonNode from a Json Text.
+	 * 
+	 * @param jsonText
+	 * @return JsonNode
+	 * @throws ProcessingException 
+	 */
+	public static JsonNode getJsonNode(String jsonText) throws ProcessingException {
+		try {
+<span class="fc" id="L50">			return JsonLoader.fromString(jsonText);</span>
+<span class="nc" id="L51">		} catch (IOException e) {</span>
+<span class="nc" id="L52">			LOGGER.error(e.getMessage(), e);</span>
+<span class="nc" id="L53">			throw new ProcessingException(e.getMessage(), e);</span>
+		}
+	}
+
+	/**
+	 * Method responsible to gets JsonNode from a file.
+	 * 
+	 * @param jsonFile
+	 * @return JsonNode
+	 * @throws ProcessingException
+	 */
+	public static JsonNode getJsonNode(File jsonFile) throws ProcessingException {
+		try {
+<span class="nc" id="L66">			return JsonLoader.fromFile(jsonFile);</span>
+<span class="nc" id="L67">		} catch (IOException e) {</span>
+<span class="nc" id="L68">			LOGGER.error(e.getMessage(), e);</span>
+<span class="nc" id="L69">			throw new ProcessingException(e.getMessage(), e);</span>
+		}
+	}
+
+	/**
+	 * Method responsible to gets JsonNode from a URL.
+	 * 
+	 * @param url
+	 * @return JsonNode
+	 * @throws ProcessingException
+	 */
+	public static JsonNode getJsonNode(URL url) throws ProcessingException {
+		try {
+<span class="nc" id="L82">			return JsonLoader.fromURL(url);</span>
+<span class="nc" id="L83">		} catch (IOException e) {</span>
+<span class="nc" id="L84">			LOGGER.error(e.getMessage(), e);</span>
+<span class="nc" id="L85">			throw new ProcessingException(e.getMessage(), e);</span>
+		}
+	}
+
+	/**
+	 * Method responsible to gets JsonNode from resources as wrapper.
+	 * 
+	 * @param resource
+	 * @return JsonNode
+	 * @throws ProcessingException
+	 */
+	public static JsonNode getJsonNodeFromResource(String resource) throws ProcessingException {
+		try {
+<span class="nc" id="L98">			return JsonLoader.fromResource(resource);</span>
+<span class="nc" id="L99">		} catch (IOException e) {</span>
+<span class="nc" id="L100">			LOGGER.error(e.getMessage(), e);</span>
+<span class="nc" id="L101">			throw new ProcessingException(e.getMessage(), e);</span>
+		}
+	}
+
+	/**
+	 * Method responsible to gets JsonSchemaNode from a json schema text.
+	 * 
+	 * @param schemaText
+	 * @return JsonSchema
+	 * @throws IOException
+	 * @throws ProcessingException
+	 */
+	public static JsonSchema getSchemaNode(String schemaText) throws ProcessingException {
+<span class="fc" id="L114">		final JsonNode schemaNode = getJsonNode(schemaText);</span>
+<span class="fc" id="L115">		return getJsonSchemaNode(schemaNode);</span>
+	} 
+
+	/**
+	 * Method responsible to gets JsonSchema from a file.
+	 * 
+	 * @param schemaFile
+	 * @return JsonSchema
+	 * @throws IOException
+	 * @throws ProcessingException
+	 */
+	public static JsonSchema getSchemaNode(File schemaFile) throws ProcessingException {
+<span class="nc" id="L127">		final JsonNode schemaNode = getJsonNode(schemaFile);</span>
+<span class="nc" id="L128">		return getJsonSchemaNode(schemaNode);</span>
+	} 
+
+	/**
+	 * Method responsible to gets JsonSchemaNode from schema file.
+	 * 
+	 * @param schemaFile
+	 * @return JsonSchema
+	 * @throws IOException
+	 * @throws ProcessingException
+	 */
+	public static JsonSchema getSchemaNode(URL schemaFile) throws ProcessingException {
+<span class="nc" id="L140">		final JsonNode schemaNode = getJsonNode(schemaFile);</span>
+<span class="nc" id="L141">		return getJsonSchemaNode(schemaNode);</span>
+	}
+
+	/**
+	 * Method responsible to gets JsonSchemaNode from resources.
+	 * 
+	 * @param resource
+	 * @return JsonSchema
+	 * @throws IOException
+	 * @throws ProcessingException
+	 */
+	public static JsonSchema getSchemaNodeFromResource(String resource) throws ProcessingException {
+<span class="nc" id="L153">		final JsonNode schemaNode = getJsonNodeFromResource(resource);</span>
+<span class="nc" id="L154">		return getJsonSchemaNode(schemaNode);</span>
+	} 
+
+	/**
+	 * Method responsible to validate JsonNode from JsonSchemaNode.
+	 * 
+	 * @param jsonSchemaNode
+	 * @param jsonNode
+	 * @throws ProcessingException
+	 */
+	public static void validateJson(JsonSchema jsonSchemaNode, JsonNode jsonNode) throws ProcessingException {
+<span class="fc" id="L165">		ProcessingReport report = jsonSchemaNode.validate(jsonNode);</span>
+<span class="pc bpc" id="L166" title="1 of 2 branches missed.">		if (!report.isSuccess()) {</span>
+<span class="pc bpc" id="L167" title="1 of 2 branches missed.">			for (ProcessingMessage processingMessage : report) {</span>
+<span class="fc bfc" id="L168" title="All 2 branches covered.">				if(LogLevel.ERROR.equals(processingMessage.getLogLevel())) {</span>
+<span class="fc" id="L169">					throw new ProcessingException(processingMessage);</span>
+				}
+<span class="fc" id="L171">				LOGGER.warn(processingMessage.getMessage());</span>
+<span class="fc" id="L172">			}</span>
+		}
+<span class="nc" id="L174">	} </span>
+
+	/**
+	 * Method responsible to validates the Json Text from JsonSchema definition.
+	 * 
+	 * @param schemaText
+	 * @param jsonText
+	 * @throws ProcessingException
+	 * @throws IOException
+	 */
+	public static void isJsonValidSchema(String schemaText, String jsonText) throws ProcessingException {
+<span class="nc" id="L185">		final JsonSchema schemaNode = getSchemaNode(schemaText);</span>
+<span class="nc" id="L186">		final JsonNode jsonNode = getJsonNode(jsonText);</span>
+<span class="nc" id="L187">		validateJson(schemaNode, jsonNode);</span>
+<span class="nc" id="L188">	}</span>
+	
+	/**
+	 * Method responsible to gets JsonSchme from Json node.
+	 * 
+	 * @param jsonNode
+	 * @return JsonSchema
+	 * @throws ProcessingException
+	 */
+	private static JsonSchema getJsonSchemaNode(JsonNode jsonNode) throws ProcessingException {
+<span class="fc" id="L198">		final JsonNode schemaIdentifier = jsonNode.get(JSON_SCHEMA_IDENTIFIER_ELEMENT);</span>
+<span class="pc bpc" id="L199" title="1 of 2 branches missed.">		if (null == schemaIdentifier) {</span>
+<span class="nc" id="L200">			((ObjectNode) jsonNode).put(JSON_SCHEMA_IDENTIFIER_ELEMENT, JSON_V4_SCHEMA_IDENTIFIER);</span>
+		}
+
+<span class="fc" id="L203">		final JsonSchemaFactory factory = JsonSchemaFactory.byDefault();</span>
+<span class="fc" id="L204">		return factory.getJsonSchema(jsonNode);</span>
+	} 
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.eclemma.org/jacoco">JaCoCo</a> 0.7.1.201405082137</span></div></body></html>

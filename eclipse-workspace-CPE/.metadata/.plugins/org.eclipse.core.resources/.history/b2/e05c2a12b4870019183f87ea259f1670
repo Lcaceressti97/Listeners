@@ -1,0 +1,10 @@
+package hn.com.tigo.josm.orchestrator.adapter.siebel.mock;
+
+import javax.ejb.Stateless;
+import javax.jws.WebService;
+
+@WebService
+@Stateless(mappedName = "GetSimcardInfoMockTask")
+public class SiebelGetSimcardInfoMockTask {
+
+}

@@ -1,0 +1,67 @@
+/*
+ * Copyright 2017 (C) Tigo Honduras
+ */
+package hn.com.tigo.cpe.siebel.driver.core;
+
+import hn.com.tigo.cpe.siebel.driver.common.HttpConnector;
+import hn.com.tigo.josm.common.adapter.dto.TaskResponseType;
+import hn.com.tigo.josm.common.exceptions.AdapterException;
+
+/**
+ * The Class Driver, defines the interface between the driver and adapter layers.
+ *
+ * @author harold.castillo
+ * @since 02-09-2017 10:40:34 PM
+ */
+public class SiebelDriver {
+	
+	private String userName;
+	private String password;
+	/** The {@link HttpConnector} instance*/
+	private HttpConnector httpConnector;
+	
+	/** The {@link HttpConnector} instance to USN service*/
+	private HttpConnector httpConnectorUSN;
+	
+	private HttpConnector httpConnectorGSCI;
+
+	private HttpConnector httpConnectorGPI;
+	
+	private HttpConnector httpConnectorGS;
+	/**
+	 * Instantiates a new driver.
+	 *
+	 * @param endpoint the endpoint of the service
+	 * @param endpointGPI 
+	 * @param endpointGSCI 
+	 */
+	public SiebelDriver(final String endpoint, final String endpointUSN, final String endpointGSCI,
+			final String endpointGPI, final String endpointGS, final String userName, final String password) {
+		httpConnector = new HttpConnector(endpoint);
+		httpConnectorUSN = new HttpConnector(endpointUSN);
+		httpConnectorGSCI = new HttpConnector(endpointGSCI);
+		httpConnectorGPI = new HttpConnector(endpointGPI);
+		httpConnectorGS = new HttpConnector(endpointGS);
+		this.userName = userName;
+		this.password = password;
+	}
+
+	/**
+	 * Execute the driver operation.
+	 *
+	 * @param abstractDriver
+	 *            the abstract driver
+	 * @return the task response type
+	 * @throws AdapterException
+	 *             the adapter exception
+	 */
+	public TaskResponseType executeDriver(final AbstractDriver<?> abstractDriver) throws AdapterException {
+		abstractDriver.setHttpConnector(httpConnector);
+		abstractDriver.setHttpConnectorUSN(httpConnectorUSN);
+		abstractDriver.setHttpConnectorGSCI(httpConnectorGSCI);
+		abstractDriver.setHttpConnectorGPI(httpConnectorGPI);
+		abstractDriver.setHttpConnectorGS(httpConnectorGS);
+		return abstractDriver.execute();
+	}
+
+}

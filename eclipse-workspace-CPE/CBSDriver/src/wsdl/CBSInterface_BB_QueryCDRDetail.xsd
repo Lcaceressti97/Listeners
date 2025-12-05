@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 编辑使用 XMLSpy v2006 U (http://www.altova.com) 由 any (any) -->
+<!-- edited with XMLSpy v2011 (http://www.altova.com) by TeaM DJiNN (TeaM DJiNN) -->
+<!-- 编辑使用 XMLSpy v2006 U (http://www.altova.com) 由 any (any) -->
+<!-- 编辑使用 XMLSpy v2006 U (http://www.altova.com) 由 any (any) -->
+<!-- 编辑使用 XMLSpy v2006 U (http://www.altova.com) 由 any (any) -->
+<!-- 编辑使用 XMLSpy v2006 U (http://www.altova.com) 由 any (any) -->
+<!-- 编辑使用 XMLSpy v2006 U (http://www.altova.com) 由 any (any) -->
+<!-- 编辑使用 XMLSpy v2006 U (http://www.altova.com) 由 any (any) -->
+<!-- 编辑使用 XMLSpy v2006 U (http://www.altova.com) 由 any (any) -->
+<!-- 编辑使用 XMLSpy v2006 U (http://www.altova.com) 由 any (any) -->
+<!-- 编辑使用 XMLSpy v2006 U (http://www.altova.com) 由 any (any) -->
+<!-- 编辑使用 XMLSpy v2006 U (http://www.altova.com) 由 any (any) -->
+<!-- 编辑使用 XMLSpy v2006 U (http://www.altova.com) 由 any (any) -->
+<!-- edited with XML Spy v4.4 U (http://www.xmlspy.com) by Wangzhandong (Huawei) -->
+<!-- 编辑使用 XMLSpy v2006 U (http://www.altova.com) 由 any (any) -->
+<!-- 编辑使用 XMLSpy v2006 U (http://www.altova.com) 由 any (any) -->
+<xs:schema xmlns:bbcommon="http://www.huawei.com/bme/cbsinterface/bbcommon" xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" attributeFormDefault="unqualified">
+	<xs:import namespace="http://www.huawei.com/bme/cbsinterface/bbcommon" schemaLocation="CBSInterface_BB_Common.xsd"/>
+	<!--Query CDR-->
+	<xs:complexType name="QueryCDRDetailRequest">
+		<xs:sequence>
+			<xs:element name="PrimaryIdentity" type="xs:string">
+				<xs:annotation>
+					<xs:documentation>Come from the response message of QueryCDR.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="CdrSeq" type="xs:string">
+				<xs:annotation>
+					<xs:documentation>CDR Sequence, come from the response message of QueryCDR.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="StartTime" type="xs:string">
+				<xs:annotation>
+					<xs:documentation>CDR Begin time, come from the response message of QueryCDR.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="EndTime" type="xs:string" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>CDR End time, come from the response message of QueryCDR.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="BillCycleID" type="xs:string">
+				<xs:annotation>
+					<xs:documentation>Come from the response message of QueryCDR.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="QueryCDRDetailResult">
+		<xs:sequence>
+			<xs:element name="CDRInfo" minOccurs="0">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="CdrSeq" type="xs:string"/>
+						<xs:element name="VolumeInfo" minOccurs="0">
+							<xs:complexType>
+								<xs:sequence>
+									<xs:element name="FreeUnitList" minOccurs="0" maxOccurs="unbounded">
+										<xs:complexType>
+											<xs:sequence>
+												<xs:element name="FreeUnitType" type="xs:string"/>
+												<xs:element name="FreeUnitTypeName" type="xs:string" minOccurs="0"/>
+												<xs:element name="Amount" type="xs:long"/>
+												<xs:element name="FreeUnitId" type="xs:long"/>
+												<xs:element name="OwnerType" type="xs:string"/>
+												<xs:element name="OwnerID" type="xs:long"/>
+											</xs:sequence>
+										</xs:complexType>
+									</xs:element>
+								</xs:sequence>
+							</xs:complexType>
+						</xs:element>
+						<xs:element name="ChargeDetail" minOccurs="0" maxOccurs="unbounded">
+							<xs:complexType>
+								<xs:sequence>
+									<xs:element name="ChargeCode" type="xs:string"/>
+									<xs:element name="ChargeCodeName" type="xs:string"/>
+									<xs:element name="ChargeAmount" type="xs:long"/>
+									<xs:element name="PayAcctKey" type="xs:string"/>
+									<xs:element name="PayObjClass" type="xs:string"/>
+									<xs:element name="PayObjType" type="xs:string"/>
+									<xs:element name="BalanceTypeName" type="xs:string" minOccurs="0"/>
+									<xs:element name="PayObjID" type="xs:long"/>
+									<xs:element name="OfferingID" type="xs:integer" minOccurs="0"/>
+									<xs:element name="PlanID" type="xs:long" minOccurs="0"/>
+									<xs:element name="CurrencyID" type="xs:integer"/>
+									<xs:element name="Tax" minOccurs="0" maxOccurs="unbounded">
+										<xs:complexType>
+											<xs:sequence>
+												<xs:element name="TaxCode" type="xs:string"/>
+												<xs:element name="TaxAmt" type="xs:long"/>
+											</xs:sequence>
+										</xs:complexType>
+									</xs:element>
+								</xs:sequence>
+							</xs:complexType>
+						</xs:element>
+						<xs:element name="AdditionalProperty" minOccurs="0" maxOccurs="unbounded">
+							<xs:annotation>
+								<xs:documentation>It is reserved for future extension</xs:documentation>
+							</xs:annotation>
+							<xs:complexType>
+								<xs:sequence>
+									<xs:element name="Code" type="xs:string"/>
+									<xs:element name="Value" type="xs:string"/>
+								</xs:sequence>
+							</xs:complexType>
+						</xs:element>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+</xs:schema>

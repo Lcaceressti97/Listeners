@@ -1,0 +1,55 @@
+/**
+ * CbsAdapter.java
+ * CbsAdapter
+ * Copyright (c) Tigo Honduras.
+ */
+package hn.com.tigo.josm.orchestrator.adapter.siebel;
+
+import static javax.ejb.ConcurrencyManagementType.BEAN;
+
+import java.util.Map;
+
+import javax.ejb.ConcurrencyManagement;
+import javax.ejb.DependsOn;
+import javax.ejb.Singleton;
+import javax.ejb.Startup;
+
+import hn.com.tigo.cpe.siebel.driver.core.SiebelDriver;
+import hn.com.tigo.josm.common.adapter.AbstractAdapter;
+import hn.com.tigo.josm.common.adapter.config.ConnectionConfig;
+import hn.com.tigo.josm.common.exceptions.AdapterException;
+
+/**
+ * SiebelAdapter, This class provides a method for creating the SiebelAdapter and obtain the adapter's configuration.
+ *
+ * @author David Diaz
+ * @since 11/05/2018 2:37 P.M.
+ * @version 1.0
+ */
+@Singleton
+@Startup
+@DependsOn("MonitoringManager")
+@ConcurrencyManagement(BEAN)
+public class SiebelAdapter extends AbstractAdapter<SiebelDriver> {
+
+	/**
+	 * Instantiates a new SiebelAdapter instance.
+	 */
+	public SiebelAdapter() {
+		super();
+	}
+
+	/* (non-Javadoc)
+	 * @see hn.com.tigo.josm.common.adapter.AbstractAdapter#createDriver()
+	 */
+	@Override
+	public SiebelDriver createDriver() throws AdapterException {
+		final Map<String, ConnectionConfig> connection = this.getConfigurationType().getDriverConfig().getConnections();
+		final String endpoint = connection.get("activation").getParameters().get("endpoint");
+		final String endpointUSN = connection.get("updateStatus").getParameters().get("endpoint");
+		final String endpointGSCI = connection.get("getSimcardInfo").getParameters().get("endpoint");
+		final String endpointGPI = connection.get("getPersonalInformation").getParameters().get("endpoint");
+		return new SiebelDriver(endpoint, endpointUSN, endpointGSCI, endpointGPI);
+	}
+
+}

@@ -1,0 +1,112 @@
+/**
+ * ConfigurationJosm.java
+ * Common-Configuration
+ * Copyright (c) Tigo Honduras.
+ */
+package hn.com.tigo.josm.common.configuration.implementation;
+
+import java.io.FileNotFoundException;
+import java.io.IOException;
+
+import javax.ejb.EJB;
+import javax.ejb.Stateless;
+import javax.jws.WebService;
+import javax.xml.bind.JAXBException;
+
+import hn.com.tigo.josm.common.configuration.dto.ResponseJOSM;
+import hn.com.tigo.josm.common.exceptions.ConfigurationException;
+import hn.com.tigo.josm.common.interfaces.ConfigurationJosmRemote;
+
+/**
+ * The class ConfigurationJosm contains the calls of the methods from
+ * ConfigurationImpl class and expose them into a web service methods.
+ *
+ * @author Gary Gonzalez Zepeda <mailto:ggzepeda@stefanini.com/>
+ * @version 1.0.0
+ * @since Mar 20, 2017
+ */
+@Stateless(mappedName = "ConfigurationJosm")
+@WebService(serviceName = "ConfigurationService", endpointInterface = "hn.com.tigo.josm.common.interfaces.IConfigurationJosm")
+public class ConfigurationJosm implements ConfigurationJosmRemote {
+
+	/** The configuration implementation EJB injection. */
+	@EJB
+	private ConfigurationImpl configurationImpl;
+
+	/**
+	 * Create a ConfigurationJosm instance and load properties from file system.
+	 */
+	public ConfigurationJosm() {
+	}
+
+	/**
+	 * Method responsible to get the current configuration of a component from
+	 * Data Base.
+	 *
+	 * @param fileName
+	 *            the file name of the configuration of the component.
+	 * @return the current configuration response.
+	 * @throws ConfigurationException
+	 *             the configuration exception
+	 */
+	@Override
+	public String getCurrentConfiguration(final String fileName) throws ConfigurationException {
+
+		return configurationImpl.getCurrentConfiguration(fileName);
+
+	}
+
+	/**
+	 * Method responsible to persist any configuration in Oracle database.
+	 *
+	 * @param fileName
+	 *            the file name of the configuration of the component.
+	 * @param fileConfiguration
+	 *            the file configuration in a JSON format.
+	 * @param token
+	 *            token.
+	 * @return the configuration response
+	 * @throws ConfigurationException
+	 *             the configuration exception
+	 */
+	@Override
+	public String persistConfiguration(final String fileName, final String fileConfiguration,
+			  final String token)
+			throws ConfigurationException {
+		System.out.println(token);
+		System.out.println(fileName);
+		System.out.println(fileConfiguration);
+			//return configurationImpl.persistConfiguration(fileName, fileConfiguration, token);
+	return null;
+	}
+
+	/**
+	 * Gets the configuration object wrapped in a response.
+	 *
+	 * @param request
+	 *            the package for the desired configuration.
+	 * @return the configuration object wrapped in a response.
+	 * @throws JAXBException
+	 *             the exception thrown whenever the unmarshalling fails.
+	 */
+	@Override
+	public ResponseJOSM getConfiguration(final String canonicalName)
+			throws JAXBException, IOException, FileNotFoundException {
+
+		return configurationImpl.getConfiguration(canonicalName);
+
+	}
+
+	/**
+	 * Gets any file from the server properties path and sends the byte array.
+	 *
+	 * @param path
+	 *            the path of the file
+	 * @return the byte array from system.
+	 */
+	@Override
+	public byte[] getFileFromSystem(final String path) {
+		return configurationImpl.getFileFromSystem(path);
+	}
+
+}

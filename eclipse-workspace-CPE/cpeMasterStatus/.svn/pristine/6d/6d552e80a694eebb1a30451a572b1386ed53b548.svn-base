@@ -1,0 +1,72 @@
+package hn.com.tigo.josm.orchestrator.adapter.pool;
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
+
+public class Connect {
+
+	private Connection conexion;
+	private String url = "jdbc:oracle:thin:@//192.168.128.133:1521/cbsdb.celtel.net";
+	private String usuario = "CBS_DEV";
+	private String contrasena = "Todavia2015";
+	
+	
+	public Connect (){
+		Establecerconexion();
+	}
+	public Connection getConexion(){
+		return this.conexion;
+	}
+	
+	public void  Establecerconexion(){
+		try{
+			Class.forName("oracle.jdbc.driver.OracleDriver");
+			conexion = DriverManager.getConnection(url,usuario,contrasena);
+			
+		}catch(ClassNotFoundException e){
+			e.printStackTrace();
+		}catch(SQLException e){
+			e.printStackTrace();
+		}
+	
+	}
+	
+	 public Connection getConexionRepor() throws Exception{
+	        Class.forName("oracle.jdbc.driver.OracleDriver");
+	        conexion = DriverManager.getConnection(url, usuario, contrasena);
+	        return conexion;
+	    }
+	 
+	 public void cerrarconexion(){
+			try{
+				
+				conexion.close();
+			}catch(SQLException e){
+				
+				e.printStackTrace();
+			}
+		}
+	 
+	 public void test(String[] subscriber) {
+		 
+		 int b = 0;
+		 try{
+				Statement instruccion = conexion.createStatement();
+				ResultSet resultado = instruccion.executeQuery(
+					"select subscriber from DUMP_MS_HOME");
+			
+			while (resultado.next()) {
+				Subscriber as = new Subscriber(resultado.getString("subscriber"));
+				System.out.println(b);
+				subscriber[b] = as.toString();
+				b++;
+			  }
+					
+			}catch(SQLException e){
+				e.printStackTrace();
+			}
+	 }
+}

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tns:ResponseJOSM
+	xmlns:tns="http://www.tigo.com.hn/ResponseJOSM" xmlns:tns2="http://www.tigo.com.hn/configuration/AdapterConfigType/V1"
+	xmlns:tns8="http://tigo.com.hn/KannelAdapterConfigType/V1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.tigo.com.hn/ResponseJOSM ResponseJOSM.xsd ">
+	<tns:Configurations>
+		<tns:configExpiration>60000</tns:configExpiration>
+		<tns8:KannelAdapterConfig>
+			<tns2:DriverConfig>
+				<tns2:endPoint>http://192.168.161.4:13013/cgi-bin/sendsms</tns2:endPoint>
+				<tns2:user>hngSMS2</tns2:user>
+				<tns2:password>hngSMS</tns2:password>
+				<tns2:request_timeOut>3000</tns2:request_timeOut>
+				<tns2:conect_timeOut>3000</tns2:conect_timeOut>
+			</tns2:DriverConfig>
+			<tns2:MaitenanceConfig>
+				<tns2:time>0</tns2:time>
+			</tns2:MaitenanceConfig>
+			<tns2:MaxThroughput>100</tns2:MaxThroughput>
+			<tns2:DriverPoolSize>40</tns2:DriverPoolSize>
+		</tns8:KannelAdapterConfig>
+	</tns:Configurations>
+	<tns:status>
+		<tns:status>OK</tns:status>
+		<tns:code>0000</tns:code>
+	</tns:status>
+</tns:ResponseJOSM>

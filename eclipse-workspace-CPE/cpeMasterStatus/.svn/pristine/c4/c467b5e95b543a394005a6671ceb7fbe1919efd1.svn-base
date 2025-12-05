@@ -1,0 +1,310 @@
+package hn.com.tigo.josm.orchestrator.adapter.pool;
+
+import java.util.Random;
+import java.util.UUID;
+
+import org.apache.log4j.Logger;
+
+import hn.com.tigo.josm.common.exceptions.AdapterException;
+import hn.com.tigo.josm.orchestrator.ms.driver.cassandra.ConnectionFactory;
+import hn.com.tigo.josm.orchestrator.ms.driver.config.AttributeDetail;
+import hn.com.tigo.josm.orchestrator.ms.driver.config.ProfileDetail;
+import hn.com.tigo.josm.orchestrator.ms.driver.core.Driver;
+import hn.com.tigo.josm.orchestrator.ms.driver.entities.SubscriberEntity;
+import hn.com.tigo.josm.orchestrator.ms.driver.entities.SubscriberProfileEntity;
+import hn.com.tigo.josm.orchestrator.ms.driver.operations.CreateSubscriberOperation;
+import hn.com.tigo.josm.orchestrator.ms.driver.operations.CreateSubscriberProfileOperation;
+
+/**
+ * WorkerProfileThread.
+ *
+ * @author Gary Gonzalez Zepeda <mailto:ggzepeda@stefanini.com />
+ * @author Yuny Rene Rodriguez Perez <mailto: yrperez@stefanini.com />
+ * @version
+ * @see
+ * @since 07-06-2018 01:45:48 PM 2018
+ */
+public class WorkerProfileThread implements Runnable {
+
+	/** The Constant LOGGER. */
+	private static final transient Logger LOGGER = Logger.getLogger(WorkerProfileThread.class);
+
+	/** Attribute that determine value. */
+	private final int value;
+
+	/**
+	 * Instantiates a new worker profile thread.
+	 *
+	 * @param value
+	 *            the value
+	 */
+	public WorkerProfileThread(int value) {
+		super();
+		this.value = value;
+	}
+
+	/* (non-Javadoc)
+	 * @see java.lang.Runnable#run()
+	 */
+	@Override
+	public void run() {
+
+		try {
+
+			insert(value, subscriberType());
+			attribute(value);
+			LOGGER.info(value);
+		} catch (AdapterException e) {
+			e.printStackTrace();
+		}
+	}
+
+	/**
+	 * Subscriber type.
+	 *
+	 * @return the string
+	 */
+	private String subscriberType() {
+
+		int num1 = 65;
+		int num2 = 68;
+
+		int letterRandom = (int) Math.floor(Math.random() * (num2 - num1) + num1);
+
+		String letter = String.valueOf((char) letterRandom);
+		return letter;
+
+	}
+
+	/**
+	 * Insert.
+	 *
+	 * @param subscriber
+	 *            the subscriber
+	 * @param subscriber_type
+	 *            the subscriber type
+	 * @throws AdapterException
+	 *             the adapter exception
+	 */
+	private void insert(long subscriber, String subscriber_type) throws AdapterException {
+		final SubscriberEntity entity = new SubscriberEntity(ConnectionFactory.getConnectionManager());
+
+		entity.setSubscriberNumber(subscriber);
+		entity.setType(subscriber_type);
+		final Driver driver = new Driver();
+		driver.execute(new CreateSubscriberOperation(entity));
+
+	}
+
+	/**
+	 * Insert.
+	 *
+	 * @param number
+	 *            the number
+	 * @param attribute
+	 *            the attribute
+	 * @param letter
+	 *            the letter
+	 * @param profile
+	 *            the profile
+	 * @param value
+	 *            the value
+	 * @throws AdapterException
+	 *             the adapter exception
+	 */
+	private void insertProfile(long number, String attribute, String letter, String profile, String value)
+			throws AdapterException {
+
+		final SubscriberProfileEntity entity = new SubscriberProfileEntity(ConnectionFactory.getConnectionManager());
+		entity.setComments(letter);
+		entity.setProfile(profile);
+		entity.setProfileType(letter);
+		entity.setSubscriberNumber(number);
+		entity.setTransactionId(UUID.randomUUID().toString());
+
+		final AttributeDetail attributeDetail = new AttributeDetail();
+		attributeDetail.setName(attribute);
+		attributeDetail.setValue(value);
+
+		final ProfileDetail profileDetail = new ProfileDetail();
+		profileDetail.getAtributeList().add(attributeDetail);
+
+		final Driver driver = new Driver();
+		driver.execute(new CreateSubscriberProfileOperation(entity, profileDetail));
+
+	}
+
+	/**
+	 * Type subscriber.
+	 *
+	 * @return the string
+	 */
+	private String typeSubscriber() {
+
+		String type1 = "Prepago";
+		String type2 = "Pospago";
+		String type3 = "Hibrido";
+		int n = 3;
+		String[] result = new String[n];
+
+		result[0] = type1;
+		result[1] = type2;
+		result[2] = type3;
+
+		String request = result[random(n)];
+		return request;
+
+	}
+
+	/**
+	 * Annexed.
+	 *
+	 * @return the string
+	 */
+	private String annexed() {
+
+		Random rnd = new Random();
+		rnd.setSeed(System.currentTimeMillis());
+		int al6 = 100000 + rnd.nextInt(900000);
+		String request = String.valueOf(al6);
+		return request;
+	}
+
+	/**
+	 * Share.
+	 *
+	 * @return the string
+	 */
+	private String share() {
+
+		String type1 = "400mb";
+		String type2 = "500mb";
+		int n = 2;
+		String[] result = new String[n];
+
+		result[0] = type1;
+		result[1] = type2;
+
+		String request = result[random(n)];
+		return request;
+	}
+
+	/**
+	 * Service.
+	 *
+	 * @return the string
+	 */
+	private String service() {
+
+		String type1 = "Paquete HBO";
+		String type2 = "Paquete Cinemax";
+		int n = 2;
+		String[] result = new String[n];
+
+		result[0] = type1;
+		result[1] = type2;
+
+		String request = result[random(n)];
+		return request;
+	}
+
+	/**
+	 * Package T.
+	 *
+	 * @return the string
+	 */
+	private String packageT() {
+
+		String type1 = "Paquete 400";
+		String type2 = "Paquete 500";
+		int n = 2;
+		String[] result = new String[n];
+
+		result[0] = type1;
+		result[1] = type2;
+
+		String request = result[random(n)];
+		return request;
+	}
+
+	/**
+	 * Attribute.
+	 *
+	 * @param number
+	 *            the number
+	 * @throws AdapterException
+	 *             the adapter exception
+	 */
+	public void attribute(long number) throws AdapterException {
+
+		String[] result = new String[5];
+		result[0] = "Tipo Subscriptor";
+		result[1] = "Anexo";
+		result[2] = "Cuota";
+		result[3] = "Servicio";
+		result[4] = "Paquete";
+
+		for (int i = 0; i < 5; i++) {
+
+			switch (i) {
+
+			case 0:
+				insertProfile(number, result[i], subscriberType(), profile(), typeSubscriber());
+				break;
+
+			case 1:
+				insertProfile(number, result[i], subscriberType(), profile(), annexed());
+				break;
+
+			case 2:
+				insertProfile(number, result[i], subscriberType(), profile(), share());
+				break;
+
+			case 3:
+				insertProfile(number, result[i], subscriberType(), profile(), service());
+				break;
+
+			case 4:
+				insertProfile(number, result[i], subscriberType(), profile(), packageT());
+				break;
+			default:
+				break;
+			}
+		}
+	}
+
+	/**
+	 * Profile.
+	 *
+	 * @return the string
+	 */
+	private String profile() {
+
+		String type1 = "AS 400";
+		String type2 = "Internet";
+		String type3 = "Amsys";
+		int n = 3;
+		String[] result = new String[n];
+
+		result[0] = type1;
+		result[1] = type2;
+		result[2] = type3;
+
+		String request = result[random(n)];
+		return request;
+	}
+
+	/**
+	 * Random.
+	 *
+	 * @param n
+	 *            the n
+	 * @return the int
+	 */
+	private int random(int n) {
+
+		int numRandom = (int) Math.floor(Math.random() * n);
+		return numRandom;
+	}
+
+}

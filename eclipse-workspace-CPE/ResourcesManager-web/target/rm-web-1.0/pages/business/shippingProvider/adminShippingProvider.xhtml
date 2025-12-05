@@ -1,0 +1,745 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:rm="http://www.millicom.com/jsf/rm">
+
+	<f:metadata>
+		<f:event
+			listener="#{adminShippingProviderView.adminShippingProviderImpl.preRenderViewListener}"
+			type="preRenderView" />
+	</f:metadata>
+
+	<ui:decorate template="/layout/template.xhtml">
+
+		<ui:define name="body">
+
+			<rm:form id="formAdminMaterial">
+
+				<ui:define name="contentSection">
+
+					<script>
+						function controlNumbertag(e) {
+							tecla = (document.all) ? e.keyCode : e.which;
+							if (tecla == 8)
+								return true;
+							else if (tecla == 0 || tecla == 9)
+								return true;
+							patron = /[0-9\s]/;
+							te = String.fromCharCode(tecla);
+							return patron.test(te);
+						}
+					</script>
+
+					<p:panel header="#{msg.header_shippingProvider}"
+						rendered="#{adminShippingProviderView.adminShippingProviderImpl.supervisor}">
+
+						<p:panel style="border:0">
+
+							<h:panelGrid id="pnlShippingSend" columns="2" width="100%">
+								<ui:decorate template="/layout/edit.xhtml">
+									<ui:define name="label">#{msg.label_common_provider}</ui:define>
+
+									<p:selectOneMenu id="inputProvider" styleClass="fieldForForm"
+										value="#{adminShippingProviderView.adminShippingProviderImpl.provider}"
+										filter="true" filterMatchMode="contains">
+										<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+										<f:selectItems value="#{sessionScope.USER_PROVIDERS}"
+											var="providerVar" itemValue="#{providerVar}"
+											itemLabel="#{providerVar.name}" />
+										<f:converter converterId="entityConverter" />
+										<p:ajax partialSubmit="true" event="blur" />
+									</p:selectOneMenu>
+									<ui:param name="idField" value="inputProvider" />
+									<ui:param name="required" value="true" />
+								</ui:decorate>
+
+								<ui:decorate template="/layout/edit.xhtml">
+									<ui:define name="label">#{msg.label_shippingId}</ui:define>
+
+									<p:inputText readonly="true" id="outputShippingId"
+										styleClass="number"
+										value="#{adminShippingProviderView.adminShippingProviderImpl.shippingId}">
+									</p:inputText>
+
+									<p:spacer width="10px" />
+
+									<p:commandButton id="btnSendShipping"
+										value="#{msg.label_shipping}" process="@form"
+										action="#{adminShippingProviderView.adminShippingProviderImpl.preSendShipping}"
+										update=":dialogComment :formAdminMaterial">
+									</p:commandButton>
+									<ui:param name="idField" value="outputShippingId" />
+
+								</ui:decorate>
+							</h:panelGrid>
+
+							<rm:sectionFormTableNoPager idSection="sectionAdminMaterial"
+								managedBean="adminShippingProviderView"
+								header="#{msg.message_header_materialsinventory}"
+								render="tableAdminMaterial" table="tableAdminMaterial"
+								idForm="formAdminMaterial" showButtonExport="true"
+								dataModel="#{adminShippingProviderView.adminShippingProviderImpl.warehouseMaterialList}">
+
+								<p:dataTable rowKey="#{data.id}" rowKeyVar="rkv"
+									emptyMessage="#{msg.label_common_noData}"
+									id="tableAdminMaterial" widgetVar="tableAdminMaterial"
+									value="#{adminShippingProviderView.adminShippingProviderImpl.warehouseMaterialList.resultList}"
+									var="data" height="350px" rowIndexVar="rowIndex" rows="10"
+									selection="#{adminShippingProviderView.adminShippingProviderImpl.warehouseMaterialList.listSelected}"
+									paginator="true" rowsPerPageTemplate="10,50,100"
+									rowStyleClass="#{data.invalidAvalaible ? 'invalidRow' : null}"
+									paginatorPosition="bottom" paginatorAlwaysVisible="true"
+									currentPageReportTemplate="#{msg.label_common_page} {currentPage} #{msg.label_common_page_of} {totalPages} - {totalRecords} #{msg.label_common_page_total}"
+									paginatorTemplate="{FirstPageLink} {PreviousPageLink} {RowsPerPageDropdown} {NextPageLink} {LastPageLink} {CurrentPageReport}"
+									sortMode="single">
+
+									<p:ajax event="toggleSelect"
+										update=":formAdminMaterial:btnSendShipping" />
+
+									<p:ajax event="rowSelectCheckbox"
+										update=":formAdminMaterial:btnSendShipping" />
+
+									<p:ajax event="rowUnselectCheckbox"
+										update=":formAdminMaterial:btnSendShipping" />
+
+									<p:ajax event="rowSelect"
+										update=":formAdminMaterial:btnSendShipping" />
+
+									<p:ajax event="rowUnselect"
+										update=":formAdminMaterial:btnSendShipping" />
+
+									<p:ajax event="sort"
+										listener="#{adminShippingProviderView.adminShippingProviderImpl.warehouseMaterialList.onSort}" />
+
+									<p:column styleClass="selectColumn" selectionMode="multiple" />
+
+									<p:column headerText="#{msg.label_material_code}"
+										styleClass="codeColumn" sortBy="#{data.code}"
+										filterBy="#{data.code}" filterMatchMode="contains"
+										filterMaxLength="20" filterStyleClass="filterColumnHeader">
+										<h:outputText id="outputCode" value="#{data.code}"
+											styleClass="textfield" />
+									</p:column>
+
+									<p:column headerText="#{msg.label_common_name}"
+										styleClass="nameColumn" sortBy="#{data.name}"
+										filterBy="#{data.name}" filterMatchMode="contains"
+										filterMaxLength="64" filterStyleClass="filterColumnHeader">
+										<h:outputText id="outputName" value="#{data.name}"
+											styleClass="textfield" />
+									</p:column>
+
+									<p:column headerText="#{msg.label_common_description}"
+										sortBy="#{data.description}" styleClass="dscColumn"
+										filterBy="#{data.description}" filterMaxLength="100"
+										filterMatchMode="contains"
+										filterStyleClass="filterColumnHeader">
+										<h:outputText id="outputDescription"
+											value="#{data.description}" styleClass="textfield" />
+									</p:column>
+
+									<p:column headerText="#{msg.label_common_type}"
+										styleClass="typeColumn" sortBy="#{data.type}"
+										filterBy="#{data.type.label}" filterMatchMode="in"
+										filterStyleClass="filterColumnHeader">
+
+										<f:facet name="filter">
+
+											<p:selectCheckboxMenu label="#{msg.label_common_noSelection}"
+												value="#{adminShippingProviderView.adminShippingProviderImpl.warehouseMaterialList.selectedItems}"
+												panelStyleClass="checkboxMenuPanelStyle">
+												<f:selectItems value="#{handlerEnumValues.enumMaterialType}"
+													var="cws" itemLabel="#{msg[cws.label]}"
+													itemValue="#{cws.label}" />
+												<p:ajax event="change" partialSubmit="true" process="@form"
+													oncomplete="PF('tableAdminMaterial').filter()" />
+												<p:ajax event="toggleSelect" partialSubmit="true"
+													process="@form"
+													oncomplete="PF('tableAdminMaterial').filter()" />
+											</p:selectCheckboxMenu>
+
+										</f:facet>
+
+										<h:outputText id="outputType" value="#{msg[data.type.label]}"
+											styleClass="textfield" />
+									</p:column>
+
+									<p:column headerText="#{msg.label_material_serial}"
+										styleClass="serialColumn" filterBy="#{data.serial}"
+										filterMaxLength="30" filterMatchMode="contains"
+										filterStyleClass="filterColumnHeader">
+										<h:outputText id="outputSerial" value="#{data.serial}"
+											styleClass="textfield" />
+									</p:column>
+
+									<p:column headerText="#{msg.label_material_measure}"
+										styleClass="measureColumn" sortBy="#{data.measure}"
+										filterStyleClass="filterColumnHeader"
+										filterBy="#{data.measure.label}" filterMatchMode="in">
+
+										<f:facet name="filter">
+											<p:selectCheckboxMenu
+												value="#{adminShippingProviderView.adminShippingProviderImpl.warehouseMaterialList.selectedItems}"
+												label="#{msg.label_common_noSelection}"
+												panelStyleClass="checkboxMenuPanelStyle">
+												<f:selectItems value="#{handlerEnumValues.enumMeasure}"
+													var="cws" itemLabel="#{msg[cws.label]}"
+													itemValue="#{cws.label}" />
+												<p:ajax event="change" partialSubmit="true" process="@form"
+													oncomplete="PF('tableAdminMaterial').filter()" />
+												<p:ajax event="toggleSelect" partialSubmit="true"
+													process="@form"
+													oncomplete="PF('tableAdminMaterial').filter()" />
+											</p:selectCheckboxMenu>
+										</f:facet>
+
+										<h:outputText id="outputMeasure" styleClass="textfield"
+											value="#{msg[data.measure.label]}" />
+									</p:column>
+
+									<p:column headerText="#{msg.label_common_status}"
+										sortBy="#{data.materialStatus}" styleClass="statusColumn"
+										filterStyleClass="filterColumnHeader"
+										filterBy="#{data.materialStatus.label}" filterMatchMode="in">
+
+										<f:facet name="filter">
+											<p:selectCheckboxMenu
+												value="#{adminShippingProviderView.adminShippingProviderImpl.warehouseMaterialList.selectedItems}"
+												label="#{msg.label_common_noSelection}"
+												panelStyleClass="checkboxMenuPanelStyle">
+												<f:selectItems
+													value="#{handlerEnumValues.supervisorMaterialStatus}"
+													var="cws" itemLabel="#{msg[cws.label]}"
+													itemValue="#{cws.label}" />
+												<p:ajax event="change" partialSubmit="true" process="@form"
+													oncomplete="PF('tableAdminMaterial').filter()" />
+												<p:ajax event="toggleSelect" partialSubmit="true"
+													process="@form"
+													oncomplete="PF('tableAdminMaterial').filter()" />
+											</p:selectCheckboxMenu>
+										</f:facet>
+
+
+										<h:outputText id="outputStatusMaterial"
+											value="#{msg[data.materialStatus.label]}"
+											styleClass="textfield" />
+									</p:column>
+
+									<p:column headerText="#{msg.label_common_return_status}"
+										styleClass="returnStatusColumn"
+										filterStyleClass="filterColumnHeader"
+										sortBy="#{data.returnStatus}"
+										filterBy="#{data.returnStatusLabelToFilter}"
+										filterMatchMode="in">
+
+										<f:facet name="filter">
+											<p:selectCheckboxMenu label="#{msg.label_common_noSelection}"
+												value="#{adminShippingProviderView.adminShippingProviderImpl.warehouseMaterialList.selectedItems}"
+												panelStyleClass="checkboxMenuPanelStyle"
+												onchange="PF('tableAdminMaterial').filter()">
+												<f:selectItem itemLabel="#{msg.label_common_noStatus}"
+													itemValue="label_common_noStatus" />
+												<f:selectItems
+													value="#{handlerEnumValues.enumMaterialReturnStatus}"
+													var="cws" itemLabel="#{msg[cws.label]}"
+													itemValue="#{cws.label}" />
+												<p:ajax event="toggleSelect" partialSubmit="true"
+													process="@form"
+													oncomplete="PF('tableAdminMaterial').filter()" />
+											</p:selectCheckboxMenu>
+										</f:facet>
+
+										<h:outputText id="outputReturnStatus" styleClass="textfield"
+											value="#{msg[data.returnStatus.label]}" />
+									</p:column>
+
+									<p:column styleClass="availableColumn"
+										headerText="#{msg.label_material_available}">
+										<h:outputText id="outputAvailable" value="#{data.available}"
+											styleClass="number">
+											<f:convertNumber integerOnly="true" groupingUsed="false"
+												type="number" maxFractionDigits="0" minFractionDigits="0" />
+										</h:outputText>
+									</p:column>
+
+									<p:column id="selectedStatus1" styleClass="availableColumn"
+										sortBy="#{data.selectedStatusToFilter}"
+										headerText="#{msg.label_material_quantity}">
+
+										<p:inputText rendered="#{data.type eq 'NO_SERIAL'}"
+											id="inputQuantity" value="#{data.quantity}"
+											onkeypress="return controlNumbertag(event);"
+											styleClass="number textFieldInCell" autocomplete="off"
+											tabindex="#{rowIndex + 100}" maxlength="6">
+											<f:convertNumber integerOnly="true" groupingUsed="false"
+												type="number" maxFractionDigits="0" minFractionDigits="0" />
+											<p:ajax event="blur" partialSubmit="true" process="@this" />
+										</p:inputText>
+
+										<h:outputText rendered="#{data.type eq 'SERIAL'}"
+											styleClass="number textFieldInCell" />
+
+									</p:column>
+									
+									<p:column headerText="#{msg.label_common_identifier_1}"
+										styleClass="nameColumn" sortBy="#{data.identifier_1}"
+										filterBy="#{data.identifier_1}" filterMatchMode="contains"
+										filterMaxLength="60" filterStyleClass="filterColumnHeader">
+										<h:outputText id="outputIdentifier1" value="#{data.identifier_1}"
+											styleClass="textfield" />
+									</p:column>
+									
+									<p:column headerText="#{msg.label_common_identifier_2}"
+										styleClass="nameColumn" sortBy="#{data.identifier_2}"
+										filterBy="#{data.identifier_2}" filterMatchMode="contains"
+										filterMaxLength="60" filterStyleClass="filterColumnHeader">
+										<h:outputText id="outputIdentifier2" value="#{data.identifier_2}"
+											styleClass="textfield" />
+									</p:column>
+									
+								</p:dataTable>
+
+								<p:blockUI id="tableBlockUI" widgetVar="tableBlockUI"
+									block="tableAdminMaterial" trigger="tableAdminMaterial">
+
+									<h:panelGroup>
+										<h:graphicImage value="img/ajax-loader.gif"
+											style="vertical-align: middle;" />
+									</h:panelGroup>
+
+								</p:blockUI>
+
+							</rm:sectionFormTableNoPager>
+
+							<h:panelGroup style="width:30%;">
+								<p:commandButton id="buttonViewInventory"
+									onstart="showBlockUI();" oncomplete="hideBlockUI();"
+									value="#{msg.label_actionMenu_viewInventory}"
+									title="#{msg.label_actionMenu_viewInventory}"
+									action="/pages/business/viewInventory/viewInventory.xhtml"
+									style="font-weight: normal; margin-right:4px;" immediate="true">
+								</p:commandButton>
+							</h:panelGroup>
+						</p:panel>
+
+						<p:panel id="matarialLoadedPanel" style="border:0">
+
+							<h:panelGroup id="pnlLoadWarehouseMaterial"
+								style="margin-top: 10px;">
+
+								<p:remoteCommand name="updateTable"
+									update="tableUpdateOMSatatus" />
+
+								<rm:sectionFormTableNoDataFromEntity idSection="sectionAdminOMS"
+									idForm="formAdminMaterial"
+									managedBean="adminShippingProviderView"
+									header="#{msg.header_loadMaterialsProvider}"
+									render="tableUpdateOMSatatus" table="tableUpdateOMSatatus"
+									dataModel="#{adminShippingProviderView.adminShippingProviderImpl.warehouseMaterialLoadedList}">
+
+									<p:dataTable var="data" height="350px" rowKey="#{data.row}"
+										rowKeyVar="rkv" id="tableUpdateOMSatatus"
+										widgetVar="tableUpdateOMSatatus" editable="true"
+										editMode="cell"
+										selection="#{adminShippingProviderView.adminShippingProviderImpl.warehouseMaterialLoadedList.selectedRows}"
+										value="#{adminShippingProviderView.adminShippingProviderImpl.warehouseMaterialLoadedList.resultList}"
+										rows="10" emptyMessage="#{msg.label_common_noData}"
+										paginator="true" rowsPerPageTemplate="10,50,100"
+										rowStyleClass="#{data.invalidAvalaible ? 'invalidRow' : null}"
+										paginatorPosition="bottom" paginatorAlwaysVisible="true"
+										currentPageReportTemplate="#{msg.label_common_page} {currentPage} #{msg.label_common_page_of} {totalPages} - {totalRecords} #{msg.label_common_page_total}"
+										paginatorTemplate="{FirstPageLink} {PreviousPageLink} {RowsPerPageDropdown} {NextPageLink} {LastPageLink} {CurrentPageReport}"
+										sortMode="single">
+
+										<p:ajax event="toggleSelect"
+											update=":formAdminMaterial:buttonDelete" immediate="true" />
+
+										<p:ajax event="rowSelectCheckbox"
+											update=":formAdminMaterial:buttonDelete" immediate="true" />
+
+										<p:ajax event="rowUnselectCheckbox"
+											update=" :formAdminMaterial:buttonDelete" immediate="true" />
+
+										<p:ajax event="rowSelect"
+											update=" :formAdminMaterial:buttonDelete" immediate="true" />
+
+										<p:ajax event="rowUnselect"
+											update=":formAdminMaterial:buttonDelete" immediate="true" />
+
+										<p:column styleClass="selectColumn" selectionMode="multiple"
+											selectRow="#{data.selected}" />
+
+										<p:ajax event="cellEdit"
+											listener="#{adminShippingProviderView.onEditLabel}" />
+
+										<p:column headerText="#{msg.label_material_code}"
+											styleClass="codeColumn" style="width:140px"
+											sortBy="#{data.code}" filterBy="#{data.code}"
+											filterMatchMode="contains" filterMaxLength="20"
+											filterStyleClass="filterColumnHeader">
+
+											<p:cellEditor>
+												<f:facet name="output">
+													<h:outputText id="outputLoadedCode" value="#{data.code}"
+														styleClass="textfield" />
+													<p:message id="msgCode" for="outputLoadedCode" />
+												</f:facet>
+												<f:facet name="input">
+
+													<p:selectOneMenu id="inputLoadedCode"
+														value="#{data.material}" panelStyle="width:400px"
+														style="width:110px" effect="fade" var="t" filter="true"
+														filterMatchMode="startsWith">
+
+														<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+
+														<f:selectItems
+															value="#{adminShippingProviderView.adminShippingProviderImpl.listMaterial}"
+															var="material" itemLabel="#{material.code}"
+															itemValue="#{material}" />
+
+														<p:column style="width:110px">
+															<h:outputText
+																style="word-break: break-word; font-weight: bold;"
+																value="#{t.code}" />
+														</p:column>
+
+														<p:column>
+															<h:outputText style="word-break: break-word;"
+																value="#{t.name}" />
+														</p:column>
+
+														<f:converter converterId="entityConverter" />
+													</p:selectOneMenu>
+												</f:facet>
+											</p:cellEditor>
+
+										</p:column>
+
+										<p:column headerText="#{msg.label_common_name}"
+											styleClass="nameColumn" style="width:140px"
+											sortBy="#{data.name}" filterBy="#{data.name}"
+											filterMatchMode="contains" filterMaxLength="64"
+											filterStyleClass="filterColumnHeader">
+
+											<p:cellEditor>
+												<f:facet name="output">
+													<h:outputText id="outputLoadedName" value="#{data.name}"
+														styleClass="textfield" />
+													<p:message id="msgName" for="outputLoadedName" />
+												</f:facet>
+												<f:facet name="input">
+
+													<p:selectOneMenu id="inputLoadedName"
+														value="#{data.material}" panelStyle="width:400px"
+														style="width:110px" effect="fade" var="t" filter="true"
+														filterMatchMode="contains">
+
+														<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+
+														<f:selectItems
+															value="#{adminShippingProviderView.adminShippingProviderImpl.listMaterial}"
+															var="material" itemLabel="#{material.name}"
+															itemValue="#{material}" />
+
+														<p:column style="width:110px">
+															<h:outputText style="word-break: break-word;"
+																value="#{t.code}" />
+														</p:column>
+
+														<p:column>
+															<h:outputText
+																style="word-break: break-word; font-weight: bold;"
+																value="#{t.name}" />
+														</p:column>
+
+														<f:converter converterId="entityConverter" />
+													</p:selectOneMenu>
+
+												</f:facet>
+											</p:cellEditor>
+										</p:column>
+
+										<p:column headerText="#{msg.label_common_description}"
+											styleClass="dscColumn" filterBy="#{data.description}"
+											filterMaxLength="100" filterMatchMode="contains"
+											filterStyleClass="filterColumnHeader"
+											sortBy="#{data.description}">
+											<h:outputText id="outputLoadedDescription"
+												value="#{data.description}" styleClass="textfield" />
+										</p:column>
+
+
+										<p:column headerText="#{msg.label_common_type}"
+											styleClass="typeColumn" sortBy="#{data.type}"
+											filterBy="#{data.type.label}" filterMatchMode="in"
+											filterStyleClass="filterColumnHeader">
+
+											<f:facet name="filter">
+
+												<p:selectCheckboxMenu
+													label="#{msg.label_common_noSelection}"
+													onchange="PF('tableUpdateOMSatatus').filter()"
+													value="#{adminShippingProviderView.adminShippingProviderImpl.warehouseMaterialLoadedList.selectedItems}"
+													panelStyleClass="checkboxMenuPanelStyle">
+													<f:selectItems
+														value="#{handlerEnumValues.enumMaterialType}" var="cws"
+														itemLabel="#{msg[cws.label]}" itemValue="#{cws.label}" />
+													<p:ajax event="toggleSelect"
+														oncomplete="PF('tableUpdateOMSatatus').filter()" />
+												</p:selectCheckboxMenu>
+											</f:facet>
+
+
+											<h:outputText id="outputLoadedType"
+												value="#{msg[data.type.label]}" styleClass="textfield" />
+										</p:column>
+
+										<p:column headerText="#{msg.label_material_serial}"
+											styleClass="serialColumn" filterBy="#{data.serial}"
+											filterMaxLength="30" filterMatchMode="contains"
+											filterStyleClass="filterColumnHeader">
+
+											<p:cellEditor>
+												<f:facet name="output">
+													<h:outputText id="outputLoadedSerial"
+														value="#{data.serial}" styleClass="textfield" />
+													<p:message id="msgSerial" for="outputLoadedSerial" />
+												</f:facet>
+												<f:facet name="input">
+													<p:inputText id="inputLoadedSerial" value="#{data.serial}"
+														styleClass="textFieldInCell" maxlength="128"
+														readonly="#{data.type ne 'SERIAL'}">
+														<p:ajax partialSubmit="true" event="blur"
+															update=":formAdminMaterial:tableAdminMaterial" />
+													</p:inputText>
+												</f:facet>
+											</p:cellEditor>
+
+										</p:column>
+
+										<p:column headerText="#{msg.label_material_measure}"
+											styleClass="measureColumn" sortBy="#{data.measure}"
+											filterStyleClass="filterColumnHeader"
+											filterBy="#{data.measure.label}" filterMatchMode="in">
+
+											<f:facet name="filter">
+												<p:selectCheckboxMenu
+													value="#{adminShippingProviderView.adminShippingProviderImpl.warehouseMaterialLoadedList.selectedItems}"
+													label="#{msg.label_common_noSelection}"
+													onchange="PF('tableUpdateOMSatatus').filter()"
+													panelStyleClass="checkboxMenuPanelStyle">
+													<f:selectItems value="#{handlerEnumValues.enumMeasure}"
+														var="cws" itemLabel="#{msg[cws.label]}"
+														itemValue="#{cws.label}" />
+													<p:ajax event="toggleSelect"
+														oncomplete="PF('tableUpdateOMSatatus').filter()" />
+												</p:selectCheckboxMenu>
+											</f:facet>
+
+											<h:outputText id="outputLoadedMeasure"
+												value="#{msg[data.measure.label]}" styleClass="textfield" />
+
+										</p:column>
+
+
+										<p:column headerText="#{msg.label_material_quantity}"
+											styleClass="availableColumn">
+											<p:cellEditor>
+												<f:facet name="output">
+													<h:outputText id="outputLoadedQuantity"
+														value="#{data.available}" />
+													<p:message id="msgQuantity" for="outputLoadedQuantity" />
+												</f:facet>
+												<f:facet name="input">
+													<p:inputText id="inputLoadedQuantity"
+														value="#{data.available}"
+														onkeypress="return controlNumbertag(event);"
+														styleClass="number textFieldInCell"
+														readonly="#{data.type eq 'SERIAL'}">
+														<f:convertNumber integerOnly="true" groupingUsed="false"
+															type="number" maxFractionDigits="0" minFractionDigits="0" />
+														<f:validateLongRange minimum="1" maximum="999999999" />
+														<p:ajax partialSubmit="true" event="blur" />
+													</p:inputText>
+												</f:facet>
+											</p:cellEditor>
+										</p:column>
+										
+										
+										<p:column headerText="#{msg.label_common_identifier_1}"
+											styleClass="serialColumn" filterBy="#{data.identifier_1}"
+											filterMaxLength="30" filterMatchMode="contains"
+											filterStyleClass="filterColumnHeader">
+
+											<p:cellEditor>
+												<f:facet name="output">
+													<h:outputText id="outputLoadedIdentifier1"
+														value="#{data.identifier_1}" styleClass="textfield" />
+													<p:message id="msgIdendifier1" for="outputLoadedIdentifier1" />
+												</f:facet>
+												<f:facet name="input">
+													<p:inputText id="inputLoadedIdentifier1" value="#{data.identifier_1}"
+														styleClass="textFieldInCell" maxlength="60"
+														readonly="#{data.type ne 'SERIAL'}">
+														<p:ajax partialSubmit="true" event="blur"
+															update=":formAdminMaterial:tableAdminMaterial" />
+													</p:inputText>
+												</f:facet>
+											</p:cellEditor>
+											
+										</p:column>
+										
+										<p:column headerText="#{msg.label_common_identifier_2}"
+											styleClass="serialColumn" filterBy="#{data.identifier_2}"
+											filterMaxLength="30" filterMatchMode="contains"
+											filterStyleClass="filterColumnHeader">
+
+											<p:cellEditor>
+												<f:facet name="output">
+													<h:outputText id="outputLoadedIdentifier2"
+														value="#{data.identifier_2}" styleClass="textfield" />
+													<p:message id="msgIdendifier2" for="outputLoadedIdentifier2" />
+												</f:facet>
+												<f:facet name="input">
+													<p:inputText id="inputLoadedIdentifier2" value="#{data.identifier_2}"
+														styleClass="textFieldInCell" maxlength="60"
+														readonly="#{data.type ne 'SERIAL'}">
+														<p:ajax partialSubmit="true" event="blur"
+															update=":formAdminMaterial:tableAdminMaterial" />
+													</p:inputText>
+												</f:facet>
+											</p:cellEditor>
+											
+										</p:column>
+										
+										
+									</p:dataTable>
+
+									<p:blockUI id="tableLoadBlockUi" widgetVar="tableLoadBlockUi"
+										block="tableUpdateOMSatatus" trigger="tableUpdateOMSatatus">
+
+										<h:panelGroup>
+											<h:graphicImage value="img/ajax-loader.gif"
+												style="vertical-align: middle;" />
+										</h:panelGroup>
+
+									</p:blockUI>
+
+								</rm:sectionFormTableNoDataFromEntity>
+
+							</h:panelGroup>
+
+
+							<rm:sectionActionsNoFileUpload
+								render="formAdminMaterial,tableUpdateOMSatatus"
+								dataModel="#{adminShippingProviderView.adminShippingProviderImpl.warehouseMaterialLoadedList}"
+								idForm="formAdminMaterial" idBlock="sectionAdminOMS"
+								managedBean="adminShippingProviderView" showButtonBack="false"
+								showButtonCreate="false" showButtonClear="false"
+								showButtonSearch="false" showButtonEdit="false"
+								showButtonImport="true"
+								updatePostFileUploadClose="formAdminMaterial:pnlLoadWarehouseMaterial" />
+
+						</p:panel>
+
+
+					</p:panel>
+
+				</ui:define>
+
+			</rm:form>
+
+
+			<p:dialog id="dialogComment" resizable="false" appendTo="@(body)"
+				widgetVar="dialogShippingComment"
+				header="#{msg.header_shippingProvider}" modal="true" width="550"
+				height="250" style="text-align:center;">
+
+				<p:panel style="margin-bottom:10px;">
+
+					<h:form id="dialogCommentForm">
+						<h:panelGrid id="pnlDialogComment" columns="1">
+
+							<ui:decorate template="/layout/edit.xhtml">
+								<ui:define name="label">#{msg.label_comment}</ui:define>
+								<p:inputTextarea id="shippingComment" required="false"
+									value="#{adminShippingProviderView.adminShippingProviderImpl.shippingComment}"
+									onkeyup="acceptAlphanumericCharacters(this, event)"
+									maxlength="4000" cols="55" rows="8">
+									<p:ajax partialSubmit="true" event="blur" />
+									<f:validateLength minimum="1" maximum="4000" />
+								</p:inputTextarea>
+								<ui:param name="idField" value="shippingComment" />
+								<ui:param name="required" value="false" />
+							</ui:decorate>
+
+							<h:panelGroup>
+								<p:commandButton id="sendButton" value="#{msg.label_shipping}"
+									action="#{adminShippingProviderView.sendShipping}"
+									process="@this" immediate="true" />
+							</h:panelGroup>
+
+						</h:panelGrid>
+
+						<p:blockUI widgetVar="blockUIdialog" trigger="sendButton"
+							block="pnlDialogComment">
+							<h:panelGrid columns="2">
+								<h:graphicImage value="img/ajax-loader.gif"
+									style="vertical-align: middle;" />
+								<h:outputText value="#{msg.message_status_pleaseWait}"
+									style="white-space: nowrap;" />
+							</h:panelGrid>
+						</p:blockUI>
+					</h:form>
+
+				</p:panel>
+
+			</p:dialog>
+
+
+			<p:dialog id="dialogFileUpload" resizable="false" draggable="false"
+				header="#{msg.header_panel_fileUpload}" widgetVar="fileUpload"
+				modal="true" width="550" height="250" appendTo="@(body)"
+				style="text-align:center; word-break: break-word;">
+
+				<p:ajax event="close" update="formFileUpload" onstart="showBlockUI();" oncomplete="hideBlockUI();"
+					listener="#{adminShippingProviderView.adminShippingProviderImpl.handleCloseFileUploadDialog}" />
+
+				<h:form id="formFileUpload" enctype="multipart/form-data">
+
+					<p:messages id="messagesFileUpload" closable="true"
+						globalOnly="true" />
+					<h:inputHidden id="activeSectionForm"
+						value="#{handlerActionEvent.activeFormSection}" />
+					<h:inputHidden id="messageConfirm"
+						value="#{handlerActionEvent.messageConfirmation}" />
+
+					<p:panel style="margin-bottom:10px;">
+						<p:fileUpload id="fileUploadMaterial"
+							widgetVar="fileUploadMaterial"
+							fileUploadListener="#{fileUploadView.upload}" mode="advanced"
+							dragDropSupport="false" multiple="false"
+							update="buttonViewDetailErrors, messagesFileUpload"
+							sizeLimit="350000" fileLimit="1"
+							allowTypes="/(\.|\/)(xls|txt|csv|xlsx)$/" />
+					</p:panel>
+					<h:panelGroup>
+						<h:commandButton id="buttonViewDetailErrors"
+							action="#{fileUploadView.fileUploadImpl.generateFileErrors}"
+							value="#{msg.label_fileUpload_viewDetailErrors}"
+							disabled="#{not fileUploadView.fileUploadImpl.enableDownloadFileErrors}" />
+					</h:panelGroup>
+				</h:form>
+			</p:dialog>
+
+
+
+		</ui:define>
+	</ui:decorate>
+</ui:composition>

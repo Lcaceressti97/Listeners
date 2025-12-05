@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tns:pluginConfigurationResponse
+	xmlns:tns="http://tigo.com.hn/pluginconfiguration/V1"
+	xmlns:tns1="http://www.tigo.com.hn/policy/calendar/V1"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+	xsi:schemaLocation="http://tigo.com.hn/pluginconfiguration/V1 PluginConfigurationResponse.xsd " configurationType="Calendar">
+	
+	<tns1:calendarPolicy instanceId="123">
+			<tns1:schedule>
+				<tns1:name>Hallowen Calendar 2015</tns1:name>
+				<tns1:startDate>2015-01-01T00:00:00</tns1:startDate>
+				<tns1:endDate>2015-12-30T23:59:00</tns1:endDate>
+			</tns1:schedule>
+			<tns1:interval>
+  				<tns1:name>Nigth</tns1:name>
+  				<tns1:initHour>13:00:00</tns1:initHour>
+  				<tns1:endHour>05:00:00</tns1:endHour>
+			</tns1:interval>
+			<tns1:interval>
+  				<tns1:name>Morning</tns1:name>
+  				<tns1:initHour>08:00:00</tns1:initHour>
+  				<tns1:endHour>12:00:00</tns1:endHour>
+			</tns1:interval>
+	</tns1:calendarPolicy>
+	
+	
+</tns:pluginConfigurationResponse>

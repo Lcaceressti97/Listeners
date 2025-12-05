@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="shippingTechnical" pageWidth="595" pageHeight="842" columnWidth="465" leftMargin="80" rightMargin="50" topMargin="80" bottomMargin="50" uuid="439ce380-8720-42e8-8ff6-56cc0449eb6b">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<style name="TITLE" hAlign="Left" fontSize="20" isBold="true" isItalic="false" isUnderline="false" isStrikeThrough="false"/>
+	<style name="LABEL_HEADER" forecolor="#000000" fontSize="12" isBold="true" isItalic="false" isUnderline="false" isStrikeThrough="false"/>
+	<style name="VALUE_HEADER" forecolor="#1F4E78" hAlign="Left" vAlign="Middle" fontSize="12" isBold="true" isItalic="false" isUnderline="false" isStrikeThrough="false"/>
+	<style name="COLUMN_HEADER" mode="Opaque" forecolor="#FFFFFF" backcolor="#1F4E78" fill="Solid" hAlign="Center" vAlign="Middle" fontSize="11" isBold="true" isItalic="false" isUnderline="false" isStrikeThrough="false">
+		<pen lineWidth="1.0" lineColor="#333333"/>
+		<box>
+			<pen lineWidth="0.5" lineStyle="Solid"/>
+			<topPen lineWidth="0.5" lineStyle="Solid"/>
+			<leftPen lineWidth="0.5" lineStyle="Solid"/>
+			<bottomPen lineWidth="0.5" lineStyle="Solid"/>
+			<rightPen lineWidth="0.5" lineStyle="Solid"/>
+		</box>
+	</style>
+	<style name="COLUMN_VALUE" isDefault="true" hAlign="Left" vAlign="Middle" fontSize="9" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false">
+		<pen lineWidth="1.0" lineColor="#333333"/>
+		<box leftPadding="2" rightPadding="2">
+			<pen lineWidth="0.5" lineColor="#333333"/>
+			<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#333333"/>
+			<leftPen lineWidth="0.5" lineColor="#333333"/>
+			<bottomPen lineWidth="0.5" lineColor="#333333"/>
+			<rightPen lineWidth="0.5" lineColor="#333333"/>
+		</box>
+	</style>
+	<style name="BOLD_TEXT" isBold="true"/>
+	<style name="NORMAL"/>
+	<parameter name="REPORT_TITLE" class="java.lang.String">
+		<defaultValueExpression><![CDATA["EMPTY"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="GENERATE_DATE" class="java.lang.String">
+		<defaultValueExpression><![CDATA[$V{EMPTY}]]></defaultValueExpression>
+	</parameter>
+	<parameter name="USER_NAME" class="java.lang.String">
+		<defaultValueExpression><![CDATA[$V{EMPTY}]]></defaultValueExpression>
+	</parameter>
+	<parameter name="LABEL_SHIPPING_ID" class="java.lang.String">
+		<defaultValueExpression><![CDATA[$V{EMPTY}]]></defaultValueExpression>
+	</parameter>
+	<parameter name="LABEL_SHIPPING_DATE" class="java.lang.String">
+		<defaultValueExpression><![CDATA[$V{EMPTY}]]></defaultValueExpression>
+	</parameter>
+	<parameter name="LABEL_WAREHOUSE" class="java.lang.String">
+		<defaultValueExpression><![CDATA[$V{EMPTY}]]></defaultValueExpression>
+	</parameter>
+	<parameter name="LABEL_PROVIDER" class="java.lang.String">
+		<defaultValueExpression><![CDATA[$V{EMPTY}]]></defaultValueExpression>
+	</parameter>
+	<parameter name="VALUE_SHIPPING_ID" class="java.lang.String">
+		<defaultValueExpression><![CDATA[$V{EMPTY}]]></defaultValueExpression>
+	</parameter>
+	<parameter name="VALUE_SHIPPING_DATE" class="java.lang.String">
+		<defaultValueExpression><![CDATA[$V{EMPTY}]]></defaultValueExpression>
+	</parameter>
+	<parameter name="VALUE_SHIPPING_PROVIDER" class="java.lang.String">
+		<defaultValueExpression><![CDATA[$V{EMPTY}]]></defaultValueExpression>
+	</parameter>
+	<parameter name="VALUE_SHIPPING_WAREHOUSE" class="java.lang.String">
+		<defaultValueExpression><![CDATA[$V{EMPTY}]]></defaultValueExpression>
+	</parameter>
+	<parameter name="MATERIAL_LIST" class="java.util.List"/>
+	<parameter name="COLUMN_CODE" class="java.lang.String">
+		<defaultValueExpression><![CDATA[$V{EMPTY}]]></defaultValueExpression>
+	</parameter>
+	<parameter name="COLUMN_CATEGORY" class="java.lang.String">
+		<defaultValueExpression><![CDATA[$V{EMPTY}]]></defaultValueExpression>
+	</parameter>
+	<parameter name="COLUMN_NAME" class="java.lang.String">
+		<defaultValueExpression><![CDATA[$V{EMPTY}]]></defaultValueExpression>
+	</parameter>
+	<parameter name="COLUMN_SERIAL" class="java.lang.String">
+		<defaultValueExpression><![CDATA[$V{EMPTY}]]></defaultValueExpression>
+	</parameter>
+	<parameter name="COLUMN_AVALAIBLE" class="java.lang.String">
+		<defaultValueExpression><![CDATA[$V{EMPTY}]]></defaultValueExpression>
+	</parameter>
+	<parameter name="COLUMN_MEASURE" class="java.lang.String">
+		<defaultValueExpression><![CDATA[$V{EMPTY}]]></defaultValueExpression>
+	</parameter>
+	<parameter name="LABEL_PAGE_OF" class="java.lang.String"/>
+	<parameter name="LABEL_COMMENT" class="java.lang.String"/>
+	<parameter name="VALUE_COMMENT" class="java.lang.String"/>
+	<queryString>
+		<![CDATA[]]>
+	</queryString>
+	<field name="serial" class="java.lang.String">
+		<fieldDescription><![CDATA[serial]]></fieldDescription>
+	</field>
+	<field name="name" class="java.lang.String">
+		<fieldDescription><![CDATA[name]]></fieldDescription>
+	</field>
+	<field name="measure" class="java.lang.String">
+		<fieldDescription><![CDATA[measure]]></fieldDescription>
+	</field>
+	<field name="materialTypeCategory" class="java.lang.String">
+		<fieldDescription><![CDATA[materialTypeCategory]]></fieldDescription>
+	</field>
+	<field name="code" class="java.lang.String">
+		<fieldDescription><![CDATA[code]]></fieldDescription>
+	</field>
+	<field name="available" class="java.lang.Long">
+		<fieldDescription><![CDATA[available]]></fieldDescription>
+	</field>
+	<variable name="EMPTY" class="java.lang.String">
+		<initialValueExpression><![CDATA["EMTPY"]]></initialValueExpression>
+	</variable>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band splitType="Stretch"/>
+	</title>
+	<pageHeader>
+		<band height="141" splitType="Stretch">
+			<textField>
+				<reportElement style="LABEL_HEADER" x="12" y="49" width="146" height="17" uuid="700953a1-16be-4655-bd35-1c49f2d671cc"/>
+				<textFieldExpression><![CDATA[$P{LABEL_SHIPPING_ID}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement style="LABEL_HEADER" x="12" y="66" width="146" height="17" uuid="c54cca63-a2f9-4751-aeb2-cc7757271f5d"/>
+				<textFieldExpression><![CDATA[$P{LABEL_SHIPPING_DATE}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement style="LABEL_HEADER" positionType="FixRelativeToBottom" x="12" y="100" width="146" height="17" uuid="6adb4f2a-cbb5-4f21-a76d-522fe66d50f3"/>
+				<textFieldExpression><![CDATA[$P{LABEL_WAREHOUSE}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement style="LABEL_HEADER" positionType="FixRelativeToBottom" x="12" y="117" width="146" height="17" uuid="cd1257ee-5811-4eb9-b211-fa92e63aadfc"/>
+				<textFieldExpression><![CDATA[$P{LABEL_PROVIDER}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement style="VALUE_HEADER" x="158" y="49" width="305" height="17" uuid="59ae7fe3-9d9f-48a0-b1c7-f13eb9f29925"/>
+				<textFieldExpression><![CDATA[$P{VALUE_SHIPPING_ID}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement style="VALUE_HEADER" x="158" y="66" width="305" height="17" uuid="c066b9c2-ba1c-48fc-8470-b9eeb553d39f"/>
+				<textFieldExpression><![CDATA[$P{VALUE_SHIPPING_DATE}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement style="VALUE_HEADER" positionType="FixRelativeToBottom" x="158" y="100" width="305" height="17" uuid="9d74f0a4-7417-4a24-9bdd-12c84e89c022"/>
+				<textFieldExpression><![CDATA[$P{VALUE_SHIPPING_WAREHOUSE}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement style="VALUE_HEADER" positionType="FixRelativeToBottom" x="158" y="117" width="305" height="17" uuid="fb8206b7-ed93-4b01-b26a-39f809c5269b"/>
+				<textFieldExpression><![CDATA[$P{VALUE_SHIPPING_PROVIDER}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement style="BOLD_TEXT" x="318" y="1" width="147" height="15" uuid="523a545f-7624-43a0-accf-4d4a395c1743"/>
+				<textElement textAlignment="Right">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{GENERATE_DATE}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement style="BOLD_TEXT" x="318" y="16" width="147" height="15" uuid="026c6a64-14ee-4700-b5e5-248a609786a6"/>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA[$P{USER_NAME}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement style="TITLE" x="0" y="0" width="318" height="49" uuid="c803deb8-0ba0-40ca-a332-29c7861267b6"/>
+				<textElement>
+					<font size="20" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{REPORT_TITLE}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement style="LABEL_HEADER" stretchType="RelativeToTallestObject" x="12" y="83" width="146" height="17" uuid="688a354b-0bd4-4c58-9da1-604d32e5ba62"/>
+				<textFieldExpression><![CDATA[$P{LABEL_COMMENT}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement style="VALUE_HEADER" stretchType="RelativeToTallestObject" x="158" y="83" width="305" height="17" uuid="c1d7189a-0aa3-4f54-8384-2ed179d74ad6"/>
+				<textFieldExpression><![CDATA[$P{VALUE_COMMENT}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageHeader>
+	<columnHeader>
+		<band height="14" splitType="Stretch">
+			<textField>
+				<reportElement style="COLUMN_HEADER" stretchType="RelativeToTallestObject" x="293" y="0" width="65" height="14" uuid="2ac5aa70-694f-4f53-9ca6-f3fbd4e40b5f"/>
+				<textFieldExpression><![CDATA[$P{COLUMN_SERIAL}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement style="COLUMN_HEADER" stretchType="RelativeToTallestObject" x="358" y="0" width="60" height="14" uuid="a2cda445-b6d0-4bd6-9d8a-109218669604"/>
+				<textFieldExpression><![CDATA[$P{COLUMN_AVALAIBLE}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement style="COLUMN_HEADER" stretchType="RelativeToTallestObject" x="153" y="0" width="140" height="14" uuid="b8dc8cd5-0058-4155-8d0b-108616099d13"/>
+				<textFieldExpression><![CDATA[$P{COLUMN_NAME}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement style="COLUMN_HEADER" stretchType="RelativeToTallestObject" x="88" y="0" width="65" height="14" uuid="ae307698-a876-4e0c-bfb8-e168e4bf56de"/>
+				<textFieldExpression><![CDATA[$P{COLUMN_CATEGORY}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement style="COLUMN_HEADER" stretchType="RelativeToTallestObject" mode="Opaque" x="0" y="0" width="88" height="14" uuid="82a90133-3702-4677-a879-a68eaa77825d"/>
+				<textFieldExpression><![CDATA[$P{COLUMN_CODE}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement style="COLUMN_HEADER" stretchType="RelativeToTallestObject" x="418" y="0" width="45" height="14" uuid="06d82d61-7c2c-496b-ba27-0993569d9e1e"/>
+				<textFieldExpression><![CDATA[$P{COLUMN_MEASURE}]]></textFieldExpression>
+			</textField>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="13" splitType="Stretch">
+			<textField isStretchWithOverflow="true">
+				<reportElement style="COLUMN_VALUE" positionType="Float" stretchType="RelativeToTallestObject" x="293" y="0" width="65" height="13" uuid="9971dc49-a7e5-403c-9a6c-4a69e0a7d3b9"/>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA[$F{serial}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement style="COLUMN_VALUE" positionType="Float" stretchType="RelativeToTallestObject" x="358" y="0" width="60" height="13" uuid="9d91ceff-0920-474a-92db-d0a6e1bc0fd9"/>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA[$F{available}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement style="COLUMN_VALUE" positionType="Float" stretchType="RelativeToTallestObject" x="153" y="0" width="140" height="13" uuid="f23706ff-fe5b-49ca-9f6f-83c6fd8cfafc"/>
+				<textFieldExpression><![CDATA[$F{name}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement style="COLUMN_VALUE" positionType="Float" stretchType="RelativeToTallestObject" x="418" y="0" width="45" height="13" uuid="9b0abfb9-2254-4e3b-a6d3-94ef8015fc21"/>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA[$F{measure}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement style="COLUMN_VALUE" positionType="Float" stretchType="RelativeToTallestObject" x="0" y="0" width="88" height="13" uuid="8bec7c0d-70b8-4a1a-8880-7a4e1dcfee22"/>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA[$F{code}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement style="COLUMN_VALUE" positionType="Float" stretchType="RelativeToTallestObject" x="88" y="0" width="65" height="13" uuid="05489bdd-c5bc-4205-bcb2-cb45dbc7df33"/>
+				<textFieldExpression><![CDATA[$F{materialTypeCategory}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band height="62" splitType="Stretch">
+			<textField>
+				<reportElement style="NORMAL" x="170" y="48" width="80" height="14" uuid="ce8ef5f3-53ba-4d4f-8df7-ad37fed61d34"/>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA[String.format($P{LABEL_PAGE_OF}, $V{PAGE_NUMBER})]]></textFieldExpression>
+			</textField>
+			<textField evaluationTime="Report">
+				<reportElement style="NORMAL" x="250" y="48" width="40" height="14" uuid="42f729a4-28a7-4420-abb3-272eba2c7269"/>
+				<textFieldExpression><![CDATA[" " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+	<summary>
+		<band splitType="Stretch"/>
+	</summary>
+</jasperReport>

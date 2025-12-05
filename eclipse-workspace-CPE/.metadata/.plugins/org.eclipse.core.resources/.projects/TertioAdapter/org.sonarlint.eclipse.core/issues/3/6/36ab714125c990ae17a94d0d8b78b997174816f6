@@ -1,0 +1,81 @@
+
+„squid:S1192B"NDefine a constant instead of duplicating this literal "								}\r\n" 4 times.(–ØúÌûÿÿÿÿHÔÍRCRITICALZ
+CODE_SMELL
+£squid:S1192="fDefine a constant instead of duplicating this literal "									\"KeyName\": \"MSISDN\",\r\n" 3 times.(¡ï¿şÿÿÿÿ8‚ç¡Ì²-HÕÍRCRITICALZ
+CODE_SMELL
+¬squid:S1192·"nDefine a constant instead of duplicating this literal "												\"ParameterTag\": \"EQOSID\",\r\n" 4 times.(çÆà÷ÿÿÿÿÿ8‚ç¡Ì²-HÖÍRCRITICALZ
+CODE_SMELL
+ƒsquid:S1192D"MDefine a constant instead of duplicating this literal "						},\r\n" 3 times.(„½ÃßúÿÿÿÿH×ÍRCRITICALZ
+CODE_SMELL
+©squid:S1192©"kDefine a constant instead of duplicating this literal "												\"ParameterTag\": \"COS\",\r\n" 4 times.(·äóÑüÿÿÿÿ8‚ç¡Ì²-HØÍRCRITICALZ
+CODE_SMELL
+~squid:S1192["HDefine a constant instead of duplicating this literal "		}\r\n" 3 times.(–ØúÌûÿÿÿÿHÙÍRCRITICALZ
+CODE_SMELL
+™squid:S11924"\Define a constant instead of duplicating this literal "			\"Priority\": \"5\",\r\n" 3 times.(Óò¹øÿÿÿÿ8‚ç¡Ì²-HÚÍRCRITICALZ
+CODE_SMELL
+œsquid:S1192+"_Define a constant instead of duplicating this literal "				\"ApplicationKey\": [{\r\n" 3 times.(ù›»Şıÿÿÿÿ8‚ç¡Ì²-HÛÍRCRITICALZ
+CODE_SMELL
+ƒsquid:S1192C"MDefine a constant instead of duplicating this literal "							]\r\n" 4 times.(¾ÊÕºşÿÿÿÿHÜÍRCRITICALZ
+CODE_SMELL
+ˆsquid:S1192¢"QDefine a constant instead of duplicating this literal "										]\r\n" 14 times.(¾ÊÕºşÿÿÿÿHİÍRCRITICALZ
+CODE_SMELL
+squid:S11921"KDefine a constant instead of duplicating this literal "					}\r\n" 6 times.(–ØúÌûÿÿÿÿHŞÍRCRITICALZ
+CODE_SMELL
+˜squid:S1192,"`Define a constant instead of duplicating this literal "						\"Name\": \"MSISDN\",\r\n" 3 times.(Ûò½–8‚ç¡Ì²-HßÍRCRITICALZ
+CODE_SMELL
+_squid:S00108")Either remove or fill this block of code.(Ïá–×8‚ç¡Ì²-HàÍRMAJORZ
+CODE_SMELL
+|squid:S1192%"FDefine a constant instead of duplicating this literal "{\r\n" 3 times.(âİŒ²ÿÿÿÿÿHáÍRCRITICALZ
+CODE_SMELL
+squid:S1192;"fDefine a constant instead of duplicating this literal "						\"ApplicationKeyValues\": {\r\n" 3 times.(ªÇï„8‚ç¡Ì²-HâÍRCRITICALZ
+CODE_SMELL
+–squid:S1192/"^Define a constant instead of duplicating this literal "						\"Name\": \"IMSI\",\r\n" 3 times.(Êƒ×³8‚ç¡Ì²-HãÍRCRITICALZ
+CODE_SMELL
+squid:S1192Z"IDefine a constant instead of duplicating this literal "			}\r\n" 3 times.(–ØúÌûÿÿÿÿHäÍRCRITICALZ
+CODE_SMELL
+`squid:S00108‚")Either remove or fill this block of code.(Ïá–×8‚ç¡Ì²-HåÍRMAJORZ
+CODE_SMELL
+„squid:S1192."NDefine a constant instead of duplicating this literal "					}, {\r\n" 3 times.(³ÎÄ•şÿÿÿÿHæÍRCRITICALZ
+CODE_SMELL
+€squid:S11922"JDefine a constant instead of duplicating this literal "				]\r\n" 3 times.(¾ÊÕºşÿÿÿÿHçÍRCRITICALZ
+CODE_SMELL
+¥squid:S1192¸"lDefine a constant instead of duplicating this literal "												\"ParameterValue\": \"110\"\r\n" 4 times.(æÁÏí8‚ç¡Ì²-HèÍRCRITICALZ
+CODE_SMELL
+–squid:S1192*"^Define a constant instead of duplicating this literal "			\"ApplicationKeys\": {\r\n" 3 times.(¯¥•ê8‚ç¡Ì²-HéÍRCRITICALZ
+CODE_SMELL
+Œsquid:S1192"UDefine a constant instead of duplicating this literal "											}, {\r\n" 10 times.(³ÎÄ•şÿÿÿÿHêÍRCRITICALZ
+CODE_SMELL
+€squid:S11923"JDefine a constant instead of duplicating this literal "			},\r\n" 3 times.(„½ÃßúÿÿÿÿHëÍRCRITICALZ
+CODE_SMELL
+}squid:S1192\"GDefine a constant instead of duplicating this literal "	}\r\n" 3 times.(–ØúÌûÿÿÿÿHìÍRCRITICALZ
+CODE_SMELL
+”squid:S1192'"\Define a constant instead of duplicating this literal "		\"ServiceRequest\": {\r\n" 3 times.(ğ£ª8‚ç¡Ì²-HíÍRCRITICALZ
+CODE_SMELL
+squid:S11927"eDefine a constant instead of duplicating this literal "					\"NumberOfRecords\": \"1\",\r\n" 3 times.(Í‡ÈÅ8‚ç¡Ì²-HîÍRCRITICALZ
+CODE_SMELL
+Šsquid:S1192£"SDefine a constant instead of duplicating this literal "									}, {\r\n" 18 times.(³ÎÄ•şÿÿÿÿHïÍRCRITICALZ
+CODE_SMELL
+•squid:S11928"XDefine a constant instead of duplicating this literal "					\"Request\": {\r\n" 3 times.(ŠœÓˆıÿÿÿÿ8‚ç¡Ì²-HğÍRCRITICALZ
+CODE_SMELL
+”squid:S1192<"WDefine a constant instead of duplicating this literal "							\"Key\": [{\r\n" 3 times.(¸¯£½úÿÿÿÿ8‚ç¡Ì²-HñÍRCRITICALZ
+CODE_SMELL
+‚squid:S1192W"LDefine a constant instead of duplicating this literal "						}\r\n" 3 times.(–ØúÌûÿÿÿÿHòÍRCRITICALZ
+CODE_SMELL
+_squid:S00108l")Either remove or fill this block of code.(Ïá–×8‚ç¡Ì²-HóÍRMAJORZ
+CODE_SMELL
+‰squid:S1192¡"RDefine a constant instead of duplicating this literal "											}\r\n" 14 times.(–ØúÌûÿÿÿÿHôÍRCRITICALZ
+CODE_SMELL
+œsquid:S1192@"dDefine a constant instead of duplicating this literal "									\"KeyName\": \"IMSI\",\r\n" 3 times.(ºÖŞ¨8‚ç¡Ì²-HõÍRCRITICALZ
+CODE_SMELL
+squid:S11925"UDefine a constant instead of duplicating this literal "			\"SOData\": {\r\n" 3 times.(óÆì8‚ç¡Ì²-HöÍRCRITICALZ
+CODE_SMELL
+‡squid:S1192?"QDefine a constant instead of duplicating this literal "								}, {\r\n" 3 times.(³ÎÄ•şÿÿÿÿH÷ÍRCRITICALZ
+CODE_SMELL
+¡squid:S11926"dDefine a constant instead of duplicating this literal "				\"ServiceOrderRequests\": {\r\n" 3 times.(²ÌÚÆıÿÿÿÿ8‚ç¡Ì²-HøÍRCRITICALZ
+CODE_SMELL
+›squid:S1192&"cDefine a constant instead of duplicating this literal "	\"ServiceRequestResponse\": {\r\n" 3 times.(×ˆÙø8‚ç¡Ì²-HùÍRCRITICALZ
+CODE_SMELL
+€squid:S1192Y"JDefine a constant instead of duplicating this literal "				}\r\n" 3 times.(–ØúÌûÿÿÿÿHúÍRCRITICALZ
+CODE_SMELL
+squid:S1192›"eDefine a constant instead of duplicating this literal "										\"ParameterDesc\": [{\r\n" 12 times.(†àÔı8‚ç¡Ì²-HûÍRCRITICALZ
+CODE_SMELL

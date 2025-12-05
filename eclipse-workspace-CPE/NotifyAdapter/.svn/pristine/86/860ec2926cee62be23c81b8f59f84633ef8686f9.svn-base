@@ -1,0 +1,85 @@
+package hn.com.tigo.josm.orchestrator.adapter.driver;
+
+import java.util.HashMap;
+import java.util.Map;
+
+import org.apache.http.client.methods.HttpPost;
+
+import hn.com.tigo.josm.common.adapter.config.AdapterConfig;
+import hn.com.tigo.josm.common.adapter.dto.TaskResponseType;
+import hn.com.tigo.josm.common.exceptions.AdapterException;
+import hn.com.tigo.josm.common.http.ApacheHttpUrlConnection;
+import hn.com.tigo.josm.orchestrator.adapter.common.HttpConnector;
+import hn.com.tigo.notifyadapter.utils.NotifyAdapterConstants;
+
+/**
+ * NotifyDriver.
+ *
+ * @author Gary Gonzalez Zepeda <mailto:ggzepeda@stefanini.com />
+ * @version
+ * @see
+ * @since 30/05/2018 10:39:25 AM 2018
+ */
+public class NotifyDriver {
+
+	/** Attribute that determine httpActive. */
+	private final HttpConnector httpConnector;
+
+	/** Attribute that determine configuration. */
+	private final AdapterConfig configuration;
+
+	/**
+	 * Instantiates a new notify driver.
+	 *
+	 * @param configuration
+	 *            the configuration
+	 */
+	public NotifyDriver(final AdapterConfig configuration) {
+		final Map<String, String> httpProperties = new HashMap<String, String>();
+		httpProperties.put("Connection", "Keep-Alive");
+
+		this.httpConnector = new HttpConnector(configuration.getDriverConfig().getConnections()
+				.get(NotifyAdapterConstants.EPIN_EVENT).getParameters().get(NotifyAdapterConstants.ENDPOINT),
+				httpProperties);
+
+		this.configuration = configuration;
+	}
+
+	/**
+	 * Execute.
+	 *
+	 * @param operation
+	 *            the operation
+	 * @return the task response type
+	 * @throws AdapterException
+	 *             the adapter exception
+	 */
+	public TaskResponseType execute(final AbstractDriver<?> operation) throws AdapterException {
+		operation.setConnections(this.configuration.getDriverConfig().getConnections());
+		operation.setHttpConnector(this.httpConnector);
+		return operation.execute();
+	}
+
+	/**
+	 * Execute.
+	 *
+	 * @param driver
+	 *            the driver
+	 * @param host
+	 *            the host
+	 * @param portNumber
+	 *            the port number
+	 * @param postRequest
+	 *            the post request
+	 * @return the string
+	 * @throws AdapterException
+	 *             the adapter exception
+	 */
+	public String execute(final ApacheHttpUrlConnection driver, final String host, final int portNumber,
+			final HttpPost postRequest) throws AdapterException {
+		final String response = driver.sendHttpRequest(host, portNumber, postRequest,
+				NotifyAdapterConstants.HTTP_RESPONSE_200);
+		return response;
+	}
+
+}

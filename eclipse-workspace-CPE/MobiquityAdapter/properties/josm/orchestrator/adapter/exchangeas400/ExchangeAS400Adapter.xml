@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tns:ResponseJOSM
+		xmlns:tns="http://www.tigo.com.hn/ResponseJOSM" xmlns:tns1="http://www.tigo.com.hn/configuration/AdapterConfigType/V1"
+		xmlns:tns2="http://tigo.com.hn/ExchangeAS400AdapterConfigType/V1" xmlns:p="http://www.tigo.com.hn/configuration/AS400DriverType/V1"
+		xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+		xsi:schemaLocation="http://www.tigo.com.hn/ResponseJOSM ResponseJOSM.xsd ">
+	<tns:Configurations>
+		<tns:configExpiration>60000</tns:configExpiration>
+		<tns2:ExchangeAS400AdapterConfig>
+			<tns1:DriverConfig>
+				<tns1:endPoint>192.168.0.7</tns1:endPoint>
+				<tns1:user>AOYUELA</tns1:user>
+				<tns1:password>oyuela</tns1:password>
+				<tns1:request_timeOut>30</tns1:request_timeOut>
+				<tns1:conect_timeOut>30</tns1:conect_timeOut>
+			</tns1:DriverConfig>
+			<tns1:MaitenanceConfig>
+				<tns1:time>0</tns1:time>
+			</tns1:MaitenanceConfig>
+			<tns1:MaxThroughput>50</tns1:MaxThroughput>
+			<tns1:DriverPoolSize>20</tns1:DriverPoolSize>
+			<tns2:AS400DriverConfig>
+				<tns1:endPoint>192.168.0.7</tns1:endPoint>
+				<tns1:user>AOYUELA</tns1:user>
+				<tns1:password>oyuela</tns1:password>
+				<tns1:request_timeOut>30</tns1:request_timeOut>
+				<tns1:conect_timeOut>30</tns1:conect_timeOut>
+				<p:queueName>NAVENVIA</p:queueName>
+				<p:queueSplit>;</p:queueSplit>
+				<p:queueDefinition>codigoCliente;valorPago;Banco;autorizacion;tipoTransaccion;operador;moneda;tasaCambio;codigoServicio</p:queueDefinition>
+				<p:queueLibName>V4STCP</p:queueLibName>
+				<p:hasErrorFlag>false</p:hasErrorFlag>
+			</tns2:AS400DriverConfig>
+			<tns2:AS400DriverConfig>
+				<tns1:endPoint>192.168.0.7</tns1:endPoint>
+				<tns1:user>USRCPE</tns1:user>
+				<tns1:password>USRCPE</tns1:password>
+				<tns1:request_timeOut>30</tns1:request_timeOut>
+				<tns1:conect_timeOut>30</tns1:conect_timeOut>
+				<p:queueName>V1ACD671</p:queueName>
+				<p:queueSplit>,</p:queueSplit>
+				<p:queueDefinition>Origen,Destino,Valor,Estado,FechaHora,No.TrxGift</p:queueDefinition>
+				<p:queueLibName>V4STCP</p:queueLibName>
+				<p:hasErrorFlag>true</p:hasErrorFlag>
+			</tns2:AS400DriverConfig>
+		</tns2:ExchangeAS400AdapterConfig>
+	</tns:Configurations>
+	<tns:status>
+		<tns:status>OK</tns:status>
+		<tns:code>0000</tns:code>
+	</tns:status>
+</tns:ResponseJOSM>

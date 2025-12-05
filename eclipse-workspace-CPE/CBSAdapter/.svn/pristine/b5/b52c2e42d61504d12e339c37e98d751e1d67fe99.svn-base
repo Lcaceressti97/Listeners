@@ -1,0 +1,46 @@
+{
+    "RegisterCustKey": "2014090100121",
+	"Customer": {
+		"CustKey": "20140901001219010230080",
+		"CustInfo": {
+			"CustType": "1",
+			"CustNodeType": "1",
+			"CustClass": "2",
+			"CustCode": "20140901001210120090",
+			"CustBasicInfo": {
+				"CustSegment": "GOV",
+				"CustLevel": "1",
+				"CustLoyalty": "1",
+				"CustProperty": [],
+				"DFTIvrlang": "2047",
+				"DFTPwd": "password",
+				"DFTWrittenLang": "2047",
+				"DFTCurrencyID": 1061
+
+			},
+			"NoticeSuppress": []
+		},
+		"IndividualInfo": {
+			"Iitle": "1",
+			"FirstName": "cpe",
+			"MiddleName": "cbs",
+			"MastName": "junit",
+			"HomeAddressKey": "Ad-1",
+			"Gender": "1",
+			"Nationality": "HONDUREÑO",
+			"Birthday": "19991012000000",
+			"IndividualProperty": [],
+			"IDType": "4",
+			"IDNumber": "08011987458962",
+			"IDValidity": "20301212000000"
+		}
+	},
+	"AddressInfo": [{
+		"AddressKey": "Ad-1",
+		"Address1": "HONDURAS",
+		"Address2": "FRANCISCO MORAZAN",
+		"Address3": "TEGUCIGALPA",
+		"Address5": "Edificio Santa Esmeralda"
+
+	}]
+}

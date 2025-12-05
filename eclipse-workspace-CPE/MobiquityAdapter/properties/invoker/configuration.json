@@ -1,0 +1,34 @@
+{
+	"Scheduler": {
+		"connectionRequestTimeout": 15000,
+		"connectTimeout": 15000,
+		"defaultMaxPerRoute": 20,
+		"maxTotal": 100,
+		"socketTimeout": 30000,
+		"expirationTimeCache": 5000
+	},
+	"Cbs": {
+		"connectionRequestTimeout": 15000,
+		"connectTimeout": 15000,
+		"defaultMaxPerRoute": 20,
+		"maxTotal": 100,
+		"socketTimeout": 30000,
+		"expirationTimeCache": 5000
+	},
+	"Rbt": {
+		"connectionRequestTimeout": 15000,
+		"connectTimeout": 15000,
+		"defaultMaxPerRoute": 20,
+		"maxTotal": 100,
+		"socketTimeout": 30000,
+		"expirationTimeCache": 5000
+	},
+	"Mobiquity": {
+		"connectionRequestTimeout": 15000,
+		"connectTimeout": 15000,
+		"defaultMaxPerRoute": 20,
+		"maxTotal": 100,
+		"socketTimeout": 30000,
+		"expirationTimeCache": 5000
+	}
+}

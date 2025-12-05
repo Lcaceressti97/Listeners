@@ -1,0 +1,3193 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 编辑使用 XMLSpy v2006 U (http://www.altova.com) 由 any (any) -->
+<!-- 编辑使用 XMLSpy v2006 U (http://www.altova.com) 由 any (any) -->
+<definitions xmlns="http://schemas.xmlsoap.org/wsdl/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:cbscommon="http://www.huawei.com/bme/cbsinterface/cbscommon" xmlns:bc="http://www.huawei.com/bme/cbsinterface/bcservices" targetNamespace="http://www.huawei.com/bme/cbsinterface/bcservices">
+	<types>
+		<xs:schema xmlns="http://www.w3.org/2001/XMLSchema" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" targetNamespace="http://www.huawei.com/bme/cbsinterface/bcservices">
+			<import namespace="http://www.huawei.com/bme/cbsinterface/cbscommon" schemaLocation="CBSInterface_MessageHeader.xsd"/>
+			<include schemaLocation="CBSInterface_BC_CreateSubscriber.xsd"/>
+			<include schemaLocation="CBSInterface_BC_CreateCustomer.xsd"/>
+			<include schemaLocation="CBSInterface_BC_CreateAccount.xsd"/>
+			<include schemaLocation="CBSInterface_BC_SubActivation.xsd"/>
+			<include schemaLocation="CBSInterface_BC_ChangeSubStatus.xsd"/>
+			<include schemaLocation="CBSInterface_BC_ChangeSubPwd.xsd"/>
+			<include schemaLocation="CBSInterface_BC_ChangeSubGrpPwd.xsd"/>
+			<include schemaLocation="CBSInterface_BC_ChangeSubGrpDFTAcct.xsd"/>
+			<include schemaLocation="CBSInterface_BC_SubDeactivation.xsd"/>
+			<include schemaLocation="CBSInterface_BC_ChangeSubOffering.xsd"/>
+			<include schemaLocation="CBSInterface_BC_SupplementProfile.xsd"/>
+			<include schemaLocation="CBSInterface_BC_ChangeCustBasicInfo.xsd"/>
+			<include schemaLocation="CBSInterface_BC_ChangeSubBasicInfo.xsd"/>
+			<include schemaLocation="CBSInterface_BC_ChangeAcctBasicInfo.xsd"/>
+			<include schemaLocation="CBSInterface_BC_ChangePayRelation.xsd"/>
+			<include schemaLocation="CBSInterface_BC_ChangeAcctBillCycle.xsd"/>
+			<include schemaLocation="CBSInterface_BC_ChangeSubValidity.xsd"/>
+			<include schemaLocation="CBSInterface_BC_ChangeSubPaymentMode.xsd"/>
+			<include schemaLocation="CBSInterface_BC_ChangeCustDFTAcct.xsd"/>
+			<include schemaLocation="CBSInterface_BC_ChangeSubDFTAcct.xsd"/>
+			<include schemaLocation="CBSInterface_BC_ActivateOffering.xsd"/>
+			<include schemaLocation="CBSInterface_BC_ChangeOfferingStatus.xsd"/>
+			<include schemaLocation="CBSInterface_BC_ChangeProductStatus.xsd"/>
+			<include schemaLocation="CBSInterface_BC_ChangeAcctCreditLimit.xsd"/>
+			<include schemaLocation="CBSInterface_BC_ChangeOfferingProperty.xsd"/>
+			<include schemaLocation="CBSInterface_BC_Blacklist.xsd"/>
+			<include schemaLocation="CBSInterface_BC_ChangeAccountOffering.xsd"/>
+			<include schemaLocation="CBSInterface_BC_ChangeSubIdentity.xsd"/>
+			<include schemaLocation="CBSInterface_BC_ChangeCustOffering.xsd"/>
+			<include schemaLocation="CBSInterface_BC_CreateGroup.xsd"/>
+			<include schemaLocation="CBSInterface_BC_AddGroupMember.xsd"/>
+			<include schemaLocation="CBSInterface_BC_ChangeGroupBasicInfo.xsd"/>
+			<include schemaLocation="CBSInterface_BC_ChangeGroupOffering.xsd"/>
+			<include schemaLocation="CBSInterface_BC_GroupDeactivation.xsd"/>
+			<include schemaLocation="CBSInterface_BC_ChangeGroupStatus.xsd"/>
+			<include schemaLocation="CBSInterface_BC_DelGroupMember.xsd"/>
+			<include schemaLocation="CBSInterface_BC_ChangeGroupMemberInfo.xsd"/>
+			<include schemaLocation="CBSInterface_BC_ChangeGroupMemberStatus.xsd"/>
+			<include schemaLocation="CBSInterface_BC_ChangeMemberShortNo.xsd"/>
+			<include schemaLocation="CBSInterface_BC_BatchChangeSubStatus.xsd"/>
+			<include schemaLocation="CBSInterface_BC_BatchChangeSubBasicInfo.xsd"/>
+			<include schemaLocation="CBSInterface_BC_BatchChangeSubOffering.xsd"/>
+			<include schemaLocation="CBSInterface_BC_BatchChangeSubInitBalance.xsd"/>
+			<include schemaLocation="CBSInterface_BC_BatchAddGroupMember.xsd"/>
+			<include schemaLocation="CBSInterface_BC_BatchChangeSubValidity.xsd"/>
+			<include schemaLocation="CBSInterface_BC_BatchDelGroupMember.xsd"/>
+			<include schemaLocation="CBSInterface_BC_BatchChangeGroupMemberStatus.xsd"/>
+			<include schemaLocation="CBSInterface_BC_BatchSubActivation.xsd"/>
+			<include schemaLocation="CBSInterface_BC_BatchCreateSubscriber.xsd"/>
+			<include schemaLocation="CBSInterface_BC_BatchChangeSubActiveLimitDate.xsd"/>
+			<include schemaLocation="CBSInterface_BC_BatchSubDeactivation.xsd"/>
+			<include schemaLocation="CBSInterface_BC_BatchChangeMemberShortNo.xsd"/>
+			<include schemaLocation="CBSInterface_BC_AddStatement.xsd"/>
+			<include schemaLocation="CBSInterface_BC_ModifyStatement.xsd"/>
+			<include schemaLocation="CBSInterface_BC_DelStatement.xsd"/>
+			<include schemaLocation="CBSInterface_BC_QuerySubLifeCycle.xsd"/>
+			<include schemaLocation="CBSInterface_BC_QueryOfferingRentCycle.xsd"/>
+			<include schemaLocation="CBSInterface_BC_AcctDeactivation.xsd"/>
+			<include schemaLocation="CBSInterface_BC_CustDeactivation.xsd"/>
+			<include schemaLocation="CBSInterface_BC_ChangeTaxExemption.xsd"/>
+			<include schemaLocation="CBSInterface_BC_ChangeConsumptionLimit.xsd"/>
+			<include schemaLocation="CBSInterface_BC_FeeDeduction.xsd"/>
+			<include schemaLocation="CBSInterface_BC_CleanUpCustData.xsd"/>
+			<include schemaLocation="CBSInterface_BC_FeeQuotation.xsd"/>
+			<include schemaLocation="CBSInterface_BC_ChangeCustNoticeSuppress.xsd"/>
+			<include schemaLocation="CBSInterface_BC_ChangeOwnership.xsd"/>
+			<include schemaLocation="CBSInterface_BC_QueryConsumptionLimitUsage.xsd"/>
+			<include schemaLocation="CBSInterface_BC_QueryPaymentLimitUsage.xsd"/>
+			<include schemaLocation="CBSInterface_BC_SynDTDiscount.xsd"/>
+			<include schemaLocation="CBSInterface_BC_BatchChangeInitCreditLimit.xsd"/>
+			<include schemaLocation="CBSInterface_BC_ChangeCustHierachy.xsd"/>
+			<include schemaLocation="CBSInterface_BC_QueryCustomerInfo.xsd"/>
+			<include schemaLocation="CBSInterface_BC_QueryGroupListBySubscriber.xsd"/>
+			<include schemaLocation="CBSInterface_BC_QueryGroupMemberList.xsd"/>
+			<include schemaLocation="CBSInterface_BC_QueryOfferingInstProperty.xsd"/>
+			<include schemaLocation="CBSInterface_BC_QueryPaymentRelation.xsd"/>
+			<include schemaLocation="CBSInterface_BC_QueryZoneInfo.xsd"/>
+			<include schemaLocation="CBSInterface_BC_QueryBatchTaskStatus.xsd"/>
+			<include schemaLocation="CBSInterface_BC_SynDTUserGroup.xsd"/>
+			<include schemaLocation="CBSInterface_BC_BatchChangeAcctOffering.xsd"/>
+			<include schemaLocation="CBSInterface_BC_ChangeGroupMemOffNetNumber.xsd"/>
+			<include schemaLocation="CBSInterface_BC_ChangeGroupOffNetNumber.xsd"/>
+			<include schemaLocation="CBSInterface_BC_QueryGroupMemOffNetNumber.xsd"/>
+			<include schemaLocation="CBSInterface_BC_QueryGroupOffNetNumber.xsd"/>
+			<include schemaLocation="CBSInterface_BC_QueryRebate.xsd"/>
+			<include schemaLocation="CBSInterface_BC_ChangeRscRelation.xsd"/>
+			<element name="ChangeRscRelationRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="ChangeRscRelationRequest" type="bc:ChangeRscRelationRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="ChangeRscRelationResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="QueryRebateRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="QueryRebateRequest" type="bc:QueryRebateRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="QueryRebateResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+						<xs:element name="QueryRebateResult" type="bc:QueryRebateResult"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="QueryGroupOffNetNumberRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="QueryGroupOffNetNumberRequest" type="bc:QueryGroupOffNetNumberRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="QueryGroupOffNetNumberResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+						<xs:element name="QueryGroupOffNetNumberResult" type="bc:QueryGroupOffNetNumberResult"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="QueryGroupMemOffNetNumberRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="QueryGroupMemOffNetNumberRequest" type="bc:QueryGroupMemOffNetNumberRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="QueryGroupMemOffNetNumberResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+						<xs:element name="QueryGroupMemOffNetNumberResult" type="bc:QueryGroupMemOffNetNumberResult"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="ChangeGroupOffNetNumberRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="ChangeGroupOffNetNumberRequest" type="bc:ChangeGroupOffNetNumberRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="ChangeGroupOffNetNumberResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="ChangeGroupMemOffNetNumberRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="ChangeGroupMemOffNetNumberRequest" type="bc:ChangeGroupMemOffNetNumberRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="ChangeGroupMemOffNetNumberResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="BatchChangeAcctOfferingRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="BatchChangeAcctOfferingRequest" type="bc:BatchChangeAcctOfferingRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="BatchChangeAcctOfferingResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="SynDTUserGroupRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="SynDTUserGroupRequest" type="bc:SynDTUserGroupRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="SynDTUserGroupResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="QueryBatchTaskStatusRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="QueryBatchTaskStatusRequest" type="bc:QueryBatchTaskStatusRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="QueryBatchTaskStatusResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+						<xs:element name="QueryBatchTaskStatusResult" type="bc:QueryBatchTaskStatusResult"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="QueryZoneInfoRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="QueryZoneInfoRequest" type="bc:QueryZoneInfoRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="QueryZoneInfoResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+						<xs:element name="QueryZoneInfoResult" type="bc:QueryZoneInfoResult"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="QueryPaymentRelationRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="QueryPaymentRelationRequest" type="bc:QueryPaymentRelationRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="QueryPaymentRelationResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+						<xs:element name="QueryPaymentRelationResult" type="bc:QueryPaymentRelationResult"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="QueryOfferingInstPropertyRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="QueryOfferingInstPropertyRequest" type="bc:QueryOfferingInstPropertyRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="QueryOfferingInstPropertyResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+						<xs:element name="QueryOfferingInstPropertyResult" type="bc:QueryOfferingInstPropertyResult"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="QueryGroupMemberListRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="QueryGroupMemberListRequest" type="bc:QueryGroupMemberListRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="QueryGroupMemberListResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+						<xs:element name="QueryGroupMemberListResult" type="bc:QueryGroupMemberListResult"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="QueryGroupListBySubscriberRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="QueryGroupListBySubscriberRequest" type="bc:QueryGroupListBySubscriberRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="QueryGroupListBySubscriberResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+						<xs:element name="QueryGroupListBySubscriberResult" type="bc:QueryGroupListBySubscriberResult"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="QueryCustomerInfoRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="QueryCustomerInfoRequest" type="bc:QueryCustomerInfoRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="QueryCustomerInfoResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+						<xs:element name="QueryCustomerInfoResult" type="bc:QueryCustomerInfoResult"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="ChangeCustHierachyRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="ChangeCustHierachyRequest" type="bc:ChangeCustHierachyRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="ChangeCustHierachyResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="BatchChangeInitCreditLimitRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="BatchChangeInitCreditLimitRequest" type="bc:BatchChangeInitCreditLimitRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="BatchChangeInitCreditLimitResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="ChangeAcctOwnershipRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="ChangeAcctOwnershipRequest" type="bc:ChangeAcctOwnershipRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="ChangeAcctOwnershipResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="ChangeSubOwnershipRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="ChangeSubOwnershipRequest" type="bc:ChangeSubOwnershipRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="ChangeSubOwnershipResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="ChangeCustNoticeSuppressRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="ChangeCustNoticeSuppressRequest" type="bc:ChangeCustNoticeSuppressRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="ChangeCustNoticeSuppressResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="CleanUpCustDataRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="CleanUpCustDataRequest" type="bc:CleanUpCustDataRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="CleanUpCustDataResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="FeeDeductionRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="FeeDeductionRequest" type="bc:FeeDeductionRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="FeeDeductionResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+						<xs:element name="FeeDeductionResult" type="bc:FeeDeductionResult" minOccurs="0"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="FeeDeductionRollBackRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="FeeDeductionRollBackRequest" type="bc:FeeDeductionRollBackRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="FeeDeductionRollBackResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+						<xs:element name="FeeDeductionRollBackResult" type="bc:FeeDeductionRollBackResult" minOccurs="0"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="ChangeConsumptionLimitRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="ChangeConsumptionLimitRequest" type="bc:ChangeConsumptionLimitRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="ChangeConsumptionLimitResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="CustDeactivationRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="CustDeactivationRequest" type="bc:CustDeactivationRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="CustDeactivationResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="AcctDeactivationRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="AcctDeactivationRequest" type="bc:AcctDeactivationRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="AcctDeactivationResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="ChangeTaxExemptionRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="ChangeTaxExemptionRequest" type="bc:ChangeTaxExemptionRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="ChangeTaxExemptionResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="DelStatementRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="DelStatementRequest" type="bc:DelStatementRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="DelStatementResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="ModifyStatementRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="ModifyStatementRequest" type="bc:ModifyStatementRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="ModifyStatementResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="AddStatementRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="AddStatementRequest" type="bc:AddStatementRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="AddStatementResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="BatchChangeMemberShortNoRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="BatchChangeMemberShortNoRequest" type="bc:BatchChangeMemberShortNoRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="BatchChangeMemberShortNoResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="BatchSubDeactivationRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="BatchSubDeactivationRequest" type="bc:BatchSubDeactivationRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="BatchSubDeactivationResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="BatchChangeMemberStatusRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="BatchChangeMemberStatusRequest" type="bc:BatchChangeMemberStatusRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="BatchChangeMemberStatusResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="BatchDelGroupMemberRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="BatchDelGroupMemberRequest" type="bc:BatchDelGroupMemberRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="BatchDelGroupMemberResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="BatchChangeSubValidityRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="BatchChangeSubValidityRequest" type="bc:BatchChangeSubValidityRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="BatchChangeSubValidityResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="BatchAddGroupMemberRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="BatchAddGroupMemberRequest" type="bc:BatchAddGroupMemberRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="BatchAddGroupMemberResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="BatchChangeSubInitBalanceRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="BatchChangeSubInitBalanceRequest" type="bc:BatchChangeSubInitBalanceRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="BatchChangeSubInitBalanceResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="BatchChangeSubOfferingRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="BatchChangeSubOfferingRequest" type="bc:BatchChangeSubOfferingRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="BatchChangeSubOfferingResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="ChangeMemberShortNoRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="ChangeMemberShortNoRequest" type="bc:ChangeMemberShortNoRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="ChangeMemberShortNoResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="ChangeMemberStatusRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="ChangeMemberStatusRequest" type="bc:ChangeMemberStatusRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="ChangeMemberStatusResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="ChangeGroupMemberInfoRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="ChangeGroupMemberInfoRequest" type="bc:ChangeGroupMemberInfoRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="ChangeGroupMemberInfoResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="ChangeGroupStatusRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="ChangeGroupStatusRequest" type="bc:ChangeGroupStatusRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="ChangeGroupStatusResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="GroupDeactivationRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="GroupDeactivationRequest" type="bc:GroupDeactivationRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="GroupDeactivationResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="ChangeGroupOfferingRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="ChangeGroupOfferingRequest" type="bc:ChangeGroupOfferingRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="ChangeGroupOfferingResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+						<xs:element name="ChangeGroupOfferingResult" type="bc:ChangeGroupOfferingResult"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="ChangeGroupMemberOfferingRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="ChangeGroupMemberOfferingRequest" type="bc:ChangeGroupMemberOfferingRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="ChangeGroupMemberOfferingResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+						<xs:element name="ChangeGroupMemberOfferingResult" type="bc:ChangeGroupMemberOfferingResult"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="ChangeGroupBasicInfoRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="ChangeGroupBasicInfoRequest" type="bc:ChangeGroupBasicInfoRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="ChangeGroupBasicInfoResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="DelGroupMemberRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="DelGroupMemberRequest" type="bc:DelGroupMemberRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="DelGroupMemberResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="AddGroupMemberRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="AddGroupMemberRequest" type="bc:AddGroupMemberRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="AddGroupMemberResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="CreateGroupRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="CreateGroupRequest" type="bc:CreateGroupRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="CreateGroupResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="ChangeSubIdentityRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="ChangeSubIdentityRequest" type="bc:ChangeSubIdentityRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="ChangeSubIdentityResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="ChangeRechageBlacklistRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="ChangeRechageBlacklistRequest" type="bc:ChangeRechageBlacklistRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="ChangeRechageBlacklistResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="ChangeOfferingPropertyRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="ChangeOfferingPropertyRequest" type="bc:ChangeOfferingPropertyRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="ChangeOfferingPropertyResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="ActivateOfferingRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="ActivateOfferingRequest" type="bc:ActivateOfferingRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="ActivateOfferingResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="ChangeOfferingStatusRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="ChangeOfferingStatusRequest" type="bc:ChangeOfferingStatusRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="ChangeOfferingStatusResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="ChangeAcctCreditLimitRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="ChangeAcctCreditLimitRequest" type="bc:ChangeAcctCreditLimitRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="ChangeAcctCreditLimitResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+						<xs:element name="ChangeAcctCreditLimitResult" type="bc:ChangeAcctCreditLimitResult"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="ChangeProductStatusRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="ChangeProductStatusRequest" type="bc:ChangeProductStatusRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="ChangeProductStatusResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="ChangeSubDFTAcctRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="ChangeSubDFTAcctRequest" type="bc:ChangeSubDFTAcctRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="ChangeSubDFTAcctResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="ChangeSubGrpDFTAcctRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="ChangeSubGrpDFTAcctRequest" type="bc:ChangeSubGrpDFTAcctRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="ChangeSubGrpDFTAcctResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="ChangeCustDFTAcctRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="ChangeCustDFTAcctRequest" type="bc:ChangeCustDFTAcctRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="ChangeCustDFTAcctResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="SupplementProfileRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="SupplementProfileRequest" type="bc:SupplementProfileRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="SupplementProfileResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="ChangeSubInfoRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="ChangeSubInfoRequest" type="bc:ChangeSubInfoRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="ChangeSubInfoResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="ChangeCustInfoRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="ChangeCustInfoRequest" type="bc:ChangeCustInfoRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="ChangeCustInfoResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="ChangeAcctInfoRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="ChangeAcctInfoRequest" type="bc:ChangeAcctInfoRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="ChangeAcctInfoResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="ChangePayRelationRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="ChangePayRelationRequest" type="bc:ChangePayRelationRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="ChangePayRelationResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="ChangeAcctBillCycleRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="ChangeAcctBillCycleRequest" type="bc:ChangeAcctBillCycleRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="ChangeAcctBillCycleResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="CreateSubscriberRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="CreateSubscriberRequest" type="bc:CreateSubscriberRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="CreateSubscriberResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="CreateCustomerRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="CreateCustomerRequest" type="bc:CreateCustomerRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="CreateCustomerResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+						<xs:element name="CreateCustomerResult" type="bc:CreateCustomerResult"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="CreateAccountRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="CreateAccountRequest" type="bc:CreateAccountRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="CreateAccountResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="SubActivationRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="SubActivationRequest" type="bc:SubActivationRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="SubActivationResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="ChangeSubStatusRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="ChangeSubStatusRequest" type="bc:ChangeSubStatusRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="ChangeSubStatusResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+						<xs:element name="ChangeSubStatusResult" type="bc:ChangeSubStatusResult" minOccurs="0"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="ChangeSubPwdRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="ChangeSubPwdRequest" type="bc:ChangeSubPwdRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="ChangeSubPwdResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="ChangeSubGrpPwdRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="ChangeSubGrpPwdRequest" type="bc:ChangeSubGrpPwdRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="ChangeSubGrpPwdResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="SubDeactivationRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="SubDeactivationRequest" type="bc:SubDeactivationRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="SubDeactivationResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+						<xs:element name="SubDeactivationResult" type="bc:SubDeactivationResult" minOccurs="0"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="CancelPreDeactivationRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="CancelPreDeactivationRequest" type="bc:CancelPreDeactivationRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="CancelPreDeactivationResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="ChangeSubOfferingRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="ChangeSubOfferingRequest" type="bc:ChangeSubOfferingRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="ChangeSubOfferingResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+						<xs:element name="ChangeSubOfferingResult" type="bc:ChangeSubOfferingResult" minOccurs="0"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="ChangeSubValidityRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="ChangeSubValidityRequest" type="bc:ChangeSubValidityRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="ChangeSubValidityResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="ChangeSubPaymentModeRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="ChangeSubPaymentModeRequest" type="bc:ChangeSubPaymentModeRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="ChangeSubPaymentModeResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+						<xs:element name="ChangeSubPaymentModeResult" type="bc:ChangeSubPaymentModeResult"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="ChangeAccountOfferingRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="ChangeAccountOfferingRequest" type="bc:ChangeAccountOfferingRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="ChangeAccountOfferingResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+						<xs:element name="ChangeAccountOfferingResult" type="bc:ChangeAccountOfferingResult" minOccurs="0"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="ChangeCustOfferingRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="ChangeCustOfferingRequest" type="bc:ChangeCustOfferingRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="ChangeCustOfferingResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+						<xs:element name="ChangeCustOfferingResult" type="bc:ChangeCustOfferingResult" minOccurs="0"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="BatchChangeSubStatusRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="BatchChangeSubStatusRequest" type="bc:BatchChangeSubStatusRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="BatchChangeSubBasicInfoResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="BatchChangeSubBasicInfoRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="BatchChangeSubBasicInfoRequest" type="bc:BatchChangeSubBasicInfoRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="BatchChangeSubStatusResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="BatchSubActivationRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="BatchSubActivationRequest" type="bc:BatchSubActivationRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="BatchSubActivationResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="BatchCreateSubscriberRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="BatchCreateSubscriberRequest" type="bc:BatchCreateSubscriberRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="BatchCreateSubscriberResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="BatchChangeSubActiveLimitDateRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="BatchChangeSubActiveLimitDateRequest" type="bc:BatchChangeSubActiveLimitDateRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="BatchChangeSubActiveLimitDateResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="QuerySubLifeCycleRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="QuerySubLifeCycleRequest" type="bc:QuerySubLifeCycleRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="QuerySubLifeCycleResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+						<xs:element name="QuerySubLifeCycleResult" type="bc:QuerySubLifeCycleResult" minOccurs="0"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="QueryOfferingRentCycleRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="QueryOfferingRentCycleRequest" type="bc:QueryOfferingRentCycleRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="QueryOfferingRentCycleResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+						<xs:element name="QueryOfferingRentCycleResult" type="bc:QueryOfferingRentCycleResult" minOccurs="0"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="FeeQuotationRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="FeeQuotationRequest" type="bc:FeeQuotationRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="FeeQuotationResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+						<xs:element name="FeeQuotationResult" type="bc:FeeQuotationResult" minOccurs="0"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="QueryConsumptionLimitRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="QueryConsumptionLimitRequest" type="bc:QueryConsumptionLimitRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="QueryConsumptionLimitResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+						<xs:element name="QueryConsumptionLimitResult" type="bc:QueryConsumptionLimitResult" minOccurs="0"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="QueryPaymentLimitUsageRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="QueryPaymentLimitUsageRequest" type="bc:QueryPaymentLimitUsageRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="QueryPaymentLimitUsageResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+						<xs:element name="QueryPaymentLimitUsageResult" type="bc:QueryPaymentLimitUsageResult" minOccurs="0"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="SynDTDiscountRequestMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="RequestHeader" type="cbscommon:RequestHeader"/>
+						<xs:element name="SynDTDiscountRequest" type="bc:SynDTDiscountRequest"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+			<element name="SynDTDiscountResultMsg">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="ResultHeader" type="cbscommon:ResultHeader"/>
+					</xs:sequence>
+				</xs:complexType>
+			</element>
+		</xs:schema>
+	</types>
+	<message name="ChangeRscRelationRequestMessage">
+		<part name="ChangeRscRelationRequestMsg" element="bc:ChangeRscRelationRequestMsg"/>
+	</message>
+	<message name="ChangeRscRelationResultMessage">
+		<part name="ChangeRscRelationResultMsg" element="bc:ChangeRscRelationResultMsg"/>
+	</message>
+	<message name="BatchChangeAcctOfferingRequestMessage">
+		<part name="BatchChangeAcctOfferingRequestMsg" element="bc:BatchChangeAcctOfferingRequestMsg"/>
+	</message>
+	<message name="BatchChangeAcctOfferingResultMessage">
+		<part name="BatchChangeAcctOfferingResultMsg" element="bc:BatchChangeAcctOfferingResultMsg"/>
+	</message>
+	<message name="QueryBatchTaskStatusRequestMessage">
+		<part name="QueryBatchTaskStatusRequestMsg" element="bc:QueryBatchTaskStatusRequestMsg"/>
+	</message>
+	<message name="QueryBatchTaskStatusResultMessage">
+		<part name="QueryBatchTaskStatusResultMsg" element="bc:QueryBatchTaskStatusResultMsg"/>
+	</message>
+	<message name="QueryZoneInfoRequestMessage">
+		<part name="QueryZoneInfoRequestMsg" element="bc:QueryZoneInfoRequestMsg"/>
+	</message>
+	<message name="QueryZoneInfoResultMessage">
+		<part name="QueryZoneInfoResultMsg" element="bc:QueryZoneInfoResultMsg"/>
+	</message>
+	<message name="QueryPaymentRelationRequestMessage">
+		<part name="QueryPaymentRelationRequestMsg" element="bc:QueryPaymentRelationRequestMsg"/>
+	</message>
+	<message name="QueryPaymentRelationResultMessage">
+		<part name="QueryPaymentRelationResultMsg" element="bc:QueryPaymentRelationResultMsg"/>
+	</message>
+	<message name="QueryOfferingInstPropertyRequestMessage">
+		<part name="QueryOfferingInstPropertyRequestMsg" element="bc:QueryOfferingInstPropertyRequestMsg"/>
+	</message>
+	<message name="QueryOfferingInstPropertyResultMessage">
+		<part name="QueryOfferingInstPropertyResultMsg" element="bc:QueryOfferingInstPropertyResultMsg"/>
+	</message>
+	<message name="QueryGroupMemberListRequestMessage">
+		<part name="QueryGroupMemberListRequestMsg" element="bc:QueryGroupMemberListRequestMsg"/>
+	</message>
+	<message name="QueryGroupMemberListResultMessage">
+		<part name="QueryGroupMemberListResultMsg" element="bc:QueryGroupMemberListResultMsg"/>
+	</message>
+	<message name="QueryGroupListBySubscriberRequestMessage">
+		<part name="QueryGroupListBySubscriberRequestMsg" element="bc:QueryGroupListBySubscriberRequestMsg"/>
+	</message>
+	<message name="QueryGroupListBySubscriberResultMessage">
+		<part name="QueryGroupListBySubscriberResultMsg" element="bc:QueryGroupListBySubscriberResultMsg"/>
+	</message>
+	<message name="QueryCustomerInfoRequestMessage">
+		<part name="QueryCustomerInfoRequestMsg" element="bc:QueryCustomerInfoRequestMsg"/>
+	</message>
+	<message name="QueryCustomerInfoResultMessage">
+		<part name="QueryCustomerInfoResultMsg" element="bc:QueryCustomerInfoResultMsg"/>
+	</message>
+	<message name="BatchChangeInitCreditLimitRequestMessage">
+		<part name="BatchChangeInitCreditLimitRequestMsg" element="bc:BatchChangeInitCreditLimitRequestMsg"/>
+	</message>
+	<message name="BatchChangeInitCreditLimitResultMessage">
+		<part name="BatchChangeInitCreditLimitResultMsg" element="bc:BatchChangeInitCreditLimitResultMsg"/>
+	</message>
+	<message name="ChangeCustHierachyRequestMessage">
+		<part name="ChangeCustHierachyRequestMsg" element="bc:ChangeCustHierachyRequestMsg"/>
+	</message>
+	<message name="ChangeCustHierachyResultMessage">
+		<part name="ChangeCustHierachyResultMsg" element="bc:ChangeCustHierachyResultMsg"/>
+	</message>
+	<message name="ChangeAcctOwnershipRequestMessage">
+		<part name="ChangeAcctOwnershipRequestMsg" element="bc:ChangeAcctOwnershipRequestMsg"/>
+	</message>
+	<message name="ChangeAcctOwnershipResultMessage">
+		<part name="ChangeAcctOwnershipResultMsg" element="bc:ChangeAcctOwnershipResultMsg"/>
+	</message>
+	<message name="ChangeSubOwnershipRequestMessage">
+		<part name="ChangeSubOwnershipRequestMsg" element="bc:ChangeSubOwnershipRequestMsg"/>
+	</message>
+	<message name="ChangeSubOwnershipResultMessage">
+		<part name="ChangeSubOwnershipResultMsg" element="bc:ChangeSubOwnershipResultMsg"/>
+	</message>
+	<message name="ChangeCustNoticeSuppressRequestMessage">
+		<part name="ChangeCustNoticeSuppressRequestMsg" element="bc:ChangeCustNoticeSuppressRequestMsg"/>
+	</message>
+	<message name="ChangeCustNoticeSuppressResultMessage">
+		<part name="ChangeCustNoticeSuppressResultMsg" element="bc:ChangeCustNoticeSuppressResultMsg"/>
+	</message>
+	<message name="CleanUpCustDataRequestMessage">
+		<part name="CleanUpCustDataRequestMsg" element="bc:CleanUpCustDataRequestMsg"/>
+	</message>
+	<message name="CleanUpCustDataResultMessage">
+		<part name="CleanUpCustDataResultMsg" element="bc:CleanUpCustDataResultMsg"/>
+	</message>
+	<message name="FeeDeductionRequestMessage">
+		<part name="FeeDeductionRequestMsg" element="bc:FeeDeductionRequestMsg"/>
+	</message>
+	<message name="FeeDeductionResultMessage">
+		<part name="FeeDeductionResultMsg" element="bc:FeeDeductionResultMsg"/>
+	</message>
+	<message name="FeeDeductionRollBackRequestMessage">
+		<part name="FeeDeductionRollBackRequestMsg" element="bc:FeeDeductionRollBackRequestMsg"/>
+	</message>
+	<message name="FeeDeductionRollBackResultMessage">
+		<part name="FeeDeductionRollBackResultMsg" element="bc:FeeDeductionRollBackResultMsg"/>
+	</message>
+	<message name="ChangeConsumptionLimitRequestMessage">
+		<part name="ChangeConsumptionLimitRequestMsg" element="bc:ChangeConsumptionLimitRequestMsg"/>
+	</message>
+	<message name="ChangeConsumptionLimitResultMessage">
+		<part name="ChangeConsumptionLimitResultMsg" element="bc:ChangeConsumptionLimitResultMsg"/>
+	</message>
+	<message name="CustDeactivationRequestMessage">
+		<part name="CustDeactivationRequestMsg" element="bc:CustDeactivationRequestMsg"/>
+	</message>
+	<message name="CustDeactivationResultMessage">
+		<part name="CustDeactivationResultMsg" element="bc:CustDeactivationResultMsg"/>
+	</message>
+	<message name="AcctDeactivationRequestMessage">
+		<part name="AcctDeactivationRequestMsg" element="bc:AcctDeactivationRequestMsg"/>
+	</message>
+	<message name="AcctDeactivationResultMessage">
+		<part name="AcctDeactivationResultMsg" element="bc:AcctDeactivationResultMsg"/>
+	</message>
+	<message name="ChangeTaxExemptionRequestMessage">
+		<part name="ChangeTaxExemptionRequestMsg" element="bc:ChangeTaxExemptionRequestMsg"/>
+	</message>
+	<message name="ChangeTaxExemptionResultMessage">
+		<part name="ChangeTaxExemptionResultMsg" element="bc:ChangeTaxExemptionResultMsg"/>
+	</message>
+	<message name="DelStatementRequestMessage">
+		<part name="DelStatementRequestMsg" element="bc:DelStatementRequestMsg"/>
+	</message>
+	<message name="DelStatementResultMessage">
+		<part name="DelStatementResultMsg" element="bc:DelStatementResultMsg"/>
+	</message>
+	<message name="ModifyStatementRequestMessage">
+		<part name="ModifyStatementRequestMsg" element="bc:ModifyStatementRequestMsg"/>
+	</message>
+	<message name="ModifyStatementResultMessage">
+		<part name="ModifyStatementResultMsg" element="bc:ModifyStatementResultMsg"/>
+	</message>
+	<message name="AddStatementRequestMessage">
+		<part name="AddStatementRequestMsg" element="bc:AddStatementRequestMsg"/>
+	</message>
+	<message name="AddStatementResultMessage">
+		<part name="AddStatementResultMsg" element="bc:AddStatementResultMsg"/>
+	</message>
+	<message name="BatchChangeMemberShortNoRequestMessage">
+		<part name="BatchChangeMemberShortNoRequestMsg" element="bc:BatchChangeMemberShortNoRequestMsg"/>
+	</message>
+	<message name="BatchChangeMemberShortNoResultMessage">
+		<part name="BatchChangeMemberShortNoResultMsg" element="bc:BatchChangeMemberShortNoResultMsg"/>
+	</message>
+	<message name="BatchSubDeactivationRequestMessage">
+		<part name="BatchSubDeactivationRequestMsg" element="bc:BatchSubDeactivationRequestMsg"/>
+	</message>
+	<message name="BatchSubDeactivationResultMessage">
+		<part name="BatchSubDeactivationResultMsg" element="bc:BatchSubDeactivationResultMsg"/>
+	</message>
+	<message name="BatchChangeMemberStatusRequestMessage">
+		<part name="BatchChangeMemberStatusRequestMsg" element="bc:BatchChangeMemberStatusRequestMsg"/>
+	</message>
+	<message name="BatchChangeMemberStatusResultMessage">
+		<part name="BatchChangeMemberStatusResultMsg" element="bc:BatchChangeMemberStatusResultMsg"/>
+	</message>
+	<message name="BatchDelGroupMemberRequestMessage">
+		<part name="BatchDelGroupMemberRequestMsg" element="bc:BatchDelGroupMemberRequestMsg"/>
+	</message>
+	<message name="BatchDelGroupMemberResultMessage">
+		<part name="BatchDelGroupMemberResultMsg" element="bc:BatchDelGroupMemberResultMsg"/>
+	</message>
+	<message name="BatchChangeSubValidityRequestMessage">
+		<part name="BatchChangeSubValidityRequestMsg" element="bc:BatchChangeSubValidityRequestMsg"/>
+	</message>
+	<message name="BatchChangeSubValidityResultMessage">
+		<part name="BatchChangeSubValidityResultMsg" element="bc:BatchChangeSubValidityResultMsg"/>
+	</message>
+	<message name="BatchAddGroupMemberRequestMessage">
+		<part name="BatchAddGroupMemberRequestMsg" element="bc:BatchAddGroupMemberRequestMsg"/>
+	</message>
+	<message name="BatchAddGroupMemberResultMessage">
+		<part name="BatchAddGroupMemberResultMsg" element="bc:BatchAddGroupMemberResultMsg"/>
+	</message>
+	<message name="BatchChangeSubInitBalanceRequestMessage">
+		<part name="BatchChangeSubInitBalanceRequestMsg" element="bc:BatchChangeSubInitBalanceRequestMsg"/>
+	</message>
+	<message name="BatchChangeSubInitBalanceResultMessage">
+		<part name="BatchChangeSubInitBalanceResultMsg" element="bc:BatchChangeSubInitBalanceResultMsg"/>
+	</message>
+	<message name="BatchChangeSubOfferingRequestMessage">
+		<part name="BatchChangeSubOfferingRequestMsg" element="bc:BatchChangeSubOfferingRequestMsg"/>
+	</message>
+	<message name="BatchChangeSubOfferingResultMessage">
+		<part name="BatchChangeSubOfferingResultMsg" element="bc:BatchChangeSubOfferingResultMsg"/>
+	</message>
+	<message name="ChangeMemberShortNoRequestMessage">
+		<part name="ChangeMemberShortNoRequestMsg" element="bc:ChangeMemberShortNoRequestMsg"/>
+	</message>
+	<message name="ChangeMemberShortNoResultMessage">
+		<part name="ChangeMemberShortNoResultMsg" element="bc:ChangeMemberShortNoResultMsg"/>
+	</message>
+	<message name="ChangeMemberStatusRequestMessage">
+		<part name="ChangeMemberStatusRequestMsg" element="bc:ChangeMemberStatusRequestMsg"/>
+	</message>
+	<message name="ChangeMemberStatusResultMessage">
+		<part name="ChangeMemberStatusResultMsg" element="bc:ChangeMemberStatusResultMsg"/>
+	</message>
+	<message name="ChangeGroupMemberInfoRequestMessage">
+		<part name="ChangeGroupMemberInfoRequestMsg" element="bc:ChangeGroupMemberInfoRequestMsg"/>
+	</message>
+	<message name="ChangeGroupMemberInfoResultMessage">
+		<part name="ChangeGroupMemberInfoResultMsg" element="bc:ChangeGroupMemberInfoResultMsg"/>
+	</message>
+	<message name="ChangeGroupStatusRequestMessage">
+		<part name="ChangeGroupStatusRequestMsg" element="bc:ChangeGroupStatusRequestMsg"/>
+	</message>
+	<message name="ChangeGroupStatusResultMessage">
+		<part name="ChangeGroupStatusResultMsg" element="bc:ChangeGroupStatusResultMsg"/>
+	</message>
+	<message name="GroupDeactivationRequestMessage">
+		<part name="GroupDeactivationRequestMsg" element="bc:GroupDeactivationRequestMsg"/>
+	</message>
+	<message name="GroupDeactivationResultMessage">
+		<part name="GroupDeactivationResultMsg" element="bc:GroupDeactivationResultMsg"/>
+	</message>
+	<message name="ChangeGroupOfferingRequestMessage">
+		<part name="ChangeGroupOfferingRequestMsg" element="bc:ChangeGroupOfferingRequestMsg"/>
+	</message>
+	<message name="ChangeGroupOfferingResultMessage">
+		<part name="ChangeGroupOfferingResultMsg" element="bc:ChangeGroupOfferingResultMsg"/>
+	</message>
+	<message name="ChangeGroupMemberOfferingRequestMessage">
+		<part name="ChangeGroupMemberOfferingRequestMsg" element="bc:ChangeGroupMemberOfferingRequestMsg"/>
+	</message>
+	<message name="ChangeGroupMemberOfferingResultMessage">
+		<part name="ChangeGroupMemberOfferingResultMsg" element="bc:ChangeGroupMemberOfferingResultMsg"/>
+	</message>
+	<message name="ChangeGroupBasicInfoRequestMessage">
+		<part name="ChangeGroupBasicInfoRequestMsg" element="bc:ChangeGroupBasicInfoRequestMsg"/>
+	</message>
+	<message name="ChangeGroupBasicInfoResultMessage">
+		<part name="ChangeGroupBasicInfoResultMsg" element="bc:ChangeGroupBasicInfoResultMsg"/>
+	</message>
+	<message name="DelGroupMemberRequestMessage">
+		<part name="DelGroupMemberRequestMsg" element="bc:DelGroupMemberRequestMsg"/>
+	</message>
+	<message name="DelGroupMemberResultMessage">
+		<part name="DelGroupMemberResultMsg" element="bc:DelGroupMemberResultMsg"/>
+	</message>
+	<message name="AddGroupMemberRequestMessage">
+		<part name="AddGroupMemberRequestMsg" element="bc:AddGroupMemberRequestMsg"/>
+	</message>
+	<message name="AddGroupMemberResultMessage">
+		<part name="AddGroupMemberResultMsg" element="bc:AddGroupMemberResultMsg"/>
+	</message>
+	<message name="CreateGroupRequestMessage">
+		<part name="CreateGroupRequestMsg" element="bc:CreateGroupRequestMsg"/>
+	</message>
+	<message name="CreateGroupResultMessage">
+		<part name="CreateGroupResultMsg" element="bc:CreateGroupResultMsg"/>
+	</message>
+	<message name="ChangeSubIdentityRequestMessage">
+		<part name="ChangeSubIdentityRequestMsg" element="bc:ChangeSubIdentityRequestMsg"/>
+	</message>
+	<message name="ChangeSubIdentityResultMessage">
+		<part name="ChangeSubIdentityResultMsg" element="bc:ChangeSubIdentityResultMsg"/>
+	</message>
+	<message name="ChangeSubDFTAcctRequestMessage">
+		<part name="ChangeSubDFTAcctRequestMsg" element="bc:ChangeSubDFTAcctRequestMsg"/>
+	</message>
+	<message name="ChangeSubDFTAcctResultMessage">
+		<part name="ChangeSubDFTAcctResultMsg" element="bc:ChangeSubDFTAcctResultMsg"/>
+	</message>
+	<message name="ChangeSubGrpDFTAcctRequestMessage">
+		<part name="ChangeSubGrpDFTAcctRequestMsg" element="bc:ChangeSubGrpDFTAcctRequestMsg"/>
+	</message>
+	<message name="ChangeSubGrpDFTAcctResultMessage">
+		<part name="ChangeSubGrpDFTAcctResultMsg" element="bc:ChangeSubGrpDFTAcctResultMsg"/>
+	</message>
+	<message name="ChangeCustDFTAcctRequestMessage">
+		<part name="ChangeCustDFTAcctRequestMsg" element="bc:ChangeCustDFTAcctRequestMsg"/>
+	</message>
+	<message name="ChangeCustDFTAcctResultMessage">
+		<part name="ChangeCustDFTAcctResultMsg" element="bc:ChangeCustDFTAcctResultMsg"/>
+	</message>
+	<message name="SupplementProfileRequestMessage">
+		<part name="SupplementProfileRequestMsg" element="bc:SupplementProfileRequestMsg"/>
+	</message>
+	<message name="SupplementProfileResultMessage">
+		<part name="SupplementProfileResultMsg" element="bc:SupplementProfileResultMsg"/>
+	</message>
+	<message name="ChangeSubInfoRequestMessage">
+		<part name="ChangeSubInfoRequestMsg" element="bc:ChangeSubInfoRequestMsg"/>
+	</message>
+	<message name="ChangeSubInfoResultMessage">
+		<part name="ChangeSubInfoResultMsg" element="bc:ChangeSubInfoResultMsg"/>
+	</message>
+	<message name="ChangeCustInfoRequestMessage">
+		<part name="ChangeCustInfoRequestMsg" element="bc:ChangeCustInfoRequestMsg"/>
+	</message>
+	<message name="ChangeCustInfoResultMessage">
+		<part name="ChangeCustInfoResultMsg" element="bc:ChangeCustInfoResultMsg"/>
+	</message>
+	<message name="ChangeAcctInfoRequestMessage">
+		<part name="ChangeAcctInfoRequestMsg" element="bc:ChangeAcctInfoRequestMsg"/>
+	</message>
+	<message name="ChangeAcctInfoResultMessage">
+		<part name="ChangeAcctInfoResultMsg" element="bc:ChangeAcctInfoResultMsg"/>
+	</message>
+	<message name="ChangePayRelationRequestMessage">
+		<part name="ChangePayRelationRequestMsg" element="bc:ChangePayRelationRequestMsg"/>
+	</message>
+	<message name="ChangePayRelationResultMessage">
+		<part name="ChangePayRelationResultMsg" element="bc:ChangePayRelationResultMsg"/>
+	</message>
+	<message name="ChangeAcctBillCycleRequestMessage">
+		<part name="ChangeAcctBillCycleRequestMsg" element="bc:ChangeAcctBillCycleRequestMsg"/>
+	</message>
+	<message name="ChangeAcctBillCycleResultMessage">
+		<part name="ChangeAcctBillCycleResultMsg" element="bc:ChangeAcctBillCycleResultMsg"/>
+	</message>
+	<message name="CreateSubscriberRequestMessage">
+		<part name="CreateSubscriberRequestMsg" element="bc:CreateSubscriberRequestMsg"/>
+	</message>
+	<message name="CreateSubscriberResultMessage">
+		<part name="CreateSubscriberResultMsg" element="bc:CreateSubscriberResultMsg"/>
+	</message>
+	<message name="CreateCustomerRequestMessage">
+		<part name="CreateCustomerRequestMsg" element="bc:CreateCustomerRequestMsg"/>
+	</message>
+	<message name="CreateCustomerResultMessage">
+		<part name="CreateCustomerResultMsg" element="bc:CreateCustomerResultMsg"/>
+	</message>
+	<message name="CreateAccountRequestMessage">
+		<part name="CreateAccountRequestMsg" element="bc:CreateAccountRequestMsg"/>
+	</message>
+	<message name="CreateAccountResultMessage">
+		<part name="CreateAccountResultMsg" element="bc:CreateAccountResultMsg"/>
+	</message>
+	<message name="SubActivationRequestMessage">
+		<part name="SubActivationRequestMsg" element="bc:SubActivationRequestMsg"/>
+	</message>
+	<message name="SubActivationResultMessage">
+		<part name="SubActivationResultMsg" element="bc:SubActivationResultMsg"/>
+	</message>
+	<message name="ChangeSubStatusRequestMessage">
+		<part name="ChangeSubStatusRequestMsg" element="bc:ChangeSubStatusRequestMsg"/>
+	</message>
+	<message name="ChangeSubStatusResultMessage">
+		<part name="ChangeSubStatusResultMsg" element="bc:ChangeSubStatusResultMsg"/>
+	</message>
+	<message name="ChangeSubPwdRequestMessage">
+		<part name="ChangeSubPwdRequestMsg" element="bc:ChangeSubPwdRequestMsg"/>
+	</message>
+	<message name="ChangeSubPwdResultMessage">
+		<part name="ChangeSubPwdResultMsg" element="bc:ChangeSubPwdResultMsg"/>
+	</message>
+	<message name="ChangeSubGrpPwdRequestMessage">
+		<part name="ChangeSubGrpPwdRequestMsg" element="bc:ChangeSubGrpPwdRequestMsg"/>
+	</message>
+	<message name="ChangeSubGrpPwdResultMessage">
+		<part name="ChangeSubGrpPwdResultMsg" element="bc:ChangeSubGrpPwdResultMsg"/>
+	</message>
+	<message name="SubDeactivationRequestMessage">
+		<part name="ChangeSubGrpPwdRequestMsg" element="bc:SubDeactivationRequestMsg"/>
+	</message>
+	<message name="SubDeactivationResultMessage">
+		<part name="SubDeactivationResultMsg" element="bc:SubDeactivationResultMsg"/>
+	</message>
+	<message name="CancelPreDeactivationRequestMessage">
+		<part name="CancelPreDeactivationRequestMsg" element="bc:CancelPreDeactivationRequestMsg"/>
+	</message>
+	<message name="CancelPreDeactivationResultMessage">
+		<part name="CancelPreDeactivationResultMsg" element="bc:CancelPreDeactivationResultMsg"/>
+	</message>
+	<message name="ChangeSubOfferingRequestMessage">
+		<part name="ChangeSubOfferingRequestMsg" element="bc:ChangeSubOfferingRequestMsg"/>
+	</message>
+	<message name="ChangeSubOfferingResultMessage">
+		<part name="ChangeSubOfferingResultMsg" element="bc:ChangeSubOfferingResultMsg"/>
+	</message>
+	<message name="ChangeSubValidityRequestMessage">
+		<part name="ChangeSubValidityRequestMsg" element="bc:ChangeSubValidityRequestMsg"/>
+	</message>
+	<message name="ChangeSubValidityResultMessage">
+		<part name="ChangeSubValidityResultMsg" element="bc:ChangeSubValidityResultMsg"/>
+	</message>
+	<message name="ChangeSubPaymentModeRequestMessage">
+		<part name="ChangeSubPaymentModeRequestMsg" element="bc:ChangeSubPaymentModeRequestMsg"/>
+	</message>
+	<message name="ChangeSubPaymentModeResultMessage">
+		<part name="ChangeSubPaymentModeResultMsg" element="bc:ChangeSubPaymentModeResultMsg"/>
+	</message>
+	<message name="ActivateOfferingRequestMessage">
+		<part name="ActivateOfferingRequestMsg" element="bc:ActivateOfferingRequestMsg"/>
+	</message>
+	<message name="ActivateOfferingResultMessage">
+		<part name="ActivateOfferingResultMsg" element="bc:ActivateOfferingResultMsg"/>
+	</message>
+	<message name="ChangeOfferingStatusRequestMessage">
+		<part name="ChangeOfferingStatusRequestMsg" element="bc:ChangeOfferingStatusRequestMsg"/>
+	</message>
+	<message name="ChangeOfferingStatusResultMessage">
+		<part name="ChangeOfferingStatusResultMsg" element="bc:ChangeOfferingStatusResultMsg"/>
+	</message>
+	<message name="ChangeProductStatusRequestMessage">
+		<part name="ChangeProductStatusRequestMsg" element="bc:ChangeProductStatusRequestMsg"/>
+	</message>
+	<message name="ChangeProductStatusResultMessage">
+		<part name="ChangeProductStatusResultMsg" element="bc:ChangeProductStatusResultMsg"/>
+	</message>
+	<message name="ChangeAcctCreditLimitRequestMessage">
+		<part name="ChangeAcctCreditLimitRequestMsg" element="bc:ChangeAcctCreditLimitRequestMsg"/>
+	</message>
+	<message name="ChangeAcctCreditLimitResultMessage">
+		<part name="ChangeAcctCreditLimitResultMsg" element="bc:ChangeAcctCreditLimitResultMsg"/>
+	</message>
+	<message name="ChangeRechageBlacklistRequestMessage">
+		<part name="ChangeRechageBlacklistRequestMsg" element="bc:ChangeRechageBlacklistRequestMsg"/>
+	</message>
+	<message name="ChangeRechageBlacklistResultMessage">
+		<part name="ChangeRechageBlacklistResultMsg" element="bc:ChangeRechageBlacklistResultMsg"/>
+	</message>
+	<message name="ChangeOfferingPropertyRequestMessage">
+		<part name="ChangeOfferingPropertyRequestMsg" element="bc:ChangeOfferingPropertyRequestMsg"/>
+	</message>
+	<message name="ChangeOfferingPropertyResultMessage">
+		<part name="ChangeOfferingPropertyResultMsg" element="bc:ChangeOfferingPropertyResultMsg"/>
+	</message>
+	<message name="ChangeAccountOfferingRequestMessage">
+		<part name="ChangeAccountOfferingRequestMsg" element="bc:ChangeAccountOfferingRequestMsg"/>
+	</message>
+	<message name="ChangeAccountOfferingResultMessage">
+		<part name="ChangeAccountOfferingResultMsg" element="bc:ChangeAccountOfferingResultMsg"/>
+	</message>
+	<message name="ChangeCustOfferingRequestMessage">
+		<part name="ChangeCustOfferingRequestMsg" element="bc:ChangeCustOfferingRequestMsg"/>
+	</message>
+	<message name="ChangeCustOfferingResultMessage">
+		<part name="ChangeCustOfferingResultMsg" element="bc:ChangeCustOfferingResultMsg"/>
+	</message>
+	<message name="BatchChangeSubStatusRequestMessage">
+		<part name="BatchChangeSubStatusRequestMsg" element="bc:BatchChangeSubStatusRequestMsg"/>
+	</message>
+	<message name="BatchChangeSubStatusResultMessage">
+		<part name="BatchChangeSubStatusResultMsg" element="bc:BatchChangeSubStatusResultMsg"/>
+	</message>
+	<message name="BatchChangeSubBasicInfoRequestMessage">
+		<part name="BatchChangeSubBasicInfoRequestMsg" element="bc:BatchChangeSubBasicInfoRequestMsg"/>
+	</message>
+	<message name="BatchChangeSubBasicInfoResultMessage">
+		<part name="BatchChangeSubBasicInfoResultMsg" element="bc:BatchChangeSubBasicInfoResultMsg"/>
+	</message>
+	<message name="BatchSubActivationRequestMessage">
+		<part name="BatchSubActivationRequestMsg" element="bc:BatchSubActivationRequestMsg"/>
+	</message>
+	<message name="BatchSubActivationResultMessage">
+		<part name="BatchSubActivationResultMsg" element="bc:BatchSubActivationResultMsg"/>
+	</message>
+	<message name="BatchCreateSubscriberRequestMessage">
+		<part name="BatchCreateSubscriberRequestMsg" element="bc:BatchCreateSubscriberRequestMsg"/>
+	</message>
+	<message name="BatchCreateSubscriberResultMessage">
+		<part name="BatchCreateSubscriberResultMsg" element="bc:BatchCreateSubscriberResultMsg"/>
+	</message>
+	<message name="BatchChangeSubActiveLimitDateRequestMessage">
+		<part name="BatchChangeSubActiveLimitDateRequestMsg" element="bc:BatchChangeSubActiveLimitDateRequestMsg"/>
+	</message>
+	<message name="BatchChangeSubActiveLimitDateResultMessage">
+		<part name="BatchChangeSubActiveLimitDateResultMsg" element="bc:BatchChangeSubActiveLimitDateResultMsg"/>
+	</message>
+	<message name="QuerySubLifeCycleRequestMessage">
+		<part name="QuerySubLifeCycleRequestMsg" element="bc:QuerySubLifeCycleRequestMsg"/>
+	</message>
+	<message name="QuerySubLifeCycleResultMessage">
+		<part name="QuerySubLifeCycleResultMsg" element="bc:QuerySubLifeCycleResultMsg"/>
+	</message>
+	<message name="QueryOfferingRentCycleRequestMessage">
+		<part name="QueryOfferingRentCycleRequestMsg" element="bc:QueryOfferingRentCycleRequestMsg"/>
+	</message>
+	<message name="QueryOfferingRentCycleResultMessage">
+		<part name="QueryOfferingRentCycleResultMsg" element="bc:QueryOfferingRentCycleResultMsg"/>
+	</message>
+	<message name="FeeQuotationRequestMessage">
+		<part name="FeeQuotationRequestMsg" element="bc:FeeQuotationRequestMsg"/>
+	</message>
+	<message name="FeeQuotationResultMessage">
+		<part name="FeeQuotationResultMsg" element="bc:FeeQuotationResultMsg"/>
+	</message>
+	<message name="QueryConsumptionLimitRequestMessage">
+		<part name="QueryConsumptionLimitRequestMsg" element="bc:QueryConsumptionLimitRequestMsg"/>
+	</message>
+	<message name="QueryConsumptionLimitResultMessage">
+		<part name="QueryConsumptionLimitResultMsg" element="bc:QueryConsumptionLimitResultMsg"/>
+	</message>
+	<message name="QueryPaymentLimitUsageRequestMessage">
+		<part name="QueryPaymentLimitUsageRequestMsg" element="bc:QueryPaymentLimitUsageRequestMsg"/>
+	</message>
+	<message name="QueryPaymentLimitUsageResultMessage">
+		<part name="QueryPaymentLimitUsageResultMsg" element="bc:QueryPaymentLimitUsageResultMsg"/>
+	</message>
+	<message name="SynDTDiscountRequestMessage">
+		<part name="SynDTDiscountRequestMsg" element="bc:SynDTDiscountRequestMsg"/>
+	</message>
+	<message name="SynDTDiscountResultMessage">
+		<part name="SynDTDiscountResultMsg" element="bc:SynDTDiscountResultMsg"/>
+	</message>
+	<message name="SynDTUserGroupRequestMessage">
+		<part name="SynDTUserGroupRequestMsg" element="bc:SynDTUserGroupRequestMsg"/>
+	</message>
+	<message name="SynDTUserGroupResultMessage">
+		<part name="SynDTUserGroupResultMsg" element="bc:SynDTUserGroupResultMsg"/>
+	</message>
+	<message name="QueryGroupMemOffNetNumberRequestMessage">
+		<part name="QueryGroupMemOffNetNumberRequestMsg" element="bc:QueryGroupMemOffNetNumberRequestMsg"/>
+	</message>
+	<message name="QueryGroupMemOffNetNumberResultMessage">
+		<part name="QueryGroupMemOffNetNumberResultMsg" element="bc:QueryGroupMemOffNetNumberResultMsg"/>
+	</message>
+	<message name="QueryGroupOffNetNumberRequestMessage">
+		<part name="QueryGroupOffNetNumberRequestMsg" element="bc:QueryGroupOffNetNumberRequestMsg"/>
+	</message>
+	<message name="QueryGroupOffNetNumberResultMessage">
+		<part name="QueryGroupOffNetNumberResultMsg" element="bc:QueryGroupOffNetNumberResultMsg"/>
+	</message>
+	<message name="ChangeGroupMemOffNetNumberRequestMessage">
+		<part name="ChangeGroupMemOffNetNumberRequestMsg" element="bc:ChangeGroupMemOffNetNumberRequestMsg"/>
+	</message>
+	<message name="ChangeGroupMemOffNetNumberResultMessage">
+		<part name="ChangeGroupMemOffNetNumberResultMsg" element="bc:ChangeGroupMemOffNetNumberResultMsg"/>
+	</message>
+	<message name="ChangeGroupOffNetNumberRequestMessage">
+		<part name="ChangeGroupOffNetNumberRequestMsg" element="bc:ChangeGroupOffNetNumberRequestMsg"/>
+	</message>
+	<message name="ChangeGroupOffNetNumberResultMessage">
+		<part name="ChangeGroupOffNetNumberResultMsg" element="bc:ChangeGroupOffNetNumberResultMsg"/>
+	</message>
+	<message name="QueryRebateRequestMessage">
+		<part name="QueryRebateRequestMsg" element="bc:QueryRebateRequestMsg"/>
+	</message>
+	<message name="QueryRebateResultMessage">
+		<part name="QueryRebateResultMsg" element="bc:QueryRebateResultMsg"/>
+	</message>
+	<portType name="BcServices">
+		<operation name="ChangeRscRelation">
+			<input message="bc:ChangeRscRelationRequestMessage"/>
+			<output message="bc:ChangeRscRelationResultMessage"/>
+		</operation>
+		<operation name="SynDTUserGroup">
+			<input message="bc:SynDTUserGroupRequestMessage"/>
+			<output message="bc:SynDTUserGroupResultMessage"/>
+		</operation>
+		<operation name="QueryBatchTaskStatus">
+			<input message="bc:QueryBatchTaskStatusRequestMessage"/>
+			<output message="bc:QueryBatchTaskStatusResultMessage"/>
+		</operation>
+		<operation name="QueryZoneInfo">
+			<input message="bc:QueryZoneInfoRequestMessage"/>
+			<output message="bc:QueryZoneInfoResultMessage"/>
+		</operation>
+		<operation name="QueryPaymentRelation">
+			<input message="bc:QueryPaymentRelationRequestMessage"/>
+			<output message="bc:QueryPaymentRelationResultMessage"/>
+		</operation>
+		<operation name="QueryOfferingInstProperty">
+			<input message="bc:QueryOfferingInstPropertyRequestMessage"/>
+			<output message="bc:QueryOfferingInstPropertyResultMessage"/>
+		</operation>
+		<operation name="QueryGroupMemberList">
+			<input message="bc:QueryGroupMemberListRequestMessage"/>
+			<output message="bc:QueryGroupMemberListResultMessage"/>
+		</operation>
+		<operation name="QueryGroupListBySubscriber">
+			<input message="bc:QueryGroupListBySubscriberRequestMessage"/>
+			<output message="bc:QueryGroupListBySubscriberResultMessage"/>
+		</operation>
+		<operation name="QueryCustomerInfo">
+			<input message="bc:QueryCustomerInfoRequestMessage"/>
+			<output message="bc:QueryCustomerInfoResultMessage"/>
+		</operation>
+		<operation name="ChangeAcctOwnership">
+			<input message="bc:ChangeAcctOwnershipRequestMessage"/>
+			<output message="bc:ChangeAcctOwnershipResultMessage"/>
+		</operation>
+		<operation name="ChangeSubOwnership">
+			<input message="bc:ChangeSubOwnershipRequestMessage"/>
+			<output message="bc:ChangeSubOwnershipResultMessage"/>
+		</operation>
+		<operation name="ChangeCustNoticeSuppress">
+			<input message="bc:ChangeCustNoticeSuppressRequestMessage"/>
+			<output message="bc:ChangeCustNoticeSuppressResultMessage"/>
+		</operation>
+		<operation name="CleanUpCustData">
+			<input message="bc:CleanUpCustDataRequestMessage"/>
+			<output message="bc:CleanUpCustDataResultMessage"/>
+		</operation>
+		<operation name="FeeDeduction">
+			<input message="bc:FeeDeductionRequestMessage"/>
+			<output message="bc:FeeDeductionResultMessage"/>
+		</operation>
+		<operation name="FeeDeductionRollBack">
+			<input message="bc:FeeDeductionRollBackRequestMessage"/>
+			<output message="bc:FeeDeductionRollBackResultMessage"/>
+		</operation>
+		<operation name="ChangeConsumptionLimit">
+			<input message="bc:ChangeConsumptionLimitRequestMessage"/>
+			<output message="bc:ChangeConsumptionLimitResultMessage"/>
+		</operation>
+		<operation name="CustDeactivation">
+			<input message="bc:CustDeactivationRequestMessage"/>
+			<output message="bc:CustDeactivationResultMessage"/>
+		</operation>
+		<operation name="AcctDeactivation">
+			<input message="bc:AcctDeactivationRequestMessage"/>
+			<output message="bc:AcctDeactivationResultMessage"/>
+		</operation>
+		<operation name="ChangeTaxExemption">
+			<input message="bc:ChangeTaxExemptionRequestMessage"/>
+			<output message="bc:ChangeTaxExemptionResultMessage"/>
+		</operation>
+		<operation name="DelStatement">
+			<input message="bc:DelStatementRequestMessage"/>
+			<output message="bc:DelStatementResultMessage"/>
+		</operation>
+		<operation name="ModifyStatement">
+			<input message="bc:ModifyStatementRequestMessage"/>
+			<output message="bc:ModifyStatementResultMessage"/>
+		</operation>
+		<operation name="AddStatement">
+			<input message="bc:AddStatementRequestMessage"/>
+			<output message="bc:AddStatementResultMessage"/>
+		</operation>
+		<operation name="BatchChangeMemberShortNo">
+			<input message="bc:BatchChangeMemberShortNoRequestMessage"/>
+			<output message="bc:BatchChangeMemberShortNoResultMessage"/>
+		</operation>
+		<operation name="BatchSubDeactivation">
+			<input message="bc:BatchSubDeactivationRequestMessage"/>
+			<output message="bc:BatchSubDeactivationResultMessage"/>
+		</operation>
+		<operation name="BatchChangeMemberStatus">
+			<input message="bc:BatchChangeMemberStatusRequestMessage"/>
+			<output message="bc:BatchChangeMemberStatusResultMessage"/>
+		</operation>
+		<operation name="BatchDelGroupMember">
+			<input message="bc:BatchDelGroupMemberRequestMessage"/>
+			<output message="bc:BatchDelGroupMemberResultMessage"/>
+		</operation>
+		<operation name="BatchChangeSubBasicInfo">
+			<input message="bc:BatchChangeSubBasicInfoRequestMessage"/>
+			<output message="bc:BatchChangeSubBasicInfoResultMessage"/>
+		</operation>
+		<operation name="BatchChangeSubValidity">
+			<input message="bc:BatchChangeSubValidityRequestMessage"/>
+			<output message="bc:BatchChangeSubValidityResultMessage"/>
+		</operation>
+		<operation name="BatchAddGroupMember">
+			<input message="bc:BatchAddGroupMemberRequestMessage"/>
+			<output message="bc:BatchAddGroupMemberResultMessage"/>
+		</operation>
+		<operation name="BatchChangeSubInitBalance">
+			<input message="bc:BatchChangeSubInitBalanceRequestMessage"/>
+			<output message="bc:BatchChangeSubInitBalanceResultMessage"/>
+		</operation>
+		<operation name="BatchChangeSubOffering">
+			<input message="bc:BatchChangeSubOfferingRequestMessage"/>
+			<output message="bc:BatchChangeSubOfferingResultMessage"/>
+		</operation>
+		<operation name="ChangeMemberShortNo">
+			<input message="bc:ChangeMemberShortNoRequestMessage"/>
+			<output message="bc:ChangeMemberShortNoResultMessage"/>
+		</operation>
+		<operation name="ChangeMemberStatus">
+			<input message="bc:ChangeMemberStatusRequestMessage"/>
+			<output message="bc:ChangeMemberStatusResultMessage"/>
+		</operation>
+		<operation name="ChangeGroupMemberInfo">
+			<input message="bc:ChangeGroupMemberInfoRequestMessage"/>
+			<output message="bc:ChangeGroupMemberInfoResultMessage"/>
+		</operation>
+		<operation name="ChangeGroupStatus">
+			<input message="bc:ChangeGroupStatusRequestMessage"/>
+			<output message="bc:ChangeGroupStatusResultMessage"/>
+		</operation>
+		<operation name="GroupDeactivation">
+			<input message="bc:GroupDeactivationRequestMessage"/>
+			<output message="bc:GroupDeactivationResultMessage"/>
+		</operation>
+		<operation name="ChangeGroupOffering">
+			<input message="bc:ChangeGroupOfferingRequestMessage"/>
+			<output message="bc:ChangeGroupOfferingResultMessage"/>
+		</operation>
+		<operation name="ChangeGroupMemberOffering">
+			<input message="bc:ChangeGroupMemberOfferingRequestMessage"/>
+			<output message="bc:ChangeGroupMemberOfferingResultMessage"/>
+		</operation>
+		<operation name="ChangeGroupBasicInfo">
+			<input message="bc:ChangeGroupBasicInfoRequestMessage"/>
+			<output message="bc:ChangeGroupBasicInfoResultMessage"/>
+		</operation>
+		<operation name="DelGroupMember">
+			<input message="bc:DelGroupMemberRequestMessage"/>
+			<output message="bc:DelGroupMemberResultMessage"/>
+		</operation>
+		<operation name="AddGroupMember">
+			<input message="bc:AddGroupMemberRequestMessage"/>
+			<output message="bc:AddGroupMemberResultMessage"/>
+		</operation>
+		<operation name="CreateGroup">
+			<input message="bc:CreateGroupRequestMessage"/>
+			<output message="bc:CreateGroupResultMessage"/>
+		</operation>
+		<operation name="ChangeSubDFTAcct">
+			<input message="bc:ChangeSubDFTAcctRequestMessage"/>
+			<output message="bc:ChangeSubDFTAcctResultMessage"/>
+		</operation>
+		<operation name="ChangeSubGrpDFTAcct">
+			<input message="bc:ChangeSubGrpDFTAcctRequestMessage"/>
+			<output message="bc:ChangeSubGrpDFTAcctResultMessage"/>
+		</operation>
+		<operation name="ChangeCustDFTAcct">
+			<input message="bc:ChangeCustDFTAcctRequestMessage"/>
+			<output message="bc:ChangeCustDFTAcctResultMessage"/>
+		</operation>
+		<operation name="SupplementProfile">
+			<input message="bc:SupplementProfileRequestMessage"/>
+			<output message="bc:SupplementProfileResultMessage"/>
+		</operation>
+		<operation name="ChangeSubInfo">
+			<input message="bc:ChangeSubInfoRequestMessage"/>
+			<output message="bc:ChangeSubInfoResultMessage"/>
+		</operation>
+		<operation name="ChangeCustInfo">
+			<input message="bc:ChangeCustInfoRequestMessage"/>
+			<output message="bc:ChangeCustInfoResultMessage"/>
+		</operation>
+		<operation name="ChangeAcctInfo">
+			<input message="bc:ChangeAcctInfoRequestMessage"/>
+			<output message="bc:ChangeAcctInfoResultMessage"/>
+		</operation>
+		<operation name="ChangePayRelation">
+			<input message="bc:ChangePayRelationRequestMessage"/>
+			<output message="bc:ChangePayRelationResultMessage"/>
+		</operation>
+		<operation name="ChangeAcctBillCycle">
+			<input message="bc:ChangeAcctBillCycleRequestMessage"/>
+			<output message="bc:ChangeAcctBillCycleResultMessage"/>
+		</operation>
+		<operation name="CreateSubscriber">
+			<input message="bc:CreateSubscriberRequestMessage"/>
+			<output message="bc:CreateSubscriberResultMessage"/>
+		</operation>
+		<operation name="CreateCustomer">
+			<input message="bc:CreateCustomerRequestMessage"/>
+			<output message="bc:CreateCustomerResultMessage"/>
+		</operation>
+		<operation name="CreateAccount">
+			<input message="bc:CreateAccountRequestMessage"/>
+			<output message="bc:CreateAccountResultMessage"/>
+		</operation>
+		<operation name="SubActivation">
+			<input message="bc:SubActivationRequestMessage"/>
+			<output message="bc:SubActivationResultMessage"/>
+		</operation>
+		<operation name="ChangeSubStatus">
+			<input message="bc:ChangeSubStatusRequestMessage"/>
+			<output message="bc:ChangeSubStatusResultMessage"/>
+		</operation>
+		<operation name="ChangeSubPwd">
+			<input message="bc:ChangeSubPwdRequestMessage"/>
+			<output message="bc:ChangeSubPwdResultMessage"/>
+		</operation>
+		<operation name="ChangeSubGrpPwd">
+			<input message="bc:ChangeSubGrpPwdRequestMessage"/>
+			<output message="bc:ChangeSubGrpPwdResultMessage"/>
+		</operation>
+		<operation name="SubDeactivation">
+			<input message="bc:SubDeactivationRequestMessage"/>
+			<output message="bc:SubDeactivationResultMessage"/>
+		</operation>
+		<operation name="CancelPreDeactivation">
+			<input message="bc:CancelPreDeactivationRequestMessage"/>
+			<output message="bc:CancelPreDeactivationResultMessage"/>
+		</operation>
+		<operation name="ChangeSubOffering">
+			<input message="bc:ChangeSubOfferingRequestMessage"/>
+			<output message="bc:ChangeSubOfferingResultMessage"/>
+		</operation>
+		<operation name="ChangeSubValidity">
+			<input message="bc:ChangeSubValidityRequestMessage"/>
+			<output message="bc:ChangeSubValidityResultMessage"/>
+		</operation>
+		<operation name="ChangeSubPaymentMode">
+			<input message="bc:ChangeSubPaymentModeRequestMessage"/>
+			<output message="bc:ChangeSubPaymentModeResultMessage"/>
+		</operation>
+		<operation name="ActivateOffering">
+			<input message="bc:ActivateOfferingRequestMessage"/>
+			<output message="bc:ActivateOfferingResultMessage"/>
+		</operation>
+		<operation name="ChangeOfferingStatus">
+			<input message="bc:ChangeOfferingStatusRequestMessage"/>
+			<output message="bc:ChangeOfferingStatusResultMessage"/>
+		</operation>
+		<operation name="ChangeProductStatus">
+			<input message="bc:ChangeProductStatusRequestMessage"/>
+			<output message="bc:ChangeProductStatusResultMessage"/>
+		</operation>
+		<operation name="ChangeAcctCreditLimit">
+			<input message="bc:ChangeAcctCreditLimitRequestMessage"/>
+			<output message="bc:ChangeAcctCreditLimitResultMessage"/>
+		</operation>
+		<operation name="ChangeRechageBlacklist">
+			<input message="bc:ChangeRechageBlacklistRequestMessage"/>
+			<output message="bc:ChangeRechageBlacklistResultMessage"/>
+		</operation>
+		<operation name="ChangeOfferingProperty">
+			<input message="bc:ChangeOfferingPropertyRequestMessage"/>
+			<output message="bc:ChangeOfferingPropertyResultMessage"/>
+		</operation>
+		<operation name="ChangeAccountOffering">
+			<input message="bc:ChangeAccountOfferingRequestMessage"/>
+			<output message="bc:ChangeAccountOfferingResultMessage"/>
+		</operation>
+		<operation name="ChangeCustOffering">
+			<input message="bc:ChangeCustOfferingRequestMessage"/>
+			<output message="bc:ChangeCustOfferingResultMessage"/>
+		</operation>
+		<operation name="ChangeSubIdentity">
+			<input message="bc:ChangeSubIdentityRequestMessage"/>
+			<output message="bc:ChangeSubIdentityResultMessage"/>
+		</operation>
+		<operation name="BatchChangeSubStatus">
+			<input message="bc:BatchChangeSubStatusRequestMessage"/>
+			<output message="bc:BatchChangeSubStatusResultMessage"/>
+		</operation>
+		<operation name="BatchSubActivation">
+			<input message="bc:BatchSubActivationRequestMessage"/>
+			<output message="bc:BatchSubActivationResultMessage"/>
+		</operation>
+		<operation name="BatchCreateSubscriber">
+			<input message="bc:BatchCreateSubscriberRequestMessage"/>
+			<output message="bc:BatchCreateSubscriberResultMessage"/>
+		</operation>
+		<operation name="BatchChangeSubActiveLimitDate">
+			<input message="bc:BatchChangeSubActiveLimitDateRequestMessage"/>
+			<output message="bc:BatchChangeSubActiveLimitDateResultMessage"/>
+		</operation>
+		<operation name="QuerySubLifeCycle">
+			<input message="bc:QuerySubLifeCycleRequestMessage"/>
+			<output message="bc:QuerySubLifeCycleResultMessage"/>
+		</operation>
+		<operation name="QueryOfferingRentCycle">
+			<input message="bc:QueryOfferingRentCycleRequestMessage"/>
+			<output message="bc:QueryOfferingRentCycleResultMessage"/>
+		</operation>
+		<operation name="FeeQuotation">
+			<input message="bc:FeeQuotationRequestMessage"/>
+			<output message="bc:FeeQuotationResultMessage"/>
+		</operation>
+		<operation name="QueryConsumptionLimitUsage">
+			<input message="bc:QueryConsumptionLimitRequestMessage"/>
+			<output message="bc:QueryConsumptionLimitResultMessage"/>
+		</operation>
+		<operation name="QueryPaymentLimitUsage">
+			<input message="bc:QueryPaymentLimitUsageRequestMessage"/>
+			<output message="bc:QueryPaymentLimitUsageResultMessage"/>
+		</operation>
+		<operation name="SynDTDiscount">
+			<input message="bc:SynDTDiscountRequestMessage"/>
+			<output message="bc:SynDTDiscountResultMessage"/>
+		</operation>
+		<operation name="BatchChangeInitCreditLimit">
+			<input message="bc:BatchChangeInitCreditLimitRequestMessage"/>
+			<output message="bc:BatchChangeInitCreditLimitResultMessage"/>
+		</operation>
+		<operation name="ChangeCustHierachy">
+			<input message="bc:ChangeCustHierachyRequestMessage"/>
+			<output message="bc:ChangeCustHierachyResultMessage"/>
+		</operation>
+		<operation name="BatchChangeAcctOffering">
+			<input message="bc:BatchChangeAcctOfferingRequestMessage"/>
+			<output message="bc:BatchChangeAcctOfferingResultMessage"/>
+		</operation>
+		<operation name="QueryGroupMemOffNetNumber">
+			<input message="bc:QueryGroupMemOffNetNumberRequestMessage"/>
+			<output message="bc:QueryGroupMemOffNetNumberResultMessage"/>
+		</operation>
+		<operation name="QueryGroupOffNetNumber">
+			<input message="bc:QueryGroupOffNetNumberRequestMessage"/>
+			<output message="bc:QueryGroupOffNetNumberResultMessage"/>
+		</operation>
+		<operation name="ChangeGroupMemOffNetNumber">
+			<input message="bc:ChangeGroupMemOffNetNumberRequestMessage"/>
+			<output message="bc:ChangeGroupMemOffNetNumberResultMessage"/>
+		</operation>
+		<operation name="ChangeGroupOffNetNumber">
+			<input message="bc:ChangeGroupOffNetNumberRequestMessage"/>
+			<output message="bc:ChangeGroupOffNetNumberResultMessage"/>
+		</operation>
+		<operation name="QueryRebate">
+			<input message="bc:QueryRebateRequestMessage"/>
+			<output message="bc:QueryRebateResultMessage"/>
+		</operation>
+	</portType>
+	<binding name="BcServicsBinding" type="bc:BcServices">
+		<soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+		<operation name="SynDTUserGroup">
+			<soap:operation soapAction="SynDTUserGroup" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="QueryZoneInfo">
+			<soap:operation soapAction="QueryZoneInfo" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="QueryPaymentRelation">
+			<soap:operation soapAction="QueryPaymentRelation" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="QueryOfferingInstProperty">
+			<soap:operation soapAction="QueryOfferingInstProperty" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="QueryGroupMemberList">
+			<soap:operation soapAction="QueryGroupMemberList" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="QueryGroupListBySubscriber">
+			<soap:operation soapAction="QueryGroupListBySubscriber" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="QueryCustomerInfo">
+			<soap:operation soapAction="QueryCustomerInfo" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="ChangeAcctOwnership">
+			<soap:operation soapAction="ChangeAcctOwnership" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="ChangeSubOwnership">
+			<soap:operation soapAction="ChangeSubOwnership" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="ChangeCustNoticeSuppress">
+			<soap:operation soapAction="ChangeCustNoticeSuppress" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="ChangeConsumptionLimit">
+			<soap:operation soapAction="ChangeConsumptionLimit" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="CustDeactivation">
+			<soap:operation soapAction="CustDeactivation" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="AcctDeactivation">
+			<soap:operation soapAction="AcctDeactivation" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="ChangeTaxExemption">
+			<soap:operation soapAction="ChangeTaxExemption" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="DelStatement">
+			<soap:operation soapAction="DelStatement" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="ModifyStatement">
+			<soap:operation soapAction="ModifyStatement" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="AddStatement">
+			<soap:operation soapAction="AddStatement" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="BatchChangeMemberShortNo">
+			<soap:operation soapAction="BatchChangeMemberShortNo" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="BatchSubDeactivation">
+			<soap:operation soapAction="BatchSubDeactivation" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="BatchSubActivation">
+			<soap:operation soapAction="BatchSubActivation" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="BatchChangeMemberStatus">
+			<soap:operation soapAction="BatchChangeMemberStatus" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="BatchDelGroupMember">
+			<soap:operation soapAction="BatchDelGroupMember" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="BatchChangeSubValidity">
+			<soap:operation soapAction="BatchChangeSubValidity" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="BatchAddGroupMember">
+			<soap:operation soapAction="BatchAddGroupMember" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="BatchChangeSubInitBalance">
+			<soap:operation soapAction="BatchChangeSubInitBalance" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="BatchChangeSubOffering">
+			<soap:operation soapAction="BatchChangeSubOffering" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="BatchChangeSubBasicInfo">
+			<soap:operation soapAction="BatchChangeSubBasicInfo" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="ChangeMemberShortNo">
+			<soap:operation soapAction="ChangeMemberShortNo" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="ChangeMemberStatus">
+			<soap:operation soapAction="ChangeMemberStatus" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="ChangeGroupMemberInfo">
+			<soap:operation soapAction="ChangeGroupMemberInfo" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="ChangeGroupStatus">
+			<soap:operation soapAction="ChangeGroupStatus" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="GroupDeactivation">
+			<soap:operation soapAction="GroupDeactivation" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="ChangeGroupOffering">
+			<soap:operation soapAction="ChangeGroupOffering" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="ChangeGroupMemberOffering">
+			<soap:operation soapAction="ChangeGroupMemberOffering" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="ChangeGroupBasicInfo">
+			<soap:operation soapAction="ChangeGroupBasicInfo" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="DelGroupMember">
+			<soap:operation soapAction="DelGroupMember" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="AddGroupMember">
+			<soap:operation soapAction="AddGroupMember" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="CreateGroup">
+			<soap:operation soapAction="CreateGroup" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="ChangeSubIdentity">
+			<soap:operation soapAction="ChangeSubIdentity" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="ChangeSubDFTAcct">
+			<soap:operation soapAction="ChangeSubDFTAcct" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="ChangeSubGrpDFTAcct">
+			<soap:operation soapAction="ChangeSubGrpDFTAcct" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="ChangeCustDFTAcct">
+			<soap:operation soapAction="ChangeCustDFTAcct" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="SupplementProfile">
+			<soap:operation soapAction="SupplementProfile" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="ChangeSubInfo">
+			<soap:operation soapAction="ChangeSubInfo" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="ChangeCustInfo">
+			<soap:operation soapAction="ChangeCustInfo" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="ChangeAcctInfo">
+			<soap:operation soapAction="ChangeAcctInfo" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="ChangePayRelation">
+			<soap:operation soapAction="ChangePayRelation" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="ChangeAcctBillCycle">
+			<soap:operation soapAction="ChangeAcctBillCycle" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="CreateSubscriber">
+			<soap:operation soapAction="CreateSubscriber" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="CreateCustomer">
+			<soap:operation soapAction="CreateCustomer" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="CreateAccount">
+			<soap:operation soapAction="CreateAccount" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="SubActivation">
+			<soap:operation soapAction="SubActivation" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="ChangeSubStatus">
+			<soap:operation soapAction="ChangeSubStatus" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="ChangeSubPwd">
+			<soap:operation soapAction="ChangeSubPwd" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="ChangeSubGrpPwd">
+			<soap:operation soapAction="ChangeSubGrpPwd" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="SubDeactivation">
+			<soap:operation soapAction="SubDeactivation" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="CancelPreDeactivation">
+			<soap:operation soapAction="CancelPreDeactivation" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="ChangeSubOffering">
+			<soap:operation soapAction="ChangeSubOffering" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="ChangeSubValidity">
+			<soap:operation soapAction="ChangeSubValidity" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="ChangeSubPaymentMode">
+			<soap:operation soapAction="ChangeSubPaymentMode" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="ActivateOffering">
+			<soap:operation soapAction="ActivateOffering" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="ChangeOfferingStatus">
+			<soap:operation soapAction="ChangeOfferingStatus" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="ChangeProductStatus">
+			<soap:operation soapAction="ChangeProductStatus" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="ChangeAcctCreditLimit">
+			<soap:operation soapAction="ChangeAcctCreditLimit" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="ChangeOfferingProperty">
+			<soap:operation soapAction="ChangeOfferingProperty" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="ChangeRechageBlacklist">
+			<soap:operation soapAction="ChangeRechageBlacklist" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="ChangeAccountOffering">
+			<soap:operation soapAction="ChangeAccountOffering" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="ChangeCustOffering">
+			<soap:operation soapAction="ChangeCustOffering" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="BatchCreateSubscriber">
+			<soap:operation soapAction="BatchCreateSubscriber" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="BatchChangeSubStatus">
+			<soap:operation soapAction="BatchChangeSubStatus" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="BatchChangeSubActiveLimitDate">
+			<soap:operation soapAction="BatchChangeSubActiveLimitDate" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="QuerySubLifeCycle">
+			<soap:operation soapAction="QuerySubLifeCycle" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="QueryOfferingRentCycle">
+			<soap:operation soapAction="QueryOfferingRentCycle" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="FeeDeduction">
+			<soap:operation soapAction="FeeDeduction" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="FeeDeductionRollBack">
+			<soap:operation soapAction="FeeDeductionRollBack" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="CleanUpCustData">
+			<soap:operation soapAction="CleanUpCustData" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="FeeQuotation">
+			<soap:operation soapAction="FeeQuotation" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="QueryConsumptionLimitUsage">
+			<soap:operation soapAction="QueryConsumptionLimitUsage" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="QueryPaymentLimitUsage">
+			<soap:operation soapAction="QueryPaymentLimitUsage" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="SynDTDiscount">
+			<soap:operation soapAction="SynDTDiscount" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="BatchChangeInitCreditLimit">
+			<soap:operation soapAction="BatchChangeInitCreditLimit" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="ChangeCustHierachy">
+			<soap:operation soapAction="ChangeCustHierachy" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="QueryBatchTaskStatus">
+			<soap:operation soapAction="QueryBatchTaskStatus" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="BatchChangeAcctOffering">
+			<soap:operation soapAction="BatchChangeAcctOffering" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="ChangeGroupMemOffNetNumber">
+			<soap:operation soapAction="ChangeGroupMemOffNetNumber" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="ChangeGroupOffNetNumber">
+			<soap:operation soapAction="ChangeGroupOffNetNumber" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="QueryGroupMemOffNetNumber">
+			<soap:operation soapAction="QueryGroupMemOffNetNumber" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="QueryGroupOffNetNumber">
+			<soap:operation soapAction="QueryGroupOffNetNumber" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="QueryRebate">
+			<soap:operation soapAction="QueryRebate" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+		<operation name="ChangeRscRelation">
+			<soap:operation soapAction="ChangeRscRelation" style="document"/>
+			<input>
+				<soap:body use="literal"/>
+			</input>
+			<output>
+				<soap:body use="literal"/>
+			</output>
+		</operation>
+	</binding>
+	<service name="BcServices">
+		<port name="BcServicesPort" binding="bc:BcServicsBinding">
+			<soap:address location="http://www.huawei.com/bme/cbsinterface/bcservices/wsdl/CBSInterface_BC_Services.wsdl"/>
+		</port>
+	</service>
+</definitions>

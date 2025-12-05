@@ -1,0 +1,21 @@
+
+squid:S1488‘"^Immediately return this expression instead of assigning it to the temporary variable "params".(Ñ÷œÄH……RMINORZ
+CODE_SMELL
+’squid:S1149z"_Replace the synchronized class "StringBuffer" by an unsynchronized one such as "StringBuilder".(¡ıªÇøÿÿÿÿH‡…RMAJORZ
+CODE_SMELL
+f
+squid:S106<"9Replace this use of System.out or System.err by a logger.(çõ•ŞHŒ…RMAJORZ
+CODE_SMELL
+squid:S2293¥"YReplace the type specification in this constructor call with the diamond operator ("<>").(Œˆ½€ıÿÿÿÿH…RMINORZ
+CODE_SMELL
+Ä%squid:RedundantThrowsDeclarationCheck:"wRemove the declaration of thrown exception 'com.bea.wlevs.ede.api.EventRejectedException' which is a runtime exception.(íü™ÉıÿÿÿÿH‰…RMINORZ
+CODE_SMELL
+squid:S1149x"_Replace the synchronized class "StringBuffer" by an unsynchronized one such as "StringBuilder".(î‘©½Hˆ…RMAJORZ
+CODE_SMELL
+k
+squid:S106N"9Replace this use of System.out or System.err by a logger.(úùÒ–ıÿÿÿÿHœ…RMAJORZ
+CODE_SMELL
+ksquid:S00107m"<Method has 8 parameters, which is greater than 7 authorized.(ÿÒ„œH†…RMAJORZ
+CODE_SMELL
+‡squid:S2293f"YReplace the type specification in this constructor call with the diamond operator ("<>").(ù—ãšH…RMINORZ
+CODE_SMELL

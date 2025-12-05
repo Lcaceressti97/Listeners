@@ -1,0 +1,7 @@
+
+Ÿ"squid:ClassVariableVisibilityCheck"PMake name a static final constant or non-public and provide accessors if needed.( þÍ¾8ŒÜÓü°-H¦ŠRMINORZVULNERABILITY
+ "squid:ClassVariableVisibilityCheck"QMake value a static final constant or non-public and provide accessors if needed.(çªÆà8ŒÜÓü°-H§ŠRMINORZVULNERABILITY
+¾squid:S1186"€Add a nested comment explaining why this method is empty, throw an UnsupportedOperationException or complete the implementation.(¿áÿðûÿÿÿÿ8ŒÜÓü°-H¨ŠRCRITICALZ
+CODE_SMELL
+Hsquid:S1220""Move this file to a named package.H©ŠRMINORZ
+CODE_SMELL

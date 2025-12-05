@@ -1,0 +1,9 @@
+
+wsquid:S1858T"I"arrResult" is an array of strings, there's no need to call "toString()".(©¬«H»àRMINORZ
+CODE_SMELL
+csquid:S2065"0Remove the "transient" modifier from this field.(¿®ÙµûÿÿÿÿH¼àRMINORZ
+CODE_SMELL
+wsquid:S1858U"I"arrResult" is an array of strings, there's no need to call "toString()".(Œ¡«°H½àRMINORZ
+CODE_SMELL
+wsquid:S1858X"I"arrResult" is an array of strings, there's no need to call "toString()".(©¬«H¾àRMINORZ
+CODE_SMELL

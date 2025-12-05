@@ -1,0 +1,8 @@
+
+ssquid:S2583¢"DChange this condition so that it does not always evaluate to "false"(äœæ“8ÍËºŒÛ-HÏÃRMAJORZBUG
+squid:S2293¿"YReplace the type specification in this constructor call with the diamond operator ("<>").(Á³ëùÿÿÿÿHĞÃRMINORZ
+CODE_SMELL
+csquid:S2065"0Remove the "transient" modifier from this field.(Îî§ÄüÿÿÿÿHÑÃRMINORZ
+CODE_SMELL
+bsquid:S2864ª"4Iterate over the "entrySet" instead of the "keySet".(°²şOHÒÃRMAJORZ
+CODE_SMELL

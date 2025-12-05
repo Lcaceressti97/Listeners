@@ -1,0 +1,120 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<f:view xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:rm="http://www.millicom.com/jsf/rm"
+	xmlns:p="http://primefaces.org/ui" contentType="text/html"
+	locale="#{handlerLocale.locale}">
+
+	<html>
+<h:head>
+	<meta http-equiv="content-type" content="text/html; charset=utf-8" />
+	<title>Resource Manager</title>
+
+	<link rel="stylesheet" type="text/css" href="css/theme.css"
+		media="screen" />
+
+	<link rel="stylesheet" type="text/css" href="css/theme-pager.css"
+		media="screen" />
+
+	<script type="text/javascript"
+		src="#{request.contextPath}/js/common.js" />
+
+	<script type="text/javascript" src="#{request.contextPath}/js/masks.js" />
+	
+	<script type="text/javascript" src="#{request.contextPath}/js/validatorutil.js" />
+	
+	<script language="javascript">
+			//<![CDATA[
+		
+				var valido = window.opener?window.opener.validate(self):false;
+				
+				if(!valido){
+					if(!window.opener){
+						window.location = '#{facesContext.externalContext.requestContextPath}/index.xhtml';
+					}
+				}	
+
+				function showBlockUI(){
+		            PF('blockUI').show();
+		        }
+		 
+		        function hideBlockUI(){
+		        	if(PF('blockUI')){
+		        		PF('blockUI').hide();
+		        	}
+		        }
+	            
+			//]]>
+		</script>
+
+	<ui:insert name="head" />
+</h:head>
+<h:body>
+
+	<div class="container_12">
+		<h:form id="container">
+			<div class="grid_12 header-repeat">
+				<div id="branding">
+					<div class="floatleft">
+						<img src="img/logo.png" alt="Logo" />
+					</div>
+					<div class="floatright">
+						<div class="floatleft">
+							<img src="img/img-profile.jpg" alt="Profile Pic" />
+						</div>
+						<div class="floatleft marginleft10">
+							<ul class="inline-ul floatleft">
+								<li>#{msg.label_common_user} #{USER_LOGGED.username}</li>
+								<li>-</li>
+								<li>#{msg.label_common_provider}: #{USER_LOGGED.provider != null ? USER_LOGGED.provider.name : msg.label_common_na}</li>
+							</ul>
+							<br />
+							<span class="small grey">
+								#{msg.label_common_lastLogin} #{USER_LOGGED.lastLogin}
+							</span>
+							<p:commandLink ajax="true" id="linkLogout"
+								value="#{msg.label_common_logout}"
+								action="#{loginView.logout}" update="@all"
+								style="text-decoration: none;">
+								<f:param name="action" value="logout" />
+							</p:commandLink>
+						</div>
+					</div>
+					<div class="clear"></div>
+				</div>
+			</div>
+			<div class="clear"></div>
+			<div class="grid_12">
+				<ul class="nav main">
+
+				</ul>
+			</div>
+			<div class="clear"></div>
+			<div class="grid_2">
+				<p:menu id="menu" style="width:100%" model="#{loginView.menuModel}" />
+			</div>
+		</h:form>
+		<div class="grid_10">
+			<p:outputPanel id="outputPanelContainer">
+				<p:idleMonitor timeout="1500000">
+					<p:ajax event="idle" listener="#{loginView.logoutSessionTimeOut}"
+						/>
+				</p:idleMonitor>
+				
+				<ui:insert name="body" />
+				
+				<rm:export/>
+				
+			</p:outputPanel>
+			<rm:block idBlock="outputPanelContainer" />
+		</div>
+		<div class="clear"></div>
+	</div>
+	<div class="clear"></div>
+	<div id="site_info"></div>
+</h:body>
+	</html>
+</f:view>

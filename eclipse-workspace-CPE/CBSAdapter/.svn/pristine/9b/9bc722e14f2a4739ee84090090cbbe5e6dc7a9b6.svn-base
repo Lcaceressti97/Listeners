@@ -1,0 +1,13 @@
+{
+	"Account": {
+		"RootAccount": {
+			"PrimaryIdentity": "80455423"
+		}
+	},
+	"OldBillCycleType": "25",
+	"NewBillCycleType": "02",
+	"EffectiveTime": {
+		"Mode": "N",
+		"Time": "20180519114500"
+	}
+}

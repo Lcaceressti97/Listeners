@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<n1:config xmlns:n1="http://www.bea.com/ns/wlevs/config/application">
+	<jms-adapter>
+		<name>as400-jms-inboundDQ</name>
+		<jndi-provider-url>t3://${queue.url}</jndi-provider-url>
+		<jndi-factory>weblogic.jndi.WLInitialContextFactory</jndi-factory>
+		<connection-jndi-name>jms/convergenceCF</connection-jndi-name>
+		<destination-jndi-name>jms/convergenceDQ</destination-jndi-name>
+		<session-transacted>false</session-transacted>
+		<concurrent-consumers>20</concurrent-consumers>
+	</jms-adapter>
+	<jms-adapter>
+		<name>as400-jms-inboundRQ</name>
+		<jndi-provider-url>t3://${queue.url}</jndi-provider-url>
+		<jndi-factory>weblogic.jndi.WLInitialContextFactory</jndi-factory>
+		<connection-jndi-name>jms/convergenceCF</connection-jndi-name>
+		<destination-jndi-name>jms/convergenceRQ</destination-jndi-name>
+		<session-transacted>false</session-transacted>
+		<concurrent-consumers>20</concurrent-consumers>
+	</jms-adapter>
+	<processor>
+		<name>as400ForwarderProcessor</name>
+		<rules>
+			<query id="as400General" active="true">
+        <![CDATA[ select asf.transactionId, asf.subscriber, asf.eventType, asf.subevent, asf.subscriberType, asf.typePlan, 
+        	asf.annex, asf.additionalsParams from as400ForwarderInputChannel [now] as asf ]]>
+			</query>
+
+			<query id="as400CPE" active="true">
+        <![CDATA[ select asf.transactionId, asf.subscriber, asf.eventType, asf.subevent, asf.subscriberType, asf.typePlan, 
+        	asf.annex, asf.additionalsParams from as400ForwarderInputChannel [now] as asf where asf.eventType <> 'PROVISIONING' and
+        	asf.eventType <> 'CHANGE_NUMBER' ]]>
+			</query>
+
+			<query id="as400APP" active="true">
+        <![CDATA[ select asf.transactionId, asf.subscriber, asf.eventType, asf.subevent, asf.subscriberType, asf.typePlan, 
+        	asf.annex, asf.additionalsParams from as400ForwarderInputChannel [now] as asf where asf.eventType = 'CREATION_SUBSCRIBER' ]]>
+			</query>
+			
+			<query id="as400CPP" active="true">
+        <![CDATA[ select asf.transactionId, asf.subscriber, asf.eventType, asf.subevent, asf.subscriberType, asf.typePlan, 
+        	asf.annex, asf.additionalsParams from as400ForwarderInputChannel [now] as asf where asf.eventType = 'CHANGE_OFFERING' ]]>
+			</query>
+			
+			<query id="as400CNP" active="true">
+        <![CDATA[ select asf.transactionId, asf.subscriber, asf.eventType, asf.subevent, asf.subscriberType, asf.typePlan, 
+        	asf.annex, asf.additionalsParams from as400ForwarderInputChannel [now] as asf where asf.eventType = 'CHANGE_NUMBER' ]]>
+			</query>
+			
+			<query id="as400CEP" active="true">
+        <![CDATA[ select asf.transactionId, asf.subscriber, asf.eventType, asf.subevent, asf.subscriberType, asf.typePlan, 
+        	asf.annex, asf.additionalsParams from as400ForwarderInputChannel [now] as asf where asf.eventType = 'CHANGE_STATE' ]]>
+			</query>
+			
+			<query id="as400CDP" active="true">
+        <![CDATA[ select asf.transactionId, asf.subscriber, asf.eventType, asf.subevent, asf.subscriberType, asf.typePlan, 
+        	asf.annex, asf.additionalsParams from as400ForwarderInputChannel [now] as asf where asf.eventType = 'RIGHTS_TRANSFER' ]]>
+			</query>
+			
+			<query id="as400PVASDG" active="true">
+        <![CDATA[ select asf.transactionId, asf.subscriber, asf.eventType, asf.subevent, asf.subscriberType, asf.typePlan, 
+        	asf.annex, asf.additionalsParams from as400ForwarderInputChannel [now] as asf where asf.eventType = 'PLAN_VAS' ]]>
+			</query>
+			
+			<query id="as400CP" active="true">
+        <![CDATA[ select asf.transactionId, asf.subscriber, asf.eventType, asf.subevent, asf.subscriberType, asf.typePlan, 
+        	asf.annex, asf.additionalsParams from as400ForwarderInputChannel [now] as asf where asf.eventType = 'UNREGISTER' ]]>
+			</query>
+			
+			<query id="as400PROVISIONING" active="true">
+        <![CDATA[ select asf.transactionId, asf.subscriber, asf.eventType, asf.subevent, asf.subscriberType, asf.typePlan, 
+        	asf.annex, asf.additionalsParams from as400ForwarderInputChannel [now] as asf where asf.eventType in ('PROVISIONING', 'CHANGE_NUMBER', 'REWRITE_SUBSCRIBER') ]]>
+			</query>
+		</rules>
+	</processor>
+	<channel>
+		<name>as400ForwarderOutputChannelBilling</name>
+		<selector>as400General</selector>
+	</channel>
+	<channel>
+		<name>as400ForwarderOutputChannelDHW</name>
+		<selector>as400General</selector>
+	</channel>
+	<channel>
+		<name>as400ForwarderOutputChannelRA</name>
+		<selector>as400General</selector>
+	</channel>
+	<channel>
+		<name>as400ForwarderOutputChannelAP</name>
+		<selector>as400APP</selector>
+	</channel>
+	<channel>
+		<name>as400ForwarderOutputChannelCEP</name>
+		<selector>as400CEP</selector>
+	</channel>
+	<channel>
+		<name>as400ForwarderOutputChannelCNP</name>
+		<selector>as400CNP</selector>
+	</channel>
+	<channel>
+		<name>as400ForwarderOutputChannelCPP</name>
+		<selector>as400CPP</selector>
+	</channel>
+	<channel>
+		<name>as400ForwarderOutputChannelCDP</name>
+		<selector>as400CDP</selector>
+	</channel>
+	<channel>
+		<name>as400ForwarderOutputChannelCPE</name>
+		<selector>as400CPE</selector>
+	</channel>
+	<channel>
+		<name>as400ForwarderOutputChannelCP</name>
+		<selector>as400CP</selector>
+	</channel>
+	<channel>
+		<name>as400ForwarderOutputChannelPVASDG</name>
+		<selector>as400PVASDG</selector>
+	</channel>
+	<channel>
+		<name>as400ForwarderOutputChannelPROVISIONING</name>
+		<selector>as400PROVISIONING</selector>
+	</channel>
+</n1:config>

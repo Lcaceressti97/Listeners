@@ -1,0 +1,20 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:rm="http://www.millicom.com/jsf/rm">
+
+	<p:panel id="#{idSection}" style="margin-bottom:10px;">
+
+
+		<div>
+			<h3>#{header}</h3>		
+			<p:spacer height="20"/> 
+				
+			<ui:insert />			
+
+		</div>
+	</p:panel>
+
+</ui:composition>

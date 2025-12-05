@@ -1,0 +1,377 @@
+package hn.com.tigo.josm.rule.location
+dialect "mvel"
+
+import hn.com.tigo.josm.rule.dto.FactRequest
+import hn.com.tigo.josm.rule.dto.FactResponse
+import hn.com.tigo.josm.rule.dto.FactStatus
+import java.lang.Integer
+
+global FactResponse response;
+
+
+rule "Dep1"
+when 
+    f: FactRequest (Integer.parseInt(input["DEPARTAMENTO"]) == 1)
+then
+       
+        response.setEntry("DEP", "OK")
+        
+        
+end
+
+rule "Dep2"
+when 
+    f: FactRequest (Integer.parseInt(input["DEPARTAMENTO"]) == 2)
+then
+       
+        response.setEntry("DEP", "OK")
+        
+        
+end
+
+rule "Dep3"
+when 
+    f: FactRequest (Integer.parseInt(input["DEPARTAMENTO"]) == 3)
+then
+       
+        response.setEntry("DEP", "OK")
+        
+        
+end
+
+rule "Dep4"
+when 
+    f: FactRequest (Integer.parseInt(input["DEPARTAMENTO"]) == 4)
+then
+       
+        response.setEntry("DEP", "OK")
+        
+        
+end
+
+rule "Dep5"
+when 
+    f: FactRequest (Integer.parseInt(input["DEPARTAMENTO"]) == 5)
+then
+       
+        response.setEntry("DEP", "OK")
+        
+        
+end
+
+rule "Dep6"
+when 
+    f: FactRequest (Integer.parseInt(input["DEPARTAMENTO"]) == 6)
+then
+       
+        response.setEntry("DEP", "OK")
+        
+        
+end
+
+rule "Dep7"
+when 
+    f: FactRequest (Integer.parseInt(input["DEPARTAMENTO"]) == 7)
+then
+       
+        response.setEntry("DEP", "OK")
+        
+        
+end
+
+rule "Dep8"
+when 
+    f: FactRequest (Integer.parseInt(input["DEPARTAMENTO"]) == 8)
+then
+       
+        response.setEntry("DEP", "OK")
+        
+        
+end
+
+rule "Dep9"
+when 
+    f: FactRequest (Integer.parseInt(input["DEPARTAMENTO"]) == 9)
+then
+       
+        response.setEntry("DEP", "OK")
+        
+        
+end
+
+rule "Dep10"
+when 
+    f: FactRequest (Integer.parseInt(input["DEPARTAMENTO"]) == 10)
+then
+       
+        response.setEntry("DEP", "OK")
+        
+        
+end
+
+rule "Dep11"
+when 
+    f: FactRequest (Integer.parseInt(input["DEPARTAMENTO"]) == 11)
+then
+       
+        response.setEntry("DEP", "OK")
+        
+        
+end
+
+rule "Dep12"
+when 
+    f: FactRequest (Integer.parseInt(input["DEPARTAMENTO"]) == 12)
+then
+       
+        response.setEntry("DEP", "OK")
+        
+        
+end
+
+rule "Dep13"
+when 
+    f: FactRequest (Integer.parseInt(input["DEPARTAMENTO"]) == 13)
+then
+       
+        response.setEntry("DEP", "OK")
+        
+        
+end
+
+rule "Dep14"
+when 
+    f: FactRequest (Integer.parseInt(input["DEPARTAMENTO"]) == 14)
+then
+       
+        response.setEntry("DEP", "OK")
+        
+        
+end
+
+rule "Dep15"
+when 
+    f: FactRequest (Integer.parseInt(input["DEPARTAMENTO"]) == 15)
+then
+       
+        response.setEntry("DEP", "OK")
+        
+        
+end
+
+rule "Dep16"
+when 
+    f: FactRequest (Integer.parseInt(input["DEPARTAMENTO"]) == 16)
+then
+       
+        response.setEntry("DEP", "OK")
+        
+        
+end
+
+rule "Dep17"
+when 
+    f: FactRequest (Integer.parseInt(input["DEPARTAMENTO"]) == 17)
+then
+       
+        response.setEntry("DEP", "OK")
+        
+        
+end
+
+rule "Dep18"
+when 
+    f: FactRequest (Integer.parseInt(input["DEPARTAMENTO"]) == 18)
+then
+       
+        response.setEntry("DEP", "OK")
+        
+        
+end
+
+rule "Loc1"
+when 
+    f: FactRequest (Integer.parseInt(input["DEPARTAMENTO"]) == 1,Integer.parseInt(input["MUNICIPIO"])>=1,Integer.parseInt(input["MUNICIPIO"])<=8)
+then
+       
+       
+        response.setEntry("MUN", "OK")
+        
+end
+
+rule "Loc2"
+when 
+    f: FactRequest (Integer.parseInt(input["DEPARTAMENTO"]) == 2,Integer.parseInt(input["MUNICIPIO"])>=1,Integer.parseInt(input["MUNICIPIO"])<=10)
+then
+          
+        response.setEntry("MUN", "OK")
+        
+end
+
+rule "Loc3"
+when 
+    f: FactRequest (Integer.parseInt(input["DEPARTAMENTO"]) == 3,Integer.parseInt(input["MUNICIPIO"])>=1,Integer.parseInt(input["MUNICIPIO"])<=22)
+then
+       
+ 
+        
+        response.setEntry("MUN", "OK")
+        
+end
+
+rule "Loc4"
+when 
+    f: FactRequest (Integer.parseInt(input["DEPARTAMENTO"]) == 4,Integer.parseInt(input["MUNICIPIO"])>=1,Integer.parseInt(input["MUNICIPIO"])<=24)
+then
+        
+ 
+       
+        response.setEntry("MUN", "OK")
+        
+end
+
+rule "Loc5"
+when 
+    f: FactRequest (Integer.parseInt(input["DEPARTAMENTO"]) == 5,Integer.parseInt(input["MUNICIPIO"])>=1,Integer.parseInt(input["MUNICIPIO"])<=13)
+then
+       
+ 
+        
+        response.setEntry("MUN", "OK")
+        
+end
+
+rule "Loc6"
+when 
+    f: FactRequest (Integer.parseInt(input["DEPARTAMENTO"]) == 6,Integer.parseInt(input["MUNICIPIO"])>=1,Integer.parseInt(input["MUNICIPIO"])<=18)
+then
+        
+ 
+        
+        response.setEntry("MUN", "OK")
+        
+end
+
+rule "Loc7"
+when 
+    f: FactRequest (Integer.parseInt(input["DEPARTAMENTO"]) == 7,Integer.parseInt(input["MUNICIPIO"])>=1,Integer.parseInt(input["MUNICIPIO"])<=20)
+then
+        
+ 
+        
+        response.setEntry("MUN", "OK")
+        
+end
+
+rule "Loc8"
+when 
+    f: FactRequest (Integer.parseInt(input["DEPARTAMENTO"]) == 8,Integer.parseInt(input["MUNICIPIO"])>=1,Integer.parseInt(input["MUNICIPIO"])<=33)
+then
+         
+        
+        response.setEntry("MUN", "OK")
+        
+end
+
+rule "Loc9"
+when 
+    f: FactRequest (Integer.parseInt(input["DEPARTAMENTO"]) == 9,Integer.parseInt(input["MUNICIPIO"])>=1,Integer.parseInt(input["MUNICIPIO"])<=2)
+then
+        
+ 
+        
+        response.setEntry("MUN", "OK")
+        
+end
+
+rule "Loc10"
+when 
+    f: FactRequest (Integer.parseInt(input["DEPARTAMENTO"]) == 10,Integer.parseInt(input["MUNICIPIO"])>=1,Integer.parseInt(input["MUNICIPIO"])<=16)
+then
+        
+ 
+       
+        response.setEntry("MUN", "OK")
+        
+end
+
+rule "Loc11"
+when 
+    f: FactRequest (Integer.parseInt(input["DEPARTAMENTO"]) == 11,Integer.parseInt(input["MUNICIPIO"])>=1,Integer.parseInt(input["MUNICIPIO"])<=4)
+then
+        
+ 
+        
+        response.setEntry("MUN", "OK")
+        
+end
+
+rule "Loc12"
+when 
+    f: FactRequest (Integer.parseInt(input["DEPARTAMENTO"]) == 12,Integer.parseInt(input["MUNICIPIO"])>=1,Integer.parseInt(input["MUNICIPIO"])<=19)
+then
+        
+          
+        response.setEntry("MUN", "OK")
+        
+end
+
+rule "Loc13"
+when 
+    f: FactRequest (Integer.parseInt(input["DEPARTAMENTO"]) == 13,Integer.parseInt(input["MUNICIPIO"])>=1,Integer.parseInt(input["MUNICIPIO"])<=27)
+then
+         
+       
+        response.setEntry("MUN", "OK")
+        
+end
+
+rule "Loc14"
+when 
+    f: FactRequest (Integer.parseInt(input["DEPARTAMENTO"]) == 14,Integer.parseInt(input["MUNICIPIO"])>=1,Integer.parseInt(input["MUNICIPIO"])<=16)
+then
+       
+ 
+       
+        response.setEntry("MUN", "OK")
+        
+end
+
+rule "Loc15"
+when 
+    f: FactRequest (Integer.parseInt(input["DEPARTAMENTO"]) == 15,Integer.parseInt(input["MUNICIPIO"])>=1,Integer.parseInt(input["MUNICIPIO"])<=24)
+then
+       
+ 
+        
+        response.setEntry("MUN", "OK")
+        
+end
+
+rule "Loc16"
+when 
+    f: FactRequest (Integer.parseInt(input["DEPARTAMENTO"]) == 16,Integer.parseInt(input["MUNICIPIO"])>=1,Integer.parseInt(input["MUNICIPIO"])<=28)
+then
+ 
+                    
+    response.setEntry("MUN", "OK")
+        
+end
+
+rule "Loc17"
+when 
+    f: FactRequest (Integer.parseInt(input["DEPARTAMENTO"]) == 17,Integer.parseInt(input["MUNICIPIO"])>=1,Integer.parseInt(input["MUNICIPIO"])<=9)
+then
+        
+ 
+        
+            response.setEntry("MUN", "OK")
+        
+end
+
+rule "Loc18"
+when 
+    f: FactRequest (Integer.parseInt(input["DEPARTAMENTO"]) == 18,Integer.parseInt(input["MUNICIPIO"])>=1,Integer.parseInt(input["MUNICIPIO"])<=11)
+then
+        response.setEntry("MUN", "OK")
+end

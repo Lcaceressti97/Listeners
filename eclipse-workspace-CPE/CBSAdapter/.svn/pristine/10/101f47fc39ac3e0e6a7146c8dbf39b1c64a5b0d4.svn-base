@@ -1,0 +1,17 @@
+{
+	"RegisterCustomer": {
+		"OpType": "2",
+		"CustKey": "UT2018051250124937"
+	},
+	"Group": {
+		"SubGroupKey": "9952820e-58a8-4a63-bf26-22cfdb8cb19f"
+	},
+	"PrimaryOffering": {
+		"OfferingKey": {
+			"OfferingID": 398532321
+		},
+		"BundledFlag": "S",
+		"OfferingClass": "I",
+		"Status": "2"
+	}
+}

@@ -1,0 +1,5 @@
+package hn.com.tigo.cpe.siebel.driver.operation.test;
+
+public class GetSimcardInfoTest implements ParameterTest {
+
+}

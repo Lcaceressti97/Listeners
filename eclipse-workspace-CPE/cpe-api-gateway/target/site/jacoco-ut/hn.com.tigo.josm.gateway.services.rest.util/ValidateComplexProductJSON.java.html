@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../.resources/report.css" type="text/css"/><link rel="shortcut icon" href="../.resources/report.gif" type="image/gif"/><title>ValidateComplexProductJSON.java</title><link rel="stylesheet" href="../.resources/prettify.css" type="text/css"/><script type="text/javascript" src="../.resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../.sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">cpe-api-gateway</a> &gt; <a href="index.source.html" class="el_package">hn.com.tigo.josm.gateway.services.rest.util</a> &gt; <span class="el_source">ValidateComplexProductJSON.java</span></div><h1>ValidateComplexProductJSON.java</h1><pre class="source lang-java linenums">/**
+ * ValidateComplexProductJSON.java
+ * Gateway-web
+ * Copyright (c) Tigo Honduras.
+ */
+package hn.com.tigo.josm.gateway.services.rest.util;
+
+import java.util.regex.Pattern;
+
+/**
+ * ValidateComplexProductJSON. This class is a helper for validate the syntax of
+ * a complex order rest request.Use regex to validate the request structure.
+ * 
+ * @author Juan Pablo Gomez &lt;mailto:jgomezg@stefaninicolombia.com /&gt;
+ * @version 1.0.0
+ * @since 13/11/2014 06:31:21 PM 2014
+ */
+public final class ValidateComplexProductJSON {
+
+	/** Attribute that stores the pattern. */
+	private static Pattern _pattern;
+
+	/**
+	 * Instantiates a new validate complex product json.
+	 */
+<span class="nc" id="L26">	private ValidateComplexProductJSON() {</span>
+
+<span class="nc" id="L28">	}</span>
+
+	static {
+
+		StringBuilder regComplexOrder;
+<span class="nc" id="L33">		regComplexOrder = new StringBuilder();</span>
+<span class="nc" id="L34">		regComplexOrder.append(&quot;\\{\\s*&quot;);</span>
+<span class="nc" id="L35">		regComplexOrder.append(&quot;\&quot;channelId\&quot;\\s*:\\s*\\d{1}&quot;);</span>
+<span class="nc" id="L36">		regComplexOrder.append(&quot;(&quot;);</span>
+<span class="nc" id="L37">		regComplexOrder.append(&quot;\\s*,\\s*&quot;);</span>
+<span class="nc" id="L38">		regComplexOrder.append(&quot;\&quot;externalTransacionId\&quot;\\s*:\\s*\&quot;.*\&quot;&quot;);</span>
+<span class="nc" id="L39">		regComplexOrder.append(&quot;)?&quot;);</span>
+<span class="nc" id="L40">		regComplexOrder.append(&quot;(&quot;);</span>
+<span class="nc" id="L41">		regComplexOrder.append(&quot;\\s*,\\s*&quot;);</span>
+<span class="nc" id="L42">		regComplexOrder.append(&quot;\&quot;comment\&quot;\\s*:\\s*\&quot;.*\&quot;&quot;);</span>
+<span class="nc" id="L43">		regComplexOrder.append(&quot;)?&quot;);</span>
+<span class="nc" id="L44">		regComplexOrder.append(&quot;(&quot;);</span>
+<span class="nc" id="L45">		regComplexOrder.append(&quot;\\s*,\\s*&quot;);</span>
+<span class="nc" id="L46">		regComplexOrder.append(&quot;\&quot;allOrNothing\&quot;\\s*:\\s*(true|false)&quot;);</span>
+<span class="nc" id="L47">		regComplexOrder.append(&quot;)?&quot;);</span>
+<span class="nc" id="L48">		regComplexOrder.append(&quot;%s&quot;);</span>
+<span class="nc" id="L49">		regComplexOrder.append(&quot;\\s*}&quot;);</span>
+
+<span class="nc" id="L51">		final StringBuilder regProReqOrder = new StringBuilder();</span>
+<span class="nc" id="L52">		regProReqOrder.append(&quot;(&quot;);</span>
+<span class="nc" id="L53">		regProReqOrder.append(&quot;\\s*,\\s*&quot;);</span>
+<span class="nc" id="L54">		regProReqOrder.append(&quot;\&quot;orderRequestDetail\&quot;\\s*:\\s*&quot;);</span>
+<span class="nc" id="L55">		regProReqOrder.append(&quot;\\[\\s*&quot;);</span>
+<span class="nc" id="L56">		regProReqOrder.append(&quot;(&quot;);</span>
+<span class="nc" id="L57">		regProReqOrder.append(&quot;(&quot;);</span>
+<span class="nc" id="L58">		regProReqOrder.append(&quot;\\{\\s*&quot;);</span>
+<span class="nc" id="L59">		regProReqOrder.append(&quot;\&quot;subscriberId\&quot;\\s*:\\s*\&quot;%s\&quot;\\s*&quot;);</span>
+<span class="nc" id="L60">		regProReqOrder.append(&quot;\\s*,\\s*&quot;);</span>
+<span class="nc" id="L61">		regProReqOrder.append(&quot;\&quot;productId\&quot;\\s*:\\s*\\d{1,11}&quot;);</span>
+<span class="nc" id="L62">		regProReqOrder.append(&quot;\\s*,\\s*&quot;);</span>
+<span class="nc" id="L63">		regProReqOrder.append(&quot;\&quot;quantity\&quot;\\s*:\\s*\\d{1,11}&quot;);</span>
+<span class="nc" id="L64">		regProReqOrder.append(&quot;\\s*,\\s*&quot;);</span>
+<span class="nc" id="L65">		regProReqOrder.append(&quot;\&quot;orderType\&quot;\\s*:\\s*\&quot;%s\&quot;\\s*&quot;);</span>
+<span class="nc" id="L66">		regProReqOrder.append(&quot;%s&quot;);</span>
+<span class="nc" id="L67">		regProReqOrder.append(&quot;\\}\\s*&quot;);</span>
+<span class="nc" id="L68">		regProReqOrder.append(&quot;)?&quot;);</span>
+<span class="nc" id="L69">		regProReqOrder.append(&quot;|&quot;);</span>
+<span class="nc" id="L70">		regProReqOrder.append(&quot;(&quot;);</span>
+<span class="nc" id="L71">		regProReqOrder.append(&quot;\\{\\s*&quot;);</span>
+<span class="nc" id="L72">		regProReqOrder.append(&quot;\&quot;subscriberId\&quot;\\s*:\\s*\&quot;%s\&quot;\\s*&quot;);</span>
+<span class="nc" id="L73">		regProReqOrder.append(&quot;\\s*,\\s*&quot;);</span>
+<span class="nc" id="L74">		regProReqOrder.append(&quot;\&quot;productId\&quot;\\s*:\\s*\\d{1,11}&quot;);</span>
+<span class="nc" id="L75">		regProReqOrder.append(&quot;\\s*,\\s*&quot;);</span>
+<span class="nc" id="L76">		regProReqOrder.append(&quot;\&quot;quantity\&quot;\\s*:\\s*\\d{1,11}&quot;);</span>
+<span class="nc" id="L77">		regProReqOrder.append(&quot;\\s*,\\s*&quot;);</span>
+<span class="nc" id="L78">		regProReqOrder.append(&quot;\&quot;orderType\&quot;\\s*:\\s*\&quot;%s\&quot;\\s*&quot;);</span>
+<span class="nc" id="L79">		regProReqOrder.append(&quot;%s&quot;);</span>
+<span class="nc" id="L80">		regProReqOrder.append(&quot;\\}\\s*&quot;);</span>
+<span class="nc" id="L81">		regProReqOrder.append(&quot;(&quot;);</span>
+<span class="nc" id="L82">		regProReqOrder.append(&quot;\\s*,\\s*&quot;);</span>
+<span class="nc" id="L83">		regProReqOrder.append(&quot;\\{\\s*&quot;);</span>
+<span class="nc" id="L84">		regProReqOrder.append(&quot;\&quot;subscriberId\&quot;\\s*:\\s*\&quot;%s\&quot;\\s*&quot;);</span>
+<span class="nc" id="L85">		regProReqOrder.append(&quot;\\s*,\\s*&quot;);</span>
+<span class="nc" id="L86">		regProReqOrder.append(&quot;\&quot;productId\&quot;\\s*:\\s*\\d{1,11}&quot;);</span>
+<span class="nc" id="L87">		regProReqOrder.append(&quot;\\s*,\\s*&quot;);</span>
+<span class="nc" id="L88">		regProReqOrder.append(&quot;\&quot;quantity\&quot;\\s*:\\s*\\d{1,11}&quot;);</span>
+<span class="nc" id="L89">		regProReqOrder.append(&quot;\\s*,\\s*&quot;);</span>
+<span class="nc" id="L90">		regProReqOrder.append(&quot;\&quot;orderType\&quot;\\s*:\\s*\&quot;%s\&quot;\\s*&quot;);</span>
+<span class="nc" id="L91">		regProReqOrder.append(&quot;%s&quot;);</span>
+<span class="nc" id="L92">		regProReqOrder.append(&quot;\\}\\s*&quot;);</span>
+<span class="nc" id="L93">		regProReqOrder.append(&quot;)*&quot;);</span>
+<span class="nc" id="L94">		regProReqOrder.append(&quot;)&quot;);</span>
+<span class="nc" id="L95">		regProReqOrder.append(&quot;)&quot;);</span>
+<span class="nc" id="L96">		regProReqOrder.append(&quot;\\]\\s*&quot;);</span>
+<span class="nc" id="L97">		regProReqOrder.append(&quot;)?&quot;);</span>
+
+<span class="nc" id="L99">		final StringBuilder regAddParam = new StringBuilder();</span>
+<span class="nc" id="L100">		regAddParam.append(&quot;(&quot;);</span>
+<span class="nc" id="L101">		regAddParam.append(&quot;\\s*,\\s*&quot;);</span>
+<span class="nc" id="L102">		regAddParam.append(&quot;\&quot;additionalParameters\&quot;\\s*:\\s*&quot;);</span>
+<span class="nc" id="L103">		regAddParam.append(&quot;\\{\\s*&quot;);</span>
+<span class="nc" id="L104">		regAddParam.append(&quot;\&quot;parameter\&quot;\\s*:\\s*\\[\\s*&quot;);</span>
+<span class="nc" id="L105">		regAddParam.append(&quot;(&quot;);</span>
+		
+<span class="nc" id="L107">		regAddParam.append(&quot;(&quot;);</span>
+		
+<span class="nc" id="L109">		regAddParam.append(&quot;\\{\\s*&quot;);</span>
+<span class="nc" id="L110">		regAddParam.append(&quot;\&quot;key\&quot;\\s*:\\s*\&quot;.*\&quot;\\s*&quot;);</span>
+<span class="nc" id="L111">		regAddParam.append(&quot;\\s*,\\s*&quot;);</span>
+<span class="nc" id="L112">		regAddParam.append(&quot;\&quot;value\&quot;\\s*:\\s*\&quot;.*\&quot;\\s*&quot;);</span>
+<span class="nc" id="L113">		regAddParam.append(&quot;\\}\\s*&quot;);</span>
+		
+<span class="nc" id="L115">		regAddParam.append(&quot;)?&quot;);</span>
+		
+<span class="nc" id="L117">		regAddParam.append(&quot;|&quot;);</span>
+		
+<span class="nc" id="L119">		regAddParam.append(&quot;(&quot;);</span>
+		
+<span class="nc" id="L121">		regAddParam.append(&quot;\\{\\s*&quot;);</span>
+<span class="nc" id="L122">		regAddParam.append(&quot;\&quot;key\&quot;\\s*:\\s*\&quot;.*\&quot;\\s*&quot;);</span>
+<span class="nc" id="L123">		regAddParam.append(&quot;\\s*,\\s*&quot;);</span>
+<span class="nc" id="L124">		regAddParam.append(&quot;\&quot;value\&quot;\\s*:\\s*\&quot;.*\&quot;\\s*&quot;);</span>
+<span class="nc" id="L125">		regAddParam.append(&quot;\\}\\s*&quot;);</span>
+		
+<span class="nc" id="L127">		regAddParam.append(&quot;(&quot;);</span>
+		
+<span class="nc" id="L129">		regAddParam.append(&quot;\\s*,\\s*&quot;);</span>
+		
+<span class="nc" id="L131">		regAddParam.append(&quot;\\{\\s*&quot;);</span>
+<span class="nc" id="L132">		regAddParam.append(&quot;\&quot;key\&quot;\\s*:\\s*\&quot;.*\&quot;\\s*&quot;);</span>
+<span class="nc" id="L133">		regAddParam.append(&quot;\\s*,\\s*&quot;);</span>
+<span class="nc" id="L134">		regAddParam.append(&quot;\&quot;value\&quot;\\s*:\\s*\&quot;.*\&quot;\\s*&quot;);</span>
+<span class="nc" id="L135">		regAddParam.append(&quot;\\}\\s*&quot;);</span>
+		
+<span class="nc" id="L137">		regAddParam.append(&quot;)*&quot;);</span>
+<span class="nc" id="L138">		regAddParam.append(&quot;)&quot;);</span>
+<span class="nc" id="L139">		regAddParam.append(&quot;)&quot;);</span>
+<span class="nc" id="L140">		regAddParam.append(&quot;\\s*&quot;);</span>
+<span class="nc" id="L141">		regAddParam.append(&quot;\\]\\s*\\}\\s*&quot;);</span>
+<span class="nc" id="L142">		regAddParam.append(&quot;)?&quot;);</span>
+
+<span class="nc" id="L144">		final String regEnumOrderType = &quot;(ACTIVATE|DEACTIVATE|LOAN|PURCHASE|SELL|TRANSFER)&quot;;</span>
+<span class="nc" id="L145">		final String regSubscriberType = &quot;9[0-9]{7}&quot;;</span>
+
+<span class="nc" id="L147">		final String regProReqOrderFormated = String.format(regProReqOrder.toString(), regSubscriberType,</span>
+				regEnumOrderType, regAddParam.toString(), regSubscriberType, regEnumOrderType,
+				regAddParam.toString(), regSubscriberType, regEnumOrderType, regAddParam.toString());
+<span class="nc" id="L150">		final String regex = String.format(regComplexOrder.toString(), regProReqOrderFormated);</span>
+<span class="nc" id="L151">		_pattern = Pattern.compile(regex);</span>
+<span class="nc" id="L152">	}</span>
+
+	/**
+	 * Validate a complex request using a rest format. The rest request must be
+	 * on json format and have to use a format like this one: &lt;code&gt;
+				{
+				 &quot;channelId&quot;: &lt;integer&gt;,&quot;externalTransacionId&quot;: &lt;string&gt;,&quot;comment&quot;: &lt;string&gt;,&quot;productRequestOrderInstance&quot;: 
+				 [
+				  {
+				   &quot;subscriberId&quot; : &lt;string&gt;,&quot;productId&quot; : &lt;integer&gt;,&quot;quantity&quot; : &lt;integer&gt;,&quot;orderType&quot; : &lt;string&gt;,
+				   &quot;additionalParameters&quot;:[{ &quot;key&quot;: &lt;string&gt;, &quot;value&quot;: &lt;string&gt;}] 
+				  }
+				  ,
+				  {
+				   &quot;subscriberId&quot; : &lt;string&gt;,&quot;productId&quot; : &lt;integer&gt;,,&quot;quantity&quot; : &lt;integer&gt;,,&quot;orderType&quot; : &lt;string&gt;,
+				   &quot;additionalParameters&quot;:[{ &lt;string&gt; &quot;PlatformCode&quot;, &quot;value&quot;: &lt;string&gt;}] 
+				  }
+				 ]
+				}
+		&lt;/code&gt;
+	 * 
+	 * @param json
+	 *            the json value
+	 * @return a boolean flag from validation
+	 */
+	public static boolean validateRequest(final String json) {
+<span class="nc" id="L178">		return _pattern.matcher(json).matches();</span>
+	}
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.eclemma.org/jacoco">JaCoCo</a> 0.7.1.201405082137</span></div></body></html>

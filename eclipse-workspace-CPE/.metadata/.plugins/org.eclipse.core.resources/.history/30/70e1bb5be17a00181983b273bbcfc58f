@@ -1,0 +1,428 @@
+package hn.com.tigo.josm.orchestrator.adapter.ms.task;
+
+import java.util.Random;
+import java.util.UUID;
+
+import javax.ejb.EJB;
+import javax.ejb.Stateless;
+import javax.jws.WebService;
+
+import hn.com.tigo.josm.common.adapter.AbstractAdapter;
+import hn.com.tigo.josm.common.adapter.AdapterValidationType;
+import hn.com.tigo.josm.common.adapter.dto.TaskRequestType;
+import hn.com.tigo.josm.common.adapter.dto.TaskResponseType;
+import hn.com.tigo.josm.common.adapter.task.AbstractTask;
+import hn.com.tigo.josm.common.adapter.task.Task;
+import hn.com.tigo.josm.common.exceptions.AdapterException;
+import hn.com.tigo.josm.common.exceptions.enumerators.AdapterErrorCode;
+import hn.com.tigo.josm.orchestrator.adapter.ms.MasterStatusAdapter;
+import hn.com.tigo.josm.orchestrator.ms.driver.cassandra.ConnectionFactory;
+import hn.com.tigo.josm.orchestrator.ms.driver.config.AttributeDetail;
+import hn.com.tigo.josm.orchestrator.ms.driver.config.ProfileDetail;
+import hn.com.tigo.josm.orchestrator.ms.driver.constants.EnumMasterStatusResponse;
+import hn.com.tigo.josm.orchestrator.ms.driver.constants.MasterStatusConstants;
+import hn.com.tigo.josm.orchestrator.ms.driver.core.Driver;
+import hn.com.tigo.josm.orchestrator.ms.driver.entities.SubscriberEntity;
+import hn.com.tigo.josm.orchestrator.ms.driver.entities.SubscriberProfileEntity;
+import hn.com.tigo.josm.orchestrator.ms.driver.operations.CreateSubscriberOperation;
+import hn.com.tigo.josm.orchestrator.ms.driver.operations.CreateSubscriberProfileOperation;
+import hn.com.tigo.josm.orchestrator.ms.driver.utils.MasterStatusUtilities;
+
+/**
+ * InsertSubscriberMSTask.
+ *
+ * @author Yuny Rene Rodriguez Perez <mailto: yrperez@stefanini.com />
+ * @version
+ * @see
+ * @since 06-22-2018 03:40:57 PM 2018
+ */
+
+@WebService
+@Stateless(mappedName = "InsertSubscriberMSTask")
+public class InsertSubscriberMSTask extends AbstractTask<CreateSubscriberOperation, Driver> implements Task {
+
+	/** Attribute that determine adapter. */
+	@EJB
+	private MasterStatusAdapter adapter;
+
+	/*
+	 * (non-Javadoc)
+	 * 
+	 * @see hn.com.tigo.josm.common.adapter.task.AbstractTask#getSingletonAdapter()
+	 */
+	@Override
+	protected AbstractAdapter<Driver> getSingletonAdapter() {
+		return adapter;
+	}
+
+	/*
+	 * (non-Javadoc)
+	 * 
+	 * @see
+	 * hn.com.tigo.josm.common.adapter.task.AbstractTask#executeDriverTask(java.lang
+	 * .Object)
+	 */
+	@Override
+	protected TaskResponseType executeDriverTask(Driver driver) throws AdapterException {
+		return driver.execute(request);
+	}
+
+	/*
+	 * (non-Javadoc)
+	 * 
+	 * @see
+	 * hn.com.tigo.josm.common.adapter.task.AbstractTask#createRequest(hn.com.tigo.
+	 * josm.common.adapter.dto.TaskRequestType)
+	 */
+
+	@Override
+	protected CreateSubscriberOperation createRequest(TaskRequestType taskType) throws AdapterException {
+
+		final String initialRange = MasterStatusAdapter.getParameterValue(MasterStatusConstants.INITIAL_RANGE,
+				taskType);
+		final String finalRange = MasterStatusAdapter.getParameterValue(MasterStatusConstants.FINAL_RANGE, taskType);
+		int initRange = Integer.valueOf(initialRange);
+		int finRange = Integer.valueOf(finalRange);
+
+		if (finRange < initRange) {
+			throw new AdapterException(AdapterErrorCode.PARAMETERS_ERROR,
+					EnumMasterStatusResponse.RANGE_ERROR.getMessage(),
+					EnumMasterStatusResponse.RANGE_ERROR.getMessageDetail(), null);
+		}
+		Thread insert = new Thread(new Runnable() {
+			int iRange = Integer.valueOf(initialRange);
+			int fRange = Integer.valueOf(finalRange);
+			int n = fRange - iRange;
+
+			public void run() {
+
+				int[] result = new int[n];
+
+				for (int i = 0; i < n; i++) {
+					try {
+						result[i] = iRange + i;
+						System.out.println(i + 1);
+						insert(result[i], subscriberType());
+						attribute(result[i]);
+
+					} catch (AdapterException e) {
+						e.printStackTrace();
+					}
+				}
+				try {
+					attribute(fRange);
+				} catch (AdapterException e) {
+					e.printStackTrace();
+				}
+				System.out.println(n + 1);
+			}
+		});
+		insert.start();
+		return insertionSubscriber(finRange);
+	}
+
+	/**
+	 * Subscriber type.
+	 *
+	 * @return the string
+	 */
+	private static String subscriberType() {
+
+		int num1 = 65;
+		int num2 = 68;
+
+		int letterRandom = (int) Math.floor(Math.random() * (num2 - num1) + num1);
+
+		String letter = String.valueOf((char) letterRandom);
+		return letter;
+
+	}
+
+	/**
+	 * Insertion subscriber.
+	 *
+	 * @param numero
+	 *            the number
+	 * @return the creates the subscriber operation insert
+	 * @throws AdapterException
+	 *             the adapter exception
+	 */
+	protected CreateSubscriberOperation insertionSubscriber(int number) throws AdapterException {
+
+		final SubscriberEntity entity = new SubscriberEntity(ConnectionFactory.getConnectionManager());
+		String subscriber = String.valueOf(number);
+		printParameterValue(MasterStatusConstants.SUBSCRIBER, subscriber);
+		validateParameter(MasterStatusConstants.SUBSCRIBER, subscriber, AdapterValidationType.NUMERIC, true);
+		MasterStatusUtilities.validateLong(subscriber);
+		entity.setSubscriberNumber(Long.parseLong(subscriber));
+
+		final String type = subscriberType();
+		printParameterValue(MasterStatusConstants.SUBSCRIBER_TYPE, type);
+		validateParameter(MasterStatusConstants.SUBSCRIBER_TYPE, type, AdapterValidationType.ALFANUMERIC, true);
+		entity.setType(type);
+
+		return new CreateSubscriberOperation(entity);
+	}
+
+	/**
+	 * Insert.
+	 *
+	 * @param subscriber
+	 *            the subscriber
+	 * @param subscriber_type
+	 *            the subscriber type
+	 * @throws AdapterException
+	 *             the adapter exception
+	 */
+	private static void insert(long subscriber, String subscriber_type) throws AdapterException {
+		final SubscriberEntity entity = new SubscriberEntity(ConnectionFactory.getConnectionManager());
+
+		entity.setSubscriberNumber(subscriber);
+		entity.setType(subscriber_type);
+		final Driver driver = new Driver();
+		driver.execute(new CreateSubscriberOperation(entity));
+
+	}
+
+	/**
+	 * Random letter.
+	 *
+	 * @return the string
+	 */
+	private static String randomLetter() {
+
+		int num1 = 65;
+		int num2 = 68;
+
+		int letterRandom = (int) Math.floor(Math.random() * (num2 - num1) + num1);
+
+		String letter = String.valueOf((char) letterRandom);
+		return letter;
+
+	}
+
+	/**
+	 * Insert.
+	 *
+	 * @param number
+	 *            the number
+	 * @param attribute
+	 *            the attribute
+	 * @param letter
+	 *            the letter
+	 * @param profile
+	 *            the profile
+	 * @param value
+	 *            the value
+	 * @throws AdapterException
+	 *             the adapter exception
+	 */
+	private static void insertProfile(long number, String attribute, String letter, String profile, String value)
+			throws AdapterException {
+
+		final SubscriberProfileEntity entity = new SubscriberProfileEntity(ConnectionFactory.getConnectionManager());
+		entity.setComments(letter);
+		entity.setProfile(profile);
+		entity.setProfileType(letter);
+		entity.setSubscriberNumber(number);
+		entity.setTransactionId(UUID.randomUUID().toString());
+
+		final AttributeDetail attributeDetail = new AttributeDetail();
+		attributeDetail.setName(attribute);
+		attributeDetail.setValue(value);
+
+		final ProfileDetail profileDetail = new ProfileDetail();
+		profileDetail.getAtributeList().add(attributeDetail);
+
+		final Driver driver = new Driver();
+		driver.execute(new CreateSubscriberProfileOperation(entity, profileDetail));
+
+	}
+
+	/**
+	 * Type subscriber.
+	 *
+	 * @return the string
+	 */
+	private static String typeSubscriber() {
+
+		String type1 = "Prepago";
+		String type2 = "Pospago";
+		String type3 = "Hibrido";
+		int n = 3;
+		String[] result = new String[n];
+
+		result[0] = type1;
+		result[1] = type2;
+		result[2] = type3;
+
+		int numRandom = (int) Math.floor(Math.random() * 3);
+		String request = result[numRandom];
+		return request;
+
+	}
+
+	/**
+	 * Annexed.
+	 *
+	 * @return the string
+	 */
+	private static String annexed() {
+
+		Random rnd = new Random();
+		rnd.setSeed(System.currentTimeMillis());
+		int al6 = 100000 + rnd.nextInt(900000);
+		String request = String.valueOf(al6);
+		return request;
+	}
+
+	/**
+	 * Share.
+	 *
+	 * @return the string
+	 */
+	private static String share() {
+
+		String type1 = "400mb";
+		String type2 = "500mb";
+		int n = 2;
+		String[] result = new String[n];
+
+		result[0] = type1;
+		result[1] = type2;
+
+		int numRandom = (int) Math.floor(Math.random() * n);
+		String request = result[numRandom];
+		return request;
+	}
+
+	/**
+	 * Service.
+	 *
+	 * @return the string
+	 */
+	private static String service() {
+
+		String type1 = "Paquete HBO";
+		String type2 = "Paquete Cinemax";
+		int n = 2;
+		String[] result = new String[n];
+
+		result[0] = type1;
+		result[1] = type2;
+
+		int numRandom = (int) Math.floor(Math.random() * n);
+		String request = result[numRandom];
+		return request;
+	}
+
+	/**
+	 * Package T.
+	 *
+	 * @return the string
+	 */
+	private static String packageT() {
+
+		String type1 = "Paquete 400";
+		String type2 = "Paquete 500";
+		int n = 2;
+		String[] result = new String[n];
+
+		result[0] = type1;
+		result[1] = type2;
+
+		int numRandom = (int) Math.floor(Math.random() * n);
+		String request = result[numRandom];
+		return request;
+	}
+
+	/**
+	 * Attribute.
+	 *
+	 * @param number
+	 *            the number
+	 * @throws AdapterException
+	 *             the adapter exception
+	 */
+	private static void attribute(long number) throws AdapterException {
+
+		int n = 5;
+		int k = n;
+		int[] numeros = new int[n];
+		int[] resultado = new int[n];
+		Random rnd = new Random();
+		int res;
+
+		for (int i = 0; i < n; i++) {
+			numeros[i] = i + 1;
+		}
+
+		for (int i = 0; i < n; i++) {
+			res = rnd.nextInt(k);
+			resultado[i] = numeros[res];
+			numeros[res] = numeros[k - 1];
+			k--;
+		}
+
+		int s = 5;
+		String[] result = new String[s];
+		result[0] = "Tipo Subscriptor";
+		result[1] = "Anexo";
+		result[2] = "Cuota";
+		result[3] = "Servicio";
+		result[4] = "Paquete";
+
+		for (int i = 0; i < s; i++) {
+			int a = resultado[i] - 1;
+
+			if (result[a].equals("Tipo Subscriptor")) {
+
+				String attribute = result[a];
+				insertProfile(number, attribute, randomLetter(), profile(), typeSubscriber());
+			}
+			if (result[a].equals("Anexo")) {
+
+				String attribute = result[a];
+				insertProfile(number, attribute, randomLetter(), profile(), annexed());
+			}
+			if (result[a].equals("Cuota")) {
+
+				String attribute = result[a];
+				insertProfile(number, attribute, randomLetter(), profile(), share());
+			}
+			if (result[a].equals("Servicio")) {
+
+				String attribute = result[a];
+				insertProfile(number, attribute, randomLetter(), profile(), service());
+			}
+			if (result[a].equals("Paquete")) {
+
+				String attribute = result[a];
+				insertProfile(number, attribute, randomLetter(), profile(), packageT());
+			}
+		}
+	}
+
+	/**
+	 * Profile.
+	 *
+	 * @return the string
+	 */
+	private static String profile() {
+
+		String type1 = "AS 400";
+		String type2 = "Internet";
+		String type3 = "Amsys";
+		int n = 3;
+		String[] result = new String[n];
+
+		result[0] = type1;
+		result[1] = type2;
+		result[2] = type3;
+
+		int numRandom = (int) Math.floor(Math.random() * n);
+		String request = result[numRandom];
+		return request;
+	}
+
+}

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<catalog xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog" prefer="system">
+    <system systemId="http://192.168.161.61:8003/resources/utility/sendMail/v1?WSDL" uri="wsdl/192.168.161.61_8003/resources/utility/sendMail/v1.wsdl"/>
+    <system systemId="http://192.168.161.61:8003/resources/utility/sendMail/v1?SCHEMA%2FTigoUtilities%2FXSD%2Fcommons%2FGeneralResponse" uri="wsdl/192.168.161.61_8003/resources/utility/sendMail/v1.schema/tigoutilities/xsd/commons/generalresponse.xsd"/>
+    <system systemId="http://192.168.161.61:8003/resources/utility/sendMail/v1?SCHEMA%2FSendEmailService%2FXSD%2FPS%2FBasicSendEmail_schema" uri="wsdl/192.168.161.61_8003/resources/utility/sendMail/v1.schema/sendemailservice/xsd/ps/basicsendemail_schema.xsd"/>
+    <system systemId="http://192.168.161.61:8003/resources/utility/sendMail/v1?SCHEMA%2FTigoUtilities%2FXSD%2Fcommons%2Fresources%2FParametersType" uri="wsdl/192.168.161.61_8003/resources/utility/sendMail/v1.schema/tigoutilities/xsd/commons/resources/parameterstype.xsd"/>
+    <system systemId="http://192.168.161.61:8003/resources/utility/sendMail/v1?SCHEMA%2FTigoBusiness%2FXSD%2Fcommons%2FBasicRequest_schema" uri="wsdl/192.168.161.61_8003/resources/utility/sendMail/v1.schema/tigobusiness/xsd/commons/basicrequest_schema.xsd"/>
+</catalog>

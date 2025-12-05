@@ -1,0 +1,20 @@
+
+•squid:S00116	"aRename this field "AlternateSubscriberKey" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(û”Ú½øÿÿÿÿHïöRMINORZ
+CODE_SMELL
+ƒsquid:S00116"TRename this field "Operation" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(µÏ®ÅHóöRMINORZ
+CODE_SMELL
+…squid:S001172"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÍëØıÿÿÿÿHğöRMINORZ
+CODE_SMELL
+Ÿsquid:S00116
+"dRename this field "NewAlternateSubscriberKey" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(šç®ûÿÿÿÿ8ÙÛû°-HôöRMINORZ
+CODE_SMELL
+‡squid:S00116"XRename this field "SubscriberKey" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(÷ÿşHñöRMINORZ
+CODE_SMELL
+†squid:S00116"RRename this field "Refresh" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(”Âã»úÿÿÿÿHíöRMINORZ
+CODE_SMELL
+squid:S00116"[Rename this field "ModifiedServices" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ø»Š’ÿÿÿÿÿHòöRMINORZ
+CODE_SMELL
+Šsquid:S00116"[Rename this field "RequiredServices" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ƒõ„ÂHîöRMINORZ
+CODE_SMELL
+–squid:S00116"[Rename this field "NewSubscriberKey" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(÷¹Úùÿÿÿÿÿ8ÎÂÁ¸·-H’÷RMINORZ
+CODE_SMELL

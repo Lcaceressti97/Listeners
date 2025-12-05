@@ -1,0 +1,11 @@
+
+Ä%squid:RedundantThrowsDeclarationCheck:"wRemove the declaration of thrown exception 'com.bea.wlevs.ede.api.EventRejectedException' which is a runtime exception.(íü™ÉýÿÿÿÿHÌ†RMINORZ
+CODE_SMELL
+Žsquid:S2293h"YReplace the type specification in this constructor call with the diamond operator ("<>").(ù—ãš8øóŒÈš.HÔ†RMINORZ
+CODE_SMELL
+rsquid:S00107{"<Method has 8 parameters, which is greater than 7 authorized.(ÿÒ„œ8øóŒÈš.HÍ†RMAJORZ
+CODE_SMELL
+šsquid:S1149Ž"_Replace the synchronized class "StringBuffer" by an unsynchronized one such as "StringBuilder".(¡ýªÇøÿÿÿÿ8øóŒÈš.HÑ†RMAJORZ
+CODE_SMELL
+•squid:S1149Œ"_Replace the synchronized class "StringBuffer" by an unsynchronized one such as "StringBuilder".(î‘©½8øóŒÈš.HÒ†RMAJORZ
+CODE_SMELL

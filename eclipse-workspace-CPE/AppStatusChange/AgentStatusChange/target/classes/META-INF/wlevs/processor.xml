@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<n1:config xmlns:n1="http://www.bea.com/ns/wlevs/config/application">
+	<jms-adapter>
+		<name>statusChange-jms-inboundDQ</name>
+		<jndi-provider-url>t3://192.168.159.196:7004</jndi-provider-url>
+		<jndi-factory>weblogic.jndi.WLInitialContextFactory</jndi-factory>
+		<connection-jndi-name>jms/Status_ChangeCF</connection-jndi-name>
+		<destination-jndi-name>jms/Status_ChangeDQ</destination-jndi-name>
+		<session-transacted>false</session-transacted>
+		<concurrent-consumers>4</concurrent-consumers>
+	</jms-adapter>	
+	<jms-adapter>
+		<name>statusChange-jms-inboundRQ</name>
+		<jndi-provider-url>t3://192.168.159.196:7004</jndi-provider-url>
+		<jndi-factory>weblogic.jndi.WLInitialContextFactory</jndi-factory>
+		<connection-jndi-name>jms/Status_ChangeCF</connection-jndi-name>
+		<destination-jndi-name>jms/Status_ChangeRQ</destination-jndi-name>
+		<session-transacted>false</session-transacted>
+		<concurrent-consumers>4</concurrent-consumers>
+	</jms-adapter>	
+</n1:config>

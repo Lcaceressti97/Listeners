@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 编辑使用 XMLSpy v2006 U (http://www.altova.com) 由 any (any) -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:bbcommon="http://www.huawei.com/bme/cbsinterface/bbcommon" elementFormDefault="qualified" attributeFormDefault="unqualified">
+	<xs:import namespace="http://www.huawei.com/bme/cbsinterface/bbcommon" schemaLocation="CBSInterface_BB_Common.xsd"/>
+	<!--QueryAggregationAmount-->
+	<xs:complexType name="QueryAggregationAmountRequest">
+		<xs:sequence>
+			<xs:element name="SubAccessCode" type="bbcommon:SubAccessCode" minOccurs="0"/>
+			<xs:element name="AcctAccessCode" minOccurs="0">
+				<xs:complexType>
+					<xs:complexContent>
+						<xs:extension base="bbcommon:AcctAccessCode">
+							<xs:sequence>
+								<xs:element name="PayType" type="xs:string" minOccurs="0"/>
+							</xs:sequence>
+						</xs:extension>
+					</xs:complexContent>
+				</xs:complexType>
+			</xs:element>
+			<xs:choice>
+				<xs:element name="BillCycleID" type="xs:string"/>
+				<xs:element name="TimePeriod">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="StartTime" type="xs:string"/>
+							<xs:element name="EndTime" type="xs:string"/>
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+			</xs:choice>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="QueryAggregationAmountResult">
+		<xs:sequence>
+			<xs:element name="AggregationAmountList" minOccurs="0" maxOccurs="unbounded">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="BillChargeID" type="xs:long"/>
+						<xs:element name="BillCycleID" type="xs:string"/>
+						<xs:element name="CustKey" type="xs:string"/>
+						<xs:element name="AcctKey" type="xs:string"/>
+						<xs:element name="ObjType" type="xs:string"/>
+						<xs:element name="ObjKey" type="xs:string"/>
+						<xs:element name="PrimaryIdentity" type="xs:string" minOccurs="0"/>
+						<xs:element name="Category" type="xs:string"/>
+						<xs:element name="AggregationInfo">
+							<xs:complexType>
+								<xs:choice>
+									<xs:element name="RecurringCharge">
+										<xs:complexType>
+											<xs:sequence>
+												<xs:element name="OfferingID" type="xs:integer" minOccurs="0"/>
+												<xs:element name="ChargeAmount" type="xs:long"/>
+												<xs:element name="CurrencyID" type="xs:integer"/>
+												<xs:element name="AdditionalProperty" type="bbcommon:SimpleProperty" minOccurs="0" maxOccurs="unbounded">
+													<xs:annotation>
+														<xs:documentation>It is reserved for future extension</xs:documentation>
+													</xs:annotation>
+												</xs:element>
+											</xs:sequence>
+										</xs:complexType>
+									</xs:element>
+									<xs:element name="NRecurringCharge">
+										<xs:complexType>
+											<xs:sequence>
+												<xs:element name="SubCategory" type="xs:string" minOccurs="0"/>
+												<xs:element name="ChargeCode" type="xs:string" minOccurs="0"/>
+												<xs:element name="ChargeTime" type="xs:string"/>
+												<xs:element name="ChargeAmount" type="xs:long"/>
+												<xs:element name="CurrencyID" type="xs:integer"/>
+												<xs:element name="AdditionalProperty" type="bbcommon:SimpleProperty" minOccurs="0" maxOccurs="unbounded">
+													<xs:annotation>
+														<xs:documentation>It is reserved for future extension</xs:documentation>
+													</xs:annotation>
+												</xs:element>
+											</xs:sequence>
+										</xs:complexType>
+									</xs:element>
+									<xs:element name="UsageCharge">
+										<xs:complexType>
+											<xs:sequence>
+												<xs:element name="SubCategory" type="xs:string" minOccurs="0"/>
+												<xs:element name="ChargeCode" type="xs:string" minOccurs="0"/>
+												<xs:element name="ChargeAmount" type="xs:long"/>
+												<xs:element name="CurrencyID" type="xs:integer"/>
+												<xs:element name="ActualVolume" type="xs:long" minOccurs="0">
+													<xs:annotation>
+														<xs:documentation>实际业务量</xs:documentation>
+													</xs:annotation>
+												</xs:element>
+												<xs:element name="RatingDiscVolume" type="xs:long" minOccurs="0">
+													<xs:annotation>
+														<xs:documentation>批价折扣</xs:documentation>
+													</xs:annotation>
+												</xs:element>
+												<xs:element name="FreeVolume" type="xs:long" minOccurs="0">
+													<xs:annotation>
+														<xs:documentation>免费业务量</xs:documentation>
+													</xs:annotation>
+												</xs:element>
+												<xs:element name="RatingVolume" type="xs:long" minOccurs="0">
+													<xs:annotation>
+														<xs:documentation>批价业务量</xs:documentation>
+													</xs:annotation>
+												</xs:element>
+												<xs:element name="MeasureUnit" type="xs:integer" minOccurs="0">
+													<xs:annotation>
+														<xs:documentation>业务量的度量单位， 如 KB , MB</xs:documentation>
+													</xs:annotation>
+												</xs:element>
+												<xs:element name="AdditionalProperty" type="bbcommon:SimpleProperty" minOccurs="0" maxOccurs="unbounded">
+													<xs:annotation>
+														<xs:documentation>It is reserved for future extension</xs:documentation>
+													</xs:annotation>
+												</xs:element>
+											</xs:sequence>
+										</xs:complexType>
+									</xs:element>
+									<xs:element name="Adjustment">
+										<xs:complexType>
+											<xs:sequence>
+												<xs:element name="AdjustAmount" type="xs:long"/>
+												<xs:element name="CurrencyID" type="xs:integer"/>
+												<xs:element name="AdditionalProperty" type="bbcommon:SimpleProperty" minOccurs="0" maxOccurs="unbounded">
+													<xs:annotation>
+														<xs:documentation>It is reserved for future extension</xs:documentation>
+													</xs:annotation>
+												</xs:element>
+											</xs:sequence>
+										</xs:complexType>
+									</xs:element>
+									<xs:element name="BillMediumCharge">
+										<xs:complexType>
+											<xs:sequence>
+												<xs:element name="SubCategory" type="xs:string" minOccurs="0"/>
+												<xs:element name="OfferingID" type="xs:integer" minOccurs="0"/>
+												<xs:element name="ChargeAmount" type="xs:long"/>
+												<xs:element name="CurrencyID" type="xs:integer"/>
+												<xs:element name="AdditionalProperty" type="bbcommon:SimpleProperty" minOccurs="0" maxOccurs="unbounded">
+													<xs:annotation>
+														<xs:documentation>It is reserved for future extension</xs:documentation>
+													</xs:annotation>
+												</xs:element>
+											</xs:sequence>
+										</xs:complexType>
+									</xs:element>
+									<xs:element name="MinCommitmentCharge">
+										<xs:complexType>
+											<xs:sequence>
+												<xs:element name="OfferingID" type="xs:integer" minOccurs="0"/>
+												<xs:element name="ChargeAmount" type="xs:long"/>
+												<xs:element name="CurrencyID" type="xs:integer"/>
+												<xs:element name="AdditionalProperty" type="bbcommon:SimpleProperty" minOccurs="0" maxOccurs="unbounded">
+													<xs:annotation>
+														<xs:documentation>It is reserved for future extension</xs:documentation>
+													</xs:annotation>
+												</xs:element>
+											</xs:sequence>
+										</xs:complexType>
+									</xs:element>
+									<xs:element name="Discount">
+										<xs:complexType>
+											<xs:sequence>
+												<xs:element name="OfferingID" type="xs:integer" minOccurs="0"/>
+												<xs:element name="ChargeAmount" type="xs:long"/>
+												<xs:element name="CurrencyID" type="xs:integer"/>
+												<xs:element name="AdditionalProperty" type="bbcommon:SimpleProperty" minOccurs="0" maxOccurs="unbounded">
+													<xs:annotation>
+														<xs:documentation>It is reserved for future extension</xs:documentation>
+													</xs:annotation>
+												</xs:element>
+											</xs:sequence>
+										</xs:complexType>
+									</xs:element>
+									<xs:element name="Tax">
+										<xs:complexType>
+											<xs:sequence>
+												<xs:element name="TaxCode" type="xs:string"/>
+												<xs:element name="TaxAmount" type="xs:long"/>
+												<xs:element name="CurrencyID" type="xs:integer"/>
+												<xs:element name="AdditionalProperty" type="bbcommon:SimpleProperty" minOccurs="0" maxOccurs="unbounded">
+													<xs:annotation>
+														<xs:documentation>It is reserved for future extension</xs:documentation>
+													</xs:annotation>
+												</xs:element>
+											</xs:sequence>
+										</xs:complexType>
+									</xs:element>
+									<xs:element name="CustomizedCharge">
+										<xs:complexType>
+											<xs:sequence>
+												<xs:element name="PropList" type="bbcommon:SimpleProperty" maxOccurs="unbounded"/>
+											</xs:sequence>
+										</xs:complexType>
+									</xs:element>
+								</xs:choice>
+							</xs:complexType>
+						</xs:element>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+</xs:schema>

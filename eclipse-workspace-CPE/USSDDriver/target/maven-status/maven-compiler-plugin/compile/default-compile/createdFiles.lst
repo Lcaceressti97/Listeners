@@ -1,0 +1,8 @@
+hn\com\tigo\josm\orchestrator\adapter\ussd\utils\XMLWriter.class
+hn\com\tigo\josm\orchestrator\adapter\ussd\utils\testJva.class
+hn\com\tigo\josm\orchestrator\adapter\ussd\utils\UserMenu.class
+hn\com\tigo\josm\orchestrator\adapter\ussd\utils\UserMenuItem.class
+hn\com\tigo\josm\orchestrator\adapter\ussd\utils\USSDClientFlags.class
+hn\com\tigo\josm\orchestrator\adapter\ussd\USSDDriver.class
+hn\com\tigo\josm\orchestrator\adapter\ussd\utils\menu.class
+hn\com\tigo\josm\orchestrator\adapter\ussd\utils\USSDPushSimpleRequest.class

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../.resources/report.css" type="text/css"/><link rel="shortcut icon" href="../.resources/report.gif" type="image/gif"/><title>GetUserDetails.java</title><link rel="stylesheet" href="../.resources/prettify.css" type="text/css"/><script type="text/javascript" src="../.resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../.sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">TigoApiDriver</a> &gt; <a href="index.source.html" class="el_package">hn.com.tigo.josm.tigoApi.mfs.purchasegatewa</a> &gt; <span class="el_source">GetUserDetails.java</span></div><h1>GetUserDetails.java</h1><pre class="source lang-java linenums">package hn.com.tigo.josm.tigoApi.mfs.purchasegatewa;
+
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+
+import hn.com.tigo.josm.tigoApi.util.TigoApiUtil;
+import hn.com.tigo.josm.tigoApi.xmlns.mfs.getuserdetails.v1.GeneralResponseMsg;
+import hn.com.tigo.josm.tigoApi.xmlns.mfs.getuserdetailsrequest.v1.schema.GetUserDetailsRequest;
+import hn.com.tigo.josm.tigoApi.xmlns.mfs.getuserdetailsresponse.v1.schema.GetUserDetailsResponse;
+import hn.com.tigo.josm.tigoApi.xmlns.responseheader.v3.ResponseHeader;
+import java.io.IOException;
+import java.io.StringReader;
+import java.io.StringWriter;
+import javax.xml.bind.JAXBContext;
+import javax.xml.bind.JAXBException;
+import javax.xml.bind.Marshaller;
+import javax.xml.bind.Unmarshaller;
+import org.apache.log4j.Logger;
+
+/**
+ * The class GetUserDetails contains the processing to return
+ *  an object GetUserDetailsResponse containing the details of 
+ *  a customer consulted for TigoApiDriver project.
+ *
+ * @author Peter Galdamez, Hsabillon &lt;mailto:hsabillon@stefaninicolombia.com/&gt;
+ * @version 1.0.0
+ * @since 27/04/2016
+ */
+public class GetUserDetails {
+
+	/** The Constant LOGGER. */
+<span class="nc" id="L35">	private static final Logger LOGGER = Logger.getLogger(GetUserDetails.class);</span>
+<span class="nc" id="L36">	private static JAXBContext jaxbContext;</span>
+
+<span class="nc" id="L38">	public  GetUserDetails(){</span>
+		try {
+<span class="nc bnc" id="L40" title="All 2 branches missed.">			if (jaxbContext == null){</span>
+<span class="nc" id="L41">				jaxbContext = JAXBContext.newInstance(GetUserDetailsRequest.class, ResponseHeader.class, GetUserDetailsResponse.class);</span>
+			}
+<span class="nc" id="L43">		}catch(Exception ex){</span>
+<span class="nc" id="L44">			LOGGER.error(ex.getMessage(), ex);</span>
+		}
+<span class="nc" id="L46">	}</span>
+
+	/**
+	 * Method responsible to gets the user details.
+	 *
+	 * @param payload the payload
+	 * @param wsdl the wsdl
+	 * @return the user details
+	 * @throws Exception the exception
+	 */
+	public GetUserDetailsResponse getUserDetails(GetUserDetailsRequest payload, String wsdl) throws  Exception {
+		String result;
+		try {
+<span class="nc" id="L59">			StringWriter sw = new StringWriter();</span>
+<span class="nc" id="L60">			Marshaller jaxbMarshaller = jaxbContext.createMarshaller();</span>
+<span class="nc" id="L61">			jaxbMarshaller.marshal(payload, sw);</span>
+<span class="nc" id="L62">			String xmlString = sw.toString();</span>
+<span class="nc" id="L63">			xmlString = xmlString.replaceAll(&quot;:ns0&quot;, &quot;&quot;);</span>
+<span class="nc" id="L64">			xmlString = xmlString.replaceAll(&quot;ns0:&quot;, &quot;&quot;);</span>
+<span class="nc" id="L65">			result = TigoApiUtil.processRequest(xmlString, wsdl);</span>
+<span class="nc bnc" id="L66" title="All 2 branches missed.">			if (result.isEmpty()) {</span>
+<span class="nc" id="L67">				throw TigoApiUtil.generateUserDetailsException(&quot;9999&quot;, &quot;9999 - Response is Empty. Webservice not available&quot;);</span>
+<span class="nc bnc" id="L68" title="All 2 branches missed.">			}else if (result.contains(&quot;GetUserDetailsFault&quot;)) {</span>
+<span class="nc" id="L69">				Unmarshaller jaxbUnmarshaller = jaxbContext.createUnmarshaller();</span>
+<span class="nc" id="L70">				ResponseHeader msg = (ResponseHeader) jaxbUnmarshaller.unmarshal(new StringReader(TigoApiUtil.fixSOAPFaultUserDetailsResponseMessage(result)));</span>
+<span class="nc" id="L71">				throw new GeneralResponseMsg(msg.getGeneralResponse().getDescription().getValue(), msg);</span>
+<span class="nc bnc" id="L72" title="All 2 branches missed.">			}else if (result.contains(&quot;getUserDetailsResponse&quot;)) {</span>
+<span class="nc" id="L73">				Unmarshaller jaxbUnmarshaller = jaxbContext.createUnmarshaller();</span>
+<span class="nc" id="L74">				GetUserDetailsResponse response = (GetUserDetailsResponse) jaxbUnmarshaller.unmarshal(new StringReader(TigoApiUtil.fixSOAPResponseMessage(result)));</span>
+<span class="nc" id="L75">				return response;</span>
+			}else {
+<span class="nc" id="L77">				throw TigoApiUtil.generateUserDetailsException(&quot;9998&quot;, &quot;9998 - Request is Wrong. Verify Parameters&quot;);</span>
+			}
+<span class="nc" id="L79">		}catch (JAXBException | IOException | GeneralResponseMsg ex) {</span>
+<span class="nc" id="L80">			throw ex;</span>
+		}
+	}
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.eclemma.org/jacoco">JaCoCo</a> 0.7.1.201405082137</span></div></body></html>

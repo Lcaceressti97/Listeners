@@ -1,0 +1,39 @@
+{
+    "$schema": "http://json-schema.org/draft-04/schema#",
+    "title": "CheckDefault",
+    "description": "Response for CheckDefault service.",
+    "type": "object",
+    "properties": {
+        "status": {
+            "description": "Service response status.",
+            "type": "string"
+        },
+        "responseCode": {
+            "description": "Service response code.",
+            "type": "string"
+        },
+        "response": {
+        	"description": "Response object in service response.",
+            "type": "object",
+            "properties": {
+         		"isDefault": {
+         			"description": "Default property.",
+         			"type": "string"
+         		},
+         		"debtAge": {
+         			"description": "Debt Age property.",
+         			"type": "integer"
+         		},
+         		"debtDate": {
+         			"description": "Debt Date property.",
+         			"type": "string"
+         		},
+         		"debtAmount": {
+         			"description": "Debt Amount property.",
+         			"type": "number"
+         		}    	
+            }
+        }
+    },
+    "required": ["status", "responseCode", "response"]
+}

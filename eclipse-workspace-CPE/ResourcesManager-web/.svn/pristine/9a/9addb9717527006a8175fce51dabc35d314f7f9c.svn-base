@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:rm="http://www.millicom.com/jsf/rm">
+
+	<p:dialog id="dialogAssignSkills" resizable="false" position="300,100"
+		header="#{msg.header_panel_assignSkill} - #{adminTaskTypeView.adminTaskTypeImpl.taskType.name}" widgetVar="assignSkills"
+		modal="true" width="460" height="250"
+		style="text-align:center;">
+
+		<h:form id="formAssignSkill">
+			<p:pickList id="pickListSkill" style="text-align:left;"
+				value="#{adminTaskTypeView.adminTaskTypeImpl.skillDualList}" var="skill"
+				itemLabel="#{skill.name}" itemValue="#{skill}" filter="true"
+				filterMatchMode="contains">
+				<f:converter converterId="entityConverter" />
+			</p:pickList>
+
+			<p:commandButton value="#{msg.label_common_save}"
+				update="@form, #{render}"
+				oncomplete="PF('assignRoles').hide();" />
+		</h:form>
+	</p:dialog>
+</ui:composition>

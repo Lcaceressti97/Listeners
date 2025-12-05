@@ -1,0 +1,5 @@
+hn\com\tigo\josm\orchestrator\test\ScriptManagerTest.class
+hn\com\tigo\josm\orchestrator\test\EngineTest.class
+hn\com\tigo\josm\orchestrator\test\OrderBootstrapperTest.class
+hn\com\tigo\josm\orchestrator\test\OrchestratorJpaTest.class
+hn\com\tigo\josm\orchestrator\test\OrchestratorJpaTestHelper.class

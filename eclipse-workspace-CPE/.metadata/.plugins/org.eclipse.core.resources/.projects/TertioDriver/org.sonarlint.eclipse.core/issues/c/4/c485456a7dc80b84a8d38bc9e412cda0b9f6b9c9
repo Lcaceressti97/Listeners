@@ -1,0 +1,11 @@
+
+∑squid:S1186#"ÄAdd a nested comment explaining why this method is empty, throw an UnsupportedOperationException or complete the implementation.(Æ⁄ÅÅ˚ˇˇˇˇH±ÖRCRITICALZ
+CODE_SMELL
+äsquid:S00116"TRename this field "ActionTag" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(¶µó∑8§ªçî∏-H≤ÖRMINORZ
+CODE_SMELL
+äsquid:S00116"TRename this field "Operation" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(µœÆ≈8§ªçî∏-H≥ÖRMINORZ
+CODE_SMELL
+èsquid:S00116"YRename this field "SequenceNumber" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ŸÔï‚8§ªçî∏-H¥ÖRMINORZ
+CODE_SMELL
+ésquid:S00116"XRename this field "ParameterDesc" to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ﬂìÈ‘8§ªçî∏-HµÖRMINORZ
+CODE_SMELL

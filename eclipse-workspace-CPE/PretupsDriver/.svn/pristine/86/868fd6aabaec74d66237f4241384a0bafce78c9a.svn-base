@@ -1,0 +1,51 @@
+package hn.com.tigo.josm.orchestrator.pretups.driver.test;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.fail;
+
+import org.junit.Test;
+
+import hn.com.tigo.josm.common.adapter.dto.TaskResponseType;
+import hn.com.tigo.josm.common.exceptions.AdapterException;
+import hn.com.tigo.josm.orchestrator.pretups.driver.operations.TransferPretupsOperation;
+import hn.com.tigo.josm.orchestrator.pretups.driver.request.PretupsDirectTransferRequest;
+
+public class TransferPretupsOperationTest extends AbstractTest {
+
+	public TransferPretupsOperationTest() throws AdapterException {
+		super();
+	}
+
+	@Test
+	public void testSuccess() {
+		final TransferPretupsOperation operation = new TransferPretupsOperation(request());
+		try {
+			final TaskResponseType response = driver.executeDriver(operation);
+			assertEquals(0, response.getResponseCode());
+		} catch (AdapterException e) {
+			fail(e.getMessage());
+		}
+
+	}
+
+	public PretupsDirectTransferRequest request() {
+		final PretupsDirectTransferRequest entity = new PretupsDirectTransferRequest();
+		entity.setExtCode("");
+		entity.setExtnwCode("");
+		entity.setExtprefix("");
+		entity.setExtSequenceName("");
+		entity.setExtTxnDate("");
+		entity.setMsisdn("");
+		entity.setPaymentDate("");
+		entity.setPaymentType("");
+		entity.setProductCode("");
+		entity.setQty(0.0);
+		entity.setRefnumber("");
+		entity.setRemarks("");
+		entity.setTrfCategory("");
+		entity.setType("");
+
+		return entity;
+	}
+
+}

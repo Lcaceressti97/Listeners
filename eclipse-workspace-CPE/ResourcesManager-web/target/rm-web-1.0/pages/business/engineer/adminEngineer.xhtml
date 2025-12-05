@@ -1,0 +1,206 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:rm="http://www.millicom.com/jsf/rm"
+	template="/layout/template.xhtml">
+
+	<ui:define name="body">
+		<rm:form id="formAdminEngineers">
+			<ui:define name="contentSection">
+				<rm:sectionFormTable idSection="sectionAdminEngineers"
+					idForm="formAdminEngineers" managedBean="adminEngineerView"
+					header="#{msg.header_panel_adminEngineer}"
+					render="tableAdminEngineers" table="tableAdminEngineers"
+					dataModel="#{adminEngineerView.adminEngineerImpl.engineerList}">
+
+					<p:dataTable rowKey="#{data.id}" rowKeyVar="rkv"
+						id="tableAdminEngineers"
+						value="#{adminEngineerView.adminEngineerImpl.engineerList.resultList}"
+						var="data" editable="true" editMode="cell" height="350px"
+						rows="#{adminEngineerView.adminEngineerImpl.engineerList.pageSize + 1}">
+
+						<p:column style="width:16px;text-align:center">
+							<h:selectBooleanCheckbox value="#{data.selected}"
+								rendered="#{!data.isLastTable}">
+								<p:ajax event="change"
+									update=":formAdminEngineers:buttonDelete,:formAdminEngineers:buttonEdit"
+									ajax="true" />
+							</h:selectBooleanCheckbox>
+						</p:column>
+
+						<p:column headerText="#{msg.label_common_key}">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputKey" value="#{data.key}" />
+									<p:message id="msgKey" for="outputKey" />
+								</f:facet>
+								<f:facet name="input">
+									<p:inputText id="inputKey" value="#{data.key}"
+										readonly="#{!data.isLastTable}" style="width:50%">
+										<p:ajax partialSubmit="true" event="blur" />
+									</p:inputText>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+
+						<p:column headerText="#{msg.label_engineer_loginlName}">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputLoginName" value="#{data.loginName}" />
+									<p:message id="msgLoginName" for="outputLoginName" />
+								</f:facet>
+								<f:facet name="input">
+									<p:inputText id="inputLoginName" value="#{data.loginName}"
+										readonly="#{!data.isLastTable}" style="width:50%">
+										<p:ajax partialSubmit="true" event="blur" />
+									</p:inputText>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+
+						<p:column headerText="#{msg.label_common_name}">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputName" value="#{data.name}" />
+									<p:message id="msgName" for="outputName" />
+								</f:facet>
+								<f:facet name="input">
+									<p:inputText id="inputName" value="#{data.name}"
+										readonly="#{!data.isLastTable}" style="width:50%">
+										<p:ajax partialSubmit="true" event="blur" />
+									</p:inputText>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+
+						<p:column headerText="#{msg.label_engineer_identification}">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputIdentification"
+										value="#{data.engineerId}" />
+									<p:message id="msgIdentification" for="outputIdentification" />
+								</f:facet>
+								<f:facet name="input">
+									<p:inputText id="inputIdentification"
+										value="#{data.engineerId}" readonly="#{!data.isLastTable}"
+										style="width:50%">
+										<p:ajax partialSubmit="true" event="blur" />
+									</p:inputText>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+
+						<p:column headerText="#{msg.label_engineer_code}">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputEngineerCode"
+										style="width:50px; word-break: break-word;"
+										value="#{data.technicalCode}" />
+									<p:message id="msgEngineerCode" for="outputEngineerCode" />
+								</f:facet>
+								<f:facet name="input">
+									<p:inputText id="inputEngineerCode"
+										value="#{data.technicalCode}" readonly="#{!data.isLastTable}"
+										style="width:50px; word-break: break-word;"
+										onkeyup="acceptAlphanumericCharacters(this, event)">
+										<p:ajax partialSubmit="true" event="blur" />
+									</p:inputText>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+
+						<p:column headerText="#{msg.label_engineer_phone1}">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputPhoneContact1"
+										value="#{data.phoneContact1}" />
+									<p:message id="msgPhoneContact1" for="outputPhoneContact1" />
+								</f:facet>
+								<f:facet name="input">
+									<p:inputText id="inputPhoneContact1"
+										value="#{data.phoneContact1}" readonly="#{!data.isLastTable}"
+										style="width:50%"
+										onkeyup="acceptAlphanumericCharacters(this, event)">
+										<p:ajax partialSubmit="true" event="blur" />
+									</p:inputText>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+
+						<p:column headerText="#{msg.label_engineer_phone2}">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputPhoneContact2"
+										value="#{data.phoneContact2}" />
+									<p:message id="msgPhoneContact2" for="outputPhoneContact2" />
+								</f:facet>
+								<f:facet name="input">
+									<p:inputText id="inputPhoneContact2"
+										value="#{data.phoneContact2}" readonly="#{!data.isLastTable}"
+										style="width:50%"
+										onkeyup="acceptAlphanumericCharacters(this, event)">
+										<p:ajax partialSubmit="true" event="blur" />
+									</p:inputText>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+
+						<p:column headerText="#{msg.label_engineer_provider}">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputProvider" value="#{data.provider.name}" />
+								</f:facet>
+								<f:facet name="input">
+									<h:selectOneMenu id="inputProvider" value="#{data.provider}">
+										<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+										<f:selectItems value="#{handlerEntityValues.providers}"
+											var="providerVar" itemValue="#{providerVar}"
+											itemLabel="#{providerVar.name}" />
+										<f:converter converterId="entityConverter" />
+										<p:ajax partialSubmit="true" event="blur" />
+									</h:selectOneMenu>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+
+						<p:column headerText="#{msg.label_common_status}">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText id="outputStatus"
+										value="#{msg[data.status.label]}" />
+									<p:message id="msgStatus" for="outputStatus" />
+								</f:facet>
+								<f:facet name="input">
+									<h:outputText id="inputStatus"
+										value="#{msg[data.status.label]}"
+										rendered="#{!data.isLastTable or adminEngineerView.adminEngineerImpl.engineerList.exclusiveInsertionActivaded}" />
+									<h:selectOneMenu id="status" value="#{data.status}"
+										rendered="#{data.isLastTable and adminEngineerView.adminEngineerImpl.engineerList.exclusiveInsertionActivaded}">
+										<f:selectItem itemLabel="#{msg.label_common_noSelection}" />
+										<f:selectItems value="#{handlerEnumValues.status}"
+											var="status" itemValue="#{status}"
+											itemLabel="#{msg[status.label]}" />
+									</h:selectOneMenu>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+
+						<rm:columnEmpty />
+
+					</p:dataTable>
+				</rm:sectionFormTable>
+
+				<rm:sectionActions render="formAdminEngineers,tableAdminEngineers"
+					dataModel="#{adminEngineerView.adminEngineerImpl.engineerList}"
+					idForm="formAdminEngineers" managedBean="adminEngineerView"
+					showButtonSave="false" showButtonBack="false"
+					idBlock="sectionAdminEngineers" showButtonImport="true" />
+			</ui:define>
+		</rm:form>
+	</ui:define>
+</ui:composition>

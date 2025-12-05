@@ -1,0 +1,68 @@
+
+¡squid:S1192"pDefine a constant instead of duplicating this literal "		\"subscriberId\": \"959110805466655554\",\r\n" 7 times.(ù¸Ä¹HØ¤RCRITICALZ
+CODE_SMELL
+squid:S1192!"ZDefine a constant instead of duplicating this literal "			\"parameter\" : [{\r\n" 7 times.(óñ¼âúÿÿÿÿHÙ¤RCRITICALZ
+CODE_SMELL
+squid:S1192"WDefine a constant instead of duplicating this literal "		\"quantity\": 1,\r\n" 7 times.(™ì§ÓùÿÿÿÿHÚ¤RCRITICALZ
+CODE_SMELL
+–squid:S1192"`Define a constant instead of duplicating this literal "	\"orderRequestDetail\": [{\r\n" 7 times.(’ù… ÿÿÿÿÿHÛ¤RCRITICALZ
+CODE_SMELL
+~squid:S1192%"HDefine a constant instead of duplicating this literal "		}\r\n" 7 times.(–ØúÌûÿÿÿÿHÜ¤RCRITICALZ
+CODE_SMELL
+–squid:S1192#"`Define a constant instead of duplicating this literal "				\"value\": \"consulta\"\r\n" 7 times.(óò¹òıÿÿÿÿHİ¤RCRITICALZ
+CODE_SMELL
+™squid:S1192"hDefine a constant instead of duplicating this literal "	\"externalTransacionId\": \"777\",\r\n" 7 times.(÷ÆÿçHŞ¤RCRITICALZ
+CODE_SMELL
+“squid:S1192"]Define a constant instead of duplicating this literal "	\"allOrNothing\": true,\r\n" 7 times.(µÜÉ¾ıÿÿÿÿHß¤RCRITICALZ
+CODE_SMELL
+~squid:S1192&"HDefine a constant instead of duplicating this literal "	}]\r\n" 7 times.(ü¨ËœúÿÿÿÿHà¤RCRITICALZ
+CODE_SMELL
+œsquid:S1192"fDefine a constant instead of duplicating this literal "	\"comment\": \"Prueba 0101QA1\",\r\n" 7 times.(ÖÌİ¿üÿÿÿÿHá¤RCRITICALZ
+CODE_SMELL
+˜squid:S1192 "bDefine a constant instead of duplicating this literal "		\"additionalParameters\": {\r\n" 7 times.(“÷ü¨şÿÿÿÿHâ¤RCRITICALZ
+CODE_SMELL
+‘squid:S1192"[Define a constant instead of duplicating this literal "		\"prodsuctId\": 131,\r\n" 7 times.(ıâÓ¾ùÿÿÿÿHã¤RCRITICALZ
+CODE_SMELL
+€squid:S1192$"JDefine a constant instead of duplicating this literal "			}]\r\n" 7 times.(ü¨ËœúÿÿÿÿHä¤RCRITICALZ
+CODE_SMELL
+ˆsquid:S1192"WDefine a constant instead of duplicating this literal "	\"channelId\": 1,\r\n" 7 times.(¿å‚ÍHå¤RCRITICALZ
+CODE_SMELL
+squid:S1192""_Define a constant instead of duplicating this literal "				\"key\": \"SMSTOKEN\",\r\n" 7 times.(ó¤ˆèHæ¤RCRITICALZ
+CODE_SMELL
+|squid:S1192"FDefine a constant instead of duplicating this literal "{\r\n" 7 times.(ì˜ÜûÿÿÿÿHç¤RCRITICALZ
+CODE_SMELL
+¹%squid:RedundantThrowsDeclarationCheck"lRemove the declaration of thrown exception 'java.io.IOException', as it cannot be thrown from method's body.(ŸØíÑøÿÿÿÿHè¤RMINORZ
+CODE_SMELL
+k
+squid:S106,"9Replace this use of System.out or System.err by a logger.(˜Š¿ÛüÿÿÿÿHé¤RMAJORZ
+CODE_SMELL
+¹%squid:RedundantThrowsDeclarationCheck0"lRemove the declaration of thrown exception 'java.io.IOException', as it cannot be thrown from method's body.(ÀÅ„«ıÿÿÿÿHê¤RMINORZ
+CODE_SMELL
+k
+squid:S106G"9Replace this use of System.out or System.err by a logger.(˜Š¿ÛüÿÿÿÿHë¤RMAJORZ
+CODE_SMELL
+¹%squid:RedundantThrowsDeclarationCheckK"lRemove the declaration of thrown exception 'java.io.IOException', as it cannot be thrown from method's body.(ŞééÁıÿÿÿÿHì¤RMINORZ
+CODE_SMELL
+k
+squid:S106b"9Replace this use of System.out or System.err by a logger.(˜Š¿ÛüÿÿÿÿHí¤RMAJORZ
+CODE_SMELL
+´%squid:RedundantThrowsDeclarationCheckf"lRemove the declaration of thrown exception 'java.io.IOException', as it cannot be thrown from method's body.(ï¶ŸÔHî¤RMINORZ
+CODE_SMELL
+k
+squid:S106}"9Replace this use of System.out or System.err by a logger.(˜Š¿ÛüÿÿÿÿHï¤RMAJORZ
+CODE_SMELL
+º%squid:RedundantThrowsDeclarationCheck"lRemove the declaration of thrown exception 'java.io.IOException', as it cannot be thrown from method's body.(Àá£¡ÿÿÿÿÿHğ¤RMINORZ
+CODE_SMELL
+l
+squid:S106˜"9Replace this use of System.out or System.err by a logger.(˜Š¿ÛüÿÿÿÿHñ¤RMAJORZ
+CODE_SMELL
+º%squid:RedundantThrowsDeclarationCheckœ"lRemove the declaration of thrown exception 'java.io.IOException', as it cannot be thrown from method's body.(éÏ—¬ûÿÿÿÿHò¤RMINORZ
+CODE_SMELL
+l
+squid:S106³"9Replace this use of System.out or System.err by a logger.(˜Š¿ÛüÿÿÿÿHó¤RMAJORZ
+CODE_SMELL
+º%squid:RedundantThrowsDeclarationCheck·"lRemove the declaration of thrown exception 'java.io.IOException', as it cannot be thrown from method's body.(­á¹¤úÿÿÿÿHô¤RMINORZ
+CODE_SMELL
+l
+squid:S106Î"9Replace this use of System.out or System.err by a logger.(˜Š¿ÛüÿÿÿÿHõ¤RMAJORZ
+CODE_SMELL

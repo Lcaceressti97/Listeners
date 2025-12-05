@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://java.sun.com/xml/ns/javaee" xsi:schemaLocation="http://java.sun.com/xml/ns/javaee http://java.sun.com/xml/ns/javaee/web-app_3_0.xsd" id="WebApp_ID" version="3.0">
+  <display-name>cancelation-postsale-listener</display-name>
+  <listener>
+	<listener-class>hn.com.tigo.home.supermarket.run.Deamon</listener-class>
+  </listener>
+  <context-param>
+    <param-name>AdapterId</param-name>
+    <param-value>153</param-value>
+  </context-param>
+  <context-param>
+    <param-name>urlParams</param-name>
+    <param-value>http://192.168.105.167:8003/commons/resources/DigitalProjects/ParameterAdapters/v1</param-value>
+  </context-param>
+</web-app>

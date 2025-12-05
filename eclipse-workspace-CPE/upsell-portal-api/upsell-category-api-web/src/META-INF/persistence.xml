@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence version="1.0"
+	xmlns="http://java.sun.com/xml/ns/persistence" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://java.sun.com/xml/ns/persistence http://java.sun.com/xml/ns/persistence/persistence_1_0.xsd">
+
+	<persistence-unit name="upsell-api-pu"
+		transaction-type="JTA">
+
+		<jta-data-source>jdbc/upsell-portal-ds</jta-data-source>
+		<class>hn.com.tigo.api.upsell.model.Category</class>
+		<class>hn.com.tigo.api.upsell.model.SubCategory</class>
+		<class>hn.com.tigo.api.upsell.model.CampaignGroup</class>
+
+		
+		<properties>
+			<property name="eclipselink.cache.shared.default" value="false" />
+			<property name="eclipselink.jdbc.batch-writing" value="Oracle-JDBC" />
+			<property name="eclipselink.jdbc.batch-writing.size" value="1000" />
+		</properties>
+
+	</persistence-unit>
+</persistence>

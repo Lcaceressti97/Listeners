@@ -1,0 +1,89 @@
+package hn.com.tigo.josm.orchestrator.driver.constants;
+
+public class RegisterLoanRecoveryRequest {
+
+	private String ID_PRESTAMO;
+	private String CHARTYPE;
+	private String CHARGE_AMOUNT;
+	private String FAMILY;
+	private String AMOUNT;
+	private String MSISDN;
+	private String DEBT;
+	private String ID_TRASACTION;
+	private String SCORINGTYPE;
+	
+	public String getID_PRESTAMO() {
+		return ID_PRESTAMO;
+	}
+	
+	public void setID_PRESTAMO(String iD_PRESTAMO) {
+		ID_PRESTAMO = iD_PRESTAMO;
+	}
+	public String getCHARTYPE() {
+		return CHARTYPE;
+	}
+	
+	public void setCHARTYPE(String cHARTYPE) {
+		CHARTYPE = cHARTYPE;
+	}
+	public String getCHARGE_AMOUNT() {
+		return CHARGE_AMOUNT;
+	}
+	
+	public void setCHARGE_AMOUNT(String cHARGE_AMOUNT) {
+		CHARGE_AMOUNT = cHARGE_AMOUNT;
+	}
+	
+	public String getFAMILY() {
+		return FAMILY;
+	}
+	
+	public void setFAMILY(String fAMILY) {
+		FAMILY = fAMILY;
+	}
+	
+	public String getAMOUNT() {
+		return AMOUNT;
+	}
+	
+	public void setAMOUNT(String aMOUNT) {
+		AMOUNT = aMOUNT;
+	}
+	
+	public String getMSISDN() {
+		return MSISDN;
+	}
+	
+	public void setMSISDN(String mSISDN) {
+		MSISDN = mSISDN;
+	}
+	public String getDEBT() {
+		return DEBT;
+	}
+	
+	public void setDEBT(String dEBT) {
+		DEBT = dEBT;
+	}
+
+	public final String getID_TRASACTION() {
+		return ID_TRASACTION;
+	}
+
+	public final void setID_TRASACTION(String iD_TRASACTION) {
+		ID_TRASACTION = iD_TRASACTION;
+	}
+
+	/**
+	 * @return the sCORINGTYPE
+	 */
+	public final String getSCORINGTYPE() {
+		return SCORINGTYPE;
+	}
+
+	/**
+	 * @param sCORINGTYPE the sCORINGTYPE to set
+	 */
+	public final void setSCORINGTYPE(String sCORINGTYPE) {
+		SCORINGTYPE = sCORINGTYPE;
+	}
+}

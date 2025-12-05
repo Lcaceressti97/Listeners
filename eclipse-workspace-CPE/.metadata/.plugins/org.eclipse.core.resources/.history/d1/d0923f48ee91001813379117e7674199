@@ -1,0 +1,113 @@
+package hn.com.tigo.josm.orchestrator.adapter.pool;
+
+import java.io.Serializable;
+import java.util.concurrent.ArrayBlockingQueue;
+import java.util.concurrent.BlockingQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+
+import org.apache.log4j.Logger;
+
+/**
+ * This class controls the processing of threads, for the insertion of test subscriber and profile.
+ *
+ * @author Gary Gonzalez Zepeda <mailto:ggzepeda@stefanini.com />
+ * @author Yuny Rene Rodriguez Perez <mailto: yrperez@stefanini.com />
+ * @version 1.0.0
+ * @see
+ * @since 07-06-2018 01:48:12 PM 2018
+ */
+public class MasterProfileThread extends Thread implements Serializable {
+
+	/** Attribute that determine a Constant of serialVersionUID. */
+	private static final long serialVersionUID = 1L;
+
+	/** The Constant LOGGER. */
+	private static final transient Logger LOGGER = Logger.getLogger(MasterProfileThread.class);
+
+	/** Attribute that determine profileRConfig. */
+	private final ProfileRConfig profileRConfig;
+
+	/** Attribute that determine executorService. */
+	private final ThreadPoolExecutor executorService;
+
+	/** Attribute that determine workingQueue. */
+	private final BlockingQueue<Runnable> workingQueue;
+
+	Connect connect = new Connect();
+	/**
+	 * Instantiates a new master profile thread.
+	 *
+	 * @param profileRConfig
+	 *            the profile R config
+	 */
+	public MasterProfileThread(ProfileRConfig profileRConfig) {
+		super();
+		this.profileRConfig = profileRConfig;
+		this.workingQueue = new ArrayBlockingQueue<Runnable>(1000);
+		this.executorService = new ThreadPoolExecutor(10,
+				1000, 200,
+				TimeUnit.MILLISECONDS, this.workingQueue);
+	}
+
+	/* (non-Javadoc)
+	 * @see java.lang.Thread#run()
+	 */
+	@Override
+	public void run() {
+
+		connect.establishConnection();
+		try {
+
+			int init = this.profileRConfig.getInitialRange();
+			int fin = this.profileRConfig.getFinalRange();
+			int n = (fin - init) + 1;
+			String[] result = new String[1000];
+
+			
+
+			for (int a = 1; a <= n; a++) {
+				connect.test(result, a);
+				for(int i=0; i<result.length;i++) {
+				
+				final int response = Integer.valueOf(result[i]);
+				validateResponse(response);
+				}
+			}
+
+			Thread.sleep(200);
+
+			connect.closeConnection();
+		} catch (Exception e) {
+			LOGGER.error(e.getMessage(), e);
+			if (e instanceof InterruptedException) {
+
+			}
+		}
+
+		this.executorService.shutdown();
+	}
+
+	/**
+	 * Validate response.
+	 *
+	 * @param response
+	 *            the response
+	 */
+	private void validateResponse(final int response) {
+
+		final WorkerProfileThread worker = new WorkerProfileThread(response);
+		this.executorService.submit(worker);
+
+	}
+
+	/**
+	 * Gets the executor service.
+	 *
+	 * @return the executor service
+	 */
+	public ThreadPoolExecutor getExecutorService() {
+		return executorService;
+	}
+
+}

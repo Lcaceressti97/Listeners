@@ -1,0 +1,68 @@
+
+_squid:S1481¨"+Remove this unused "amount" local variable.(«Ì•®øÿÿÿÿHİªRMINORZ
+CODE_SMELL
+lsquid:S2130Í"8Use "Long.parseLong" for this string-to-long conversion.(öüÉõÿÿÿÿÿHÜªRMINORZ
+CODE_SMELL
+usquid:S1854™"GRemove this useless assignment to local variable "notificationNumbers".(µ¾aHÚªRMAJORZ
+CODE_SMELL
+ˆsquid:S3923¾"[Remove this conditional structure or edit its code blocks so that they're not all the same.(®É„¶úÿÿÿÿHÒªRMAJORZBUG
+squid:CommentedOutCodeLine¿"<This block of commented-out lines of code should be removed.(Ó¼õáúÿÿÿÿHÔªRMAJORZ
+CODE_SMELL
+ä%squid:RedundantThrowsDeclarationCheck‡"“Remove the declaration of thrown exception 'hn.tigo.money.tag.trigger.exception.TagAndTriggerException', as it cannot be thrown from method's body.(“·îÁ8¦†Üó£.HãªRMINORZ
+CODE_SMELL
+‰squid:S1192¼"RDefine a constant instead of duplicating this literal "MOBIQUITY_CASHIN:" 3 times.(œÿÄùÿÿÿÿHàªRCRITICALZ
+CODE_SMELL
+squid:CommentedOutCodeLineé"<This block of commented-out lines of code should be removed.(¬Ş»ÛúÿÿÿÿHÉªRMAJORZ
+CODE_SMELL
+zsquid:CommentedOutCodeLineœ"<This block of commented-out lines of code should be removed.(˜Ñ‡¶HÖªRMAJORZ
+CODE_SMELL
+zsquid:CommentedOutCodeLineŒ"<This block of commented-out lines of code should be removed.(ÿ¨‡ˆHÈªRMAJORZ
+CODE_SMELL
+é%squid:RedundantThrowsDeclarationCheckí"“Remove the declaration of thrown exception 'hn.tigo.money.tag.trigger.exception.TagAndTriggerException', as it cannot be thrown from method's body.(»İšÆúÿÿÿÿ8¦†Üó£.HçªRMINORZ
+CODE_SMELL
+ysquid:HiddenFieldCheck¨":Rename "amount" which hides the field declared at line 38.(«Ì•®øÿÿÿÿHÙªRMAJORZ
+CODE_SMELL
+osquid:S1854³";Remove this useless assignment to local variable "message".(ØÉúêúÿÿÿÿHÇªRMAJORZ
+CODE_SMELL
+Zsquid:S1068!"'Remove this unused "LOG" private field.(Ë¾ÅùùÿÿÿÿHßªRMAJORZ
+CODE_SMELL
+squid:CommentedOutCodeLineÍ"<This block of commented-out lines of code should be removed.(øƒî‚úÿÿÿÿHÓªRMAJORZ
+CODE_SMELL
+csquid:S1066Ó"/Merge this if statement with the enclosing one.(øƒî‚úÿÿÿÿHÊªRMAJORZ
+CODE_SMELL
+ä%squid:RedundantThrowsDeclarationCheckã"“Remove the declaration of thrown exception 'hn.tigo.money.tag.trigger.exception.TagAndTriggerException', as it cannot be thrown from method's body.(ç˜ñ8¦†Üó£.HäªRMINORZ
+CODE_SMELL
+`squid:S2201",The return value of "toString" must be used.(Ñ¹Óıÿÿÿÿ8¦†Üó£.HåªRMAJORZBUG
+lsquid:S2130«"8Use "Long.parseLong" for this string-to-long conversion.(öüÉõÿÿÿÿÿHĞªRMINORZ
+CODE_SMELL
+isquid:S1141"5Extract this nested try block into a separate method.(¡»¢üùÿÿÿÿHÍªRMAJORZ
+CODE_SMELL
+lsquid:S2130¶"8Use "Long.parseLong" for this string-to-long conversion.(şñÉçùÿÿÿÿHÌªRMINORZ
+CODE_SMELL
+zsquid:CommentedOutCodeLineç"<This block of commented-out lines of code should be removed.(ÿ¨‡ˆHÎªRMAJORZ
+CODE_SMELL
+squid:S00117Ü"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ÕëÉØHÏªRMINORZ
+CODE_SMELL
+qsquid:S00107œ"<Method has 9 parameters, which is greater than 7 authorized.(äÁÃÆûÿÿÿÿHØªRMAJORZ
+CODE_SMELL
+g
+squid:S106˜"9Replace this use of System.out or System.err by a logger.(‡É»áH×ªRMAJORZ
+CODE_SMELL
+squid:CommentedOutCodeLine«"<This block of commented-out lines of code should be removed.(œİÅáşÿÿÿÿHŞªRMAJORZ
+CODE_SMELL
+ksquid:UselessImportCheck"+Remove this unused import 'java.util.UUID'.(ÀãÄ£úÿÿÿÿHÕªRMINORZ
+CODE_SMELL
+†squid:S00117¯"QRename this local variable to match the regular expression '^[a-z][a-zA-Z0-9]*$'.(ùîÛ×øÿÿÿÿHÑªRMINORZ
+CODE_SMELL
+‰squid:S3776ß"RRefactor this method to reduce its Cognitive Complexity from 16 to the 15 allowed.(¤³¤ÂÿÿÿÿÿHÛªRCRITICALZ
+CODE_SMELL
+nsquid:S1854¨":Remove this useless assignment to local variable "amount".(«Ì•®øÿÿÿÿHËªRMAJORZ
+CODE_SMELL
+ã%squid:RedundantThrowsDeclarationCheckx"“Remove the declaration of thrown exception 'hn.tigo.money.tag.trigger.exception.TagAndTriggerException', as it cannot be thrown from method's body.(¡Æ¨‚8¦†Üó£.HâªRMINORZ
+CODE_SMELL
+é%squid:RedundantThrowsDeclarationCheckû"“Remove the declaration of thrown exception 'hn.tigo.money.tag.trigger.exception.TagAndTriggerException', as it cannot be thrown from method's body.(Æ°¤®ÿÿÿÿÿ8¦†Üó£.HèªRMINORZ
+CODE_SMELL
+í%squid:RedundantThrowsDeclarationCheck6"˜Remove the declaration of thrown exception 'hn.tigo.money.tag.trigger.exception.TagAndTriggerException', as it cannot be thrown from constructor's body.(®Ü–Õøÿÿÿÿ8¦†Üó£.HáªRMINORZ
+CODE_SMELL
+é%squid:RedundantThrowsDeclarationCheckŞ"“Remove the declaration of thrown exception 'hn.tigo.money.tag.trigger.exception.TagAndTriggerException', as it cannot be thrown from method's body.(ÔÌíßüÿÿÿÿ8¦†Üó£.HæªRMINORZ
+CODE_SMELL

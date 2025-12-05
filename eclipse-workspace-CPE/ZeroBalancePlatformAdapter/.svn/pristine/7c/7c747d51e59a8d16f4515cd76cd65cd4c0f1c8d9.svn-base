@@ -1,0 +1,86 @@
+package hn.com.tigo.josm.orchestrator.adapter.zbp;
+
+import hn.com.tigo.josm.common.adapter.AbstractAdapter;
+import hn.com.tigo.josm.common.adapter.AdapterValidationType;
+import hn.com.tigo.josm.common.adapter.dto.TaskRequestType;
+import hn.com.tigo.josm.common.adapter.dto.TaskResponseType;
+import hn.com.tigo.josm.common.adapter.task.AbstractTask;
+import hn.com.tigo.josm.common.adapter.task.Task;
+import hn.com.tigo.josm.common.exceptions.AdapterException;
+import hn.com.tigo.josm.orchestrator.adapter.constants.ZeroBalancePlatformAdapterConstantsAdapter;
+import hn.com.tigo.josm.orchestrator.adapter.zbp.ZeroBalancePlatformDriver;
+import hn.com.tigo.josm.orchestrator.driver.constants.ChangeNumberRequest;
+
+import javax.ejb.EJB;
+import javax.ejb.Stateless;
+import javax.jws.WebService;
+
+
+/**
+ * The Class ZeroBalancePlatformChangeNumberTask is used to execute the method CheckDefault (ZeroBalancePlatformDriver)
+ *The response is an error or exito: Code , Description and parameters(Name:returnValue , Value: NUMBER)  
+ * 
+ * @author Leonardo Vijil
+ * @version 1.0
+ * @since 28/06/2016 
+ */
+@WebService
+@Stateless(mappedName = "ZeroBalancePlatformChangeNumberTask")
+public class ZeroBalancePlatformChangeNumberTask extends AbstractTask<ChangeNumberRequest, ZeroBalancePlatformDriver> implements Task {
+	@EJB
+	ZeroBalancePlatformAdapter adapter;
+	/**
+	 * Instantiates a new ZeroBalancePlatformChangeNumberTask.
+	 */
+	public ZeroBalancePlatformChangeNumberTask() {
+		super();
+	}
+	/**
+	 * Method used to get Singleton for ZeroBalancePlatformAdapter.
+	 * 
+	 * @return the singleton adapter
+	 */
+	@Override
+	protected AbstractAdapter<ZeroBalancePlatformDriver> getSingletonAdapter() {
+		return adapter;
+	}
+	/**
+	 * Method responsible to create the request for ChangeNumber (ZeroBalancePlatformDriver)
+	 * the incoming parameter.
+	 * 
+	 * @param taskType
+	 *            the task type is an object with a set of parameters with pair
+	 *            values.
+	 * @return the ChangeNumberRequest.
+	 * @throws AdapterException
+	 *             exception controlled
+	 */
+	@Override
+	protected ChangeNumberRequest createRequest(final TaskRequestType taskType) throws AdapterException {	
+		ChangeNumberRequest commiRequest = new ChangeNumberRequest();
+		/////////
+		final String msisdnOld = ZeroBalancePlatformAdapter.getParameterValue(ZeroBalancePlatformAdapterConstantsAdapter.ATTRIBUTE_MSISDN_OLD, taskType);
+		validateParameter(ZeroBalancePlatformAdapterConstantsAdapter.ATTRIBUTE_MSISDN_OLD, msisdnOld, AdapterValidationType.NUMERIC, true);
+		printParameterValue(ZeroBalancePlatformAdapterConstantsAdapter.ATTRIBUTE_MSISDN_OLD, msisdnOld);
+		commiRequest.setMsisdnOld(msisdnOld);	
+		/////////
+		final String msisdnNew = ZeroBalancePlatformAdapter.getParameterValue(ZeroBalancePlatformAdapterConstantsAdapter.ATTRIBUTE_MSISDN_NEW, taskType);
+		validateParameter(ZeroBalancePlatformAdapterConstantsAdapter.ATTRIBUTE_MSISDN_NEW, msisdnNew, AdapterValidationType.NUMERIC, true);
+		printParameterValue(ZeroBalancePlatformAdapterConstantsAdapter.ATTRIBUTE_MSISDN_NEW, msisdnNew);
+		commiRequest.setMsisdnNew(msisdnNew);	
+		/////////
+		return commiRequest;
+	}
+	/**
+	 * Method main responsible to execute ChangeNumber task (ZeroBalancePlatformDriver).
+	 * 
+	 * @return taskResponse is a object response with Code , Description and parameters(Name:returnValue , Value: NUMBER) 
+	 *         attributes.
+	 * @throws AdapterException
+	 *             the adapter exception
+	 */
+	@Override
+	protected TaskResponseType executeDriverTask(final ZeroBalancePlatformDriver driver) throws AdapterException {
+		return driver.changeNumber(_request);
+	}
+}

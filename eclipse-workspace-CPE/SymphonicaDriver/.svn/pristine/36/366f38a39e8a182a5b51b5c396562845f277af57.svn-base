@@ -1,0 +1,156 @@
+package hn.com.tigo.josm.orchestrator.driver.symphonica.model;
+
+import java.util.List;
+
+public class LoginEventBrokerModel {
+
+	private String refresh_token_expires_in;
+
+	private String api_product_list;
+
+	private List<String> api_product_list_json;
+
+	private String organization_name;
+
+	private String developerEmail;
+
+	private String token_type;
+
+	private String issued_at;
+
+	private String client_id;
+
+	private String access_token;
+
+	private String application_name;
+
+	private String scope;
+
+	private String expires_in;
+
+	private String refresh_count;
+
+	private String email;
+
+	private String status;
+
+	public void setRefresh_token_expires_in(String refresh_token_expires_in) {
+		this.refresh_token_expires_in = refresh_token_expires_in;
+	}
+
+	public String getRefresh_token_expires_in() {
+		return this.refresh_token_expires_in;
+	}
+
+	public void setApi_product_list(String api_product_list) {
+		this.api_product_list = api_product_list;
+	}
+
+	public String getApi_product_list() {
+		return this.api_product_list;
+	}
+
+	public void setApi_product_list_json(List<String> api_product_list_json) {
+		this.api_product_list_json = api_product_list_json;
+	}
+
+	public List<String> getApi_product_list_json() {
+		return this.api_product_list_json;
+	}
+
+	public void setOrganization_name(String organization_name) {
+		this.organization_name = organization_name;
+	}
+
+	public String getOrganization_name() {
+		return this.organization_name;
+	}
+
+	public void setDeveloperEmail(String developerEmail) {
+		this.developerEmail = developerEmail;
+	}
+
+	public String getDeveloperEmail() {
+		return this.developerEmail;
+	}
+
+	public void setToken_type(String token_type) {
+		this.token_type = token_type;
+	}
+
+	public String getToken_type() {
+		return this.token_type;
+	}
+
+	public void setIssued_at(String issued_at) {
+		this.issued_at = issued_at;
+	}
+
+	public String getIssued_at() {
+		return this.issued_at;
+	}
+
+	public void setClient_id(String client_id) {
+		this.client_id = client_id;
+	}
+
+	public String getClient_id() {
+		return this.client_id;
+	}
+
+	public void setAccess_token(String access_token) {
+		this.access_token = access_token;
+	}
+
+	public String getAccess_token() {
+		return this.access_token;
+	}
+
+	public void setApplication_name(String application_name) {
+		this.application_name = application_name;
+	}
+
+	public String getApplication_name() {
+		return this.application_name;
+	}
+
+	public void setScope(String scope) {
+		this.scope = scope;
+	}
+
+	public String getScope() {
+		return this.scope;
+	}
+
+	public void setExpires_in(String expires_in) {
+		this.expires_in = expires_in;
+	}
+
+	public String getExpires_in() {
+		return this.expires_in;
+	}
+
+	public void setRefresh_count(String refresh_count) {
+		this.refresh_count = refresh_count;
+	}
+
+	public String getRefresh_count() {
+		return this.refresh_count;
+	}
+
+	public void setEmail(String email) {
+		this.email = email;
+	}
+
+	public String getEmail() {
+		return this.email;
+	}
+
+	public void setStatus(String status) {
+		this.status = status;
+	}
+
+	public String getStatus() {
+		return this.status;
+	}
+}

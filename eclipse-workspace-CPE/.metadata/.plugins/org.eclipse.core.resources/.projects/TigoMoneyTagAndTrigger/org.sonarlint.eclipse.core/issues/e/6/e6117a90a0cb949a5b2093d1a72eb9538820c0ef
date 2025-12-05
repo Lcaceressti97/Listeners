@@ -1,0 +1,9 @@
+
+]squid:S001087")Either remove or fill this block of code.(±Ÿ—±ÿÿÿÿÿHõ«RMAJORZ
+CODE_SMELL
+†squid:S1450"SRemove the "uuid" field and declare it as a local variable in the relevant methods.(´İ›œÿÿÿÿÿHö«RMINORZ
+CODE_SMELL
+hsquid:S1141."5Extract this nested try block into a separate method.(¡»¢üùÿÿÿÿH÷«RMAJORZ
+CODE_SMELL
+\squid:S1068"'Remove this unused "log" private field.(…Ü Ê8ìıó£.Hø«RMAJORZ
+CODE_SMELL

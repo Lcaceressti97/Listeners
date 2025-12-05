@@ -1,0 +1,33 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui">
+
+	<p:dialog id="dialogConfirm_#{action}" header="#{msg.header_dialog_confirmation}" widgetVar="confirmation_#{action}">
+		
+		<h:outputText value="#{question}" style="font-weight: bold;"/>
+		
+		<p>
+			<h:outputText value="#{detailMessage == null ? '' : detailMessage}" escape="false"/>
+		</p>
+		
+		<p:commandButton value="#{msg.label_common_yes}"
+			styleClass="ui-confirmdialog-yes" icon="ui-icon-check"
+			actionListener="#{bean[methodAccept]}"
+			onstart="PF('confirmation_#{action}').hide(); showBlockUI();"
+			oncomplete="hideBlockUI(); "
+			update="#{render}">
+			<f:attribute name="currentManagedBean" value="#{nameBean}"/>
+		</p:commandButton>
+		
+		<p:commandButton value="#{msg.label_common_no}"
+			styleClass="ui-confirmdialog-no" icon="ui-icon-close"
+			actionListener="#{bean[methodCancel]}"
+			oncomplete="PF('confirmation_#{action}').hide();" 
+			update="#{render}">
+			<f:attribute name="currentManagedBean" value="#{nameBean}"/>
+		</p:commandButton>
+	</p:dialog>
+
+</ui:composition>

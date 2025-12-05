@@ -1,0 +1,492 @@
+/**
+ * Class ResumenInformation.
+ * 
+ * @author Leonardo Vijil
+ * @since 26/6/2020
+ */
+package hn.com.tigo.core.invoice.pdf;
+
+import com.itextpdf.io.font.FontConstants;
+import com.itextpdf.kernel.color.Color;
+import com.itextpdf.kernel.color.DeviceRgb;
+import com.itextpdf.kernel.font.PdfFont;
+import com.itextpdf.layout.element.Paragraph;
+
+import hn.com.tigo.core.invoice.utils.InvoiceConstantListener;
+
+
+public class ResumenInformation {
+	
+	public ResumenInformation() {
+	};
+
+	/**
+	 * @param nameString
+	 * @return fullName type Paragraph itext for format the name of costumer
+	 */
+	public Paragraph fullName(String nameString) {
+		
+		Paragraph title = new Paragraph("Nombre del Cliente:"); 
+		PdfFont font = PageContent.getPdfFont(FontConstants.HELVETICA_BOLD);
+		title.setFontSize(13).setFont(font);
+		
+		Paragraph fullName=new Paragraph(nameString);
+		fullName.setFontSize(InvoiceConstantListener.sizeFullName).setBold();
+		fullName.setMarginLeft(8);
+		 
+		Paragraph comb=new Paragraph();
+		comb.add(title);
+		comb.add(fullName);
+		comb.setFixedPosition(16, 767, 400);
+		
+		return comb;
+	}
+
+	/**
+	 * 
+	 * @param costumerInformationsString
+	 * @return costumerInformations type Paragraph itext for format the information
+	 *         general of costumer
+	 */
+	public Paragraph costumerInformations(String costumerTitleInfo, String costumerInformationsString, int marginLeft, float y) {
+
+		Paragraph title = new Paragraph(costumerTitleInfo); 
+		PdfFont font = PageContent.getPdfFont(FontConstants.HELVETICA_BOLD);
+		title.setFontSize(7).setFont(font);
+		
+		Paragraph costumerInformations = new Paragraph(costumerInformationsString);
+		costumerInformations.setFontSize(InvoiceConstantListener.sizeCostumerInformations);
+		costumerInformations.setMarginLeft(marginLeft);
+		
+		Paragraph comb=new Paragraph();
+		comb.add(title);
+		comb.add(costumerInformations);
+		comb.setFixedPosition(16, y, 800);
+		
+		return comb;
+	}
+
+	/**
+	 * 
+	 * @param paydayLimitString
+	 * @return paydayLimit type Paragraph itext for format the pay day limit the
+	 *         invoice of costumer
+	 */
+	public Paragraph payDayLimit(String payDayLimitString) {
+
+		Paragraph title = new Paragraph("Fecha límite de pago:"); 
+		PdfFont font = PageContent.getPdfFont(FontConstants.HELVETICA_BOLD);
+		title.setFontSize(13).setFont(font);
+		
+		Paragraph payDayLimit = new Paragraph(payDayLimitString);
+		payDayLimit.setFontSize(InvoiceConstantListener.tenGeneral).setBold();
+		payDayLimit.setMarginLeft(2);
+
+		Paragraph comb=new Paragraph();
+		comb.add(title);
+		comb.add(payDayLimit);
+		comb.setFixedPosition(16, 644, 400);
+		
+		return comb;
+	}
+
+	/**
+	 * 
+	 * @param dataAndDateString
+	 * @return dataAndDate type Paragraph itext for format the data and date of page
+	 *         the invoice
+	 */
+	public Paragraph InvoiceDataAndDate(String dataAndDateTitle, String dataAndDateString, int marginLeft, float y) {
+
+		Paragraph title = new Paragraph(dataAndDateTitle); 
+		PdfFont font = PageContent.getPdfFont(FontConstants.HELVETICA_BOLD);
+		title.setFontSize(8).setFont(font);
+		
+		Paragraph dataAndDate = new Paragraph(dataAndDateString);
+		dataAndDate.setFontSize(InvoiceConstantListener.eighGeneral);
+		dataAndDate.setMarginLeft(marginLeft);
+
+		Paragraph comb=new Paragraph();
+		comb.add(title);
+		comb.add(dataAndDate);
+		comb.setFixedPosition(16, y, 400);
+		
+		return comb;
+	}
+
+	/**
+	 * 
+	 * @param dateString
+	 * @return dateOfIssue type Paragraph itext for format the data of issue of page
+	 *         the invoice
+	 */
+	public Paragraph dateOfIssue(String dateOfIssueTitile, String dateOfIssueString) {
+
+		Paragraph title = new Paragraph(dateOfIssueTitile); 
+		PdfFont font = PageContent.getPdfFont(FontConstants.HELVETICA_BOLD);
+		title.setFontSize(8).setFont(font);
+		
+		Paragraph dateOfIssue = new Paragraph(dateOfIssueString);
+		dateOfIssue.setFontSize(InvoiceConstantListener.eighGeneral);
+		dateOfIssue.setMarginLeft(13);
+
+		Paragraph comb=new Paragraph();
+		comb.add(title);
+		comb.add(dateOfIssue);
+		comb.setFixedPosition(16, 633, 400);
+		
+		return comb;
+	}
+
+	/**
+	 * 
+	 * @param valueString
+	 * @return value type Paragraph itext for format the pay value of invoice
+	 */
+	public Paragraph payValue(String valueString, float x, float y, float width) {
+
+		Paragraph value = new Paragraph(valueString);
+		value.setFontSize(InvoiceConstantListener.sizePayValue).setBold();
+		value.setFixedPosition(x, y, width);
+		
+		return value;
+	}
+	
+	public Paragraph titleValTot(String valueTitile, float x, float y, float width) {
+
+		Paragraph title = new Paragraph(valueTitile); 
+		PdfFont font = PageContent.getPdfFont(FontConstants.HELVETICA_BOLD);
+		title.setFontSize(15).setFont(font);
+		title.setFixedPosition(x, y, width);
+		
+		return title;
+	}
+
+	/**
+	 * 
+	 * @param basicPlanChargeString
+	 * @return basicPlanCharge type Paragraph itext for format the basic plan charge
+	 *         of invoice
+	 */
+	public Paragraph basicPlanCharge(String basicPlanChargeTitle, String basicPlanChargeString) {
+
+		Paragraph title = new Paragraph(basicPlanChargeTitle); 
+		PdfFont font = PageContent.getPdfFont(FontConstants.HELVETICA);
+		title.setFontSize(11).setFont(font);
+		
+		Paragraph basicPlanCharge = new Paragraph(basicPlanChargeString);
+		basicPlanCharge.setFontSize(9);
+		basicPlanCharge.setMarginLeft(35);
+
+		Paragraph comb=new Paragraph();
+		comb.add(title);
+		comb.add(basicPlanCharge);
+		comb.setFixedPosition(369, 625, 400);
+		
+		return comb;
+	}
+
+	/**
+	 * 
+	 * @param additionalChargesAndTaxesString
+	 * @return additionalChargesAndTaxes type Paragraph itext for format the
+	 *         additional charges and taxes of invoice
+	 */
+	public Paragraph additionalChargesAndTaxes(String additionalChargesAndTaxesTitle, String additionalChargesAndTaxesString) {
+
+		Paragraph title = new Paragraph(additionalChargesAndTaxesTitle); 
+		PdfFont font = PageContent.getPdfFont(FontConstants.HELVETICA);
+		title.setFontSize(11).setFont(font);
+		
+		Paragraph additionalChargesAndTaxes = new Paragraph(additionalChargesAndTaxesString);
+		additionalChargesAndTaxes.setFontSize(9);
+		additionalChargesAndTaxes.setMarginLeft(73);
+
+		Paragraph comb=new Paragraph();
+		comb.add(title);
+		comb.add(additionalChargesAndTaxes);
+		comb.setFixedPosition(373, 611, 400);
+		
+		return comb;
+	}
+	
+	/**
+	 * @param nameString
+	 * @return totalTitle type Paragraph itext for format the total of invoice page of costumer 
+	 */
+	public Paragraph totalTitle(String totalTitleString) {
+
+		Paragraph totalTitle = new Paragraph(totalTitleString);
+		totalTitle.setFontSize(InvoiceConstantListener.sizeCostumerInformations).setBold();
+		totalTitle.setMarginLeft(InvoiceConstantListener.marginLeftTotalTitle);
+		totalTitle.setMarginTop(InvoiceConstantListener.marginTopTotalTitle);
+
+		return totalTitle;
+	}
+	
+	public Paragraph changeRate(String changeString) {
+
+		Paragraph change = new Paragraph(changeString);
+		change.setFontSize(InvoiceConstantListener.sizeCostumerInformations);
+		change.setMarginLeft(285);
+		change.setMarginTop(50);
+
+		return change;
+	}
+	
+	public Paragraph TotalDetailString(String TotalDetailString) {
+
+		Paragraph TotalDetail = new Paragraph(TotalDetailString);
+		TotalDetail.setFontSize(InvoiceConstantListener.sizeCostumerInformations);
+		TotalDetail.setMarginLeft(285);
+		TotalDetail.setMarginTop(-5);
+
+		return TotalDetail;
+	}
+	
+	public Paragraph rtnResume(String nameString) {
+
+		Paragraph fullName = new Paragraph(nameString);
+		fullName.setFontSize(InvoiceConstantListener.sizeFullName);
+		fullName.setMarginLeft(40);
+		fullName.setMarginTop(15);
+
+		return fullName;
+	}
+	
+	public Paragraph nameClientResume(String nameString) {
+
+		Paragraph fullName = new Paragraph(nameString);
+		fullName.setFontSize(InvoiceConstantListener.sizeFullName);
+		fullName.setMarginLeft(140);
+		fullName.setMarginTop(-6);
+
+		return fullName;
+	}
+
+	public Paragraph deadLine(String valueString) {
+
+		Paragraph value = new Paragraph(valueString);
+		value.setFontSize(6).setBold();
+		//value.setMarginLeft(InvoiceConstantListener.marginLeftPayValue);
+		//value.setMarginTop(InvoiceConstantListener.marginTopPayValue);
+		value.setFixedPosition(90, InvoiceConstantListener.constMarginZero, 350);
+		return value;
+	}
+	
+	public Paragraph rangeIncoice(String valueString) {
+
+		Paragraph value = new Paragraph(valueString);
+		value.setFontSize(6).setBold();
+		//value.setMarginLeft(InvoiceConstantListener.marginLeftPayValue);
+		//value.setMarginTop(InvoiceConstantListener.marginTopPayValue);
+		value.setFixedPosition(262, InvoiceConstantListener.constMarginZero, 200);
+		return value;
+	}
+	
+	public Paragraph titleRoaming(String nameString) {
+
+		Paragraph fullName = new Paragraph(nameString);
+		fullName.setBold();
+		fullName.setFontSize(InvoiceConstantListener.sizeFullName);
+		fullName.setMarginLeft(200);
+		
+		fullName.setMarginTop(80);
+
+		return fullName;
+	}
+	
+	public Paragraph correExentaIncoice(String valueString) {
+
+		Paragraph value = new Paragraph(valueString);
+		value.setFontSize(6).setBold();
+		//value.setMarginLeft(InvoiceConstantListener.marginLeftPayValue);
+		//value.setMarginTop(InvoiceConstantListener.marginTopPayValue);
+		value.setFixedPosition(180, 92, 200);
+		return value;
+	}
+	
+	public Paragraph correRegExentaIncoice(String valueString) {
+
+		Paragraph value = new Paragraph(valueString);
+		value.setFontSize(6).setBold();
+		//value.setMarginLeft(InvoiceConstantListener.marginLeftPayValue);
+		//value.setMarginTop(InvoiceConstantListener.marginTopPayValue);
+		value.setFixedPosition(215, 85, 200);
+		return value;
+	}
+	
+	public Paragraph carnetDiploIncoice(String valueString) {
+
+		Paragraph value = new Paragraph(valueString);
+		value.setFontSize(6).setBold();
+		//value.setMarginLeft(InvoiceConstantListener.marginLeftPayValue);
+		//value.setMarginTop(InvoiceConstantListener.marginTopPayValue);
+		value.setFixedPosition(120, 79, 200);
+		return value;
+	}
+	
+	public Paragraph deadLineNav(String valueString) {
+
+		Paragraph value = new Paragraph(valueString);
+		value.setFontSize(6).setBold();
+		//value.setMarginLeft(InvoiceConstantListener.marginLeftPayValue);
+		//value.setMarginTop(InvoiceConstantListener.marginTopPayValue);
+		value.setFixedPosition(90, 5, 350);
+		return value;
+	}
+	
+	public Paragraph rangeIncoiceNav(String valueString) {
+
+		Paragraph value = new Paragraph(valueString);
+		value.setFontSize(6).setBold();
+		//value.setMarginLeft(InvoiceConstantListener.marginLeftPayValue);
+		//value.setMarginTop(InvoiceConstantListener.marginTopPayValue);
+		value.setFixedPosition(262, 5, 200);
+		return value;
+	}
+	
+	public Paragraph carnetDiploIncoiceNav(String valueString) {
+
+		Paragraph value = new Paragraph(valueString);
+		value.setFontSize(6).setBold();
+		//value.setMarginLeft(InvoiceConstantListener.marginLeftPayValue);
+		//value.setMarginTop(InvoiceConstantListener.marginTopPayValue);
+		value.setFixedPosition(120, 84, 200);
+		return value;
+	}
+	
+	public Paragraph correExentaIncoiceNav(String valueString) {
+
+		Paragraph value = new Paragraph(valueString);
+		value.setFontSize(6).setBold();
+		//value.setMarginLeft(InvoiceConstantListener.marginLeftPayValue);
+		//value.setMarginTop(InvoiceConstantListener.marginTopPayValue);
+		value.setFixedPosition(180, 97, 200);
+		return value;
+	}
+	
+	public Paragraph correRegExentaIncoiceNav(String valueString) {
+
+		Paragraph value = new Paragraph(valueString);
+		value.setFontSize(6).setBold();
+		//value.setMarginLeft(InvoiceConstantListener.marginLeftPayValue);
+		//value.setMarginTop(InvoiceConstantListener.marginTopPayValue);
+		value.setFixedPosition(215, 90, 200);
+		return value;
+	}
+	
+	public Paragraph titleFactInfo(String valueTitile) {
+
+		Paragraph title = new Paragraph(valueTitile); 
+		PdfFont font = PageContent.getPdfFont(FontConstants.HELVETICA_BOLD);
+		title.setFontSize(15).setFont(font);
+		title.setFixedPosition(16, 671, 400);
+		
+		return title;
+	}
+	
+	public Paragraph titleFooter(String valueTitile) {
+
+		Paragraph title = new Paragraph(valueTitile); 
+		PdfFont font = PageContent.getPdfFont(FontConstants.HELVETICA_BOLD);
+		title.setFontSize(8).setFont(font);
+		title.setFixedPosition(16, 105, 200);
+		
+		return title;
+	}
+	
+	public Paragraph titleCarnetDiplo(String valueTitile) {
+
+		Paragraph title = new Paragraph(valueTitile); 
+		PdfFont font = PageContent.getPdfFont(FontConstants.HELVETICA);
+		title.setFontSize(7).setFont(font).setFontColor(Color.convertRgbToCmyk(new DeviceRgb(32, 32, 32)));
+		title.setFixedPosition(16, 95, 200);
+		
+		return title;
+	}
+	
+	public Paragraph titlecorreExentaIncoiceNav(String valueTitile) {
+
+		Paragraph title = new Paragraph(valueTitile); 
+		PdfFont font = PageContent.getPdfFont(FontConstants.HELVETICA);
+		title.setFontSize(7).setFont(font).setFontColor(Color.convertRgbToCmyk(new DeviceRgb(32, 32, 32)));
+		title.setFixedPosition(16, 89, 200);
+		
+		return title;
+	}
+	
+	public Paragraph titlecorreExentaIncoice(String valueTitile) {
+
+		Paragraph title = new Paragraph(valueTitile); 
+		PdfFont font = PageContent.getPdfFont(FontConstants.HELVETICA);
+		title.setFontSize(7).setFont(font).setFontColor(Color.convertRgbToCmyk(new DeviceRgb(32, 32, 32)));
+		title.setFixedPosition(16, 83, 200);
+		
+		return title;
+	}
+	
+	public Paragraph titleAgricuGanader(String valueTitile) {
+
+		Paragraph title = new Paragraph(valueTitile); 
+		PdfFont font = PageContent.getPdfFont(FontConstants.HELVETICA);
+		title.setFontSize(7).setFont(font).setFontColor(Color.convertRgbToCmyk(new DeviceRgb(32, 32, 32)));
+		title.setFixedPosition(16, 77, 200);
+		
+		return title;
+	}
+	
+	public Paragraph titleAgricuGanader2(String valueTitile) {
+
+		Paragraph title = new Paragraph(valueTitile); 
+		PdfFont font = PageContent.getPdfFont(FontConstants.HELVETICA);
+		title.setFontSize(7).setFont(font).setFontColor(Color.convertRgbToCmyk(new DeviceRgb(32, 32, 32)));
+		title.setFixedPosition(16, 71, 200);
+		
+		return title;
+	}
+	
+	public Paragraph titleTypeFact(String valueTitile) {
+
+		Paragraph title = new Paragraph(valueTitile); 
+		PdfFont font = PageContent.getPdfFont(FontConstants.HELVETICA);
+		title.setFontSize(8).setFont(font).setFontColor(Color.convertRgbToCmyk(new DeviceRgb(62, 235, 250)));
+		title.setFixedPosition(16, 38, 200);
+		
+		return title;
+	}
+	
+	public Paragraph titleLegendUP(String valueTitile) {
+
+		Paragraph title = new Paragraph(valueTitile); 
+		PdfFont font = PageContent.getPdfFont(FontConstants.HELVETICA_BOLD);
+		title.setFontSize(8).setFont(font);
+
+		Paragraph miCuenta = new Paragraph("Mi Cuenta");
+		PdfFont font2 = PageContent.getPdfFont(FontConstants.HELVETICA);
+		miCuenta.setFontSize(8).setFont(font2);
+		miCuenta.setMarginLeft(2);
+		
+		Paragraph and = new Paragraph("y");
+		and.setFontSize(8).setFont(font2);
+		and.setMarginLeft(36);
+
+		Paragraph comb=new Paragraph();
+		comb.add(title);
+		comb.add(miCuenta);
+		comb.add(and);
+		comb.setFixedPosition(325, 85, 200);
+		
+		return comb;
+	}
+	
+	public Paragraph titleGeneric(String valueTitile, String TypeFont, float fontSize, int r, int g, int b, float x, float y) {
+
+		Paragraph title = new Paragraph(valueTitile); 
+		PdfFont font = PageContent.getPdfFont(TypeFont);
+		title.setFontSize(fontSize).setFont(font).setFontColor(Color.convertRgbToCmyk(new DeviceRgb(r, g, b)));
+		title.setFixedPosition(x, y, 500);
+		
+		return title;
+	}
+}

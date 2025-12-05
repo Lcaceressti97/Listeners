@@ -1,0 +1,16 @@
+
+msquid:S2095ô"CUse try-with-resources or close this "Jedis" in a "finally" clause.(Ý§ýöHøÖRBLOCKERZBUG
+•squid:S1488—"aImmediately return this expression instead of assigning it to the temporary variable "timeAlive".(ÃÚ‹ŽýÿÿÿÿHùÖRMINORZ
+CODE_SMELL
+—squid:S1488¨"cImmediately return this expression instead of assigning it to the temporary variable "convertDate".(Ì©Ô¥ûÿÿÿÿHúÖRMINORZ
+CODE_SMELL
+ksquid:S00107]"<Method has 8 parameters, which is greater than 7 authorized.(þí½žHûÖRMAJORZ
+CODE_SMELL
+psquid:S00107|"<Method has 8 parameters, which is greater than 7 authorized.(ÈŽ§°þÿÿÿÿHüÖRMAJORZ
+CODE_SMELL
+qsquid:S00107Á"<Method has 9 parameters, which is greater than 7 authorized.(ÒÙ²êøÿÿÿÿHýÖRMAJORZ
+CODE_SMELL
+lsquid:S00107Ó"<Method has 9 parameters, which is greater than 7 authorized.(Ï‰‡ØHþÖRMAJORZ
+CODE_SMELL
+`squid:S1172ò",Remove this unused method parameter "event".(ÕÒ÷ûÿÿÿÿHÿÖRMAJORZ
+CODE_SMELL

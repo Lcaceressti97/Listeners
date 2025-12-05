@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">&#x0A;<refactoring comment="Delete 2 resources" deleteContents="true" description="Delete 2 resources" element1="/MonitoringManager" element2="/MonitoringManagerEAR" flags="7" id="org.eclipse.ltk.core.refactoring.delete.resources" resources="2" stamp="1530551493415"/>&#x0A;<refactoring comment="Delete 3 resources" deleteContents="true" description="Delete 3 resources" element1="/cpeMasterStatus-driver" element2="/cpeMasterStatus-ear" element3="/cpeMasterStatus-ejb" flags="7" id="org.eclipse.ltk.core.refactoring.delete.resources" resources="3" stamp="1530551609348"/>
+</session>
